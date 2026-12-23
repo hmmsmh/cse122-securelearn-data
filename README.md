@@ -1,0 +1,110 @@
+# SecureLearn
+
+Web hỗ trợ dạy và học An toàn thông tin: xem tấn công diễn ra từng bước, bật phòng thủ để chặn lại, luyện nhận diện lừa đảo, tự tay thử mã hóa và xác thực.
+
+Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuân Bách, Vũ Gia Huy, Đinh Hải Anh.
+
+[Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](design/figma-link.txt) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
+
+![Bản thiết kế màn Attack Simulation: cuộc tấn công SQL injection ở bước 3, hai làn tấn công và phòng thủ](design/mockups/desktop/05-student-attack-sim.png)
+
+*Bản thiết kế màn Attack Simulation. Tiến độ dựng từng màn xem ở [chuỗi nghiệm thu](docs/screen-list.md#chuỗi-nghiệm-thu).*
+
+## Chạy trên máy
+
+Cần Node.js 20 trở lên và Git.
+
+```bash
+git clone https://github.com/hmmsmh/cse122-securelearn-data.git
+```
+
+```bash
+cd cse122-securelearn-data
+```
+
+```bash
+git switch dev
+```
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Mở <http://localhost:3000>. Đây là JSON Server, dữ liệu nằm ở `db.local.json` và trở về như cũ mỗi lần chạy lại.
+
+Cách khác: mở thư mục bằng VS Code, bấm **Go Live** của tiện ích Live Server. Khi đó dữ liệu nằm trong LocalStorage của trình duyệt, giống trang demo.
+
+Muốn thử trên điện thoại thì dùng trang demo. Đăng nhập cần `crypto.subtle`, trình duyệt chỉ cho dùng trên `https` hoặc `localhost`.
+
+## Tài khoản mẫu
+
+Mật khẩu chung: `SecureLearn@2026`
+
+| Vai trò | Email |
+| --- | --- |
+| Sinh viên | `sv@securelearn.test` |
+| Giảng viên | `gv@securelearn.test` |
+| Quản trị viên | `admin@securelearn.test` |
+
+Khách không cần đăng nhập. Trang đăng nhập có nút vào nhanh cho cả ba vai trò.
+
+## Thử nhanh các trạng thái
+
+Thêm vào cuối địa chỉ của trang bất kỳ:
+
+| Tham số | Thấy gì |
+| --- | --- |
+| `?state=loading` | Đang tải, dữ liệu về sau 5 giây |
+| `?state=empty` | Danh sách rỗng |
+| `?state=error` | Lỗi, có nút Thử lại |
+| `?reset=1` | Đưa dữ liệu LocalStorage về ban đầu |
+
+## Cấu trúc
+
+```text
+├── index.html, login.html, …     trang dùng chung
+├── pages/                        visitor/ student/ teacher/ admin/
+├── css/                          style.css, responsive.css, pages/<trang>.css
+├── js/
+│   ├── main.js                   đầu trang, thanh bên, phân quyền
+│   ├── api.js                    mock API: JSON Server hoặc LocalStorage
+│   ├── modules/                  attack-sim, awareness, auth, validate, ui, …
+│   └── pages/                    mỗi trang một tệp
+├── db.json                       14 thực thể dữ liệu mẫu
+├── assets/                       icons, fonts, data
+├── design/                       figma-link.txt, mockups
+└── docs/                         đề cương, kiểm kê, phân công, prompt, khai báo AI
+```
+
+## Làm việc trong nhóm
+
+1. Chọn thẻ của mình trên Trello, mở prompt tương ứng trong [docs/prompts](docs/prompts/README.md).
+2. Tạo nhánh từ `dev`, đúng tên trong prompt.
+
+   ```bash
+   git switch dev && git pull && git switch -c feature/task-15-student-attack-sim
+   ```
+
+3. Commit nhỏ, dùng `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
+4. Kiểm tra trước khi đẩy lên.
+
+   ```bash
+   npm run check
+   ```
+
+5. Mở PR vào `dev`, người duyệt chạy thử rồi mới merge. Nhánh `main` chỉ nhận bản đã kiểm thử từ `dev`.
+
+Quy tắc cho trợ lý AI: [AGENTS.md](AGENTS.md). Quay video: [docs/video-obs.md](docs/video-obs.md). Khai báo dùng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md).
+
+## Phần nào là mô phỏng
+
+Sản phẩm chỉ có frontend. Đăng nhập, phân quyền, gửi mã xác nhận và cuộc tấn công đều là mô phỏng trong trình duyệt, dùng để học. Đừng dùng mật khẩu thật. Không có yêu cầu nào gửi ra ngoài, tên miền trong bài học đều là tên giả.
+
+## Nguồn sử dụng
+
+- Icon: [Lucide](https://lucide.dev), giấy phép ISC.
+- Chữ: Space Grotesk và JetBrains Mono, giấy phép SIL OFL 1.1, kèm trong `assets/fonts`.
