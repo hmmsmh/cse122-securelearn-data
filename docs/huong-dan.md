@@ -151,6 +151,8 @@ Việc nào cũng đi đúng vòng này. Lệnh cụ thể, prompt và link đã
 flowchart LR
   A["ĐANG LÀM<br>Tạo nhánh,<br>dựng từng màn,<br>commit từng phần"] --> B["CHỜ DUYỆT<br>Mở PR,<br>bạn chạy thử"] --> C["Được duyệt<br>Quay video,<br>commit thêm"] --> D["HOÀN THÀNH<br>Merge vào dev"]
   B -. "cần sửa" .-> A
+  D ~~~ E[" "]
+  style E fill:none,stroke:none
 ```
 
 | Bước | Làm gì | Đúng thì thấy |
