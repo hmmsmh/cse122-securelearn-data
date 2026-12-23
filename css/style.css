@@ -74,7 +74,7 @@
 
   /* Khung trang */
   --topbar: 64px;
-  --sidebar: 248px;
+  --sidebar: 260px;
   --content: 1160px;
 }
 
@@ -135,6 +135,7 @@ main:focus { outline: 0; }
 .icon { width: 20px; height: 20px; flex: none; }
 .muted { color: var(--muted); }
 .small { font-size: var(--fs-sm); }
+.nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: var(--s4); top: -60px; z-index: 100; padding: var(--s2) var(--s4); background: var(--text); color: var(--bg); }
 .skip-link:focus { top: var(--s2); }
@@ -177,7 +178,7 @@ main:focus { outline: 0; }
 
 main { width: 100%; max-width: calc(var(--content) + 2 * var(--s6)); margin: 0 auto; padding: var(--s6); }
 .page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4) var(--s5); margin-bottom: var(--s6); }
-.page-head p { max-width: 62ch; margin-top: var(--s2); }
+.page-head p { max-width: 62ch; margin-top: var(--s2); text-wrap: balance; }
 .section { margin-top: var(--s7); }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
 
@@ -204,6 +205,8 @@ main { width: 100%; max-width: calc(var(--content) + 2 * var(--s6)); margin: 0 a
 .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--on-brand); }
 .btn-danger { border-color: var(--attack-line); color: var(--attack); }
 .btn-danger:hover { background: var(--attack-soft); color: var(--attack); }
+.btn-safe { border-color: var(--defense-line); color: var(--defense); }
+.btn-safe:hover { background: var(--defense-soft); color: var(--defense); }
 .btn-ghost { border-color: transparent; }
 .btn-sm { min-height: 36px; padding: var(--s1) var(--s3); font-size: var(--fs-sm); }
 .btn-icon { flex: none; width: 44px; padding: 0; }
@@ -294,7 +297,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .table thead th { border-top: 0; background: var(--raised); font-size: var(--fs-sm); font-weight: 500; color: var(--muted); white-space: nowrap; }
 .table tbody tr:hover { background: var(--raised); }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.table .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.table .actions { display: flex; gap: var(--s2); }
 
 /* 10. TIẾN ĐỘ, TAB, BƯỚC ================================================== */
 .progress { height: 8px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }
@@ -314,12 +317,12 @@ textarea.input { min-height: 112px; resize: vertical; }
 
 /* 11. TRẠNG THÁI TẢI / RỖNG / LỖI ========================================= */
 .state { display: grid; justify-items: center; gap: var(--s3); padding: var(--s7) var(--s5); text-align: center; border: 1px dashed var(--line-strong); }
-.state .icon { width: 32px; height: 32px; color: var(--muted); }
+.state > .icon { width: 32px; height: 32px; color: var(--muted); }
 .state p { max-width: 46ch; }
 .state-title { color: var(--text); font-weight: 600; font-size: var(--fs-lg); }
 .state-error { border-color: var(--attack-line); }
-.state-error .icon { color: var(--attack); }
-.state-loading .icon { animation: spin 0.9s linear infinite; }
+.state-error > .icon { color: var(--attack); }
+.state-loading > .icon { animation: spin 0.9s linear infinite; }
 .skeleton { height: 1em; background: linear-gradient(90deg, var(--raised) 25%, var(--line) 50%, var(--raised) 75%) 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -334,7 +337,8 @@ textarea.input { min-height: 112px; resize: vertical; }
 .dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); margin-top: var(--s5); }
 .toasts { position: fixed; right: var(--s5); bottom: var(--s5); z-index: 60; display: grid; gap: var(--s2); width: min(360px, calc(100vw - 32px)); }
-.toast { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); }
+/* Màu nền, chữ, viền của .toast lấy từ lớp tone-* đi kèm, nên ở đây chỉ đặt nét viền */
+.toast { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4); border-width: 1px; border-style: solid; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
