@@ -1,0 +1,16 @@
+{
+  "name": "cse122-securelearn-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SecureLearn: hệ thống hỗ trợ dạy và học An toàn thông tin. Bài tập lớn CSE122, nhóm ĐáTan.",
+  "type": "module",
+  "scripts": {
+    "prestart": "node -e \"require('fs').copyFileSync('db.json','db.local.json')\"",
+    "start": "json-server --watch db.local.json --static . --port 3000",
+    "check": "html-validate \"*.html\" \"pages/**/*.html\" && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "^9.5.0",
+    "json-server": "0.17.4"
+  }
+}
