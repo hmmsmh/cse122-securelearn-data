@@ -15,7 +15,7 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Nhóm quyết định | Lớp vỏ đen đỏ, phân vai Bách SV1, Huy SV2, Hải Anh SV3, hạn nộp |
 | Nhóm tự sửa trong khung | Chưa có. Ai sửa thì ghi vào bảng của mình ở mục 2 |
 
-**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chụp thành ảnh rồi đưa vào Figma. Wireframe rút ra từ chính các bản đó. Thành viên phải mở khung của mình trong Figma, tự sửa và ghi lý do (TASK-01) trước khi viết mã.
+**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chuyển vào [Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) bằng công cụ nhập HTML của Figma, rồi sắp xếp và đặt tên khung bằng script. Chữ và khung trong Figma chỉnh sửa được. Ảnh trong `design/mockups` chụp từ cùng bản HTML đó, wireframe cũng rút ra từ đó. Thành viên phải mở khung của mình trong Figma, tự sửa và ghi lý do (TASK-01) trước khi viết mã.
 
 **Lỗi đã gặp và cách sửa**
 
@@ -24,6 +24,9 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Đánh dấu 5 thông báo cùng lúc, chỉ 1 cái được lưu | Các lệnh ghi LocalStorage chạy song song, lệnh sau ghi đè lệnh trước | Xếp hàng các lần ghi trong `editTable` của `js/api.js` |
 | Trang 404 trên GitHub Pages mất CSS khi địa chỉ sai nằm sâu nhiều cấp | Đường dẫn tương đối tính từ địa chỉ sai | Đặt thẻ `base` khi chạy trên `github.io` |
 | Thông báo nổi mất màu, icon trong nút bị phóng to | Bộ chọn CSS quá rộng, đè lên lớp khác | Thu hẹp bộ chọn `.toast` và `.state > .icon` |
+| JSON Server thỉnh thoảng báo “Failed to fetch” khi ghi liên tiếp | Cờ `--watch` làm máy chủ tự khởi động lại mỗi lần dữ liệu đổi | Bỏ cờ đó trong lệnh `npm start` |
+| Trong Figma, khối đỏ che mất dòng lệnh ở khung 01 (máy tính, điện thoại) và 02 (điện thoại) | Đoạn tô màu bị ngắt làm hai dòng, công cụ nhập hiểu sai vị trí | Sửa CSS và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-01 |
+| Trong Figma, khung 22 lặp một dòng thông báo | Bản vẽ tự thêm dòng đã có sẵn trong dữ liệu mẫu | Sửa bản vẽ và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-01 |
 | Khung mô phỏng tràn ngang ở 360px | Cột đặt cứng 400px | Bố cục riêng cho màn hẹp |
 
 **Đã kiểm chứng**
@@ -32,7 +35,10 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 - Chạy bằng Chromium với cả hai nguồn dữ liệu: đăng nhập, chặn sai vai trò, tạo, sửa, tìm kiếm, sắp xếp, ghi đồng thời.
 - Xem ảnh chụp cả 24 mockup ở máy tính và điện thoại.
 
-**Chưa kiểm chứng:** Firefox, Edge, Safari, điện thoại thật, trình đọc màn hình. Phần này thuộc TASK-07.
+**Chưa kiểm chứng**
+
+- Firefox, Edge, Safari, điện thoại thật, trình đọc màn hình. Phần này thuộc TASK-07.
+- Sau khi nhập vào Figma mới xem lại kỹ phần Khách và Sinh viên. Các phần khác mỗi người xem khung của mình ở TASK-01.
 
 ## 2. Phần của từng thành viên
 

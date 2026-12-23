@@ -1,1 +1,5 @@
-Figma: đang tạo, link sẽ được cập nhật ở đây
+https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr
+
+Trang 1: sơ đồ trang, luồng người dùng, bảng kiểm kê, 24 wireframe
+Trang 2: mockup 24 màn hình, mỗi màn có bản máy tính, bản điện thoại và các trạng thái chính
+Trang 3: hướng dẫn thành phần và trạng thái tải, rỗng, lỗi

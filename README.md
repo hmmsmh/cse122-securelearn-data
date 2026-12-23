@@ -4,7 +4,7 @@ Web hỗ trợ dạy và học An toàn thông tin: xem tấn công diễn ra t�
 
 Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuân Bách, Vũ Gia Huy, Đinh Hải Anh.
 
-[Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](design/figma-link.txt) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
+**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
 
 ![Bản thiết kế màn Attack Simulation: cuộc tấn công SQL injection ở bước 3, hai làn tấn công và phòng thủ](design/mockups/desktop/05-student-attack-sim.png)
 
