@@ -4,7 +4,7 @@ Web hỗ trợ dạy và học An toàn thông tin: xem tấn công diễn ra t�
 
 Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuân Bách, Vũ Gia Huy, Đinh Hải Anh.
 
-**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
+**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) · [Hướng dẫn cho nhóm](docs/huong-dan.md) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
 
 ![Bản thiết kế màn Attack Simulation: cuộc tấn công SQL injection ở bước 3, hai làn tấn công và phòng thủ](design/mockups/desktop/05-student-attack-sim.png)
 
@@ -34,7 +34,7 @@ npm install
 npm start
 ```
 
-Mở <http://localhost:3000>. Đây là JSON Server, dữ liệu nằm ở `db.local.json` và trở về như cũ mỗi lần chạy lại.
+Mở <http://localhost:3000>. Các dòng `npm warn` và “vulnerabilities” lúc cài là bình thường. Đây là JSON Server, dữ liệu nằm ở `db.local.json` và trở về như cũ mỗi lần chạy lại.
 
 Cách khác: mở thư mục bằng VS Code, bấm **Go Live** của tiện ích Live Server. Khi đó dữ liệu nằm trong LocalStorage của trình duyệt, giống trang demo.
 
@@ -77,28 +77,24 @@ Thêm vào cuối địa chỉ của trang bất kỳ:
 ├── db.json                       14 thực thể dữ liệu mẫu
 ├── assets/                       icons, fonts, data
 ├── design/                       figma-link.txt, mockups
-└── docs/                         đề cương, kiểm kê, phân công, prompt, khai báo AI
+└── docs/                         hướng dẫn, đề cương, kiểm kê, phân công, prompt, kiểm thử, khai báo AI
 ```
 
 ## Làm việc trong nhóm
 
-1. Chọn thẻ của mình trên Trello, mở prompt tương ứng trong [docs/prompts](docs/prompts/README.md).
-2. Tạo nhánh từ `dev`, đúng tên trong prompt.
+Mở [hướng dẫn từng bước](docs/huong-dan.md): lịch từng ngày, cách cài máy, làm một việc từ đầu tới cuối, duyệt PR, quay video, xử lý sự cố. Lệnh và prompt cho từng màn nằm trong tệp của mỗi người ở [docs/prompts](docs/prompts/README.md).
 
-   ```bash
-   git switch dev && git pull && git switch -c feature/task-15-student-attack-sim
-   ```
+- Mỗi việc một nhánh `feature/task-…` tạo từ `dev`, một PR vào `dev`, có người khác duyệt.
+- Commit nhỏ, dùng `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
+- `main` là bản đang chạy trên trang demo, chỉ nhận PR từ `dev`.
 
-3. Commit nhỏ, dùng `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
-4. Kiểm tra trước khi đẩy lên.
+Kiểm tra trước khi đẩy lên:
 
-   ```bash
-   npm run check
-   ```
+```bash
+npm run check
+```
 
-5. Mở PR vào `dev`, người duyệt chạy thử rồi mới merge. Nhánh `main` chỉ nhận bản đã kiểm thử từ `dev`.
-
-Quy tắc cho trợ lý AI: [AGENTS.md](AGENTS.md). Quay video: [docs/video-obs.md](docs/video-obs.md). Khai báo dùng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md).
+Quy tắc cho trợ lý AI: [AGENTS.md](AGENTS.md). Quay video: [docs/video-obs.md](docs/video-obs.md). Kiểm thử: [docs/test-report.md](docs/test-report.md). Khai báo dùng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md).
 
 ## Phần nào là mô phỏng
 

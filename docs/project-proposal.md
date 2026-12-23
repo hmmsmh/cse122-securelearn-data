@@ -41,8 +41,8 @@ O1 (hành trình rõ ràng) và O2 (đủ giao diện từng vai trò) thể hi�
 | Bắt buộc | Nên có | Có thì tốt |
 | --- | --- | --- |
 | 4 vai trò, 24 màn hình, điều hướng xuyên suốt | Biểu đồ, thông báo nổi, đủ trạng thái tải, rỗng, lỗi | Ba khối AI mô phỏng (TASK-06) |
-| CRUD có trạng thái, tìm kiếm, lọc, kiểm tra biểu mẫu | Chế độ tối và sáng, thành phần dùng lại | Trang bài giảng riêng (TASK-36) |
-| Mock API kèm `db.json`, co giãn trên điện thoại | Giảm chuyển động | Sửa chính sách mật khẩu (TASK-37) |
+| CRUD có trạng thái, tìm kiếm, lọc, kiểm tra biểu mẫu | Chế độ tối và sáng, thành phần dùng lại | Trang bài giảng riêng |
+| Mock API kèm `db.json`, co giãn trên điện thoại | Giảm chuyển động | Màn sửa chính sách mật khẩu |
 
 **Không làm:** máy chủ thật, tấn công thật, thu thập dữ liệu người dùng. Tên miền trong bài là `.example` và `.test`. Đăng nhập và phân quyền chạy ở trình duyệt để học giao diện, không dùng để bảo vệ dữ liệu thật.
 
@@ -60,6 +60,6 @@ O1 (hành trình rõ ràng) và O2 (đủ giao diện từng vai trò) thể hi�
 | Rủi ro | Cách phòng |
 | --- | --- |
 | Thời gian ngắn, 24 màn trong bốn ngày | Khung, dữ liệu, mockup có sẵn. Phần dùng chung xong trước. Ngày 29 để dự phòng |
-| AI viết code mà người làm không hiểu | Vòng B bắt buộc trả lời câu hỏi, video có thay đổi tại chỗ, luyện làm lại ngày 29 |
+| AI viết code mà người làm không hiểu | Mỗi màn có prompt kiểm tra hiểu, video có thay đổi tại chỗ, luyện làm lại ngày 29 |
 | Sửa trùng tệp chung | Mỗi tệp chung có một chủ, xem [phân công](team-assignment.md#tệp-dùng-chung) |
 | Trang dạy XSS lại dính XSS | Mọi dữ liệu qua `escapeHtml()`, người duyệt PR thử dán thẻ `<script>` |

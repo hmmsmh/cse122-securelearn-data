@@ -1,7 +1,7 @@
 node_modules/
 db.local.json
 
-# Video OBS nặng, để trên Google Drive hoặc YouTube rồi dán link vào docs/screen-list.md
+# Video OBS nặng, để trên Google Drive hoặc YouTube rồi dán link vào thẻ Trello
 *.mp4
 *.mkv
 *.mov

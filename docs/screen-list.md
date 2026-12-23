@@ -205,46 +205,46 @@ Theo quy tắc của đề, dữ liệu nghiệp vụ không bị xóa hẳn mà
 | lessons | 11 | 4 | 11 | 11: Lưu trữ |
 | attackScenarios | 10 | 2, 5 | 10, 16 | 10, 16: Vô hiệu hóa |
 | awarenessQuestions | 11 | 6, 12 | 11 | 11: Vô hiệu hóa |
-| cryptoLabs | Có sẵn trong db.json | 7 | TASK-37 (tùy chọn) | TASK-37: Lưu trữ |
+| cryptoLabs | Có sẵn trong db.json | 7 | Sửa trong db.json | Đổi sang `archived` trong db.json |
 | submissions | 6 | 4, 9, 12, 13 | 12 | 6: Hủy |
-| passwordPolicies | Có sẵn trong db.json | 7, 18, 19, 20 | TASK-37 (tùy chọn) | TASK-37: Lưu trữ |
+| passwordPolicies | Có sẵn trong db.json | 7, 18, 19, 20 | Sửa trong db.json | Đổi sang `archived` trong db.json |
 | aiTutorLogs | TASK-06 (tùy chọn) | TASK-06 | TASK-06 | TASK-06: Xóa hẳn |
 | progress | 4, 5, 7 | 4, 9 | 7 | Không |
 | topicFeedbacks | 3 | 3, 14, 16 | 16 | 16: Từ chối |
 | notifications | 3, 6, 9, 12, 14, 15, 18 | 22 | 22 | Không |
 | rolePermissions | Có sẵn trong db.json | Mọi trang có phân quyền | 16 | Không |
 
-Bốn thực thể cuối là phần nhóm thêm để nghiệp vụ chạy trọn: ghi tiến độ, góp ý, thông báo, phân quyền.
+Bốn thực thể cuối là phần nhóm thêm để nghiệp vụ chạy trọn: ghi tiến độ, góp ý, thông báo, phân quyền. Hai thực thể cryptoLabs và passwordPolicies chỉ đọc trên giao diện, chưa có màn sửa.
 
 ## Chuỗi nghiệm thu
 
 Mục 23 của đề: Ngữ cảnh → Vấn đề → Mục tiêu → Vai trò → Màn hình → Bản mô phỏng → Công việc → Nhánh → Commit → PR → Video OBS → Làm lại được → Sản phẩm. Ngữ cảnh, vấn đề (P), mục tiêu (O) nằm ở [project-proposal.md](project-proposal.md).
 
-**Ô trống nghĩa là chưa làm.** Chủ trang tự điền khi PR được merge. Cột Làm lại được do người khác trong nhóm ghi sau khi xem tận mắt, gồm ngày và chữ viết tắt.
+**Ô trống nghĩa là chưa làm.** Trong lúc làm, mã commit và các link nằm ở thẻ Trello. Hải Anh chép vào bảng này ngày 28/12 ([TASK-08](prompts/SV3-dinh-hai-anh.md#task-08)). Commit là thay đổi nhỏ đã làm ngay trong video. Làm lại được là chữ viết tắt và ngày của người đã xem tác giả làm lại, ví dụ GH 25/12.
 
 | # | Vấn đề → Mục tiêu | Vai trò | Màn hình | Mockup | Công việc | Nhánh | Commit | PR | Video | Làm lại được |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P1, P2, P3 → O1 | Khách | Trang chủ | [01](../design/mockups/desktop/01-index.png) | [TASK-11](prompts/SV1-tran-xuan-bach.md#task-11) | `feature/task-11-index` |  |  |  |  |
-| 2 | P1 → O4 | Khách | Xem mô phỏng mẫu | [02](../design/mockups/desktop/02-visitor-attack-preview.png) | [TASK-12](prompts/SV1-tran-xuan-bach.md#task-12) | `feature/task-12-visitor-attack-preview` |  |  |  |  |
-| 3 | P2 → O3 | Khách | Góp ý chủ đề | [03](../design/mockups/desktop/03-visitor-topic-feedback.png) | [TASK-13](prompts/SV1-tran-xuan-bach.md#task-13) | `feature/task-13-visitor-topic-feedback` |  |  |  |  |
-| 4 | P2, P3 → O1, O3 | Sinh viên | Bảng điều khiển sinh viên | [04](../design/mockups/desktop/04-student-dashboard.png) | [TASK-14](prompts/SV2-vu-gia-huy.md#task-14) | `feature/task-14-student-dashboard` |  |  |  |  |
-| 5 | P1 → O4 | Sinh viên | Attack Simulation | [05](../design/mockups/desktop/05-student-attack-sim.png) | [TASK-15](prompts/SV1-tran-xuan-bach.md#task-15) | `feature/task-15-student-attack-sim` |  |  |  |  |
-| 6 | P2 → O4 | Sinh viên | Security Awareness | [06](../design/mockups/desktop/06-student-security-awareness.png) | [TASK-16](prompts/SV1-tran-xuan-bach.md#task-16) | `feature/task-16-student-security-awareness` |  |  |  |  |
-| 7 | P3 → O4 | Sinh viên | Crypto & Auth Lab | [07](../design/mockups/desktop/07-student-crypto-auth.png) | [TASK-17](prompts/SV2-vu-gia-huy.md#task-17) | `feature/task-17-student-crypto-auth` |  |  |  |  |
-| 8 | P1, P3 → O4 | Sinh viên | Phòng thủ & checklist | [08](../design/mockups/desktop/08-student-defense-guide.png) | [TASK-18](prompts/SV1-tran-xuan-bach.md#task-18) | `feature/task-18-student-defense-guide` |  |  |  |  |
-| 9 | P4 → O1, O3 | Giảng viên | Bảng điều khiển giảng viên | [09](../design/mockups/desktop/09-teacher-dashboard.png) | [TASK-19](prompts/SV3-dinh-hai-anh.md#task-19) | `feature/task-19-teacher-dashboard` |  |  |  |  |
-| 10 | P1, P4 → O3 | Giảng viên | Xây tình huống mô phỏng | [10](../design/mockups/desktop/10-teacher-attack-scenario-build.png) | [TASK-20](prompts/SV2-vu-gia-huy.md#task-20) | `feature/task-20-teacher-attack-scenario-build` |  |  |  |  |
-| 11 | P2, P4 → O3 | Giảng viên | Xây bài tập | [11](../design/mockups/desktop/11-teacher-exercise-build.png) | [TASK-21](prompts/SV2-vu-gia-huy.md#task-21) | `feature/task-21-teacher-exercise-build` |  |  |  |  |
-| 12 | P4 → O3 | Giảng viên | Chấm bài | [12](../design/mockups/desktop/12-teacher-grading.png) | [TASK-22](prompts/SV2-vu-gia-huy.md#task-22) | `feature/task-22-teacher-grading` |  |  |  |  |
-| 13 | P4 → O3 | Giảng viên | Phân tích lớp | [13](../design/mockups/desktop/13-teacher-class-analysis.png) | [TASK-23](prompts/SV3-dinh-hai-anh.md#task-23) | `feature/task-23-teacher-class-analysis` |  |  |  |  |
-| 14 | P4 → O1 | Quản trị viên | Bảng điều khiển Admin | [14](../design/mockups/desktop/14-admin-dashboard.png) | [TASK-24](prompts/SV3-dinh-hai-anh.md#task-24) | `feature/task-24-admin-dashboard` |  |  |  |  |
-| 15 | P4 → O3 | Quản trị viên | Quản lý người dùng | [15](../design/mockups/desktop/15-admin-user-management.png) | [TASK-25](prompts/SV3-dinh-hai-anh.md#task-25) | `feature/task-25-admin-user-management` |  |  |  |  |
-| 16 | P1, P4 → O3 | Quản trị viên | Cấu hình tình huống | [16](../design/mockups/desktop/16-admin-scenario-config.png) | [TASK-26](prompts/SV3-dinh-hai-anh.md#task-26) | `feature/task-26-admin-scenario-config` |  |  |  |  |
-| 17 | O1 | Dùng chung | Đăng nhập | [17](../design/mockups/desktop/17-login.png) | [TASK-27](prompts/SV1-tran-xuan-bach.md#task-27) | `feature/task-27-login` |  |  |  |  |
-| 18 | P2 → O1 | Dùng chung | Đăng ký | [18](../design/mockups/desktop/18-register.png) | [TASK-28](prompts/SV1-tran-xuan-bach.md#task-28) | `feature/task-28-register` |  |  |  |  |
-| 19 | P3 → O1 | Dùng chung | Quên mật khẩu | [19](../design/mockups/desktop/19-forgot-password.png) | [TASK-29](prompts/SV2-vu-gia-huy.md#task-29) | `feature/task-29-forgot-password` |  |  |  |  |
-| 20 | O3 | Dùng chung | Hồ sơ cá nhân | [20](../design/mockups/desktop/20-profile.png) | [TASK-30](prompts/SV2-vu-gia-huy.md#task-30) | `feature/task-30-profile` |  |  |  |  |
-| 21 | O5 | Dùng chung | Cài đặt | [21](../design/mockups/desktop/21-settings.png) | [TASK-31](prompts/SV3-dinh-hai-anh.md#task-31) | `feature/task-31-settings` |  |  |  |  |
-| 22 | P4 → O3 | Dùng chung | Thông báo | [22](../design/mockups/desktop/22-notifications.png) | [TASK-32](prompts/SV2-vu-gia-huy.md#task-32) | `feature/task-32-notifications` |  |  |  |  |
-| 23 | O1 | Dùng chung | Không có quyền | [23](../design/mockups/desktop/23-403.png) | [TASK-33](prompts/SV3-dinh-hai-anh.md#task-33) | `feature/task-33-403` |  |  |  |  |
-| 24 | O1 | Dùng chung | Không tìm thấy trang | [24](../design/mockups/desktop/24-404.png) | [TASK-34](prompts/SV3-dinh-hai-anh.md#task-34) | `feature/task-34-404` |  |  |  |  |
+| 1 | P1, P2, P3 → O1 | Khách | Trang chủ | [01](../design/mockups/desktop/01-index.png) | [TASK-02](prompts/SV1-tran-xuan-bach.md#man-01) | `feature/task-02-trang-khach` |  |  |  |  |
+| 2 | P1 → O4 | Khách | Xem mô phỏng mẫu | [02](../design/mockups/desktop/02-visitor-attack-preview.png) | [TASK-02](prompts/SV1-tran-xuan-bach.md#man-02) | `feature/task-02-trang-khach` |  |  |  |  |
+| 3 | P2 → O3 | Khách | Góp ý chủ đề | [03](../design/mockups/desktop/03-visitor-topic-feedback.png) | [TASK-02](prompts/SV1-tran-xuan-bach.md#man-03) | `feature/task-02-trang-khach` |  |  |  |  |
+| 4 | P2, P3 → O1, O3 | Sinh viên | Bảng điều khiển sinh viên | [04](../design/mockups/desktop/04-student-dashboard.png) | [TASK-10](prompts/SV2-vu-gia-huy.md#man-04) | `feature/task-10-tien-do-ma-hoa` |  |  |  |  |
+| 5 | P1 → O4 | Sinh viên | Attack Simulation | [05](../design/mockups/desktop/05-student-attack-sim.png) | [TASK-04](prompts/SV1-tran-xuan-bach.md#man-05) | `feature/task-04-mo-phong-nhan-thuc` |  |  |  |  |
+| 6 | P2 → O4 | Sinh viên | Security Awareness | [06](../design/mockups/desktop/06-student-security-awareness.png) | [TASK-04](prompts/SV1-tran-xuan-bach.md#man-06) | `feature/task-04-mo-phong-nhan-thuc` |  |  |  |  |
+| 7 | P3 → O4 | Sinh viên | Crypto & Auth Lab | [07](../design/mockups/desktop/07-student-crypto-auth.png) | [TASK-10](prompts/SV2-vu-gia-huy.md#man-07) | `feature/task-10-tien-do-ma-hoa` |  |  |  |  |
+| 8 | P1, P3 → O4 | Sinh viên | Phòng thủ & checklist | [08](../design/mockups/desktop/08-student-defense-guide.png) | [TASK-09](prompts/SV1-tran-xuan-bach.md#man-08) | `feature/task-09-dang-nhap-dang-ky` |  |  |  |  |
+| 9 | P4 → O1, O3 | Giảng viên | Bảng điều khiển giảng viên | [09](../design/mockups/desktop/09-teacher-dashboard.png) | [TASK-14](prompts/SV3-dinh-hai-anh.md#man-09) | `feature/task-14-xem-lop-nhan-thuc` |  |  |  |  |
+| 10 | P1, P4 → O3 | Giảng viên | Xây tình huống mô phỏng | [10](../design/mockups/desktop/10-teacher-attack-scenario-build.png) | [TASK-11](prompts/SV2-vu-gia-huy.md#man-10) | `feature/task-11-soan-hoc-lieu` |  |  |  |  |
+| 11 | P2, P4 → O3 | Giảng viên | Xây bài tập | [11](../design/mockups/desktop/11-teacher-exercise-build.png) | [TASK-11](prompts/SV2-vu-gia-huy.md#man-11) | `feature/task-11-soan-hoc-lieu` |  |  |  |  |
+| 12 | P4 → O3 | Giảng viên | Chấm bài | [12](../design/mockups/desktop/12-teacher-grading.png) | [TASK-12](prompts/SV2-vu-gia-huy.md#man-12) | `feature/task-12-cham-bai-ho-so` |  |  |  |  |
+| 13 | P4 → O3 | Giảng viên | Phân tích lớp | [13](../design/mockups/desktop/13-teacher-class-analysis.png) | [TASK-14](prompts/SV3-dinh-hai-anh.md#man-13) | `feature/task-14-xem-lop-nhan-thuc` |  |  |  |  |
+| 14 | P4 → O1 | Quản trị viên | Bảng điều khiển Admin | [14](../design/mockups/desktop/14-admin-dashboard.png) | [TASK-13](prompts/SV3-dinh-hai-anh.md#man-14) | `feature/task-13-quan-tri` |  |  |  |  |
+| 15 | P4 → O3 | Quản trị viên | Quản lý người dùng | [15](../design/mockups/desktop/15-admin-user-management.png) | [TASK-13](prompts/SV3-dinh-hai-anh.md#man-15) | `feature/task-13-quan-tri` |  |  |  |  |
+| 16 | P1, P4 → O3 | Quản trị viên | Cấu hình tình huống | [16](../design/mockups/desktop/16-admin-scenario-config.png) | [TASK-13](prompts/SV3-dinh-hai-anh.md#man-16) | `feature/task-13-quan-tri` |  |  |  |  |
+| 17 | O1 | Dùng chung | Đăng nhập | [17](../design/mockups/desktop/17-login.png) | [TASK-09](prompts/SV1-tran-xuan-bach.md#man-17) | `feature/task-09-dang-nhap-dang-ky` |  |  |  |  |
+| 18 | P2 → O1 | Dùng chung | Đăng ký | [18](../design/mockups/desktop/18-register.png) | [TASK-09](prompts/SV1-tran-xuan-bach.md#man-18) | `feature/task-09-dang-nhap-dang-ky` |  |  |  |  |
+| 19 | P3 → O1 | Dùng chung | Quên mật khẩu | [19](../design/mockups/desktop/19-forgot-password.png) | [TASK-12](prompts/SV2-vu-gia-huy.md#man-19) | `feature/task-12-cham-bai-ho-so` |  |  |  |  |
+| 20 | O3 | Dùng chung | Hồ sơ cá nhân | [20](../design/mockups/desktop/20-profile.png) | [TASK-12](prompts/SV2-vu-gia-huy.md#man-20) | `feature/task-12-cham-bai-ho-so` |  |  |  |  |
+| 21 | O5 | Dùng chung | Cài đặt | [21](../design/mockups/desktop/21-settings.png) | [TASK-01](prompts/SV3-dinh-hai-anh.md#man-21) | `feature/task-01-mockup-trang-he-thong` |  |  |  |  |
+| 22 | P4 → O3 | Dùng chung | Thông báo | [22](../design/mockups/desktop/22-notifications.png) | [TASK-05](prompts/SV2-vu-gia-huy.md#man-22) | `feature/task-05-mock-api-thong-bao` |  |  |  |  |
+| 23 | O1 | Dùng chung | Không có quyền | [23](../design/mockups/desktop/23-403.png) | [TASK-01](prompts/SV3-dinh-hai-anh.md#man-23) | `feature/task-01-mockup-trang-he-thong` |  |  |  |  |
+| 24 | O1 | Dùng chung | Không tìm thấy trang | [24](../design/mockups/desktop/24-404.png) | [TASK-01](prompts/SV3-dinh-hai-anh.md#man-24) | `feature/task-01-mockup-trang-he-thong` |  |  |  |  |

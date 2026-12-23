@@ -1,9 +1,9 @@
 ## Việc
 
 - Mã: TASK-
-- Thẻ Trello:
 - Màn hình:
 - Giải quyết: P… → O…
+- Thẻ Trello:
 
 ## Thay đổi và vì sao
 
@@ -11,30 +11,22 @@
 
 ## Ảnh
 
-| Máy tính | Điện thoại |
-| --- | --- |
-|  |  |
+Kéo thả ảnh chụp từng màn vào đây, cả máy tính lẫn điện thoại. Việc không có màn hình thì ghi “không có”.
 
 ## Định nghĩa hoàn thành
 
-- [ ] Có mockup Figma của màn này, đã tự sửa ít nhất một chỗ
-- [ ] HTML ngữ nghĩa
-- [ ] CSS hoàn chỉnh, đã xem ở 360, 768, 1440px
-- [ ] Tương tác JavaScript
-- [ ] Kiểm tra biểu mẫu (nếu có)
-- [ ] Dữ liệu qua `js/api.js`
-- [ ] Đủ trạng thái tải, rỗng, lỗi
+- [ ] Đã tự sửa ít nhất một chỗ trong mockup Figma của mỗi màn
+- [ ] HTML ngữ nghĩa, CSS hoàn chỉnh, đã xem ở 360, 768, 1440px
+- [ ] Tương tác JavaScript, có kiểm tra biểu mẫu nếu có ô nhập
+- [ ] Dữ liệu qua `js/api.js`, đủ trạng thái tải, rỗng, lỗi
 - [ ] Dùng được bằng bàn phím, có nhãn cho ô nhập và nút icon
-- [ ] Người duyệt đã chạy thử, merge vào `dev`
-- [ ] Video OBS và làm lại được, link:
-- [ ] Đã cập nhật `docs/screen-list.md`
+- [ ] Đã chạy hết phần Tự thử, `npm run check` báo Ổn
+- [ ] Đã khai dòng của việc này trong `docs/ai-usage-report.md`
 
-## Dùng AI
+Sau khi được duyệt, trước khi merge:
 
-- Công cụ và phần AI sinh:
-- Phần tôi tự sửa:
-- [ ] Đã ghi vào `docs/ai-usage-report.md`
+- [ ] Mỗi màn một video OBS, đã dán link video và mã commit vào thẻ Trello
 
-## Người duyệt hỏi tác giả
+## Người duyệt
 
-Ít nhất một câu, tác giả trả lời ngay dưới PR.
+Mỗi màn ghi một câu hỏi về code và một thao tác để tác giả làm lại trong video.

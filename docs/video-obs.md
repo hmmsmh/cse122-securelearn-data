@@ -8,9 +8,9 @@ Mỗi màn hình một video. Đây là minh chứng chính, chiếm 30% điểm
 - [ ] **2. Mở mockup Figma** của màn đó, nói vì sao thiết kế như vậy và bạn đã tự sửa chỗ nào.
 - [ ] **3. Mở đúng ba tệp** HTML, CSS, JavaScript của màn.
 - [ ] **4. Giải thích** bố cục, nghiệp vụ, ý nghĩa từng phần giao diện. Nói theo thứ tự người dùng nhìn thấy.
-- [ ] **5. Thay đổi nhỏ tại chỗ**, chạy lại cho thấy kết quả. Gợi ý nằm ở mục “Trong video” của prompt.
-- [ ] **6. Commit thay đổi đó** lên GitHub, đọc to mã công việc, tên nhánh, mã commit.
-- [ ] **7. Làm lại một thao tác** mà người khác trong nhóm vừa yêu cầu, ví dụ chạy lại mô phỏng với dữ liệu khác.
+- [ ] **5. Thay đổi nhỏ tại chỗ**, chạy lại cho thấy kết quả. Thay đổi của từng màn ghi sẵn ở bước “Quay video và merge” trong [tệp việc của bạn](prompts/README.md).
+- [ ] **6. Commit thay đổi đó** và đẩy lên GitHub, đọc to mã công việc, tên nhánh, mã commit (gõ `git log --oneline -1` để thấy).
+- [ ] **7. Làm lại một thao tác** mà người duyệt đã yêu cầu trong PR, ví dụ chạy lại mô phỏng với dữ liệu khác.
 
 ## Dàn ý theo phút
 
@@ -33,7 +33,7 @@ Mỗi màn hình một video. Đây là minh chứng chính, chiếm 30% điểm
 
 ## Đặt tên và nộp
 
-- Tên tệp theo đề: `SV1-04-student-attack-sim.mp4`. Tên của từng video có trong [phân công](team-assignment.md#việc-của-từng-người).
+- Tên tệp theo đề: `SV1-04-student-attack-sim.mp4`. Tên của từng video ghi sẵn trong tệp việc của bạn.
 - Tải lên YouTube (không công khai, ai có link đều xem được) hoặc Google Drive (bất kỳ ai có đường liên kết). Không đưa tệp video vào repo.
 - Mở link bằng cửa sổ ẩn danh để chắc người khác xem được.
-- Dán link vào thẻ Trello và bảng [chuỗi nghiệm thu](screen-list.md#chuỗi-nghiệm-thu).
+- Dán vào thẻ Trello, mỗi màn một dòng: số màn, link video, mã commit. Ngày 28 Hải Anh gom sang bảng [chuỗi nghiệm thu](screen-list.md#chuỗi-nghiệm-thu).

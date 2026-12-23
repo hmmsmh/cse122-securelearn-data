@@ -1,32 +1,23 @@
-# Cách dùng AI trong dự án này
+# Prompt dùng chung
 
-Mỗi người có một tệp prompt riêng: [Bách](SV1-tran-xuan-bach.md), [Huy](SV2-vu-gia-huy.md), [Hải Anh](SV3-dinh-hai-anh.md). Bạn dùng công cụ nào cũng được. Quy tắc chung cho AI nằm ở [AGENTS.md](../../AGENTS.md).
+Việc của từng người, kèm lệnh và prompt cho từng màn: [Bách](SV1-tran-xuan-bach.md), [Huy](SV2-vu-gia-huy.md), [Hải Anh](SV3-dinh-hai-anh.md). Trang này chỉ giữ những prompt cả ba đều dùng. Quy tắc chung cho AI nằm ở [AGENTS.md](../../AGENTS.md).
 
 Đề yêu cầu: prompt có ngữ cảnh, vai trò, yêu cầu cụ thể, giới hạn phạm vi; làm hai vòng (nháp, rồi giải thích và cải thiện); luôn chạy thử và giảng lại bằng lời của mình. **Không nộp phần bạn chưa hiểu.**
 
-## Quy trình cho một màn hình
-
-1. Kéo thẻ trên Trello sang Đang làm. Tạo nhánh từ `dev` đúng tên ghi trong prompt.
-2. Mở mockup của màn đó, tự nói thành lời: người dùng vào đây để làm gì, nút chính là nút nào.
-3. Chạy prompt **vòng A**. AI làm xong từng phần thì bạn chạy thử, rồi commit phần đó.
-4. Chạy prompt **vòng B**. Trả lời hết các câu hỏi. Câu nào bí thì quay lại đọc code.
-5. Tự sửa ít nhất một chỗ bằng tay. Ghi vào [ai-usage-report.md](../ai-usage-report.md) ngay lúc còn nhớ.
-6. Mở PR vào `dev`, kéo thẻ sang Chờ duyệt.
-7. Quay video theo [video-obs.md](../video-obs.md), có một thay đổi nhỏ tại chỗ và commit lên cùng PR.
-8. Người duyệt đồng ý thì merge, dán link PR và video vào thẻ, kéo sang Hoàn thành.
+<a id="dua-ngu-canh"></a>
 
 ## Đưa ngữ cảnh cho công cụ của bạn
 
 | Bạn dùng | Cách làm |
 | --- | --- |
-| Công cụ đọc được cả repo: Claude Code, Codex, Cursor, Copilot (chế độ agent), Gemini CLI | Mở thư mục dự án, chuyển sang đúng nhánh, dán prompt. Chúng tự đọc `AGENTS.md`. |
-| Khung chat trên web: ChatGPT, Gemini, Claude | Đính kèm `AGENTS.md`, `css/style.css`, `js/api.js`, `js/modules/ui.js`, các tệp ghi trong mục CHỈ ĐƯỢC SỬA và DÙNG LẠI, cùng ảnh mockup. Rồi dán prompt. |
+| Công cụ đọc được cả thư mục: Claude Code, Codex, Cursor, Copilot (chế độ agent), Gemini CLI | Mở thư mục dự án, chuyển sang đúng nhánh, dán prompt. Chúng tự đọc `AGENTS.md`. |
+| Khung chat trên web: ChatGPT, Gemini, Claude | Đính kèm `AGENTS.md`, `css/style.css`, `js/api.js`, `js/modules/ui.js`, các tệp ghi trong mục CHỈ ĐƯỢC SỬA và DÙNG LẠI, cùng ảnh mockup. Dán prompt. AI trả lại tệp nào thì dán đè vào đúng tệp đó trong VS Code. |
 
 Mỗi màn hình dùng một cuộc trò chuyện mới. Trò chuyện dài quá thì AI quên quy tắc.
 
 ## Prompt mở phiên
 
-Dán trước prompt vòng A nếu là lần đầu dùng công cụ với dự án này.
+Dán trước prompt đầu tiên nếu là lần đầu dùng công cụ với dự án này.
 
 ```text
 Đọc AGENTS.md, docs/screen-list.md và js/modules/ui.js. Chưa viết code.
@@ -72,7 +63,7 @@ Không viết kịch bản hộ tôi.
 ## Khai báo dùng AI
 
 ```text
-Phỏng vấn tôi để tôi tự điền docs/ai-usage-report.md cho màn [tên màn]. Hỏi lần lượt: dùng công cụ nào, prompt chính là gì, AI sinh ra phần nào, tôi tự sửa phần nào, gặp lỗi gì, kiểm chứng bằng cách nào, học được gì.
+Phỏng vấn tôi để tôi tự điền dòng [TASK-XX] trong docs/ai-usage-report.md. Hỏi lần lượt: dùng công cụ nào, prompt chính là gì, AI sinh ra phần nào, tôi tự sửa phần nào, gặp lỗi gì, kiểm chứng bằng cách nào, học được gì.
 Hỏi từng câu, đợi tôi trả lời. Câu trả lời nào chung chung thì hỏi lại cho cụ thể. Đừng viết hộ.
 ```
 

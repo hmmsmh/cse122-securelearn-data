@@ -1,138 +1,89 @@
 # Phân công nhóm ĐáTan
 
-Lớp 67ANM01. Bài tập lớn CSE122, đề BTL-24 SecureLearn. Xong mọi thứ trong ngày 28/12/2026, dự phòng ngày 29, nộp ngày 30.
+Lớp 67ANM01. Bài tập lớn CSE122, đề BTL-24 SecureLearn. 13 việc, xong hết trong ngày 28/12/2026, dự phòng ngày 29, nộp ngày 30. Lịch theo ngày và cách làm từng bước ở [hướng dẫn](huong-dan.md).
 
 ## Thành viên
 
 | Mã | Họ tên | GitHub | Vai trò phụ trách | Trách nhiệm chéo | Người duyệt PR |
 | --- | --- | --- | --- | --- | --- |
-| SV1 | Trần Xuân Bách | (tự điền ở TASK-00) | Khách, Sinh viên | Mô phỏng tấn công, bài nhận thức, đăng nhập và đăng ký, co giãn toàn dự án | Huy |
-| SV2 | Vũ Gia Huy | [hmmsmh](https://github.com/hmmsmh) | Giảng viên | Dữ liệu, mock API, xây tình huống, bài tập, chấm điểm, duyệt PR | Hải Anh |
-| SV3 | Đinh Hải Anh | (tự điền ở TASK-00) | Quản trị viên | Bố cục, điều hướng, bảng điều khiển, bộ nhận thức bảo mật, bao phủ trạng thái, kiểm thử, phát hành | Bách |
+| SV1 | Trần Xuân Bách | (điền trong buổi họp mở đầu) | Khách, Sinh viên | Mô phỏng tấn công, bài nhận thức, đăng nhập và đăng ký, co giãn toàn dự án | Huy |
+| SV2 | Vũ Gia Huy | [hmmsmh](https://github.com/hmmsmh) | Giảng viên | Dữ liệu, mock API, tiến độ và phòng thí nghiệm mã hóa, chấm điểm, kiểm thử | Hải Anh |
+| SV3 | Đinh Hải Anh | (điền trong buổi họp mở đầu) | Quản trị viên | Thiết kế, bố cục và điều hướng, bảng điều khiển và phân tích, bộ nhận thức bảo mật, phát hành | Bách |
 
 Bách là trưởng nhóm. Cả ba đều có phần HTML, CSS, JavaScript, Git, video giảng giải và phần làm lại được.
 
-## Khối lượng
-
-| Thành viên | Màn hình | Việc chung | Video |
+| Thành viên | Việc | Màn hình | Video |
 | --- | --- | --- | --- |
-| Trần Xuân Bách | 8 (6 bắt buộc, 2 dùng chung) | TASK-00, TASK-02, TASK-03, TASK-04, TASK-09, TASK-10 | 8 |
-| Vũ Gia Huy | 8 (5 bắt buộc, 3 dùng chung) | TASK-05 | 8 |
-| Đinh Hải Anh | 8 (5 bắt buộc, 3 dùng chung) | TASK-01, TASK-35, TASK-07, TASK-08 | 8 |
-
-## Lịch
-
-Số trong bảng là mã TASK.
-
-| Ngày | Mốc | Bách | Huy | Hải Anh |
-| --- | --- | --- | --- | --- |
-| 24/12 | Khởi động | 00, 02, 27 | 05, 32 | 01, 33, 34 |
-| 25/12 | Lõi mô phỏng | 04, 15 | 14, 21 | 25, 31 |
-| 26/12 | Luồng chính | 12, 13, 16 | 17, 22 | 24, 26 |
-| 27/12 | Đủ 24 màn | 11, 18, 28 | 20, 29, 30 | 19, 23, 35 |
-| 28/12 | Kiểm thử, phát hành v1.0 | 03 | – | 07, 08 |
-| 29/12 | Dự phòng, luyện bảo vệ | 09 | – | – |
-| 30/12 | Nộp bài | 10 | – | – |
-
-Phần dùng chung phải xong trước vì người khác chờ: TASK-04 (Bách), TASK-05 và TASK-17 (Huy), TASK-24 và TASK-25 (Hải Anh). Trong lúc chờ, các tệp đã có bản tạm cùng tên hàm nên vẫn làm được phần còn lại.
+| Trần Xuân Bách | 4 | 8 (6 bắt buộc, 2 dùng chung) | 8 |
+| Vũ Gia Huy | 5 | 8 (5 bắt buộc, 3 dùng chung) | 8 |
+| Đinh Hải Anh | 4 | 8 (5 bắt buộc, 3 dùng chung) | 8 |
 
 ## Việc của từng người
 
-### SV1 · Trần Xuân Bách
+Mã 01 đến 08 theo các công việc mẫu trong đề, mã 09 đến 14 nhóm đặt thêm. Mỗi việc là một thẻ Trello, một nhánh, một PR. Link PR, link video và mã commit nằm trên thẻ.
 
-Prompt: [SV1-tran-xuan-bach.md](prompts/SV1-tran-xuan-bach.md). Luồng đầu-cuối phải tự giảng: [Khách thành sinh viên, học mô phỏng rồi nộp bài](screen-list.md#luong-sv1).
+### Trần Xuân Bách (SV1): 4 việc
 
-| Hạn | Mã | Việc | Tệp chính | CRUD | Nhánh | Video |
-| --- | --- | --- | --- | --- | --- | --- |
-| 24/12 | TASK-00 | Khởi động: vào đủ 3 nơi và mở PR đầu tiên | `docs/team-assignment.md` |  | `feature/task-00-<ten-ban>` | – |
-| 24/12 | [TASK-02](prompts/SV1-tran-xuan-bach.md#task-02) | HTML role 1: HTML ngữ nghĩa cho 3 trang Khách | `index.html`<br>`pages/visitor/*` |  | `feature/task-02-html-khach` | – |
-| 24/12 | [TASK-27](prompts/SV1-tran-xuan-bach.md#task-27) | Đăng nhập | `login.html` | R | `feature/task-27-login` | `SV1-07-login.mp4` |
-| 25/12 | [TASK-04](prompts/SV1-tran-xuan-bach.md#task-04) | JS mô phỏng tấn công + bài nhận thức | `js/modules/attack-sim.js`<br>`js/modules/awareness.js` |  | `feature/task-04-js-mo-phong` | – |
-| 25/12 | [TASK-15](prompts/SV1-tran-xuan-bach.md#task-15) | Attack Simulation | `pages/student/student-attack-sim.html` | C/R | `feature/task-15-student-attack-sim` | `SV1-04-student-attack-sim.mp4` |
-| 26/12 | [TASK-12](prompts/SV1-tran-xuan-bach.md#task-12) | Xem mô phỏng mẫu | `pages/visitor/visitor-attack-preview.html` | R | `feature/task-12-visitor-attack-preview` | `SV1-02-visitor-attack-preview.mp4` |
-| 26/12 | [TASK-13](prompts/SV1-tran-xuan-bach.md#task-13) | Góp ý chủ đề | `pages/visitor/visitor-topic-feedback.html` | C/R | `feature/task-13-visitor-topic-feedback` | `SV1-03-visitor-topic-feedback.mp4` |
-| 26/12 | [TASK-16](prompts/SV1-tran-xuan-bach.md#task-16) | Security Awareness | `pages/student/student-security-awareness.html` | C/R/U — Nộp | `feature/task-16-student-security-awareness` | `SV1-05-student-security-awareness.mp4` |
-| 27/12 | [TASK-11](prompts/SV1-tran-xuan-bach.md#task-11) | Trang chủ | `index.html` | R | `feature/task-11-index` | `SV1-01-index.mp4` |
-| 27/12 | [TASK-18](prompts/SV1-tran-xuan-bach.md#task-18) | Phòng thủ & checklist | `pages/student/student-defense-guide.html` | R | `feature/task-18-student-defense-guide` | `SV1-06-student-defense-guide.mp4` |
-| 27/12 | [TASK-28](prompts/SV1-tran-xuan-bach.md#task-28) | Đăng ký | `register.html` | C | `feature/task-28-register` | `SV1-08-register.mp4` |
-| 28/12 | [TASK-03](prompts/SV1-tran-xuan-bach.md#task-03) | Responsive CSS toàn dự án | `css/responsive.css` |  | `feature/task-03-responsive` | – |
-| 29/12 | TASK-09 | Luyện bảo vệ: “làm lại được” | – |  | – | – |
-| 30/12 | TASK-10 | Nộp bài trên LMS | LMS |  | – | – |
+Làm theo [hướng dẫn từng bước của Bách](prompts/SV1-tran-xuan-bach.md). Luồng đầu-cuối phải tự giảng: [Khách thành sinh viên, học mô phỏng rồi nộp bài](screen-list.md#luong-sv1).
 
-### SV2 · Vũ Gia Huy
+| Hạn | Việc | Màn hình và tệp | Nhánh | Video |
+| --- | --- | --- | --- | --- |
+| 22:00<br>25/12 | [TASK-04](prompts/SV1-tran-xuan-bach.md#task-04)<br>JS mô phỏng tấn công và bài nhận thức | `js/modules/attack-sim.js`<br>`css/pages/attack-sim.css`<br>[05 Attack Simulation](prompts/SV1-tran-xuan-bach.md#man-05): `pages/student/student-attack-sim.html`<br>`js/modules/awareness.js`<br>`css/pages/awareness.css`<br>[06 Security Awareness](prompts/SV1-tran-xuan-bach.md#man-06): `pages/student/student-security-awareness.html` | `feature/task-04-mo-phong-nhan-thuc` | `SV1-04-student-attack-sim.mp4`<br>`SV1-05-student-security-awareness.mp4` |
+| 22:00<br>26/12 | [TASK-02](prompts/SV1-tran-xuan-bach.md#task-02)<br>HTML role 1: ba màn Khách | [01 Trang chủ](prompts/SV1-tran-xuan-bach.md#man-01): `index.html`<br>[02 Xem mô phỏng mẫu](prompts/SV1-tran-xuan-bach.md#man-02): `pages/visitor/visitor-attack-preview.html`<br>[03 Góp ý chủ đề](prompts/SV1-tran-xuan-bach.md#man-03): `pages/visitor/visitor-topic-feedback.html` | `feature/task-02-trang-khach` | `SV1-01-index.mp4`<br>`SV1-02-visitor-attack-preview.mp4`<br>`SV1-03-visitor-topic-feedback.mp4` |
+| 22:00<br>27/12 | [TASK-09](prompts/SV1-tran-xuan-bach.md#task-09)<br>Đăng nhập, đăng ký, phòng thủ | [17 Đăng nhập](prompts/SV1-tran-xuan-bach.md#man-17): `login.html`<br>[18 Đăng ký](prompts/SV1-tran-xuan-bach.md#man-18): `register.html`<br>[08 Phòng thủ & checklist](prompts/SV1-tran-xuan-bach.md#man-08): `pages/student/student-defense-guide.html` | `feature/task-09-dang-nhap-dang-ky` | `SV1-07-login.mp4`<br>`SV1-08-register.mp4`<br>`SV1-06-student-defense-guide.mp4` |
+| 12:00<br>28/12 | [TASK-03](prompts/SV1-tran-xuan-bach.md#task-03)<br>Responsive CSS toàn dự án | `css/` | `feature/task-03-responsive` | – |
 
-Prompt: [SV2-vu-gia-huy.md](prompts/SV2-vu-gia-huy.md). Luồng đầu-cuối phải tự giảng: [Giảng viên soạn bài, chấm, sinh viên nhận kết quả](screen-list.md#luong-sv2).
+### Vũ Gia Huy (SV2): 5 việc
 
-| Hạn | Mã | Việc | Tệp chính | CRUD | Nhánh | Video |
-| --- | --- | --- | --- | --- | --- | --- |
-| 24/12 | [TASK-05](prompts/SV2-vu-gia-huy.md#task-05) | Mock API: db.json + api.js | `db.json`<br>`js/api.js`<br>`assets/data/` |  | `feature/task-05-mock-api` | – |
-| 24/12 | [TASK-32](prompts/SV2-vu-gia-huy.md#task-32) | Thông báo | `notifications.html` | R/U | `feature/task-32-notifications` | `SV2-08-notifications.mp4` |
-| 25/12 | [TASK-14](prompts/SV2-vu-gia-huy.md#task-14) | Bảng điều khiển sinh viên | `pages/student/student-dashboard.html` | R | `feature/task-14-student-dashboard` | `SV2-01-student-dashboard.mp4` |
-| 25/12 | [TASK-21](prompts/SV2-vu-gia-huy.md#task-21) | Xây bài tập | `pages/teacher/teacher-exercise-build.html` | C/R/U/D — Vô hiệu hóa | `feature/task-21-teacher-exercise-build` | `SV2-04-teacher-exercise-build.mp4` |
-| 26/12 | [TASK-17](prompts/SV2-vu-gia-huy.md#task-17) | Crypto & Auth Lab | `pages/student/student-crypto-auth.html` | C/R/U — Lưu | `feature/task-17-student-crypto-auth` | `SV2-02-student-crypto-auth.mp4` |
-| 26/12 | [TASK-22](prompts/SV2-vu-gia-huy.md#task-22) | Chấm bài | `pages/teacher/teacher-grading.html` | R/U — Đang chờ/Đạt/Chưa đạt | `feature/task-22-teacher-grading` | `SV2-05-teacher-grading.mp4` |
-| 27/12 | [TASK-20](prompts/SV2-vu-gia-huy.md#task-20) | Xây tình huống mô phỏng | `pages/teacher/teacher-attack-scenario-build.html` | C/R/U | `feature/task-20-teacher-attack-scenario-build` | `SV2-03-teacher-attack-scenario-build.mp4` |
-| 27/12 | [TASK-29](prompts/SV2-vu-gia-huy.md#task-29) | Quên mật khẩu | `forgot-password.html` | U | `feature/task-29-forgot-password` | `SV2-06-forgot-password.mp4` |
-| 27/12 | [TASK-30](prompts/SV2-vu-gia-huy.md#task-30) | Hồ sơ cá nhân | `profile.html` | R/U | `feature/task-30-profile` | `SV2-07-profile.mp4` |
+Làm theo [hướng dẫn từng bước của Huy](prompts/SV2-vu-gia-huy.md). Luồng đầu-cuối phải tự giảng: [Giảng viên soạn bài, chấm, sinh viên nhận kết quả](screen-list.md#luong-sv2).
 
-### SV3 · Đinh Hải Anh
+| Hạn | Việc | Màn hình và tệp | Nhánh | Video |
+| --- | --- | --- | --- | --- |
+| 22:00<br>24/12 | [TASK-05](prompts/SV2-vu-gia-huy.md#task-05)<br>Mock API và trang Thông báo | `db.json`<br>`js/api.js`<br>[22 Thông báo](prompts/SV2-vu-gia-huy.md#man-22): `notifications.html` | `feature/task-05-mock-api-thong-bao` | `SV2-08-notifications.mp4` |
+| 22:00<br>25/12 | [TASK-10](prompts/SV2-vu-gia-huy.md#task-10)<br>Tiến độ sinh viên và phòng thí nghiệm mã hóa | [04 Bảng điều khiển sinh viên](prompts/SV2-vu-gia-huy.md#man-04): `pages/student/student-dashboard.html`<br>[07 Crypto & Auth Lab](prompts/SV2-vu-gia-huy.md#man-07): `pages/student/student-crypto-auth.html` | `feature/task-10-tien-do-ma-hoa` | `SV2-01-student-dashboard.mp4`<br>`SV2-02-student-crypto-auth.mp4` |
+| 22:00<br>26/12 | [TASK-11](prompts/SV2-vu-gia-huy.md#task-11)<br>Soạn tình huống và bài tập | [10 Xây tình huống mô phỏng](prompts/SV2-vu-gia-huy.md#man-10): `pages/teacher/teacher-attack-scenario-build.html`<br>[11 Xây bài tập](prompts/SV2-vu-gia-huy.md#man-11): `pages/teacher/teacher-exercise-build.html` | `feature/task-11-soan-hoc-lieu` | `SV2-03-teacher-attack-scenario-build.mp4`<br>`SV2-04-teacher-exercise-build.mp4` |
+| 22:00<br>27/12 | [TASK-12](prompts/SV2-vu-gia-huy.md#task-12)<br>Chấm bài, quên mật khẩu, hồ sơ | [12 Chấm bài](prompts/SV2-vu-gia-huy.md#man-12): `pages/teacher/teacher-grading.html`<br>[19 Quên mật khẩu](prompts/SV2-vu-gia-huy.md#man-19): `forgot-password.html`<br>[20 Hồ sơ cá nhân](prompts/SV2-vu-gia-huy.md#man-20): `profile.html` | `feature/task-12-cham-bai-ho-so` | `SV2-05-teacher-grading.mp4`<br>`SV2-06-forgot-password.mp4`<br>`SV2-07-profile.mp4` |
+| 18:00<br>28/12 | [TASK-07](prompts/SV2-vu-gia-huy.md#task-07)<br>Kiểm thử đa trình duyệt | `docs/test-report.md` | `feature/task-07-kiem-thu` | – |
 
-Prompt: [SV3-dinh-hai-anh.md](prompts/SV3-dinh-hai-anh.md). Luồng đầu-cuối phải tự giảng: [Quản trị viên phân quyền, giảng viên đọc báo cáo](screen-list.md#luong-sv3).
+### Đinh Hải Anh (SV3): 4 việc
 
-| Hạn | Mã | Việc | Tệp chính | CRUD | Nhánh | Video |
-| --- | --- | --- | --- | --- | --- | --- |
-| 24/12 | [TASK-01](prompts/SV3-dinh-hai-anh.md#task-01) | Mockup: duyệt bản thiết kế Figma | `design/figma-link.txt`<br>`design/mockups/` |  | `feature/task-01-mockup` | – |
-| 24/12 | [TASK-33](prompts/SV3-dinh-hai-anh.md#task-33) | Không có quyền | `403.html` | R | `feature/task-33-403` | `SV3-07-403.mp4` |
-| 24/12 | [TASK-34](prompts/SV3-dinh-hai-anh.md#task-34) | Không tìm thấy trang | `404.html` | R | `feature/task-34-404` | `SV3-08-404.mp4` |
-| 25/12 | [TASK-25](prompts/SV3-dinh-hai-anh.md#task-25) | Quản lý người dùng | `pages/admin/admin-user-management.html` | C/R/U/D | `feature/task-25-admin-user-management` | `SV3-04-admin-user-management.mp4` |
-| 25/12 | [TASK-31](prompts/SV3-dinh-hai-anh.md#task-31) | Cài đặt | `settings.html` | R/U | `feature/task-31-settings` | `SV3-06-settings.mp4` |
-| 26/12 | [TASK-24](prompts/SV3-dinh-hai-anh.md#task-24) | Bảng điều khiển Admin | `pages/admin/admin-dashboard.html` | R | `feature/task-24-admin-dashboard` | `SV3-03-admin-dashboard.mp4` |
-| 26/12 | [TASK-26](prompts/SV3-dinh-hai-anh.md#task-26) | Cấu hình tình huống | `pages/admin/admin-scenario-config.html` | C/R/U | `feature/task-26-admin-scenario-config` | `SV3-05-admin-scenario-config.mp4` |
-| 27/12 | [TASK-19](prompts/SV3-dinh-hai-anh.md#task-19) | Bảng điều khiển giảng viên | `pages/teacher/teacher-dashboard.html` | R | `feature/task-19-teacher-dashboard` | `SV3-01-teacher-dashboard.mp4` |
-| 27/12 | [TASK-23](prompts/SV3-dinh-hai-anh.md#task-23) | Phân tích lớp | `pages/teacher/teacher-class-analysis.html` | R | `feature/task-23-teacher-class-analysis` | `SV3-02-teacher-class-analysis.mp4` |
-| 27/12 | [TASK-35](prompts/SV3-dinh-hai-anh.md#task-35) | Bộ nhận thức bảo mật: soạn thêm 5 tình huống | `db.json (awarenessQuestions)` |  | `feature/task-35-bo-nhan-thuc` | – |
-| 28/12 | [TASK-07](prompts/SV3-dinh-hai-anh.md#task-07) | Kiểm thử đa trình duyệt | `docs/screen-list.md` |  | `feature/task-07-kiem-thu` | – |
-| 28/12 | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08) | OBS + README | `README.md`<br>`docs/screen-list.md`<br>`docs/ai-usage-report.md` |  | `feature/task-08-obs-readme` | – |
+Làm theo [hướng dẫn từng bước của Hải Anh](prompts/SV3-dinh-hai-anh.md). Luồng đầu-cuối phải tự giảng: [Quản trị viên phân quyền, giảng viên đọc báo cáo](screen-list.md#luong-sv3).
 
-## Việc tùy chọn
+| Hạn | Việc | Màn hình và tệp | Nhánh | Video |
+| --- | --- | --- | --- | --- |
+| 22:00<br>24/12 | [TASK-01](prompts/SV3-dinh-hai-anh.md#task-01)<br>Mockup và ba trang hệ thống | `design/mockups/desktop`<br>[23 Không có quyền](prompts/SV3-dinh-hai-anh.md#man-23): `403.html`<br>[24 Không tìm thấy trang](prompts/SV3-dinh-hai-anh.md#man-24): `404.html`<br>[21 Cài đặt](prompts/SV3-dinh-hai-anh.md#man-21): `settings.html` | `feature/task-01-mockup-trang-he-thong` | `SV3-07-403.mp4`<br>`SV3-08-404.mp4`<br>`SV3-06-settings.mp4` |
+| 22:00<br>26/12 | [TASK-13](prompts/SV3-dinh-hai-anh.md#task-13)<br>Ba màn Quản trị viên | [15 Quản lý người dùng](prompts/SV3-dinh-hai-anh.md#man-15): `pages/admin/admin-user-management.html`<br>[14 Bảng điều khiển Admin](prompts/SV3-dinh-hai-anh.md#man-14): `pages/admin/admin-dashboard.html`<br>[16 Cấu hình tình huống](prompts/SV3-dinh-hai-anh.md#man-16): `pages/admin/admin-scenario-config.html` | `feature/task-13-quan-tri` | `SV3-04-admin-user-management.mp4`<br>`SV3-03-admin-dashboard.mp4`<br>`SV3-05-admin-scenario-config.mp4` |
+| 22:00<br>27/12 | [TASK-14](prompts/SV3-dinh-hai-anh.md#task-14)<br>Giảng viên xem lớp và bộ nhận thức | [09 Bảng điều khiển giảng viên](prompts/SV3-dinh-hai-anh.md#man-09): `pages/teacher/teacher-dashboard.html`<br>[13 Phân tích lớp](prompts/SV3-dinh-hai-anh.md#man-13): `pages/teacher/teacher-class-analysis.html`<br>`db.json` | `feature/task-14-xem-lop-nhan-thuc` | `SV3-01-teacher-dashboard.mp4`<br>`SV3-02-teacher-class-analysis.mp4` |
+| 22:00<br>28/12 | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08)<br>OBS, README và phát hành v1.0 | `README.md`<br>`docs/screen-list.md` | `feature/task-08-obs-readme` | – |
 
-Chỉ làm khi 16 màn bắt buộc đã xong.
-
-| Mã | Việc | Ai | Nội dung |
-| --- | --- | --- | --- |
-| TASK-06 | AI mô phỏng | Mỗi người một ý tưởng | Chỉ làm khi 16 màn hình bắt buộc đã xong. AI-1 đánh giá mật khẩu (Huy), AI-2 giải thích tình huống (Bách), AI-3 gợi ý phòng thủ (Hải Anh). Làm theo quy tắc trong JS, không gọi LLM thật. |
-| TASK-36 | Trang bài giảng riêng | Huy | Bài giảng đang đọc trong hộp thoại ở Bảng điều khiển sinh viên. Nếu còn thời gian, tách thành trang riêng có mục lục theo chương và địa chỉ cho từng bài. |
-| TASK-37 | Chính sách mật khẩu và bài thực hành | Hải Anh | Hai thực thể passwordPolicies và cryptoLabs mới chỉ được đọc trên giao diện. Thêm chỗ sửa chính sách, lưu trữ và khôi phục bài thực hành vào tab Chương trình học. |
-
-TASK-06 chia ba: Huy làm AI-1 đánh giá mật khẩu, Bách làm AI-2 giải thích tình huống, Hải Anh làm AI-3 gợi ý phòng thủ. Cả ba đều là mô phỏng theo quy tắc, không gọi AI thật.
+**TASK-06 (tùy chọn): AI mô phỏng.** Chỉ làm khi mọi việc ở trên đã xong. Huy làm AI-1 đánh giá mật khẩu, Bách làm AI-2 giải thích tình huống, Hải Anh làm AI-3 gợi ý phòng thủ. Cả ba chạy theo quy tắc trong JavaScript, không gọi AI thật. Prompt nằm ở cuối tệp của từng người.
 
 ## Tệp dùng chung
 
-Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ tệp sửa hoặc duyệt.
+Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ tệp sửa hoặc duyệt. Sáu tệp có ghi mã việc hiện là bản tạm: tên hàm đã chốt, nên màn khác gọi được ngay trong lúc chờ bản thật.
 
-| Tệp | Chủ tệp | Hàm hoặc nội dung chính | Ai dùng |
-| --- | --- | --- | --- |
-| `js/api.js`, `db.json` | Huy | `api.list, get, create, update, setStatus`, `loadData` | Mọi trang |
-| `js/modules/ui.js` | Hải Anh | `escapeHtml, icon, badge, renderState, toast, confirmBox` | Mọi trang |
-| `js/main.js`, `js/theme.js` | Hải Anh | Đầu trang, thanh bên, phân quyền, sáng tối | Mọi trang |
-| `js/modules/auth.js` | Bách | `signIn, signOut, currentUser, hashPassword` | 17, 18, 19, 20 và mọi trang cần đăng nhập |
-| `js/modules/validate.js` | Huy | `checkForm` và các luật kiểm tra | Mọi biểu mẫu |
-| `js/modules/attack-sim.js` | Bách | `createSimulation` | 2, 5, 10 |
-| `js/modules/awareness.js` | Bách | `renderMessage, gradeAnswers` | 6, 11, 12 |
-| `js/modules/lesson-view.js` | Huy | `renderLesson` | 4, 11 |
-| `js/modules/password-strength.js` | Huy | `scorePassword, renderStrength` | 7, 18, 19, 20 |
-| `js/modules/charts.js` | Hải Anh | `renderBars` | 9, 13, 14 |
-| `js/modules/account-review.js` | Hải Anh | `approveUser, rejectUser` | 14, 15 |
-| `css/style.css` | Hải Anh | Biến màu, chữ, khoảng cách, thành phần | Mọi trang |
-| `css/responsive.css` | Bách | Co giãn của thành phần dùng chung | Mọi trang |
+| Tệp | Chủ tệp | Hàm hoặc nội dung chính | Viết ở | Màn dùng |
+| --- | --- | --- | --- | --- |
+| `js/api.js`, `db.json` | Huy | `api.list, get, create, update, setStatus`, `loadData` | Đã có | Mọi màn |
+| `js/modules/ui.js` | Hải Anh | `escapeHtml, icon, badge, renderState, toast, confirmBox` | Đã có | Mọi màn |
+| `js/main.js`, `js/theme.js` | Hải Anh | Đầu trang, thanh bên, phân quyền, sáng tối | Đã có | Mọi màn |
+| `js/modules/auth.js` | Bách | `signIn, signOut, currentUser, hashPassword` | Đã có | 17, 18, 19, 20 và mọi màn cần đăng nhập |
+| `js/modules/validate.js` | Huy | `checkForm` và các luật kiểm tra | Đã có | Mọi biểu mẫu |
+| `css/style.css` | Hải Anh | Biến màu, chữ, khoảng cách, thành phần | Đã có | Mọi màn |
+| `css/responsive.css` | Bách | Co giãn của thành phần dùng chung | Đã có | Mọi màn |
+| `js/modules/attack-sim.js` | Bách | `createSimulation` | TASK-04 | 02, 05, 10 |
+| `js/modules/awareness.js` | Bách | `renderMessage, gradeAnswers` | TASK-04 | 06, 11, 12 |
+| `js/modules/lesson-view.js` | Huy | `renderLesson` | TASK-10 | 04, 11 |
+| `js/modules/password-strength.js` | Huy | `scorePassword, renderStrength` | TASK-10 | 07, 18, 19, 20 |
+| `js/modules/charts.js` | Hải Anh | `renderBars` | TASK-13 | 09, 13, 14 |
+| `js/modules/account-review.js` | Hải Anh | `approveUser, rejectUser` | TASK-13 | 14, 15 |
 
-## Cách làm việc
+## Quy ước
 
-1. **Bảng Trello** có 5 cột: Tồn đọng, Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Mỗi người giữ tối đa 2 thẻ ở Đang làm. LMS có 4 cột thì Tồn đọng gộp vào Cần làm.
-2. **Một việc, một nhánh, một PR** vào `dev`. Người duyệt mở trang chạy thử rồi mới đồng ý, trả lời trong ngày.
-3. **Thẻ chỉ sang Hoàn thành** khi PR đã merge và có link video. Không ai tự duyệt PR của mình.
-4. **Mỗi tối 15 phút**: hôm nay xong gì, mai làm gì, đang vướng gì. Vướng quá 1 tiếng thì nhắn nhóm ngay.
-5. **Trễ hạn**: ưu tiên 16 màn bắt buộc, rồi đăng nhập, đăng ký, 403, 404, rồi bốn màn dùng chung còn lại.
+1. **Bảng Trello** có 5 cột: Tồn đọng, Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Mỗi người chỉ có một thẻ ở Đang làm. LMS có 4 cột thì Tồn đọng gộp vào Cần làm.
+2. **Một việc, một nhánh, một PR** vào `dev`. Không ai tự duyệt PR của mình.
+3. **Thẻ chỉ sang Hoàn thành** khi PR đã merge và đủ link video.
+4. **Trễ hạn** thì ưu tiên 16 màn bắt buộc, rồi đăng nhập, đăng ký, 403, 404, rồi bốn màn dùng chung còn lại.
 
 ## Chỗ đề chưa nói rõ và cách nhóm chọn
 
@@ -142,5 +93,5 @@ Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ t
 | Mục tiêu “Phân tích lớp” giao SV3 nhưng ghi tệp teacher-dashboard | Hải Anh làm cả bảng điều khiển giảng viên lẫn phân tích lớp |
 | Không có trang riêng để đọc bài giảng | Đọc trong Bảng điều khiển sinh viên, soạn trong tab Bài giảng của Xây bài tập |
 | “Cây mật khẩu” không gắn với màn nào | Đặt trong tab Mật khẩu của phòng thí nghiệm mã hóa |
-| Mục 15 giao SV3 thiết kế bộ nhận thức bảo mật | Hải Anh soạn nội dung (TASK-35), Bách viết phần chạy (TASK-04, TASK-16) |
+| Mục 15 giao SV3 thiết kế bộ nhận thức bảo mật | Hải Anh soạn nội dung (TASK-14), Bách viết phần chạy (TASK-04) |
 | Video phải có commit thay đổi tại chỗ | Quay khi PR còn mở, commit thay đổi đó vào cùng nhánh |

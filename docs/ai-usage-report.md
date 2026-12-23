@@ -9,13 +9,13 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Mục | Khai báo |
 | --- | --- |
 | Công cụ | Claude Code |
-| Prompt chính (rút gọn) | “Phân tích thật kỹ file đề tài, bám thật sát. Tạo repo GitHub, trang Trello phân công, trang Figma. Phân công cho từng người và cho prompt AI cụ thể để từng người dùng agent khác đóng góp làm.” |
-| AI sinh ra | Khung thư mục, `css/style.css`, `css/responsive.css`, `js/main.js`, `js/api.js`, `js/modules/ui.js`, `auth.js`, `validate.js`, dữ liệu mẫu trong `db.json` và `assets/data`, 24 trang khung (mới có tiêu đề, chưa có nội dung), mockup, wireframe, bản vẽ, tài liệu trong `docs`, bộ prompt |
+| Prompt chính (rút gọn) | “Phân tích thật kỹ file đề tài, bám thật sát. Tạo repo GitHub, trang Trello phân công, trang Figma. Phân công cho từng người và cho prompt AI cụ thể để từng người dùng agent khác đóng góp làm.” Sau đó: “Tóm gọn công việc, mỗi người 3 đến 5 task, kèm hướng dẫn cụ thể từng bước.” |
+| AI sinh ra | Khung thư mục, `css/style.css`, `css/responsive.css`, `js/main.js`, `js/api.js`, `js/modules/ui.js`, `auth.js`, `validate.js`, dữ liệu mẫu trong `db.json` và `assets/data`, 24 trang khung (mới có tiêu đề, chưa có nội dung), mockup, wireframe, bản vẽ, tài liệu trong `docs`, hướng dẫn từng bước, bộ prompt |
 | Để trống cho nhóm | Nội dung 24 màn hình; sáu tệp trong `js/modules` chỉ có bản tạm: `attack-sim.js`, `awareness.js`, `password-strength.js`, `charts.js`, `lesson-view.js`, `account-review.js` |
-| Nhóm quyết định | Lớp vỏ đen đỏ, phân vai Bách SV1, Huy SV2, Hải Anh SV3, hạn nộp |
+| Nhóm quyết định | Lớp vỏ đen đỏ, phân vai Bách SV1, Huy SV2, Hải Anh SV3, hạn nộp, mỗi người 3 đến 5 việc |
 | Nhóm tự sửa trong khung | Chưa có. Ai sửa thì ghi vào bảng của mình ở mục 2 |
 
-**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chuyển vào [Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) bằng công cụ nhập HTML của Figma, rồi sắp xếp và đặt tên khung bằng script. Chữ và khung trong Figma chỉnh sửa được. Ảnh trong `design/mockups` chụp từ cùng bản HTML đó, wireframe cũng rút ra từ đó. Thành viên phải mở khung của mình trong Figma, tự sửa và ghi lý do (TASK-01) trước khi viết mã.
+**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chuyển vào [Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) bằng công cụ nhập HTML của Figma, rồi sắp xếp và đặt tên khung bằng script. Chữ và khung trong Figma chỉnh sửa được. Ảnh trong `design/mockups` chụp từ cùng bản HTML đó, wireframe cũng rút ra từ đó. Thành viên phải mở khung của mình trong Figma, tự sửa và nhớ lý do trước khi viết mã.
 
 **Lỗi đã gặp và cách sửa**
 
@@ -25,8 +25,8 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Trang 404 trên GitHub Pages mất CSS khi địa chỉ sai nằm sâu nhiều cấp | Đường dẫn tương đối tính từ địa chỉ sai | Đặt thẻ `base` khi chạy trên `github.io` |
 | Thông báo nổi mất màu, icon trong nút bị phóng to | Bộ chọn CSS quá rộng, đè lên lớp khác | Thu hẹp bộ chọn `.toast` và `.state > .icon` |
 | JSON Server thỉnh thoảng báo “Failed to fetch” khi ghi liên tiếp | Cờ `--watch` làm máy chủ tự khởi động lại mỗi lần dữ liệu đổi | Bỏ cờ đó trong lệnh `npm start` |
-| Trong Figma, khối đỏ che mất dòng lệnh ở khung 01 (máy tính, điện thoại) và 02 (điện thoại) | Đoạn tô màu bị ngắt làm hai dòng, công cụ nhập hiểu sai vị trí | Sửa CSS và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-01 |
-| Trong Figma, khung 22 lặp một dòng thông báo | Bản vẽ tự thêm dòng đã có sẵn trong dữ liệu mẫu | Sửa bản vẽ và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-01 |
+| Trong Figma, khối đỏ che mất dòng lệnh ở khung 01 (máy tính, điện thoại) và 02 (điện thoại) | Đoạn tô màu bị ngắt làm hai dòng, công cụ nhập hiểu sai vị trí | Sửa CSS và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-02 |
+| Trong Figma, khung 22 lặp một dòng thông báo | Bản vẽ tự thêm dòng đã có sẵn trong dữ liệu mẫu | Sửa bản vẽ và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-05 |
 | Khung mô phỏng tràn ngang ở 360px | Cột đặt cứng 400px | Bố cục riêng cho màn hẹp |
 
 **Đã kiểm chứng**
@@ -34,35 +34,47 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 - `npm run check`: HTML hợp lệ, đường dẫn đúng, dữ liệu không trùng mã.
 - Chạy bằng Chromium với cả hai nguồn dữ liệu: đăng nhập, chặn sai vai trò, tạo, sửa, tìm kiếm, sắp xếp, ghi đồng thời.
 - Xem ảnh chụp cả 24 mockup ở máy tính và điện thoại.
+- Mọi lệnh Git và npm trong ba tệp việc và trong hướng dẫn chung: chạy thử theo đúng lịch trên ba bản tải mới với một kho giả, gồm cả lúc xung đột và lúc lỡ commit trên `dev`. Các đoạn dán vào Console cũng đã chạy thử.
 
 **Chưa kiểm chứng**
 
 - Firefox, Edge, Safari, điện thoại thật, trình đọc màn hình. Phần này thuộc TASK-07.
-- Sau khi nhập vào Figma mới xem lại kỹ phần Khách và Sinh viên. Các phần khác mỗi người xem khung của mình ở TASK-01.
+- Các lệnh trong hướng dẫn mới chạy trên Linux, chưa chạy trên Windows và máy Mac.
+- Sau khi nhập vào Figma mới xem lại kỹ phần Khách và Sinh viên. Các phần khác mỗi người xem khung của mình khi bắt đầu từng màn.
 
 ## 2. Phần của từng thành viên
 
-Mỗi người tự điền sau khi xong một màn, viết bằng lời của mình. Câu hỏi gợi ý có trong [prompt khai báo](prompts/README.md#khai-báo-dùng-ai).
+Mỗi người tự điền trước khi mở PR, mỗi việc một dòng, viết bằng lời của mình. Câu hỏi gợi ý có trong [prompt khai báo](prompts/README.md#khai-báo-dùng-ai).
 
-Ví dụ một dòng đủ ý: *màn Góp ý chủ đề; ChatGPT; prompt TASK-13 vòng A; AI viết form và danh sách; tôi viết lại bộ đếm ký tự và đổi luật lý do thành 20 ký tự; lỗi: bấm hai lần tạo hai góp ý; kiểm chứng: thử `?state=error`, dán thẻ `<b>`; học được: khóa nút trong lúc chờ.*
+Ví dụ một dòng đủ ý: *TASK-02; ChatGPT; prompt dựng màn 01, 02, 03; AI viết biểu mẫu góp ý và danh sách; tôi viết lại bộ đếm ký tự và đổi luật lý do thành 20 ký tự; lỗi: bấm hai lần tạo hai góp ý; kiểm chứng: thử `?state=error`, dán thẻ `<b>`; học được: khóa nút trong lúc chờ.*
 
 ### Trần Xuân Bách
 
-| Màn hình | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
+| Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+| TASK-04 |  |  |  |  |  |  |  |
+| TASK-02 |  |  |  |  |  |  |  |
+| TASK-09 |  |  |  |  |  |  |  |
+| TASK-03 |  |  |  |  |  |  |  |
 
 ### Vũ Gia Huy
 
-| Màn hình | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
+| Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+| TASK-05 |  |  |  |  |  |  |  |
+| TASK-10 |  |  |  |  |  |  |  |
+| TASK-11 |  |  |  |  |  |  |  |
+| TASK-12 |  |  |  |  |  |  |  |
+| TASK-07 |  |  |  |  |  |  |  |
 
 ### Đinh Hải Anh
 
-| Màn hình | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
+| Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+| TASK-01 |  |  |  |  |  |  |  |
+| TASK-13 |  |  |  |  |  |  |  |
+| TASK-14 |  |  |  |  |  |  |  |
+| TASK-08 |  |  |  |  |  |  |  |
 
 ## 3. Mô phỏng và thật
 
