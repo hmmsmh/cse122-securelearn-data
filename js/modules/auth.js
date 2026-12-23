@@ -42,7 +42,7 @@ export function signOut() {
 
 const BLOCKED = {
   pending: 'Tài khoản đang chờ quản trị viên duyệt.',
-  rejected: 'Yêu cầu đăng ký đã bị từ chối. Liên hệ quản trị viên để biết lý do.',
+  rejected: 'Yêu cầu đăng ký đã bị từ chối.', // kèm user.rejectReason do quản trị viên nhập (TASK-25)
   disabled: 'Tài khoản đã bị vô hiệu hóa.',
 };
 
@@ -52,6 +52,7 @@ export async function signIn(email, password) {
   const hash = user ? await sha256(user.salt + password) : '';
   // Không nói sai email hay sai mật khẩu, để người dò không biết email nào có thật
   if (!user || hash !== user.passwordHash) throw new Error('Sai email hoặc mật khẩu.');
+  if (user.status === 'rejected' && user.rejectReason) throw new Error(`${BLOCKED.rejected} Lý do: ${user.rejectReason}`);
   if (BLOCKED[user.status]) throw new Error(BLOCKED[user.status]);
   startSession(user);
   return user;

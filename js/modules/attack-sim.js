@@ -21,7 +21,12 @@
      đầu vào nguy hiểm + bật phòng thủ → dừng ở bước scenario.control.stopsAt, kết quả 'blocked'
      đầu vào nguy hiểm + tắt phòng thủ → chạy hết các bước, kết quả 'success'
      đầu vào vô hại                    → dừng ở input.stopsAt (nếu có) hoặc chạy hết, kết quả 'safe'
-     chữ {input} trong step.data được thay bằng input.value, nhớ escapeHtml
+
+   Khung "Máy đang thấy"
+     bình thường hiện step.data, ở bước bị chặn hiện scenario.control.blockedData
+     {input}   thay bằng input.value, bọc trong <mark>
+     {escaped} thay bằng input.value sau khi escapeHtml, để người học nhìn thấy &lt; và &gt;
+     Cả hai đều phải escapeHtml trước khi đưa vào innerHTML
    ========================================================================== */
 import { escapeHtml } from './ui.js';
 

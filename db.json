@@ -130,7 +130,8 @@
       "status": "rejected",
       "salt": "17dc494ceefc129e",
       "passwordHash": "dcc438c637e526f9f4461891991de555bd7a7d8abab2e61c9ea99f2800a09928",
-      "createdAt": "2026-12-20T22:10:00+07:00"
+      "createdAt": "2026-12-20T22:10:00+07:00",
+      "rejectReason": "Tài khoản thử, không thuộc lớp nào."
     }
   ],
   "courses": [
@@ -522,7 +523,8 @@
       "control": {
         "label": "Prepared Statement",
         "stopsAt": 3,
-        "hint": "Bật để xem cuộc tấn công dừng ở bước nào."
+        "hint": "Bật để xem cuộc tấn công dừng ở bước nào.",
+        "blockedData": "SELECT * FROM users WHERE password = ? AND username = ?\n[ '…', \"{input}\" ]"
       },
       "outcomes": {
         "success": "Đăng nhập được mà không cần mật khẩu.",
@@ -632,7 +634,8 @@
       "control": {
         "label": "Khóa bảo mật FIDO2",
         "stopsAt": 3,
-        "hint": "Khóa chỉ hoạt động trên đúng tên miền đã đăng ký."
+        "hint": "Khóa chỉ hoạt động trên đúng tên miền đã đăng ký.",
+        "blockedData": "Khóa bảo mật: chỉ trả lời saomai.example\nĐang ở saomai-xacminh.example → từ chối"
       },
       "outcomes": {
         "success": "Kẻ tấn công có mật khẩu và OTP còn hiệu lực.",
@@ -742,7 +745,8 @@
       "control": {
         "label": "Xác thực hai lớp",
         "stopsAt": 4,
-        "hint": "Biết mật khẩu vẫn chưa vào được."
+        "hint": "Biết mật khẩu vẫn chưa vào được.",
+        "blockedData": "Đăng nhập với {input} → đúng mật khẩu\nMã xác thực thứ hai: chưa có"
       },
       "outcomes": {
         "success": "Tài khoản bị chiếm chỉ vì mật khẩu dễ đoán.",
@@ -851,7 +855,8 @@
       "control": {
         "label": "Mã hóa đầu ra (escape)",
         "stopsAt": 2,
-        "hint": "Dấu < được đổi thành &lt; trước khi hiển thị."
+        "hint": "Dấu < được đổi thành &lt; trước khi hiển thị.",
+        "blockedData": "<p>{escaped}</p>"
       },
       "outcomes": {
         "success": "Kẻ tấn công vào diễn đàn với danh nghĩa nạn nhân.",
@@ -2281,6 +2286,15 @@
       "link": "pages/admin/admin-scenario-config.html",
       "read": false,
       "createdAt": "2026-12-22T16:21:00+07:00"
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "title": "Tài khoản của bạn đã được duyệt",
+      "body": "Chào mừng bạn vào lớp ATTT-01.",
+      "link": "pages/student/student-dashboard.html",
+      "read": true,
+      "createdAt": "2026-12-02T09:10:00+07:00"
     }
   ],
   "rolePermissions": [

@@ -5,6 +5,8 @@
    Mỗi trang HTML khai báo trên thẻ <body>:
      data-role="public" ai cũng xem được      data-role="any"     cần đăng nhập, vai trò nào cũng được
      data-role="student" | "teacher" | "admin" chỉ vai trò đó
+   Một số trang có thêm data-feature="...", trùng cột feature trong bảng rolePermissions của db.json.
+   Hiện guard() mới xét data-role. TASK-26 nối thêm phần tra bảng rolePermissions.
    ========================================================================== */
 import { api } from './api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
