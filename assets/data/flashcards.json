@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "term": "Tam giác CIA",
+    "definition": "Ba mục tiêu của an toàn thông tin: Bí mật (Confidentiality), Toàn vẹn (Integrity), Sẵn sàng (Availability).",
+    "group": "Nền tảng"
+  },
+  {
+    "id": 2,
+    "term": "Mã hóa đối xứng",
+    "definition": "Dùng một khóa cho cả mã hóa và giải mã. Nhanh, nhưng phải giữ kín khóa chung. Ví dụ: AES.",
+    "group": "Mật mã"
+  },
+  {
+    "id": 3,
+    "term": "Mã hóa bất đối xứng",
+    "definition": "Dùng cặp khóa công khai và bí mật. Khóa bằng khóa này thì chỉ mở được bằng khóa kia. Ví dụ: RSA.",
+    "group": "Mật mã"
+  },
+  {
+    "id": 4,
+    "term": "Hàm băm (hash)",
+    "definition": "Biến dữ liệu thành chuỗi có độ dài cố định, một chiều, không giải ngược được. Ví dụ: SHA-256.",
+    "group": "Mật mã"
+  },
+  {
+    "id": 5,
+    "term": "Muối (salt)",
+    "definition": "Chuỗi ngẫu nhiên thêm vào mật khẩu trước khi băm, để hai người trùng mật khẩu vẫn có giá trị băm khác nhau.",
+    "group": "Mật mã"
+  },
+  {
+    "id": 6,
+    "term": "Chữ ký số",
+    "definition": "Giá trị băm của văn bản được ký bằng khóa bí mật. Chứng minh ai ký và văn bản không bị sửa.",
+    "group": "Mật mã"
+  },
+  {
+    "id": 7,
+    "term": "Xác thực hai lớp (2FA)",
+    "definition": "Đăng nhập cần hai yếu tố thuộc hai nhóm khác nhau, ví dụ mật khẩu và khóa bảo mật.",
+    "group": "Xác thực"
+  },
+  {
+    "id": 8,
+    "term": "Khóa bảo mật FIDO2",
+    "definition": "Thiết bị hoặc passkey chỉ ký cho đúng tên miền đã đăng ký, nên trang giả không dùng được.",
+    "group": "Xác thực"
+  },
+  {
+    "id": 9,
+    "term": "SQL injection",
+    "definition": "Dữ liệu người dùng bị ghép vào câu truy vấn và trở thành câu lệnh.",
+    "group": "Tấn công"
+  },
+  {
+    "id": 10,
+    "term": "XSS",
+    "definition": "Mã lạ được chèn vào trang và chạy trong trình duyệt của người khác.",
+    "group": "Tấn công"
+  },
+  {
+    "id": 11,
+    "term": "Brute-force",
+    "definition": "Thử lần lượt rất nhiều mật khẩu cho tới khi đúng.",
+    "group": "Tấn công"
+  },
+  {
+    "id": 12,
+    "term": "Phishing",
+    "definition": "Giả làm tổ chức hoặc người quen để bạn tự đưa thông tin.",
+    "group": "Tấn công"
+  },
+  {
+    "id": 13,
+    "term": "Prepared Statement",
+    "definition": "Gửi câu lệnh và dữ liệu tách riêng, nên dữ liệu không thể biến thành lệnh.",
+    "group": "Phòng thủ"
+  },
+  {
+    "id": 14,
+    "term": "Rate limit",
+    "definition": "Giới hạn số yêu cầu trong một khoảng thời gian để làm chậm việc dò mật khẩu.",
+    "group": "Phòng thủ"
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "legend": {
+    "yes": "Chống được",
+    "part": "Một phần",
+    "no": "Không chống được"
+  },
+  "attacks": [
+    {
+      "id": "phishing",
+      "label": "Phishing"
+    },
+    {
+      "id": "bruteforce",
+      "label": "Dò mật khẩu"
+    },
+    {
+      "id": "leak",
+      "label": "Dùng lại mật khẩu bị lộ"
+    },
+    {
+      "id": "lostphone",
+      "label": "Mất điện thoại"
+    },
+    {
+      "id": "simswap",
+      "label": "Chiếm số SIM"
+    }
+  ],
+  "methods": [
+    {
+      "id": "password",
+      "label": "Mật khẩu",
+      "factor": "Điều bạn biết",
+      "cells": {
+        "phishing": [
+          "no",
+          "Trang giả lấy được ngay."
+        ],
+        "bruteforce": [
+          "part",
+          "Dài và lạ thì khó dò, ngắn thì dễ."
+        ],
+        "leak": [
+          "no",
+          "Lộ một nơi, mất nhiều nơi."
+        ],
+        "lostphone": [
+          "yes",
+          "Không nằm trong điện thoại nếu bạn không lưu."
+        ],
+        "simswap": [
+          "yes",
+          "Không phụ thuộc số điện thoại."
+        ]
+      }
+    },
+    {
+      "id": "sms",
+      "label": "OTP qua SMS",
+      "factor": "Thứ bạn có",
+      "cells": {
+        "phishing": [
+          "part",
+          "Trang giả vẫn chuyển tiếp được mã trong vài chục giây."
+        ],
+        "bruteforce": [
+          "yes",
+          "Mã hết hạn nhanh và giới hạn số lần nhập."
+        ],
+        "leak": [
+          "yes",
+          "Có mật khẩu vẫn thiếu mã."
+        ],
+        "lostphone": [
+          "no",
+          "Tin nhắn có thể hiện ngay trên màn hình khóa."
+        ],
+        "simswap": [
+          "no",
+          "Kẻ chiếm số nhận được mã."
+        ]
+      }
+    },
+    {
+      "id": "totp",
+      "label": "Ứng dụng tạo mã (TOTP)",
+      "factor": "Thứ bạn có",
+      "cells": {
+        "phishing": [
+          "part",
+          "Mã vẫn bị chuyển tiếp nếu bạn nhập vào trang giả."
+        ],
+        "bruteforce": [
+          "yes",
+          "Mã đổi sau 30 giây."
+        ],
+        "leak": [
+          "yes",
+          "Có mật khẩu vẫn thiếu mã."
+        ],
+        "lostphone": [
+          "part",
+          "An toàn nếu máy có khóa màn hình, cần mã dự phòng để vào lại."
+        ],
+        "simswap": [
+          "yes",
+          "Mã tạo trong máy, không đi qua nhà mạng."
+        ]
+      }
+    },
+    {
+      "id": "fido2",
+      "label": "Khóa bảo mật / passkey (FIDO2)",
+      "factor": "Thứ bạn có",
+      "cells": {
+        "phishing": [
+          "yes",
+          "Chỉ ký cho đúng tên miền thật."
+        ],
+        "bruteforce": [
+          "yes",
+          "Không có mật khẩu để dò."
+        ],
+        "leak": [
+          "yes",
+          "Máy chủ chỉ giữ khóa công khai."
+        ],
+        "lostphone": [
+          "part",
+          "Cần khóa dự phòng để vào lại."
+        ],
+        "simswap": [
+          "yes",
+          "Không phụ thuộc số điện thoại."
+        ]
+      }
+    },
+    {
+      "id": "biometric",
+      "label": "Vân tay, khuôn mặt mở khóa máy",
+      "factor": "Đặc điểm của bạn",
+      "cells": {
+        "phishing": [
+          "part",
+          "Mẫu vân tay không rời máy, nhưng bạn vẫn có thể tự tay xác nhận nhầm."
+        ],
+        "bruteforce": [
+          "yes",
+          "Máy khóa sau vài lần sai."
+        ],
+        "leak": [
+          "yes",
+          "Không phải chuỗi ký tự để dùng lại."
+        ],
+        "lostphone": [
+          "yes",
+          "Người nhặt được không mở được máy."
+        ],
+        "simswap": [
+          "yes",
+          "Không phụ thuộc số điện thoại."
+        ]
+      }
+    }
+  ]
+}

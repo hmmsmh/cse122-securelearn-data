@@ -1,0 +1,70 @@
+{
+  "checklists": [
+    {
+      "type": "SQL Injection",
+      "items": [
+        "Dùng Prepared Statement cho mọi truy vấn có dữ liệu người dùng",
+        "Kiểm tra định dạng dữ liệu ở máy chủ",
+        "Tài khoản cơ sở dữ liệu chỉ có quyền cần thiết",
+        "Không hiện lỗi cơ sở dữ liệu ra màn hình",
+        "Ghi nhật ký truy vấn bất thường"
+      ]
+    },
+    {
+      "type": "Brute-force",
+      "items": [
+        "Khóa tạm sau 5 lần đăng nhập sai",
+        "Bật xác thực hai lớp",
+        "Chặn mật khẩu phổ biến khi đăng ký",
+        "Thông báo lỗi chung, không nói sai phần nào",
+        "Cảnh báo đăng nhập từ thiết bị lạ"
+      ]
+    },
+    {
+      "type": "Phishing",
+      "items": [
+        "Đọc phần sau dấu @ của người gửi",
+        "Rê chuột xem địa chỉ thật của liên kết",
+        "Tự mở ứng dụng thay vì bấm liên kết",
+        "Không đưa mật khẩu hay OTP cho bất kỳ ai",
+        "Báo cáo thư lừa đảo"
+      ]
+    },
+    {
+      "type": "XSS",
+      "items": [
+        "Mã hóa đầu ra trước khi hiển thị",
+        "Dùng textContent thay cho innerHTML",
+        "Đặt cờ HttpOnly cho cookie phiên",
+        "Bật Content-Security-Policy",
+        "Kiểm tra lại mọi chỗ hiển thị nội dung người dùng viết"
+      ]
+    }
+  ],
+  "incidentSteps": [
+    {
+      "title": "Chuẩn bị",
+      "text": "Có sẵn danh sách liên hệ, bản sao lưu và người chịu trách nhiệm."
+    },
+    {
+      "title": "Phát hiện và phân tích",
+      "text": "Xác nhận có sự cố thật không, ảnh hưởng tới ai, bắt đầu từ lúc nào."
+    },
+    {
+      "title": "Ngăn chặn",
+      "text": "Khóa tài khoản, ngắt máy khỏi mạng, hủy phiên đăng nhập. Chưa xóa gì để còn dấu vết."
+    },
+    {
+      "title": "Loại bỏ",
+      "text": "Vá lỗ hổng, gỡ mã độc, đổi mật khẩu bị lộ."
+    },
+    {
+      "title": "Khôi phục",
+      "text": "Đưa hệ thống chạy lại từ bản sao lưu sạch và theo dõi thêm."
+    },
+    {
+      "title": "Rút kinh nghiệm",
+      "text": "Ghi lại diễn biến, sửa quy trình để không lặp lại."
+    }
+  ]
+}

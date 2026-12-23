@@ -1,0 +1,2351 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Lê Minh Quân",
+      "email": "admin@securelearn.test",
+      "role": "admin",
+      "className": "",
+      "status": "active",
+      "salt": "9677838199f12d36",
+      "passwordHash": "17d3c1b3cad28e5aa82b22d47235ad592b6fcdf8de4eda7a6b71cabdb70f0c62",
+      "createdAt": "2026-12-01T08:00:00+07:00"
+    },
+    {
+      "id": 2,
+      "name": "Nguyễn Thu Hà",
+      "email": "gv@securelearn.test",
+      "role": "teacher",
+      "className": "",
+      "status": "active",
+      "salt": "134b792091e5e2cd",
+      "passwordHash": "782e99ded646442d21da06b34d3049eb781102342efc50b50b15ce89d4c4388f",
+      "createdAt": "2026-12-01T08:10:00+07:00"
+    },
+    {
+      "id": 3,
+      "name": "Trần Đức Long",
+      "email": "gv2@securelearn.test",
+      "role": "teacher",
+      "className": "",
+      "status": "active",
+      "salt": "781530e64d1aa0f2",
+      "passwordHash": "20aff49ca5f8f94844e7dacc0b2c39e32bc6b33f90cf8f7011ebcccd18b3cb90",
+      "createdAt": "2026-12-01T08:15:00+07:00"
+    },
+    {
+      "id": 4,
+      "name": "Nguyễn An",
+      "email": "sv@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "active",
+      "salt": "0fc5a9922b5ae9d9",
+      "passwordHash": "328f481b5f18ac790634e9c8a0c767f47a996628ba0ef142a2015c0ed04d1cde",
+      "createdAt": "2026-12-02T08:00:00+07:00"
+    },
+    {
+      "id": 5,
+      "name": "Phạm Bảo Châu",
+      "email": "chau@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "active",
+      "salt": "ae63f1cfc05d0723",
+      "passwordHash": "d7b31c2aad3ffef42cabc7553514c19218e4838756838f674ba33beafdd2f99f",
+      "createdAt": "2026-12-02T08:20:00+07:00"
+    },
+    {
+      "id": 6,
+      "name": "Lê Gia Khánh",
+      "email": "khanh@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "active",
+      "salt": "fa3f124b1d186d41",
+      "passwordHash": "c2c1cf067c1c3503bb2186eee5e877117f46baf161922c59ccc3f0037fba7740",
+      "createdAt": "2026-12-02T08:25:00+07:00"
+    },
+    {
+      "id": 7,
+      "name": "Đỗ Minh Thư",
+      "email": "thu@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "active",
+      "salt": "03481f41786f493b",
+      "passwordHash": "fcef0fbbf00a1e9b4bdf109108905e27934905d205210794e24f879f15619a90",
+      "createdAt": "2026-12-02T08:40:00+07:00"
+    },
+    {
+      "id": 8,
+      "name": "Hoàng Nhật Nam",
+      "email": "nam@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "active",
+      "salt": "fa175e0661c03ae3",
+      "passwordHash": "dfe4b70ef4cd904a13b0708c44d4b9a9ced7b989d82160e12292c8db3b0c76c6",
+      "createdAt": "2026-12-03T08:00:00+07:00"
+    },
+    {
+      "id": 9,
+      "name": "Ngô Hải Yến",
+      "email": "yen@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "disabled",
+      "salt": "66d5ce0ed1e6584b",
+      "passwordHash": "f4d3b9f45ae7958f4c7e039c3852b8137253117eb49df0907dee2aef09f3d46c",
+      "createdAt": "2026-12-03T09:00:00+07:00"
+    },
+    {
+      "id": 10,
+      "name": "Bùi Thành Đạt",
+      "email": "dat@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "pending",
+      "salt": "b66ffdec88e42eda",
+      "passwordHash": "1766409c2c36ab6e4cb18981eed59365cf10af5680dbcff92dd109d6f7910e97",
+      "createdAt": "2026-12-22T19:05:00+07:00"
+    },
+    {
+      "id": 11,
+      "name": "Đặng Thảo Vy",
+      "email": "vy@securelearn.test",
+      "role": "student",
+      "className": "ATTT-01",
+      "status": "pending",
+      "salt": "628dbe3165385265",
+      "passwordHash": "abd70f7f3881ee92b25f6bbcb955b6ceb13fcc737a643c5cc2ed03fde06f202e",
+      "createdAt": "2026-12-23T07:40:00+07:00"
+    },
+    {
+      "id": 12,
+      "name": "Khách Thử Nghiệm",
+      "email": "test123@securelearn.test",
+      "role": "student",
+      "className": "",
+      "status": "rejected",
+      "salt": "17dc494ceefc129e",
+      "passwordHash": "dcc438c637e526f9f4461891991de555bd7a7d8abab2e61c9ea99f2800a09928",
+      "createdAt": "2026-12-20T22:10:00+07:00"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "code": "ATTT",
+      "title": "An toàn thông tin",
+      "description": "Mật mã, xác thực, tấn công và phòng thủ, nhận thức bảo mật. Học qua mô phỏng và tình huống.",
+      "teacherId": 2,
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "code": "ATTT-K0",
+      "title": "An toàn thông tin (khóa trước)",
+      "description": "Khóa đã kết thúc, giữ lại để tra cứu.",
+      "teacherId": 3,
+      "status": "closed"
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "order": 1,
+      "title": "Mật mã",
+      "summary": "Mã hóa đối xứng, bất đối xứng, hàm băm và chữ ký số.",
+      "module": "crypto",
+      "status": "published"
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "order": 2,
+      "title": "Xác thực",
+      "summary": "Mật khẩu, xác thực nhiều yếu tố và ma trận xác thực.",
+      "module": "crypto",
+      "status": "published"
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "order": 3,
+      "title": "Tấn công và phòng thủ",
+      "summary": "SQL injection, brute-force, phishing, XSS theo từng bước.",
+      "module": "attack",
+      "status": "published"
+    },
+    {
+      "id": 4,
+      "courseId": 1,
+      "order": 4,
+      "title": "Nhận thức bảo mật",
+      "summary": "Nhận diện email, liên kết và lời mời lừa đảo.",
+      "module": "awareness",
+      "status": "published"
+    },
+    {
+      "id": 5,
+      "courseId": 1,
+      "order": 5,
+      "title": "An toàn mạng không dây",
+      "summary": "Chương cũ, đã gộp vào chương 3.",
+      "module": "attack",
+      "status": "archived"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "chapterId": 1,
+      "order": 1,
+      "title": "Mã hóa đối xứng và bất đối xứng khác nhau ở chìa khóa",
+      "minutes": 8,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cả hai đều biến bản rõ thành bản mã để người lạ không đọc được. Khác nhau ở số chìa khóa."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "Đối xứng",
+            "items": [
+              "Một khóa dùng cho cả khóa và mở",
+              "Nhanh, hợp với dữ liệu lớn",
+              "Khó ở chỗ đưa khóa cho nhau an toàn",
+              "Ví dụ: AES"
+            ]
+          },
+          "right": {
+            "title": "Bất đối xứng",
+            "items": [
+              "Hai khóa đi thành cặp: công khai và bí mật",
+              "Chậm, dùng cho dữ liệu nhỏ",
+              "Khóa công khai gửi cho ai cũng được",
+              "Ví dụ: RSA"
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "text": "HTTPS dùng cả hai: bất đối xứng để thống nhất khóa, đối xứng để truyền dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "chapterId": 1,
+      "order": 2,
+      "title": "Hàm băm không phải là mã hóa",
+      "minutes": 6,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã hóa đi được hai chiều nếu có khóa. Hàm băm chỉ đi một chiều: từ dữ liệu ra dấu vân tay, không có đường quay lại."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Người dùng đặt mật khẩu",
+            "Máy chủ thêm muối (chuỗi ngẫu nhiên riêng cho từng người)",
+            "Máy chủ lưu giá trị băm, không lưu mật khẩu",
+            "Lần sau băm lại chuỗi vừa nhập rồi so sánh"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Trang nào gửi lại được mật khẩu cũ cho bạn là trang đang lưu mật khẩu sai cách."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "chapterId": 1,
+      "order": 3,
+      "title": "Chữ ký số trả lời hai câu hỏi: ai gửi và có bị sửa không",
+      "minutes": 7,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Người gửi băm văn bản",
+            "Người gửi ký giá trị băm bằng khóa bí mật của mình",
+            "Người nhận kiểm tra chữ ký bằng khóa công khai của người gửi",
+            "Sửa một dấu phẩy trong văn bản, chữ ký không còn khớp"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Chữ ký số không giấu nội dung. Muốn giấu thì phải mã hóa thêm."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "chapterId": 2,
+      "order": 1,
+      "title": "Ba nhóm yếu tố xác thực",
+      "minutes": 6,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Điều bạn biết: mật khẩu, mã PIN",
+            "Thứ bạn có: điện thoại, khóa bảo mật",
+            "Đặc điểm của bạn: vân tay, khuôn mặt"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Mật khẩu cộng mã PIN vẫn chỉ là một yếu tố, vì cùng thuộc nhóm “điều bạn biết”."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "chapterId": 2,
+      "order": 2,
+      "title": "Vì sao mật khẩu dài thắng mật khẩu rối",
+      "minutes": 7,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mỗi ký tự thêm vào nhân số khả năng lên nhiều lần. Hãy hình dung một cái cây: mỗi tầng là một ký tự, mỗi nút tách ra bằng số ký tự có thể chọn."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "P@ss1",
+            "items": [
+              "5 ký tự, 95 lựa chọn mỗi vị trí",
+              "Khoảng 7,7 tỉ khả năng",
+              "Nhiều công cụ đã có sẵn mẫu thay a bằng @"
+            ]
+          },
+          "right": {
+            "title": "meo-xanh-an-pho-2-bat",
+            "items": [
+              "21 ký tự, dễ nhớ",
+              "Chỉ tính chữ thường, số và gạch nối: 37 lựa chọn mỗi vị trí",
+              "Không nằm trong danh sách phổ biến"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "chapterId": 3,
+      "order": 1,
+      "title": "Bốn kiểu tấn công và điểm chặn",
+      "minutes": 10,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "lanes",
+          "attack": "SQL injection biến dữ liệu nhập thành câu lệnh.",
+          "defense": "Tham số hóa truy vấn, tài khoản cơ sở dữ liệu có quyền tối thiểu."
+        },
+        {
+          "type": "lanes",
+          "attack": "Brute-force thử thật nhiều mật khẩu.",
+          "defense": "Giới hạn số lần thử, xác thực hai lớp, chặn mật khẩu phổ biến."
+        },
+        {
+          "type": "lanes",
+          "attack": "Phishing đánh vào con người, không đánh vào máy.",
+          "defense": "Xem địa chỉ thật trước khi bấm, tự mở ứng dụng để kiểm tra."
+        },
+        {
+          "type": "lanes",
+          "attack": "XSS khiến trình duyệt của người khác chạy mã lạ.",
+          "defense": "Mã hóa đầu ra, Content-Security-Policy, cookie HttpOnly."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "chapterId": 3,
+      "order": 2,
+      "title": "Vì sao không ghép chuỗi vào câu truy vấn",
+      "minutes": 9,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi ghép chuỗi, máy chủ trộn dữ liệu của người dùng vào câu lệnh. Một dấu nháy đơn đủ để dữ liệu biến thành lệnh."
+        },
+        {
+          "type": "code",
+          "text": "SELECT * FROM users WHERE password = '…' AND username = '' OR '1'='1'"
+        },
+        {
+          "type": "note",
+          "text": "AND được tính trước OR, nên câu trên đọc là: (mật khẩu đúng và tên rỗng) hoặc luôn đúng."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "chapterId": 4,
+      "order": 1,
+      "title": "Đọc một email trong 10 giây",
+      "minutes": 5,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Nhìn phần sau dấu @ của người gửi",
+            "Rê chuột vào liên kết, đọc tên miền thật",
+            "Tìm lời thúc giục: khóa tài khoản, hết hạn, trúng thưởng",
+            "Hỏi: họ có đang xin mật khẩu hay OTP không?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Lỗi chính tả không còn là dấu hiệu chắc chắn. Email lừa đảo ngày nay viết rất trơn tru."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapterId": 4,
+      "order": 2,
+      "title": "Lỡ bấm vào liên kết lừa đảo thì làm gì",
+      "minutes": 6,
+      "status": "published",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Đừng nhập thêm gì, đóng trang",
+            "Đổi mật khẩu từ thiết bị khác, bắt đầu từ email",
+            "Đăng xuất mọi thiết bị, bật xác thực hai lớp",
+            "Gọi ngân hàng nếu đã nhập thông tin thẻ",
+            "Báo cho bộ phận CNTT để cảnh báo người khác"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "chapterId": 3,
+      "order": 3,
+      "title": "Quản lý phiên đăng nhập",
+      "minutes": 8,
+      "status": "draft",
+      "blocks": []
+    },
+    {
+      "id": 11,
+      "chapterId": 5,
+      "order": 1,
+      "title": "Đặt mật khẩu Wi-Fi gia đình",
+      "minutes": 5,
+      "status": "archived",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bài cũ, đã lưu trữ cùng chương 5."
+        }
+      ]
+    }
+  ],
+  "attackScenarios": [
+    {
+      "id": 1,
+      "type": "SQL Injection",
+      "title": "Chiếm quyền form đăng nhập",
+      "chapterId": 3,
+      "level": "Cơ bản",
+      "status": "published",
+      "isPublicSample": false,
+      "createdBy": 2,
+      "summary": "Một dấu nháy đơn biến ô tên đăng nhập thành câu lệnh.",
+      "nodes": [
+        {
+          "id": "attacker",
+          "label": "Kẻ tấn công",
+          "icon": "user-x"
+        },
+        {
+          "id": "form",
+          "label": "Form đăng nhập",
+          "icon": "globe"
+        },
+        {
+          "id": "server",
+          "label": "Máy chủ web",
+          "icon": "server"
+        },
+        {
+          "id": "db",
+          "label": "Cơ sở dữ liệu",
+          "icon": "database"
+        }
+      ],
+      "inputLabel": "Nhập gì vào ô tên đăng nhập?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "Tên đăng nhập bình thường",
+          "value": "an.nguyen",
+          "risky": false,
+          "note": "Truy vấn chạy đúng ý định của lập trình viên."
+        },
+        {
+          "id": "b",
+          "label": "Điều kiện luôn đúng",
+          "value": "' OR '1'='1",
+          "risky": true,
+          "note": "Dấu nháy đóng chuỗi sớm, phần sau thành điều kiện."
+        },
+        {
+          "id": "c",
+          "label": "Cắt đuôi câu lệnh",
+          "value": "' OR 1=1 -- ",
+          "risky": true,
+          "note": "Hai dấu gạch biến phần còn lại thành chú thích."
+        }
+      ],
+      "control": {
+        "label": "Prepared Statement",
+        "stopsAt": 3,
+        "hint": "Bật để xem cuộc tấn công dừng ở bước nào."
+      },
+      "outcomes": {
+        "success": "Đăng nhập được mà không cần mật khẩu.",
+        "blocked": "Cơ sở dữ liệu tìm đúng một người có tên là chuỗi vừa nhập. Không có ai, đăng nhập thất bại.",
+        "safe": "Truy vấn chạy đúng ý định, máy chủ kiểm tra mật khẩu như bình thường."
+      },
+      "steps": [
+        {
+          "title": "Nhập dữ liệu vào ô tên đăng nhập",
+          "from": "attacker",
+          "to": "form",
+          "data": "username = {input}",
+          "attack": "Kẻ tấn công nhập {input} trong ô username.",
+          "defense": "Máy chủ kiểm tra định dạng: tên đăng nhập chỉ gồm chữ, số và dấu chấm. Kiểm tra ở trình duyệt không đủ vì kẻ tấn công bỏ qua được."
+        },
+        {
+          "title": "Gửi yêu cầu lên máy chủ",
+          "from": "form",
+          "to": "server",
+          "data": "POST /login  username={input}",
+          "attack": "Trình duyệt gửi nguyên chuỗi đó. HTTPS không giúp được ở đây, vì dữ liệu độc nằm trong một yêu cầu hợp lệ.",
+          "defense": "Giới hạn độ dài và ghi nhật ký yêu cầu có ký tự bất thường để phát hiện sớm."
+        },
+        {
+          "title": "Máy chủ ghép chuỗi vào câu truy vấn",
+          "from": "server",
+          "to": "db",
+          "data": "SELECT * FROM users WHERE password = '…' AND username = '{input}'",
+          "attack": "Truy vấn ghép chuỗi bị sai và trả về đúng tài khoản. AND được tính trước OR nên cả điều kiện trở thành luôn đúng.",
+          "defense": "Dùng Prepared Statement / tham số hóa. Dữ liệu đi riêng với câu lệnh, dấu nháy chỉ còn là một ký tự."
+        },
+        {
+          "title": "Cơ sở dữ liệu trả về tài khoản",
+          "from": "db",
+          "to": "server",
+          "data": "id=1, role=admin",
+          "attack": "Điều kiện luôn đúng nên trả về dòng đầu tiên, thường là tài khoản quản trị.",
+          "defense": "Tài khoản kết nối cơ sở dữ liệu chỉ có quyền tối thiểu. Mật khẩu lưu dạng băm có muối."
+        },
+        {
+          "title": "Cấp phiên đăng nhập",
+          "from": "server",
+          "to": "attacker",
+          "data": "Set-Cookie: session=…",
+          "attack": "Hệ thống cấp phiên đăng nhập cho kẻ tấn công.",
+          "defense": "Bật xác thực hai lớp cho tài khoản quản trị và cảnh báo khi đăng nhập từ thiết bị lạ."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Phishing",
+      "title": "Email giả mạo ngân hàng",
+      "chapterId": 3,
+      "level": "Cơ bản",
+      "status": "published",
+      "isPublicSample": true,
+      "createdBy": 2,
+      "summary": "Kẻ tấn công không phá khóa, họ mượn tay bạn mở cửa.",
+      "nodes": [
+        {
+          "id": "attacker",
+          "label": "Kẻ tấn công",
+          "icon": "user-x"
+        },
+        {
+          "id": "mailbox",
+          "label": "Hộp thư của bạn",
+          "icon": "mail"
+        },
+        {
+          "id": "fake",
+          "label": "Trang giả",
+          "icon": "globe"
+        },
+        {
+          "id": "bank",
+          "label": "Ngân hàng thật",
+          "icon": "landmark"
+        }
+      ],
+      "inputLabel": "Bạn phản ứng thế nào khi nhận thư?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "Rê chuột xem địa chỉ thật rồi báo cáo thư",
+          "value": "Xem địa chỉ thật",
+          "risky": false,
+          "stopsAt": 2,
+          "note": "Cuộc tấn công dừng ngay ở hộp thư."
+        },
+        {
+          "id": "b",
+          "label": "Bấm liên kết và nhập mật khẩu",
+          "value": "Nhập mật khẩu",
+          "risky": true,
+          "note": "Phản xạ mà nội dung thư cố tạo ra."
+        },
+        {
+          "id": "c",
+          "label": "Bấm liên kết, nhập mật khẩu cũ để thử",
+          "value": "Nhập mật khẩu cũ",
+          "risky": true,
+          "note": "Mật khẩu cũ vẫn dùng được ở nơi khác."
+        }
+      ],
+      "control": {
+        "label": "Khóa bảo mật FIDO2",
+        "stopsAt": 3,
+        "hint": "Khóa chỉ hoạt động trên đúng tên miền đã đăng ký."
+      },
+      "outcomes": {
+        "success": "Kẻ tấn công có mật khẩu và OTP còn hiệu lực.",
+        "blocked": "Trang giả không lấy được gì dùng được: khóa bảo mật từ chối ký cho tên miền lạ.",
+        "safe": "Bạn nhận ra tên miền lạ và báo cáo thư."
+      },
+      "steps": [
+        {
+          "title": "Gửi email mạo danh",
+          "from": "attacker",
+          "to": "mailbox",
+          "data": "Từ: hotro@saomai-xacminh.example",
+          "attack": "Kẻ tấn công đăng ký tên miền gần giống ngân hàng rồi gửi thư: “Tài khoản sẽ bị khóa sau 24 giờ”.",
+          "defense": "SPF, DKIM, DMARC chặn thư mạo danh đúng tên miền ngân hàng. Tên miền gần giống thì người đọc phải tự nhận ra: đọc kỹ phần sau dấu @."
+        },
+        {
+          "title": "Người nhận bấm liên kết",
+          "from": "mailbox",
+          "to": "fake",
+          "data": "Hiện: saomai.example → Thật: saomai-xacminh.example",
+          "attack": "Chữ hiển thị là địa chỉ thật, liên kết lại dẫn tới trang giả. Lời thúc giục khiến nạn nhân không kịp nghĩ.",
+          "defense": "Rê chuột, hoặc nhấn giữ trên điện thoại, để xem địa chỉ thật. Tự mở ứng dụng ngân hàng thay vì bấm liên kết."
+        },
+        {
+          "title": "Trang giả ghi lại mật khẩu",
+          "from": "fake",
+          "to": "attacker",
+          "data": "tên đăng nhập, mật khẩu, OTP",
+          "attack": "Trang giả giống hệt trang thật và chuyển mọi thứ nạn nhân gõ về cho kẻ tấn công.",
+          "defense": "Trình quản lý mật khẩu không tự điền ở tên miền lạ: đó là tín hiệu dừng lại. Khóa FIDO2 không ký cho trang giả."
+        },
+        {
+          "title": "Đăng nhập trang thật",
+          "from": "attacker",
+          "to": "bank",
+          "data": "POST /login (thiết bị lạ)",
+          "attack": "Kẻ tấn công đăng nhập ngay khi OTP còn hiệu lực.",
+          "defense": "Ngân hàng yêu cầu xác nhận trong ứng dụng khi thấy thiết bị mới và giới hạn giao dịch đầu tiên."
+        },
+        {
+          "title": "Phát hiện và xử lý",
+          "from": "bank",
+          "to": "mailbox",
+          "data": "Cảnh báo: đăng nhập từ thiết bị mới",
+          "attack": "Nếu nạn nhân im lặng, kẻ tấn công có thời gian đổi mật khẩu và chuyển tiền.",
+          "defense": "Gọi tổng đài in sau thẻ để khóa tài khoản, đổi mật khẩu, báo cáo thư lừa đảo."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "Brute-force",
+      "title": "Dò mật khẩu tài khoản sinh viên",
+      "chapterId": 3,
+      "level": "Cơ bản",
+      "status": "published",
+      "isPublicSample": true,
+      "createdBy": 2,
+      "summary": "Máy tính thử hàng nghìn mật khẩu trong lúc bạn uống một ngụm nước.",
+      "nodes": [
+        {
+          "id": "attacker",
+          "label": "Kẻ tấn công",
+          "icon": "user-x"
+        },
+        {
+          "id": "tool",
+          "label": "Công cụ dò",
+          "icon": "terminal"
+        },
+        {
+          "id": "server",
+          "label": "Trang đăng nhập",
+          "icon": "server"
+        },
+        {
+          "id": "account",
+          "label": "Tài khoản của bạn",
+          "icon": "user"
+        }
+      ],
+      "inputLabel": "Mật khẩu của nạn nhân là gì?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "Cụm từ dài",
+          "value": "meo-xanh-an-pho-2-bat",
+          "risky": false,
+          "stopsAt": 3,
+          "note": "Không có trong danh sách. Dò hết cần thời gian phi thực tế."
+        },
+        {
+          "id": "b",
+          "label": "Mật khẩu phổ biến",
+          "value": "123456",
+          "risky": true,
+          "note": "Đứng đầu mọi danh sách dò."
+        },
+        {
+          "id": "c",
+          "label": "Tên và năm sinh",
+          "value": "An2008",
+          "risky": true,
+          "note": "Công cụ ghép sẵn tên với năm sinh."
+        }
+      ],
+      "control": {
+        "label": "Xác thực hai lớp",
+        "stopsAt": 4,
+        "hint": "Biết mật khẩu vẫn chưa vào được."
+      },
+      "outcomes": {
+        "success": "Tài khoản bị chiếm chỉ vì mật khẩu dễ đoán.",
+        "blocked": "Kẻ tấn công có mật khẩu nhưng thiếu yếu tố thứ hai.",
+        "safe": "Danh sách dò cạn mà không tìm ra mật khẩu."
+      },
+      "steps": [
+        {
+          "title": "Chuẩn bị danh sách mật khẩu",
+          "from": "attacker",
+          "to": "tool",
+          "data": "123456, matkhau, An2008, …",
+          "attack": "Kẻ tấn công nạp danh sách mật khẩu hay gặp và các mẫu tên + năm sinh lấy từ mạng xã hội.",
+          "defense": "Chặn mật khẩu phổ biến ngay lúc đăng ký. Khuyến khích cụm từ dài từ 12 ký tự."
+        },
+        {
+          "title": "Thử liên tục",
+          "from": "tool",
+          "to": "server",
+          "data": "POST /login × 1.000 lần mỗi phút",
+          "attack": "Công cụ gửi từng mật khẩu một, không cần ai ngồi gõ.",
+          "defense": "Giới hạn tốc độ: sai 5 lần thì khóa tạm, thời gian chờ tăng dần."
+        },
+        {
+          "title": "Đọc phản hồi của trang",
+          "from": "server",
+          "to": "tool",
+          "data": "Sai… Sai… Sai… Đúng",
+          "attack": "Mỗi phản hồi cho công cụ biết mật khẩu vừa thử đúng hay sai, đôi khi lộ cả tên đăng nhập có tồn tại hay không.",
+          "defense": "Chỉ báo chung “Sai tên đăng nhập hoặc mật khẩu”, không nói sai phần nào."
+        },
+        {
+          "title": "Chiếm tài khoản",
+          "from": "tool",
+          "to": "account",
+          "data": "Đăng nhập với {input}",
+          "attack": "Tìm được {input}, kẻ tấn công đăng nhập như chủ tài khoản.",
+          "defense": "Xác thực hai lớp: cần thêm thứ bạn có, không chỉ điều bạn biết."
+        },
+        {
+          "title": "Thử tiếp ở nơi khác",
+          "from": "account",
+          "to": "attacker",
+          "data": "email, mạng xã hội, ví điện tử",
+          "attack": "Mật khẩu dùng lại ở nhiều nơi nên mất một là mất nhiều.",
+          "defense": "Mỗi dịch vụ một mật khẩu, lưu bằng trình quản lý mật khẩu. Đổi ngay khi có cảnh báo."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "XSS",
+      "title": "Bình luận chứa mã trong diễn đàn lớp",
+      "chapterId": 3,
+      "level": "Trung bình",
+      "status": "published",
+      "isPublicSample": false,
+      "createdBy": 3,
+      "summary": "Một bình luận khiến trình duyệt của người khác làm việc cho kẻ tấn công.",
+      "nodes": [
+        {
+          "id": "attacker",
+          "label": "Kẻ tấn công",
+          "icon": "user-x"
+        },
+        {
+          "id": "server",
+          "label": "Máy chủ diễn đàn",
+          "icon": "server"
+        },
+        {
+          "id": "browser",
+          "label": "Trình duyệt bạn học",
+          "icon": "globe"
+        },
+        {
+          "id": "session",
+          "label": "Phiên đăng nhập",
+          "icon": "key-round"
+        }
+      ],
+      "inputLabel": "Bình luận được đăng có nội dung gì?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "Bình luận bình thường",
+          "value": "Bài giảng dễ hiểu quá!",
+          "risky": false,
+          "note": "Chỉ có chữ, trang hiển thị như mọi bình luận khác."
+        },
+        {
+          "id": "b",
+          "label": "Chèn thẻ script",
+          "value": "<script>layPhien()</script>",
+          "risky": true,
+          "note": "Trình duyệt coi đây là mã của chính trang web."
+        },
+        {
+          "id": "c",
+          "label": "Ảnh lỗi kèm sự kiện",
+          "value": "<img src=x onerror=layPhien()>",
+          "risky": true,
+          "note": "Không có thẻ script vẫn chạy được, nên chỉ lọc chữ “script” là không đủ."
+        }
+      ],
+      "control": {
+        "label": "Mã hóa đầu ra (escape)",
+        "stopsAt": 2,
+        "hint": "Dấu < được đổi thành &lt; trước khi hiển thị."
+      },
+      "outcomes": {
+        "success": "Kẻ tấn công vào diễn đàn với danh nghĩa nạn nhân.",
+        "blocked": "Trình duyệt hiển thị đoạn mã như chữ bình thường, không chạy.",
+        "safe": "Bình luận hiển thị bình thường."
+      },
+      "steps": [
+        {
+          "title": "Đăng bình luận",
+          "from": "attacker",
+          "to": "server",
+          "data": "POST /binh-luan  noidung={input}",
+          "attack": "Kẻ tấn công gửi bình luận {input}. Máy chủ lưu nguyên văn.",
+          "defense": "Kiểm tra dữ liệu đầu vào và giới hạn định dạng được phép."
+        },
+        {
+          "title": "Người khác mở trang",
+          "from": "server",
+          "to": "browser",
+          "data": "<p>{input}</p>",
+          "attack": "Máy chủ chèn nguyên văn bình luận vào HTML. Với trình duyệt, đó là một phần của trang.",
+          "defense": "Mã hóa đầu ra: < thành &lt;. Trong JavaScript, dùng textContent thay cho innerHTML."
+        },
+        {
+          "title": "Trình duyệt chạy mã",
+          "from": "browser",
+          "to": "session",
+          "data": "document.cookie",
+          "attack": "Đoạn mã chạy với quyền của trang và đọc phiên đăng nhập của bạn học.",
+          "defense": "Cookie phiên đặt cờ HttpOnly để JavaScript không đọc được. Content-Security-Policy chặn mã lạ."
+        },
+        {
+          "title": "Gửi phiên ra ngoài",
+          "from": "session",
+          "to": "attacker",
+          "data": "GET ke-tan-cong.example/?c=…",
+          "attack": "Mã phiên được gửi về máy chủ của kẻ tấn công.",
+          "defense": "Content-Security-Policy giới hạn nơi trang được phép gửi dữ liệu tới."
+        },
+        {
+          "title": "Dùng phiên lấy được",
+          "from": "attacker",
+          "to": "server",
+          "data": "Cookie: session=…",
+          "attack": "Kẻ tấn công vào diễn đàn với danh nghĩa nạn nhân, không cần mật khẩu.",
+          "defense": "Hủy toàn bộ phiên, gỡ bình luận, sửa chỗ hiển thị, báo cho người bị ảnh hưởng."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Nghe lén",
+      "title": "Đọc trộm dữ liệu trên Wi-Fi công cộng",
+      "chapterId": 3,
+      "level": "Trung bình",
+      "status": "draft",
+      "isPublicSample": false,
+      "createdBy": 2,
+      "summary": "Bản nháp, chưa có bước nào. Dùng để thử trạng thái rỗng.",
+      "nodes": [],
+      "inputLabel": "",
+      "inputs": [],
+      "control": null,
+      "outcomes": {},
+      "steps": []
+    },
+    {
+      "id": 6,
+      "type": "Brute-force",
+      "title": "Dò mã PIN 4 số",
+      "chapterId": 3,
+      "level": "Cơ bản",
+      "status": "disabled",
+      "isPublicSample": false,
+      "createdBy": 3,
+      "summary": "Tình huống đã vô hiệu hóa vì trùng nội dung với bài số 3.",
+      "nodes": [
+        {
+          "id": "attacker",
+          "label": "Kẻ tấn công",
+          "icon": "user-x"
+        },
+        {
+          "id": "phone",
+          "label": "Điện thoại",
+          "icon": "smartphone"
+        }
+      ],
+      "inputLabel": "Mã PIN là gì?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "PIN dễ đoán",
+          "value": "1234",
+          "risky": true,
+          "note": "Một trong những mã được thử đầu tiên."
+        }
+      ],
+      "control": {
+        "label": "Khóa máy sau 5 lần sai",
+        "stopsAt": 1,
+        "hint": ""
+      },
+      "outcomes": {
+        "success": "Mở được máy.",
+        "blocked": "Máy khóa trước khi dò xong.",
+        "safe": ""
+      },
+      "steps": [
+        {
+          "title": "Thử lần lượt",
+          "from": "attacker",
+          "to": "phone",
+          "data": "0000 → 9999",
+          "attack": "Chỉ có 10.000 khả năng.",
+          "defense": "Khóa máy sau vài lần sai, tăng thời gian chờ."
+        }
+      ]
+    }
+  ],
+  "awarenessQuestions": [
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Chúc mừng! Bạn trúng điện thoại mới",
+      "attachment": "",
+      "linkText": "Nhận quà ngay",
+      "linkUrl": "http://trian-khachhang.example/nhan-qua",
+      "id": 1,
+      "chapterId": 4,
+      "channel": "email",
+      "scenario": "Email thông báo 'trúng thưởng' yêu cầu nhập mật khẩu",
+      "sender": "Ban tổ chức tri ân",
+      "senderAddress": "qua-tang@trian-khachhang.example",
+      "body": [
+        "Bạn là khách hàng may mắn số 1.000 của chương trình tri ân.",
+        "Để nhận quà, đăng nhập bằng email và mật khẩu của bạn trong hôm nay."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Đây là dấu hiệu lừa đảo: tổ chức thật không bao giờ xin mật khẩu qua email.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Tên miền lạ, không phải doanh nghiệp nào bạn từng mua hàng."
+        },
+        {
+          "at": "body",
+          "text": "Quà lớn, hạn gấp, đánh vào lòng tham và sự vội vàng."
+        },
+        {
+          "at": "link",
+          "text": "Yêu cầu nhập mật khẩu ở một trang bạn chưa từng dùng."
+        }
+      ],
+      "action": "Không bấm, báo cáo thư rác rồi xóa."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "[Khẩn] Tài khoản sẽ bị khóa sau 24 giờ",
+      "attachment": "",
+      "linkText": "https://saomai.example/xac-minh",
+      "linkUrl": "http://saomai-xacminh.example/dang-nhap",
+      "id": 2,
+      "chapterId": 4,
+      "channel": "email",
+      "scenario": "Email ngân hàng dọa khóa tài khoản sau 24 giờ",
+      "sender": "Ngân hàng Sao Mai",
+      "senderAddress": "hotro@saomai-xacminh.example",
+      "body": [
+        "Kính gửi Quý khách,",
+        "Chúng tôi phát hiện giao dịch bất thường. Vui lòng xác minh trong 24 giờ để tránh bị khóa tài khoản.",
+        "Trân trọng, Ngân hàng Sao Mai"
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Chữ hiển thị là địa chỉ ngân hàng nhưng liên kết thật dẫn tới tên miền khác. Đây là cách lừa đảo phổ biến nhất.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "saomai-xacminh.example không phải tên miền của ngân hàng (saomai.example)."
+        },
+        {
+          "at": "subject",
+          "text": "Chữ “Khẩn” và hạn 24 giờ khiến bạn vội."
+        },
+        {
+          "at": "body",
+          "text": "“Kính gửi Quý khách”: ngân hàng thật biết tên bạn."
+        },
+        {
+          "at": "link",
+          "text": "Địa chỉ hiển thị khác địa chỉ thật khi rê chuột."
+        }
+      ],
+      "action": "Không bấm. Tự mở ứng dụng ngân hàng hoặc gọi số in sau thẻ để hỏi."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Lịch thi cuối kỳ môn An toàn thông tin",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 3,
+      "chapterId": 4,
+      "channel": "email",
+      "scenario": "Phòng đào tạo gửi lịch thi, không kèm liên kết đăng nhập",
+      "sender": "Phòng Đào tạo",
+      "senderAddress": "daotao@truong.example",
+      "body": [
+        "Chào các em,",
+        "Lịch thi đã cập nhật trên cổng thông tin. Các em tự đăng nhập cổng như thường lệ để xem phòng thi.",
+        "Phòng Đào tạo"
+      ],
+      "answer": "An toàn",
+      "explanation": "Người gửi dùng đúng tên miền của trường, không thúc giục, không xin thông tin, không ép bấm liên kết nào.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Đúng tên miền của trường."
+        },
+        {
+          "at": "body",
+          "text": "Hướng dẫn tự vào cổng quen thuộc thay vì bấm liên kết trong thư."
+        }
+      ],
+      "action": "Tự mở cổng thông tin để xem lịch."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "rutgon.example/x7Kq2",
+      "linkUrl": "http://rutgon.example/x7Kq2",
+      "id": 4,
+      "chapterId": 4,
+      "channel": "message",
+      "scenario": "Bạn cùng lớp gửi liên kết rút gọn “tài liệu ôn tập”",
+      "sender": "Minh (nhóm lớp)",
+      "senderAddress": "Tin nhắn nhóm lớp",
+      "body": [
+        "Đề cương ôn tập nè mọi người, tải nhanh kẻo link hết hạn nha!"
+      ],
+      "answer": "Nghi ngờ",
+      "explanation": "Người gửi là bạn thật nhưng liên kết rút gọn che mất đích đến, và tài khoản của bạn ấy có thể đã bị chiếm. Chưa đủ căn cứ để kết luận, cần hỏi lại.",
+      "signals": [
+        {
+          "at": "link",
+          "text": "Liên kết rút gọn không cho biết sẽ dẫn tới đâu."
+        },
+        {
+          "at": "body",
+          "text": "Giục tải nhanh."
+        }
+      ],
+      "action": "Hỏi bạn qua kênh khác, nhờ gửi tệp qua thư mục chung của lớp."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 5,
+      "chapterId": 4,
+      "channel": "qr",
+      "scenario": "Mã QR thanh toán bị dán đè ở quán ăn",
+      "sender": "Quầy thu ngân",
+      "senderAddress": "Mã QR in trên giấy dán",
+      "body": [
+        "Trên bàn có mã QR. Bạn thấy mép giấy của một lớp mã khác nằm bên dưới.",
+        "Quét thử thì tên người nhận là một cá nhân, không phải tên quán."
+      ],
+      "answer": "Nghi ngờ",
+      "explanation": "Mã dán đè và tên người nhận lạ là dấu hiệu đáng ngờ, nhưng quán có thể vừa đổi tài khoản. Hỏi nhân viên trước khi chuyển.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Mã được dán chồng lên mã cũ."
+        },
+        {
+          "at": "body",
+          "text": "Tên người nhận không khớp tên quán."
+        }
+      ],
+      "action": "Hỏi thu ngân và đọc lại tên người nhận trước khi bấm chuyển tiền."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 6,
+      "chapterId": 2,
+      "channel": "message",
+      "scenario": "Bạn cũ nhờ đọc giúp mã OTP “gửi nhầm”",
+      "sender": "Ngọc Trâm",
+      "senderAddress": "Tin nhắn mạng xã hội",
+      "body": [
+        "Ê lâu quá không nói chuyện!",
+        "Mình lỡ nhập nhầm số của bạn để nhận mã, có 6 số vừa gửi tới, đọc giúp mình với, gấp lắm!"
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Mã OTP gửi tới số của bạn là để mở tài khoản của bạn. Người hỏi đang cố đăng nhập vào đó.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "OTP về máy ai thì là của tài khoản người đó, không có chuyện gửi nhầm."
+        },
+        {
+          "at": "sender",
+          "text": "Tài khoản lâu không liên lạc, có thể đã bị chiếm."
+        }
+      ],
+      "action": "Không đọc mã cho bất kỳ ai. Gọi điện cho bạn ấy để báo tài khoản có thể đã bị chiếm."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 7,
+      "chapterId": 2,
+      "channel": "app",
+      "scenario": "Điện thoại hiện liên tiếp 5 yêu cầu xác nhận đăng nhập",
+      "sender": "Ứng dụng xác thực",
+      "senderAddress": "Thông báo trên điện thoại",
+      "body": [
+        "“Có phải bạn đang đăng nhập?” lặp lại 5 lần lúc 23:40.",
+        "Bạn không hề đăng nhập ở đâu cả."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Có người đã biết mật khẩu của bạn và đang chờ bạn bấm nhầm “Đồng ý”. Xác thực hai lớp đang làm đúng việc của nó.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Yêu cầu xuất hiện khi bạn không đăng nhập."
+        },
+        {
+          "at": "sender",
+          "text": "Lặp lại nhiều lần để bạn thấy phiền mà bấm đại."
+        }
+      ],
+      "action": "Bấm Từ chối, đổi mật khẩu ngay, kiểm tra các thiết bị đang đăng nhập."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Đăng nhập mới từ Windows",
+      "attachment": "",
+      "linkText": "Kiểm tra hoạt động",
+      "linkUrl": "https://thudientu.example/bao-mat",
+      "id": 8,
+      "chapterId": 2,
+      "channel": "email",
+      "scenario": "Email báo đăng nhập từ thiết bị mới",
+      "sender": "Dịch vụ thư điện tử",
+      "senderAddress": "baomat@thudientu.example",
+      "body": [
+        "Chúng tôi thấy tài khoản của bạn vừa đăng nhập trên một máy Windows.",
+        "Nếu là bạn thì không cần làm gì. Nếu không phải, hãy kiểm tra tài khoản."
+      ],
+      "answer": "Nghi ngờ",
+      "explanation": "Thư có vẻ thật, nhưng kẻ lừa đảo cũng dùng đúng mẫu này. Không cần kết luận thư thật hay giả: tự mở ứng dụng để kiểm tra là an toàn trong cả hai trường hợp.",
+      "signals": [
+        {
+          "at": "link",
+          "text": "Tên miền khớp với dịch vụ, nhưng vẫn nên tự gõ địa chỉ."
+        },
+        {
+          "at": "body",
+          "text": "Không đòi mật khẩu, không dọa khóa tài khoản."
+        }
+      ],
+      "action": "Tự mở ứng dụng, vào phần Bảo mật để xem thiết bị đang đăng nhập."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Khôi phục mật khẩu",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 9,
+      "chapterId": 1,
+      "channel": "email",
+      "scenario": "Trang web gửi lại mật khẩu cũ của bạn qua email",
+      "sender": "Diễn đàn ôn thi",
+      "senderAddress": "noreply@onthi.example",
+      "body": [
+        "Bạn vừa bấm “Quên mật khẩu”.",
+        "Mật khẩu của bạn là: meocon123"
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Thư không lừa đảo, nhưng trang này đang lưu mật khẩu ở dạng đọc được. Hệ thống đúng chỉ lưu giá trị băm nên không thể gửi lại mật khẩu cũ, chỉ gửi được liên kết đặt lại.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Biết được mật khẩu cũ nghĩa là không băm mật khẩu."
+        }
+      ],
+      "action": "Đổi mật khẩu ở mọi nơi dùng chung mật khẩu này và cân nhắc bỏ tài khoản."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 10,
+      "chapterId": 1,
+      "channel": "web",
+      "scenario": "Tệp cài đặt có mã SHA-256 khớp với trang chính thức",
+      "sender": "Trang chủ phần mềm",
+      "senderAddress": "https://phanmem.example/tai-ve",
+      "body": [
+        "Bạn tải tệp cài đặt từ trang chính thức.",
+        "Bạn tính SHA-256 của tệp, kết quả trùng từng ký tự với mã trang công bố."
+      ],
+      "answer": "An toàn",
+      "explanation": "Hai mã băm trùng nhau chứng tỏ tệp không bị đổi trên đường tải. Vì trang là trang chính thức nên có thể tin mã được công bố.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Đúng trang chính thức. Nếu trang là giả thì mã băm trùng cũng vô nghĩa."
+        },
+        {
+          "at": "body",
+          "text": "Mã băm trùng khớp hoàn toàn."
+        }
+      ],
+      "action": "Cài đặt bình thường."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 11,
+      "chapterId": 3,
+      "channel": "web",
+      "scenario": "Trang đăng nhập có biểu tượng ổ khóa nhưng tên miền lạ",
+      "sender": "Trình duyệt",
+      "senderAddress": "https://dangnhap-truong.example.net",
+      "body": [
+        "Trang giống hệt cổng thông tin của trường và có biểu tượng ổ khóa HTTPS.",
+        "Bạn vào trang này từ một quảng cáo trên công cụ tìm kiếm."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "HTTPS chỉ cho biết đường truyền được mã hóa, không chứng minh chủ trang là ai. Trang lừa đảo cũng xin được chứng chỉ.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Tên miền là dangnhap-truong.example.net, không phải truong.example."
+        },
+        {
+          "at": "body",
+          "text": "Vào từ quảng cáo thay vì địa chỉ đã lưu."
+        }
+      ],
+      "action": "Đóng trang, tự gõ địa chỉ cổng thông tin."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 12,
+      "chapterId": 3,
+      "channel": "web",
+      "scenario": "Diễn đàn lớp bỗng hiện ô đòi đăng nhập lại ngay trong bình luận",
+      "sender": "Diễn đàn lớp",
+      "senderAddress": "https://diendan-lop.example/bai-12",
+      "body": [
+        "Bạn đang đọc bình luận thì hiện ô “Phiên hết hạn, nhập lại mật khẩu”.",
+        "Ô này nằm lọt giữa phần bình luận, các phần khác của trang vẫn dùng bình thường."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Trang thật nhưng bình luận có thể chứa mã độc (XSS) vẽ ra ô giả để lấy mật khẩu. Đúng tên miền chưa chắc đã an toàn.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Ô đăng nhập xuất hiện ở chỗ người dùng viết nội dung."
+        },
+        {
+          "at": "body",
+          "text": "Phiên hết hạn thì cả trang phải dừng, không chỉ một góc."
+        }
+      ],
+      "action": "Không nhập. Tải lại trang, đăng nhập từ nút chính thức và báo quản trị diễn đàn."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 13,
+      "chapterId": 4,
+      "channel": "phone",
+      "scenario": "Cuộc gọi tự xưng cơ quan chức năng yêu cầu cài ứng dụng",
+      "sender": "Số lạ",
+      "senderAddress": "Cuộc gọi thoại",
+      "body": [
+        "Người gọi nói bạn liên quan tới một vụ án, phải cài ứng dụng để “xác minh”.",
+        "Họ yêu cầu giữ bí mật, không được nói với gia đình."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Cơ quan chức năng không làm việc qua điện thoại theo cách này. Yêu cầu giữ bí mật là để bạn không có ai can ngăn.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Bắt giữ bí mật và cài ứng dụng ngoài kho chính thức."
+        },
+        {
+          "at": "sender",
+          "text": "Số lạ, không xưng được đơn vị để kiểm tra lại."
+        }
+      ],
+      "action": "Cúp máy, kể với người thân, gọi lại số công khai của cơ quan đó."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "draft",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 14,
+      "chapterId": 4,
+      "channel": "usb",
+      "scenario": "USB nhặt được ở phòng máy, nhãn ghi “Đề thi”",
+      "sender": "Phòng máy",
+      "senderAddress": "Vật nhặt được",
+      "body": [
+        "USB nằm ngay cạnh bàn phím, nhãn viết tay “Đề thi cuối kỳ”."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Nhãn hấp dẫn là mồi. Cắm vào máy có thể khiến mã độc chạy ngay.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Không rõ chủ nhân."
+        }
+      ],
+      "action": "Không cắm vào máy, nộp cho phòng quản lý."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "disabled",
+      "createdBy": 2,
+      "subject": "Nâng cấp hộp thư",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 15,
+      "chapterId": 4,
+      "channel": "email",
+      "scenario": "Thư báo nâng cấp hộp thư của hệ thống đã ngừng dùng",
+      "sender": "Quản trị hệ thống",
+      "senderAddress": "admin@truong.example",
+      "body": [
+        "Hộp thư cũ sẽ được nâng cấp."
+      ],
+      "answer": "Nghi ngờ",
+      "explanation": "Câu hỏi đã vô hiệu hóa vì hệ thống trong tình huống không còn dùng.",
+      "signals": [],
+      "action": "Hỏi bộ phận CNTT."
+    }
+  ],
+  "cryptoLabs": [
+    {
+      "id": 1,
+      "chapterId": 1,
+      "kind": "caesar",
+      "title": "Caesar: một khóa cho cả hai chiều",
+      "goal": "Thấy vì sao mã hóa đối xứng cần giữ kín một khóa chung.",
+      "question": "Người thứ ba thử hết 25 khóa mất bao lâu?",
+      "status": "published"
+    },
+    {
+      "id": 2,
+      "chapterId": 1,
+      "kind": "rsa",
+      "title": "RSA số nhỏ: khóa công khai và khóa bí mật",
+      "goal": "Phân biệt khóa để khóa và khóa để mở.",
+      "question": "Vì sao gửi khóa công khai cho mọi người mà vẫn an toàn?",
+      "status": "published"
+    },
+    {
+      "id": 3,
+      "chapterId": 1,
+      "kind": "hash",
+      "title": "SHA-256: đổi một chữ, đổi cả mã băm",
+      "goal": "Thấy hàm băm chỉ đi một chiều và rất nhạy với thay đổi.",
+      "question": "Vì sao không thể “giải mã” một giá trị băm?",
+      "status": "published"
+    },
+    {
+      "id": 4,
+      "chapterId": 1,
+      "kind": "signature",
+      "title": "Chữ ký số: ký rồi thử sửa văn bản",
+      "goal": "Phân biệt chữ ký số với mã hóa.",
+      "question": "Chữ ký số có giấu được nội dung không?",
+      "status": "published"
+    },
+    {
+      "id": 5,
+      "chapterId": 2,
+      "kind": "password",
+      "title": "Độ mạnh mật khẩu và cây mật khẩu",
+      "goal": "Thấy độ dài làm số khả năng tăng nhanh thế nào.",
+      "question": "Thêm 4 ký tự hay đổi a thành @ thì khó dò hơn?",
+      "status": "published"
+    },
+    {
+      "id": 6,
+      "chapterId": 2,
+      "kind": "auth-matrix",
+      "title": "Ma trận xác thực",
+      "goal": "Chọn cách xác thực theo kiểu tấn công cần chống.",
+      "question": "Hai yếu tố nào ghép lại che được nhiều ô nhất?",
+      "status": "published"
+    },
+    {
+      "id": 7,
+      "chapterId": 1,
+      "kind": "caesar",
+      "title": "Vigenère (bản thử)",
+      "goal": "Bài cũ, thay bằng RSA số nhỏ.",
+      "question": "",
+      "status": "archived"
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "studentId": 4,
+      "chapterId": 4,
+      "title": "Bài nhận thức – Nhận thức bảo mật",
+      "answers": [
+        {
+          "questionId": 1,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 2,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 3,
+          "choice": "An toàn",
+          "correct": true
+        },
+        {
+          "questionId": 4,
+          "choice": "Nghi ngờ",
+          "correct": true
+        },
+        {
+          "questionId": 5,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 13,
+          "choice": "Nguy hiểm",
+          "correct": true
+        }
+      ],
+      "autoScore": 8.3,
+      "score": 8.5,
+      "feedback": "Nhận diện tốt. Với mã QR, nhớ đọc tên người nhận trước khi chuyển.",
+      "status": "passed",
+      "gradedBy": 2,
+      "gradedAt": "2026-12-19T09:00:00+07:00",
+      "reflection": "Em sẽ không bấm liên kết mà tự mở ứng dụng ngân hàng để kiểm tra.",
+      "submittedAt": "2026-12-18T20:15:00+07:00"
+    },
+    {
+      "id": 2,
+      "studentId": 4,
+      "chapterId": 2,
+      "title": "Bài nhận thức – Xác thực",
+      "answers": [
+        {
+          "questionId": 6,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 7,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 8,
+          "choice": "Nghi ngờ",
+          "correct": true
+        }
+      ],
+      "autoScore": 10,
+      "score": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "gradedAt": null,
+      "reflection": "Bấm Từ chối rồi đổi mật khẩu, sau đó xem các thiết bị đang đăng nhập.",
+      "submittedAt": "2026-12-22T21:05:00+07:00"
+    },
+    {
+      "id": 3,
+      "studentId": 5,
+      "chapterId": 4,
+      "title": "Bài nhận thức – Nhận thức bảo mật",
+      "answers": [
+        {
+          "questionId": 1,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 2,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 3,
+          "choice": "An toàn",
+          "correct": true
+        },
+        {
+          "questionId": 4,
+          "choice": "Nghi ngờ",
+          "correct": true
+        },
+        {
+          "questionId": 5,
+          "choice": "Nghi ngờ",
+          "correct": true
+        },
+        {
+          "questionId": 13,
+          "choice": "Nguy hiểm",
+          "correct": true
+        }
+      ],
+      "autoScore": 10,
+      "score": 9.5,
+      "feedback": "Rất chắc. Em có thể giúp bạn khác ở phần liên kết rút gọn.",
+      "status": "passed",
+      "gradedBy": 2,
+      "gradedAt": "2026-12-18T08:30:00+07:00",
+      "reflection": "Đọc phần sau dấu @ trước, rồi mới đọc nội dung.",
+      "submittedAt": "2026-12-17T19:40:00+07:00"
+    },
+    {
+      "id": 4,
+      "studentId": 5,
+      "chapterId": 3,
+      "title": "Bài nhận thức – Tấn công và phòng thủ",
+      "answers": [
+        {
+          "questionId": 11,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 12,
+          "choice": "Nghi ngờ",
+          "correct": false
+        }
+      ],
+      "autoScore": 5,
+      "score": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "gradedAt": null,
+      "reflection": "HTTPS không có nghĩa là trang thật.",
+      "submittedAt": "2026-12-22T18:20:00+07:00"
+    },
+    {
+      "id": 5,
+      "studentId": 6,
+      "chapterId": 4,
+      "title": "Bài nhận thức – Nhận thức bảo mật",
+      "answers": [
+        {
+          "questionId": 1,
+          "choice": "Nghi ngờ",
+          "correct": false
+        },
+        {
+          "questionId": 2,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 3,
+          "choice": "An toàn",
+          "correct": true
+        },
+        {
+          "questionId": 4,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 5,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 13,
+          "choice": "Nguy hiểm",
+          "correct": true
+        }
+      ],
+      "autoScore": 3.3,
+      "score": 3,
+      "feedback": "Bấm thử chính là điều kẻ tấn công cần. Học lại bài “Đọc một email trong 10 giây” rồi nộp lại nhé.",
+      "status": "failed",
+      "gradedBy": 2,
+      "gradedAt": "2026-12-19T09:20:00+07:00",
+      "reflection": "Em sẽ bấm vào xem thử.",
+      "submittedAt": "2026-12-18T22:10:00+07:00"
+    },
+    {
+      "id": 6,
+      "studentId": 6,
+      "chapterId": 2,
+      "title": "Bài nhận thức – Xác thực",
+      "answers": [
+        {
+          "questionId": 6,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 7,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 8,
+          "choice": "An toàn",
+          "correct": false
+        }
+      ],
+      "autoScore": 6.7,
+      "score": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "gradedAt": null,
+      "reflection": "Không đọc OTP cho ai.",
+      "submittedAt": "2026-12-23T07:15:00+07:00"
+    },
+    {
+      "id": 7,
+      "studentId": 7,
+      "chapterId": 4,
+      "title": "Bài nhận thức – Nhận thức bảo mật",
+      "answers": [
+        {
+          "questionId": 1,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 2,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 3,
+          "choice": "An toàn",
+          "correct": true
+        },
+        {
+          "questionId": 4,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 5,
+          "choice": "Nghi ngờ",
+          "correct": true
+        },
+        {
+          "questionId": 13,
+          "choice": "Nguy hiểm",
+          "correct": true
+        }
+      ],
+      "autoScore": 8.3,
+      "score": 8,
+      "feedback": "Tốt. Chú ý liên kết rút gọn.",
+      "status": "passed",
+      "gradedBy": 2,
+      "gradedAt": "2026-12-20T10:00:00+07:00",
+      "reflection": "Hỏi lại bạn qua điện thoại trước khi mở.",
+      "submittedAt": "2026-12-19T20:00:00+07:00"
+    },
+    {
+      "id": 8,
+      "studentId": 7,
+      "chapterId": 1,
+      "title": "Bài nhận thức – Mật mã",
+      "answers": [
+        {
+          "questionId": 9,
+          "choice": "An toàn",
+          "correct": false
+        },
+        {
+          "questionId": 10,
+          "choice": "An toàn",
+          "correct": true
+        }
+      ],
+      "autoScore": 5,
+      "score": 4.5,
+      "feedback": "Xem lại bài “Hàm băm không phải là mã hóa”. Trang băm mật khẩu đúng cách thì không biết mật khẩu cũ.",
+      "status": "failed",
+      "gradedBy": 3,
+      "gradedAt": "2026-12-21T08:45:00+07:00",
+      "reflection": "Em chưa rõ vì sao gửi lại mật khẩu cũ là sai.",
+      "submittedAt": "2026-12-20T21:30:00+07:00"
+    },
+    {
+      "id": 9,
+      "studentId": 8,
+      "chapterId": 4,
+      "title": "Bài nhận thức – Nhận thức bảo mật",
+      "answers": [
+        {
+          "questionId": 1,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 2,
+          "choice": "Nguy hiểm",
+          "correct": true
+        },
+        {
+          "questionId": 3,
+          "choice": "An toàn",
+          "correct": true
+        },
+        {
+          "questionId": 4,
+          "choice": "Nguy hiểm",
+          "correct": false
+        },
+        {
+          "questionId": 5,
+          "choice": "Nghi ngờ",
+          "correct": true
+        },
+        {
+          "questionId": 13,
+          "choice": "Nguy hiểm",
+          "correct": true
+        }
+      ],
+      "autoScore": 8.3,
+      "score": null,
+      "feedback": "",
+      "status": "cancelled",
+      "gradedBy": null,
+      "gradedAt": null,
+      "reflection": "Báo cáo thư rác.",
+      "submittedAt": "2026-12-19T23:55:00+07:00"
+    }
+  ],
+  "passwordPolicies": [
+    {
+      "id": 1,
+      "name": "Chính sách của khóa học",
+      "minLength": 12,
+      "requireSpecial": true,
+      "requireUpper": true,
+      "requireDigit": true,
+      "blockCommon": true,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Chính sách cũ, giữ để so sánh",
+      "minLength": 6,
+      "requireSpecial": false,
+      "requireUpper": false,
+      "requireDigit": false,
+      "blockCommon": false,
+      "status": "archived"
+    }
+  ],
+  "aiTutorLogs": [
+    {
+      "id": 1,
+      "userId": 4,
+      "feature": "attack-explainer",
+      "input": "Email nhận việc yêu cầu nhập mật khẩu",
+      "output": "Dấu hiệu: xin mật khẩu qua email, thúc giục. Nên xác minh qua trang tuyển dụng chính thức.",
+      "decision": "accepted",
+      "createdAt": "2026-12-20T20:30:00+07:00"
+    }
+  ],
+  "progress": [
+    {
+      "id": 1,
+      "userId": 4,
+      "kind": "lesson",
+      "refId": 1,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-10T20:00:00+07:00"
+    },
+    {
+      "id": 2,
+      "userId": 4,
+      "kind": "lesson",
+      "refId": 4,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-12T20:00:00+07:00"
+    },
+    {
+      "id": 3,
+      "userId": 4,
+      "kind": "lesson",
+      "refId": 8,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-16T20:00:00+07:00"
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "kind": "lesson",
+      "refId": 6,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-17T20:00:00+07:00"
+    },
+    {
+      "id": 5,
+      "userId": 4,
+      "kind": "attackSim",
+      "refId": 1,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": false,
+        "result": "success"
+      },
+      "updatedAt": "2026-12-17T20:00:00+07:00"
+    },
+    {
+      "id": 6,
+      "userId": 4,
+      "kind": "attackSim",
+      "refId": 1,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": true,
+        "result": "blocked"
+      },
+      "updatedAt": "2026-12-17T20:00:00+07:00"
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "kind": "attackSim",
+      "refId": 2,
+      "status": "completed",
+      "detail": {
+        "inputId": "a",
+        "controlOn": false,
+        "result": "safe"
+      },
+      "updatedAt": "2026-12-18T20:00:00+07:00"
+    },
+    {
+      "id": 8,
+      "userId": 4,
+      "kind": "cryptoLab",
+      "refId": 1,
+      "status": "completed",
+      "detail": {
+        "shift": 3
+      },
+      "updatedAt": "2026-12-11T20:00:00+07:00"
+    },
+    {
+      "id": 9,
+      "userId": 4,
+      "kind": "cryptoLab",
+      "refId": 3,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-12T20:00:00+07:00"
+    },
+    {
+      "id": 10,
+      "userId": 5,
+      "kind": "lesson",
+      "refId": 1,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-10T20:00:00+07:00"
+    },
+    {
+      "id": 11,
+      "userId": 5,
+      "kind": "lesson",
+      "refId": 2,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-10T20:00:00+07:00"
+    },
+    {
+      "id": 12,
+      "userId": 5,
+      "kind": "lesson",
+      "refId": 6,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-15T20:00:00+07:00"
+    },
+    {
+      "id": 13,
+      "userId": 5,
+      "kind": "lesson",
+      "refId": 8,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-16T20:00:00+07:00"
+    },
+    {
+      "id": 14,
+      "userId": 5,
+      "kind": "lesson",
+      "refId": 9,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-16T20:00:00+07:00"
+    },
+    {
+      "id": 15,
+      "userId": 5,
+      "kind": "attackSim",
+      "refId": 1,
+      "status": "completed",
+      "detail": {
+        "inputId": "c",
+        "controlOn": true,
+        "result": "blocked"
+      },
+      "updatedAt": "2026-12-15T20:00:00+07:00"
+    },
+    {
+      "id": 16,
+      "userId": 5,
+      "kind": "attackSim",
+      "refId": 2,
+      "status": "completed",
+      "detail": {
+        "inputId": "a",
+        "controlOn": false,
+        "result": "safe"
+      },
+      "updatedAt": "2026-12-15T20:00:00+07:00"
+    },
+    {
+      "id": 17,
+      "userId": 5,
+      "kind": "attackSim",
+      "refId": 3,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": true,
+        "result": "blocked"
+      },
+      "updatedAt": "2026-12-16T20:00:00+07:00"
+    },
+    {
+      "id": 18,
+      "userId": 5,
+      "kind": "attackSim",
+      "refId": 4,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": true,
+        "result": "blocked"
+      },
+      "updatedAt": "2026-12-16T20:00:00+07:00"
+    },
+    {
+      "id": 19,
+      "userId": 5,
+      "kind": "cryptoLab",
+      "refId": 1,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-11T20:00:00+07:00"
+    },
+    {
+      "id": 20,
+      "userId": 5,
+      "kind": "cryptoLab",
+      "refId": 5,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-13T20:00:00+07:00"
+    },
+    {
+      "id": 21,
+      "userId": 6,
+      "kind": "lesson",
+      "refId": 8,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-18T20:00:00+07:00"
+    },
+    {
+      "id": 22,
+      "userId": 6,
+      "kind": "attackSim",
+      "refId": 2,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": false,
+        "result": "success"
+      },
+      "updatedAt": "2026-12-18T20:00:00+07:00"
+    },
+    {
+      "id": 23,
+      "userId": 7,
+      "kind": "lesson",
+      "refId": 1,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-12T20:00:00+07:00"
+    },
+    {
+      "id": 24,
+      "userId": 7,
+      "kind": "lesson",
+      "refId": 8,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-18T20:00:00+07:00"
+    },
+    {
+      "id": 25,
+      "userId": 7,
+      "kind": "attackSim",
+      "refId": 1,
+      "status": "completed",
+      "detail": {
+        "inputId": "b",
+        "controlOn": false,
+        "result": "success"
+      },
+      "updatedAt": "2026-12-18T20:00:00+07:00"
+    },
+    {
+      "id": 26,
+      "userId": 7,
+      "kind": "cryptoLab",
+      "refId": 3,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-19T20:00:00+07:00"
+    },
+    {
+      "id": 27,
+      "userId": 8,
+      "kind": "lesson",
+      "refId": 8,
+      "status": "completed",
+      "detail": {},
+      "updatedAt": "2026-12-19T20:00:00+07:00"
+    }
+  ],
+  "topicFeedbacks": [
+    {
+      "id": 1,
+      "name": "Khách",
+      "topic": "Lừa đảo qua cuộc gọi video ghép mặt",
+      "attackType": "Phishing",
+      "reason": "Người lớn trong nhà mình rất dễ tin khi thấy đúng khuôn mặt người quen.",
+      "status": "pending",
+      "reply": "",
+      "createdAt": "2026-12-22T16:20:00+07:00"
+    },
+    {
+      "id": 2,
+      "name": "Thảo",
+      "topic": "Quyền ứng dụng trên điện thoại",
+      "attackType": "Khác",
+      "reason": "Nhiều ứng dụng xin quyền đọc danh bạ mà mình không biết có nên cho không.",
+      "status": "pending",
+      "reply": "",
+      "createdAt": "2026-12-21T10:05:00+07:00"
+    },
+    {
+      "id": 3,
+      "name": "Khách",
+      "topic": "Mã QR dán đè",
+      "attackType": "Phishing",
+      "reason": "Mình gặp ở quán ăn gần trường.",
+      "status": "approved",
+      "reply": "Đã thêm vào bộ câu hỏi nhận thức, câu số 5.",
+      "createdAt": "2026-12-12T09:30:00+07:00"
+    },
+    {
+      "id": 4,
+      "name": "Tuấn",
+      "topic": "XSS trong ô bình luận",
+      "attackType": "XSS",
+      "reason": "Muốn thấy đoạn mã chạy ở trình duyệt của ai.",
+      "status": "approved",
+      "reply": "Đã có trong mô phỏng số 4.",
+      "createdAt": "2026-12-10T14:00:00+07:00"
+    },
+    {
+      "id": 5,
+      "name": "Khách",
+      "topic": "Cách lấy mật khẩu Wi-Fi hàng xóm",
+      "attackType": "Brute-force",
+      "reason": "Nhà mình hết mạng.",
+      "status": "rejected",
+      "reply": "Khóa học dạy phòng thủ, không hướng dẫn xâm nhập mạng của người khác.",
+      "createdAt": "2026-12-09T20:45:00+07:00"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 4,
+      "title": "Bài nhận thức chương 4 đã được chấm: Đạt, 8,5 điểm",
+      "body": "Nhận diện tốt. Với mã QR, nhớ đọc tên người nhận trước khi chuyển.",
+      "link": "pages/student/student-dashboard.html",
+      "read": false,
+      "createdAt": "2026-12-19T09:00:00+07:00"
+    },
+    {
+      "id": 2,
+      "userId": 4,
+      "title": "Mô phỏng mới: Bình luận chứa mã trong diễn đàn lớp",
+      "body": "Kịch bản XSS vừa được mở cho lớp ATTT-01.",
+      "link": "pages/student/student-attack-sim.html",
+      "read": true,
+      "createdAt": "2026-12-16T08:00:00+07:00"
+    },
+    {
+      "id": 3,
+      "userId": 6,
+      "title": "Bài nhận thức chương 4: Chưa đạt, 3 điểm",
+      "body": "Học lại bài “Đọc một email trong 10 giây” rồi nộp lại.",
+      "link": "pages/student/student-security-awareness.html",
+      "read": false,
+      "createdAt": "2026-12-19T09:20:00+07:00"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "title": "3 bài nộp đang chờ chấm",
+      "body": "Bài mới nhất nộp lúc 07:15 hôm nay.",
+      "link": "pages/teacher/teacher-grading.html",
+      "read": false,
+      "createdAt": "2026-12-23T07:16:00+07:00"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "title": "2 tài khoản chờ duyệt",
+      "body": "Bùi Thành Đạt và Đặng Thảo Vy vừa đăng ký.",
+      "link": "pages/admin/admin-user-management.html",
+      "read": false,
+      "createdAt": "2026-12-23T07:41:00+07:00"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "title": "2 góp ý chủ đề chờ xử lý",
+      "body": "Góp ý mới nhất: Lừa đảo qua cuộc gọi video ghép mặt.",
+      "link": "pages/admin/admin-scenario-config.html",
+      "read": false,
+      "createdAt": "2026-12-22T16:21:00+07:00"
+    }
+  ],
+  "rolePermissions": [
+    {
+      "id": 1,
+      "feature": "attack-preview",
+      "label": "Xem mô phỏng mẫu",
+      "visitor": true,
+      "student": true,
+      "teacher": true,
+      "admin": true
+    },
+    {
+      "id": 2,
+      "feature": "topic-feedback",
+      "label": "Góp ý chủ đề",
+      "visitor": true,
+      "student": true,
+      "teacher": true,
+      "admin": true
+    },
+    {
+      "id": 3,
+      "feature": "attack-sim",
+      "label": "Mô phỏng tấn công đầy đủ",
+      "visitor": false,
+      "student": true,
+      "teacher": true,
+      "admin": true
+    },
+    {
+      "id": 4,
+      "feature": "awareness",
+      "label": "Làm và nộp bài nhận thức",
+      "visitor": false,
+      "student": true,
+      "teacher": false,
+      "admin": true
+    },
+    {
+      "id": 5,
+      "feature": "crypto-lab",
+      "label": "Phòng thí nghiệm mã hóa và xác thực",
+      "visitor": false,
+      "student": true,
+      "teacher": true,
+      "admin": true
+    },
+    {
+      "id": 6,
+      "feature": "build-content",
+      "label": "Soạn tình huống, bài tập, bài giảng",
+      "visitor": false,
+      "student": false,
+      "teacher": true,
+      "admin": true
+    },
+    {
+      "id": 7,
+      "feature": "grading",
+      "label": "Chấm bài và nhận xét",
+      "visitor": false,
+      "student": false,
+      "teacher": true,
+      "admin": true
+    }
+  ]
+}
