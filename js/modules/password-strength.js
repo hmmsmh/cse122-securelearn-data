@@ -1,9 +1,9 @@
 /* ==========================================================================
    SecureLearn · Đánh giá độ mạnh mật khẩu theo quy tắc (không gọi AI, không gửi đi đâu)
-   Người phụ trách: SV2 – Vũ Gia Huy (TASK-17).
+   Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
 
-   BẢN TẠM: mới kiểm tra độ dài. TASK-17 viết đủ các tiêu chí.
-   Giữ nguyên tên hàm, tham số và kết quả trả về, vì TASK-17, TASK-28, TASK-29 và TASK-30 đều gọi tới.
+   BẢN TẠM: mới kiểm tra độ dài. TASK-10 viết đủ các tiêu chí.
+   Giữ nguyên tên hàm, tham số và kết quả trả về, vì bốn màn 07, 18, 19 và 20 đều gọi tới.
 
    scorePassword(password, policy, commonList) → { score, label, checks, tips }
      policy      một bản ghi passwordPolicies trong db.json (minLength, requireUpper, requireDigit, requireSpecial, blockCommon)

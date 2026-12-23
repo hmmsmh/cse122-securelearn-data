@@ -1,5 +1,5 @@
 /* Đăng nhập · login.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-27). */
+   Người phụ trách: SV1 – Trần Xuân Bách (TASK-09). */
 import { signInDemo, nextPage } from '../modules/auth.js';
 
 // Vào nhanh bằng tài khoản mẫu

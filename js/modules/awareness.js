@@ -3,7 +3,7 @@
    Người phụ trách: SV1 – Trần Xuân Bách (TASK-04).
 
    BẢN TẠM: renderMessage mới in chữ, chưa giống hộp thư. TASK-04 viết lại phần thân.
-   Giữ nguyên tên hàm, tham số và kết quả trả về, vì TASK-16, TASK-21 và TASK-22 đều gọi tới.
+   Giữ nguyên tên hàm, tham số và kết quả trả về, vì ba màn 06, 11 và 12 đều gọi tới.
 
    CHOICES                                      ba lựa chọn, đúng thứ tự hiển thị
    renderMessage(container, question, { reveal })

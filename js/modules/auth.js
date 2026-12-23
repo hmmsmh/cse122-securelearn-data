@@ -1,6 +1,6 @@
 /* ==========================================================================
    SecureLearn · Đăng nhập giả lập
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-27, TASK-28).
+   Người phụ trách: SV1 – Trần Xuân Bách (TASK-09).
 
    GIỚI HẠN: đây là mô phỏng ở trình duyệt để học giao diện. Hệ thống thật phải kiểm tra
    mật khẩu và quyền ở máy chủ, và băm mật khẩu bằng bcrypt hoặc Argon2 thay cho SHA-256.
@@ -42,7 +42,7 @@ export function signOut() {
 
 const BLOCKED = {
   pending: 'Tài khoản đang chờ quản trị viên duyệt.',
-  rejected: 'Yêu cầu đăng ký đã bị từ chối.', // kèm user.rejectReason do quản trị viên nhập (TASK-25)
+  rejected: 'Yêu cầu đăng ký đã bị từ chối.', // kèm user.rejectReason do quản trị viên nhập ở màn 15
   disabled: 'Tài khoản đã bị vô hiệu hóa.',
 };
 

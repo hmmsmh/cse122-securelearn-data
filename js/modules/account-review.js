@@ -1,9 +1,9 @@
 /* ==========================================================================
    SecureLearn · Duyệt và từ chối tài khoản
-   Người phụ trách: SV3 – Đinh Hải Anh (TASK-25).
+   Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
 
-   BẢN TẠM: mới đổi trạng thái. TASK-25 thêm phần gửi thông báo cho người đăng ký.
-   Giữ nguyên tên hàm và tham số, vì TASK-24 và TASK-25 đều gọi tới.
+   BẢN TẠM: mới đổi trạng thái. TASK-13 thêm phần gửi thông báo cho người đăng ký.
+   Giữ nguyên tên hàm và tham số, vì hai màn 14 và 15 đều gọi tới.
 
    await approveUser(user)          đổi sang 'active', trả về bản ghi mới
    await rejectUser(user, reason)   đổi sang 'rejected', lưu rejectReason.

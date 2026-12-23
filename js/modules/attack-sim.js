@@ -4,7 +4,7 @@
 
    BẢN TẠM: mới liệt kê tên các bước, để những trang dùng chung tệp này không bị lỗi.
    TASK-04 viết lại phần thân. Giữ nguyên tên hàm, tham số và kết quả trả về dưới đây,
-   vì TASK-12, TASK-15 và TASK-20 đều gọi tới.
+   vì ba màn 02, 05 và 10 đều gọi tới.
 
    createSimulation(container, scenario, { inputId, defense, onChange })
      container  phần tử để vẽ mô phỏng vào

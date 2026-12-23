@@ -1,9 +1,9 @@
 /* ==========================================================================
    SecureLearn · Biểu đồ dùng chung, vẽ bằng HTML và CSS (không dùng thư viện)
-   Người phụ trách: SV3 – Đinh Hải Anh (TASK-24).
+   Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
 
-   BẢN TẠM: renderBars mới in ra bảng chữ. TASK-24 viết phần vẽ.
-   Giữ nguyên tên hàm và tham số, vì TASK-19, TASK-23 và TASK-24 đều gọi tới.
+   BẢN TẠM: renderBars mới in ra bảng chữ. TASK-13 viết phần vẽ.
+   Giữ nguyên tên hàm và tham số, vì ba màn 09, 13 và 14 đều gọi tới.
 
    renderBars(container, rows, { caption, unit, max })
      rows     [{ label, value, note, tone }]   tone = 'attack' | 'defense' | 'wait' hoặc bỏ trống

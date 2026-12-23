@@ -1,9 +1,9 @@
 /* ==========================================================================
    SecureLearn · Vẽ nội dung một bài giảng
-   Người phụ trách: SV2 – Vũ Gia Huy (TASK-14).
+   Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
 
-   BẢN TẠM: mới in nội dung ra dạng chữ. TASK-14 vẽ đủ 6 loại khối.
-   Giữ nguyên tên hàm và tham số, vì TASK-14 và TASK-21 đều gọi tới.
+   BẢN TẠM: mới in nội dung ra dạng chữ. TASK-10 vẽ đủ 6 loại khối.
+   Giữ nguyên tên hàm và tham số, vì hai màn 04 và 11 đều gọi tới.
 
    renderLesson(container, lesson)
      lesson.blocks là mảng các khối:
