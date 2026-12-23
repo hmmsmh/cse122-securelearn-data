@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "prestart": "node -e \"require('fs').copyFileSync('db.json','db.local.json')\"",
-    "start": "json-server --watch db.local.json --static . --port 3000",
+    "start": "json-server db.local.json --static . --port 3000",
     "check": "html-validate \"*.html\" \"pages/**/*.html\" && node scripts/check.mjs"
   },
   "devDependencies": {

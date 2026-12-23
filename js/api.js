@@ -53,12 +53,20 @@ async function readStore() {
   return db;
 }
 
-async function editTable(entity, change) {
-  const db = await readStore();
-  db[entity] ??= [];
-  const result = change(db[entity], db);
-  localStorage.setItem(STORE_KEY, JSON.stringify(db));
-  return result;
+let lastEdit = Promise.resolve();
+
+/** Đọc cả kho, sửa một bảng, ghi lại cả kho.
+    Các lần ghi xếp hàng nối đuôi nhau. Nếu chạy cùng lúc, lần sau sẽ ghi đè mất kết quả của lần trước. */
+function editTable(entity, change) {
+  const thisEdit = lastEdit.then(async () => {
+    const db = await readStore();
+    db[entity] ??= [];
+    const result = change(db[entity], db);
+    localStorage.setItem(STORE_KEY, JSON.stringify(db));
+    return result;
+  });
+  lastEdit = thisEdit.catch(() => {}); // một lần ghi lỗi không làm kẹt các lần sau
+  return thisEdit;
 }
 
 const localSource = {
@@ -166,7 +174,10 @@ export const api = {
 
 /** Đọc dữ liệu tham chiếu chỉ xem trong assets/data. Ví dụ: loadData('auth-matrix') */
 export async function loadData(name) {
+  if (demoState === 'loading') await wait(5000);
+  if (demoState === 'error') throw new ApiError('Lỗi giả lập: không đọc được dữ liệu.');
   const response = await fetch(new URL(`assets/data/${name}.json`, ROOT));
   if (!response.ok) throw new ApiError(`Không đọc được assets/data/${name}.json`);
-  return response.json();
+  const data = await response.json();
+  return demoState === 'empty' && Array.isArray(data) ? [] : data;
 }
