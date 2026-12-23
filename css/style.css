@@ -295,7 +295,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .lane-defense .lane-title { color: var(--defense); }
 
 .code { display: block; padding: var(--s3) var(--s4); background: var(--field); border: 1px solid var(--line); color: var(--body); font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-.code mark { background: var(--attack-soft); color: var(--attack); outline: 1px solid var(--attack-line); }
+.code mark { display: inline-block; max-width: 100%; background: var(--attack-soft); color: var(--attack); outline: 1px solid var(--attack-line); } /* inline-block: đoạn tấn công đi liền một khối, không bị ngắt giữa chừng */
 
 /* 9. BẢNG VÀ THANH CÔNG CỤ ================================================ */
 .toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); margin-bottom: var(--s4); }
