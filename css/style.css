@@ -32,7 +32,7 @@
   --raised: #1a1a1a;
   --field: #0b0b0b;
   --line: #2d2d2d;
-  --line-strong: #5a5a5a;
+  --line-strong: #6a6a6a;
   --text: #f7f7f7;
   --body: #d1d1d1;
   --muted: #a2a2a2;
@@ -189,6 +189,8 @@ main { width: 100%; max-width: calc(var(--content) + 2 * var(--s6)); margin: 0 a
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s5); align-items: start; }
+.split.is-left { grid-template-columns: 340px minmax(0, 1fr); } /* danh sách bên trái, chi tiết bên phải */
+.narrow { max-width: 460px; margin-inline: auto; } /* trang chỉ có một biểu mẫu: đăng nhập, đăng ký */
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); padding: var(--s6); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
 
@@ -213,6 +215,8 @@ main { width: 100%; max-width: calc(var(--content) + 2 * var(--s6)); margin: 0 a
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
 /* 6. BIỂU MẪU ============================================================= */
+.form-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.form-2 > .wide { grid-column: 1 / -1; }
 .field { display: grid; gap: var(--s2); align-content: start; }
 .field > label, .label { color: var(--text); font-weight: 500; }
 .required::after { content: " *"; color: var(--attack); }
@@ -268,6 +272,12 @@ textarea.input { min-height: 112px; resize: vertical; }
 .tone-wait { color: var(--wait); background: var(--wait-soft); border-color: var(--wait-line); }
 .tone-off { color: var(--muted); background: transparent; border-style: dashed; }
 
+/* Khối kết luận: icon + <div><strong>câu chính</strong><p>giải thích</p></div>. Luôn kèm một lớp tone-* */
+.callout { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s4); border-width: 1px; border-style: solid; }
+.callout .icon { width: 24px; height: 24px; }
+.callout strong { display: block; }
+.callout p { color: var(--text); }
+
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .chip { min-height: 36px; padding: var(--s1) var(--s3); background: transparent; border: 1px solid var(--line-strong); color: var(--body); font-size: var(--fs-sm); }
 .chip:hover { color: var(--text); border-color: var(--muted); }
@@ -304,6 +314,13 @@ textarea.input { min-height: 112px; resize: vertical; }
 .progress > span { display: block; height: 100%; width: var(--value, 0%); background: var(--text); }
 .progress.is-defense > span { background: var(--defense); }
 .progress.is-attack > span { background: var(--attack); }
+
+/* Thước đo mật khẩu 4 nấc, vẽ bằng renderStrength() trong js/modules/password-strength.js */
+.meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s1); }
+.meter span { height: 8px; background: var(--raised); border: 1px solid var(--line); }
+.meter[data-score="1"] span:nth-child(-n + 1) { background: var(--attack); border-color: var(--attack); }
+.meter[data-score="2"] span:nth-child(-n + 2) { background: var(--wait); border-color: var(--wait); }
+.meter[data-score="3"] span:nth-child(-n + 3), .meter[data-score="4"] span { background: var(--defense); border-color: var(--defense); }
 
 .tabs { display: flex; gap: var(--s1); margin-bottom: var(--s5); overflow-x: auto; border-bottom: 1px solid var(--line); }
 .tab { min-height: 44px; padding: var(--s2) var(--s4); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); white-space: nowrap; }

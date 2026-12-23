@@ -9,13 +9,13 @@
 
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1fr); }
+  .split, .split.is-left { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 768px) {
   main { padding: var(--s5) var(--s4) var(--s7); }
   .footer { padding: var(--s5) var(--s4); }
-  .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .grid-3, .grid-2, .form-2 { grid-template-columns: minmax(0, 1fr); }
   .topbar { padding: 0 var(--s4); gap: var(--s3); }
 
   /* Menu trượt: js/main.js bật/tắt thuộc tính data-menu="open" trên <body> */
