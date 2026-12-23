@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="SecureLearn">
+  <!-- Mũi tên tấn công (đỏ) dừng lại trước bức tường phòng thủ (trắng) -->
+  <rect width="32" height="32" fill="#080808"/>
+  <path d="M5 16h12M12 10.5l5.5 5.5-5.5 5.5" fill="none" stroke="#ff4d4b" stroke-width="3"/>
+  <path d="M24 6v20" fill="none" stroke="#ffffff" stroke-width="4"/>
+</svg>

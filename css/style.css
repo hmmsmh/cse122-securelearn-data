@@ -1,0 +1,342 @@
+/* ==========================================================================
+   SecureLearn · Hệ thống thiết kế dùng chung
+   Người phụ trách: SV3 – Đinh Hải Anh. Muốn sửa tệp này, mở PR và gắn SV3 duyệt.
+
+   Mục lục
+     1. Phông chữ        5. Nút bấm            9. Bảng, thanh công cụ
+     2. Token            6. Biểu mẫu          10. Tiến độ, tab, bước
+     3. Nền tảng         7. Thẻ, số liệu      11. Trạng thái tải / rỗng / lỗi
+     4. Bố cục           8. Nhãn, làn đỏ–xanh 12. Hộp thoại, thông báo nổi
+
+   Ba quy ước cần nhớ
+     - Đỏ = tấn công / nguy hiểm, xanh lá = phòng thủ / an toàn, vàng = chờ / nghi ngờ.
+     - Chữ mono = dữ liệu mà MÁY nhìn thấy (URL, truy vấn, mã). Chữ thường = lời giải thích cho NGƯỜI.
+     - Không dùng riêng màu để truyền nghĩa: luôn kèm chữ hoặc biểu tượng.
+   ========================================================================== */
+
+/* 1. PHÔNG CHỮ ============================================================ */
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/space-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/space-grotesk-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+/* 2. TOKEN ================================================================ */
+:root {
+  color-scheme: dark;
+
+  /* Nền và chữ */
+  --bg: #080808;
+  --panel: #101010;
+  --raised: #1a1a1a;
+  --field: #0b0b0b;
+  --line: #2d2d2d;
+  --line-strong: #5a5a5a;
+  --text: #f7f7f7;
+  --body: #d1d1d1;
+  --muted: #a2a2a2;
+
+  /* Màu thương hiệu: nút chính */
+  --brand: #c81b1c;
+  --brand-hover: #a81415;
+  --on-brand: #ffffff;
+
+  /* Màu mang nghĩa: mỗi nghĩa có 3 sắc (chữ, nền nhạt, viền) */
+  --attack: #ff7673;
+  --attack-soft: #2a1010;
+  --attack-line: #7a2a29;
+  --defense: #8bdfba;
+  --defense-soft: #0e231a;
+  --defense-line: #2b6249;
+  --wait: #edc479;
+  --wait-soft: #2a2110;
+  --wait-line: #6b5426;
+
+  /* Chữ */
+  --font: "Space Grotesk", system-ui, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.875rem, 1.35rem + 1.6vw, 2.625rem);
+
+  /* Khoảng cách: chỉ dùng các bậc này, không tự đặt số lẻ */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+
+  /* Khung trang */
+  --topbar: 64px;
+  --sidebar: 248px;
+  --content: 1160px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f3;
+  --panel: #ffffff;
+  --raised: #ececec;
+  --field: #ffffff;
+  --line: #d8d8d5;
+  --line-strong: #8a8a86;
+  --text: #121212;
+  --body: #303030;
+  --muted: #5c5c59;
+  --attack: #ab1418;
+  --attack-soft: #fff0ee;
+  --attack-line: #e3a7a3;
+  --defense: #15683b;
+  --defense-soft: #e9f6ee;
+  --defense-line: #9ccbb0;
+  --wait: #754c00;
+  --wait-soft: #fff5dc;
+  --wait-line: #dcc083;
+}
+
+/* 3. NỀN TẢNG ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar) + var(--s4)); }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, strong, legend, th { color: var(--text); font-weight: 600; }
+h1 { font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: var(--fs-xl); line-height: 1.3; letter-spacing: -0.02em; }
+h3, h4 { font-size: var(--fs-lg); line-height: 1.4; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+a { color: var(--text); text-underline-offset: 3px; }
+a:hover { color: var(--attack); }
+code, kbd, pre, .mono { font-family: var(--mono); font-size: 0.925em; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+button, summary, label:has(input) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+main:focus { outline: 0; }
+::selection { background: var(--brand); color: var(--on-brand); }
+
+.icon { width: 20px; height: 20px; flex: none; }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-sm); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--s4); top: -60px; z-index: 100; padding: var(--s2) var(--s4); background: var(--text); color: var(--bg); }
+.skip-link:focus { top: var(--s2); }
+
+/* 4. BỐ CỤC =============================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: var(--s5);
+  height: var(--topbar); padding: 0 var(--s5);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.topbar-end { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
+.logo { flex: none; display: flex; align-items: center; gap: var(--s3); font-weight: 600; font-size: var(--fs-lg); letter-spacing: -0.02em; text-decoration: none; }
+.logo:hover { color: var(--text); }
+.logo img { width: 28px; height: 28px; }
+.bell-count { position: absolute; top: 4px; right: 2px; min-width: 18px; padding: 0 4px; background: var(--brand); color: var(--on-brand); font-size: 12px; line-height: 18px; text-align: center; }
+[data-bell] { position: relative; }
+.menu-backdrop { display: none; position: fixed; inset: var(--topbar) 0 0; z-index: 35; background: rgb(0 0 0 / 0.6); }
+.topnav { display: flex; gap: var(--s5); }
+.topnav a { padding: var(--s2) 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--text); }
+.topnav a[aria-current="page"] { color: var(--text); border-color: var(--brand); }
+
+.app { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: calc(100vh - var(--topbar)); }
+.app.no-sidebar { grid-template-columns: minmax(0, 1fr); }
+.sidebar {
+  position: sticky; top: var(--topbar); align-self: start;
+  display: flex; flex-direction: column; gap: var(--s1);
+  height: calc(100vh - var(--topbar)); padding: var(--s5) var(--s3); overflow-y: auto;
+  border-right: 1px solid var(--line);
+}
+.sidebar-title { padding: 0 var(--s3) var(--s2); font-size: var(--fs-sm); color: var(--muted); }
+.sidebar a, .sidebar button {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 44px; padding: var(--s2) var(--s3);
+  background: none; border: 0; color: var(--body); text-align: left; text-decoration: none;
+}
+.sidebar a:hover, .sidebar button:hover { background: var(--panel); color: var(--text); }
+.sidebar a[aria-current="page"] { background: var(--raised); color: var(--text); box-shadow: inset 2px 0 0 var(--brand); }
+.sidebar-foot { margin-top: auto; padding-top: var(--s4); border-top: 1px solid var(--line); }
+
+main { width: 100%; max-width: calc(var(--content) + 2 * var(--s6)); margin: 0 auto; padding: var(--s6); }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4) var(--s5); margin-bottom: var(--s6); }
+.page-head p { max-width: 62ch; margin-top: var(--s2); }
+.section { margin-top: var(--s7); }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+
+.stack { display: grid; gap: var(--s4); align-content: start; }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.grid { display: grid; gap: var(--s4); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s5); align-items: start; }
+
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); padding: var(--s6); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
+
+/* 5. NÚT BẤM ============================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 44px; padding: var(--s2) var(--s4);
+  background: transparent; border: 1px solid var(--line-strong); color: var(--text);
+  font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--raised); color: var(--text); }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--on-brand); }
+.btn-danger { border-color: var(--attack-line); color: var(--attack); }
+.btn-danger:hover { background: var(--attack-soft); color: var(--attack); }
+.btn-ghost { border-color: transparent; }
+.btn-sm { min-height: 36px; padding: var(--s1) var(--s3); font-size: var(--fs-sm); }
+.btn-icon { flex: none; width: 44px; padding: 0; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+/* 6. BIỂU MẪU ============================================================= */
+.field { display: grid; gap: var(--s2); align-content: start; }
+.field > label, .label { color: var(--text); font-weight: 500; }
+.required::after { content: " *"; color: var(--attack); }
+.hint { font-size: var(--fs-sm); color: var(--muted); }
+.input {
+  width: 100%; min-height: 44px; padding: var(--s2) var(--s3);
+  background: var(--field); border: 1px solid var(--line-strong); color: var(--text);
+}
+select.input { appearance: none; padding-right: var(--s6); background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right 18px center, right 13px center; background-size: 5px 5px; background-repeat: no-repeat; }
+textarea.input { min-height: 112px; resize: vertical; }
+.input::placeholder { color: var(--muted); opacity: 1; }
+.input:hover { border-color: var(--muted); }
+.input[aria-invalid="true"] { border-color: var(--attack); }
+.field-error { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-sm); color: var(--attack); }
+.field-error:empty { display: none; }
+
+.choice {
+  display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4);
+  background: var(--field); border: 1px solid var(--line-strong);
+}
+.choice:hover { border-color: var(--muted); }
+.choice:has(input:checked) { border-color: var(--text); background: var(--raised); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.choice input { margin: 5px 0 0; accent-color: var(--brand); }
+.choice strong { display: block; }
+
+.switch { display: inline-flex; align-items: center; gap: var(--s3); color: var(--text); }
+.switch input { position: absolute; opacity: 0; }
+.switch-track { position: relative; width: 44px; height: 24px; flex: none; background: var(--raised); border: 1px solid var(--line-strong); }
+.switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--muted); transition: transform 0.15s; }
+.switch input:checked + .switch-track { background: var(--defense-soft); border-color: var(--defense); }
+.switch input:checked + .switch-track::after { transform: translateX(20px); background: var(--defense); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* 7. THẺ VÀ SỐ LIỆU ======================================================= */
+.card { padding: var(--s5); background: var(--panel); border: 1px solid var(--line); }
+.card-tight { padding: var(--s4); }
+.card > h2 + *, .card > h3 + * { margin-top: var(--s3); }
+.stat { display: grid; gap: var(--s1); }
+.stat-value { font-size: 2rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.list > li { display: flex; align-items: center; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.list > li:first-child { border-top: 0; }
+.list .grow { flex: 1; min-width: 0; }
+
+/* 8. NHÃN VÀ LÀN ĐỎ–XANH ================================================== */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--s2);
+  border: 1px solid var(--line-strong); color: var(--body); font-size: var(--fs-sm); line-height: 1.5; white-space: nowrap;
+}
+.badge .icon { width: 14px; height: 14px; }
+.tone-attack { color: var(--attack); background: var(--attack-soft); border-color: var(--attack-line); }
+.tone-defense { color: var(--defense); background: var(--defense-soft); border-color: var(--defense-line); }
+.tone-wait { color: var(--wait); background: var(--wait-soft); border-color: var(--wait-line); }
+.tone-off { color: var(--muted); background: transparent; border-style: dashed; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chip { min-height: 36px; padding: var(--s1) var(--s3); background: transparent; border: 1px solid var(--line-strong); color: var(--body); font-size: var(--fs-sm); }
+.chip:hover { color: var(--text); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* Hai làn song song: kẻ tấn công làm gì – ta phòng thủ thế nào.
+   Đây là dấu hiệu nhận biết của SecureLearn, dùng ở mọi trang nói về tấn công. */
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.lane { padding: var(--s4); border: 1px solid; }
+.lane-title { display: flex; align-items: center; gap: var(--s2); font-weight: 600; margin-bottom: var(--s2); }
+.lane p { color: var(--text); }
+.lane-attack { background: var(--attack-soft); border-color: var(--attack-line); }
+.lane-attack .lane-title { color: var(--attack); }
+.lane-defense { background: var(--defense-soft); border-color: var(--defense-line); }
+.lane-defense .lane-title { color: var(--defense); }
+
+.code { display: block; padding: var(--s3) var(--s4); background: var(--field); border: 1px solid var(--line); color: var(--body); font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code mark { background: var(--attack-soft); color: var(--attack); outline: 1px solid var(--attack-line); }
+
+/* 9. BẢNG VÀ THANH CÔNG CỤ ================================================ */
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); margin-bottom: var(--s4); }
+.toolbar .field { flex: 0 1 200px; }
+.toolbar .field.grow { flex: 1 1 260px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--s3) var(--s4); text-align: left; vertical-align: middle; border-top: 1px solid var(--line); }
+.table thead th { border-top: 0; background: var(--raised); font-size: var(--fs-sm); font-weight: 500; color: var(--muted); white-space: nowrap; }
+.table tbody tr:hover { background: var(--raised); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+/* 10. TIẾN ĐỘ, TAB, BƯỚC ================================================== */
+.progress { height: 8px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }
+.progress > span { display: block; height: 100%; width: var(--value, 0%); background: var(--text); }
+.progress.is-defense > span { background: var(--defense); }
+.progress.is-attack > span { background: var(--attack); }
+
+.tabs { display: flex; gap: var(--s1); margin-bottom: var(--s5); overflow-x: auto; border-bottom: 1px solid var(--line); }
+.tab { min-height: 44px; padding: var(--s2) var(--s4); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); white-space: nowrap; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--brand); }
+
+.steps { display: flex; gap: var(--s2); }
+.step-dot { width: 36px; height: 36px; background: transparent; border: 1px solid var(--line-strong); color: var(--muted); font-family: var(--mono); font-size: var(--fs-sm); }
+.step-dot.is-done { border-color: var(--attack-line); color: var(--attack); }
+.step-dot[aria-current="step"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* 11. TRẠNG THÁI TẢI / RỖNG / LỖI ========================================= */
+.state { display: grid; justify-items: center; gap: var(--s3); padding: var(--s7) var(--s5); text-align: center; border: 1px dashed var(--line-strong); }
+.state .icon { width: 32px; height: 32px; color: var(--muted); }
+.state p { max-width: 46ch; }
+.state-title { color: var(--text); font-weight: 600; font-size: var(--fs-lg); }
+.state-error { border-color: var(--attack-line); }
+.state-error .icon { color: var(--attack); }
+.state-loading .icon { animation: spin 0.9s linear infinite; }
+.skeleton { height: 1em; background: linear-gradient(90deg, var(--raised) 25%, var(--line) 50%, var(--raised) 75%) 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Khối tạm cho màn hình chưa dựng. Xoá khi bắt đầu làm màn hình của mình. */
+.todo { padding: var(--s6); border: 1px dashed var(--line-strong); }
+.todo dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s2) var(--s5); margin: var(--s4) 0; }
+.todo dt { color: var(--muted); }
+
+/* 12. HỘP THOẠI VÀ THÔNG BÁO NỔI ========================================== */
+.dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: var(--s5); background: var(--panel); border: 1px solid var(--line-strong); color: var(--body); }
+.dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); margin-top: var(--s5); }
+.toasts { position: fixed; right: var(--s5); bottom: var(--s5); z-index: 60; display: grid; gap: var(--s2); width: min(360px, calc(100vw - 32px)); }
+.toast { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
