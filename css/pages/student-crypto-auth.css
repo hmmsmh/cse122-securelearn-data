@@ -15,6 +15,7 @@
 .lab-question summary { padding: var(--s3) var(--s4); color: var(--text); font-weight: 500; }
 .lab-question p { padding: 0 var(--s4) var(--s4); }
 .notes > * + * { margin-top: var(--s3); }
+#labs sup { line-height: 0; } /* số mũ không đẩy dòng cao thêm */
 
 /* Caesar: thanh trượt vuông góc cho hợp với các nút. Chrome và Firefox đặt tên hai bộ phận khác nhau nên phải viết hai lần */
 .range { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
@@ -39,3 +40,20 @@
 /* Mã băm: ký tự giống nhau để mờ, ký tự khác nhau nổi lên. Không dùng màu đỏ vì khác nhau không phải là nguy hiểm */
 .hash-code { color: var(--muted); }
 .hash-code mark { display: inline; background: var(--raised); color: var(--text); font-weight: 700; outline: 0; }
+
+/* Mật khẩu: nút ẩn, hiện nằm trong ô nhập */
+.password-box { position: relative; }
+.password-box .input { padding-right: var(--s7); }
+.password-box .btn { position: absolute; top: 0; right: 0; }
+#password-meter { gap: var(--s2); }
+
+/* Cây mật khẩu: vẽ bằng SVG trong drawTree() */
+.tree { width: 100%; margin-bottom: var(--s3); }
+.tree path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.tree rect { fill: var(--panel); stroke: var(--line-strong); }
+.tree circle { fill: var(--attack); }
+.tree text { fill: var(--muted); font-family: var(--mono); font-size: 16px; text-anchor: middle; }
+.tree .tree-count { fill: var(--text); font-family: var(--font); font-size: 14px; }
+.tree .is-hit path { stroke: var(--attack); stroke-width: 3; }
+.tree .is-hit rect { fill: var(--attack-soft); stroke: var(--attack); }
+.tree .is-hit text { fill: var(--attack); font-weight: 700; }

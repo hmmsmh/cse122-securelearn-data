@@ -5,9 +5,10 @@
      draw()    vẽ lại theo thứ người dùng vừa nhập
      detail()  thứ sẽ lưu vào progress, trả về null khi chưa có gì để lưu
    Tab, câu hỏi và nút lưu dùng chung, viết ở cuối tệp. */
-import { api, fold } from '../api.js';
+import { api, fold, loadData } from '../api.js';
 import { currentUser, sha256 } from '../modules/auth.js';
-import { escapeHtml, icon, renderState, toast } from '../modules/ui.js';
+import { checksHtml, meterHtml, scorePassword } from '../modules/password-strength.js';
+import { escapeHtml, formatNumber, icon, renderState, toast } from '../modules/ui.js';
 
 const $ = (selector) => document.querySelector(selector);
 const user = currentUser();
@@ -200,12 +201,94 @@ $('#sign-text').addEventListener('input', () => {
   drawSignature();
 });
 
+/* ---------- 5. Mật khẩu ---------- */
+let policy = null; // chính sách mật khẩu đang dùng
+let commonList = []; // các mật khẩu hay bị thử đầu tiên
+
+function drawPassword() {
+  const password = $('#password-text').value;
+  const result = scorePassword(password, policy, commonList);
+  $('#password-meter').innerHTML = meterHtml(result);
+  $('#password-checks').innerHTML = checksHtml(result.checks);
+  drawTree(password);
+}
+
+/** Chỉ lưu điểm. Mật khẩu người dùng gõ không bao giờ rời khỏi ô nhập. */
+function passwordDetail() {
+  const password = $('#password-text').value;
+  return password ? { score: scorePassword(password, policy, commonList).score } : null;
+}
+
+/* Cây mật khẩu: mỗi ký tự là một tầng, mỗi tầng vẽ bốn nhánh thay cho 62 nhánh thật */
+const CHOICES = 62; // 26 chữ thường + 26 chữ hoa + 10 chữ số
+const ROW_Y = [44, 104, 164, 224]; // tâm của bốn ô trong một tầng
+const HIT_ROW = 1; // hàng đặt ký tự người dùng gõ
+
+/** Một nhánh: đường cong từ `start` tới ô ở hàng `row`, rồi ô và ký tự trong ô. */
+function treeBranch(start, x, row, char) {
+  const y = ROW_Y[row];
+  const middle = (start.x + x) / 2;
+  return `
+    <g${row === HIT_ROW ? ' class="is-hit"' : ''}>
+      <path d="M${start.x} ${start.y} C${middle} ${start.y} ${middle} ${y} ${x} ${y}"/>
+      <rect x="${x}" y="${y - 16}" width="36" height="32"/>
+      <text x="${x + 18}" y="${y + 6}">${escapeHtml(char)}</text>
+    </g>`;
+}
+
+/** Một tầng: ba nhánh kẻ dò thử sai vẽ trước, nhánh đúng vẽ sau cùng để nằm trên. */
+function treeLevel(start, x, char, level) {
+  const [above, below] = ['a', 'z', 'k'].filter((other) => other !== char);
+  return `
+    <text class="tree-count" x="${x + 18}" y="16">${formatNumber(CHOICES ** level)}</text>
+    ${treeBranch(start, x, 0, above)}${treeBranch(start, x, 2, below)}${treeBranch(start, x, 3, '…')}
+    ${treeBranch(start, x, HIT_ROW, char)}`;
+}
+
+/** Vẽ theo đúng chiều rộng của khung, nhờ vậy chữ trên điện thoại không bị thu nhỏ. */
+function drawTree(password) {
+  const box = $('#password-tree');
+  const isHidden = $('#password-text').type === 'password';
+  const chars = [...password].slice(0, 3).map((char) => (isHidden ? '•' : char));
+  if (!chars.length) {
+    box.innerHTML = '<p class="hint">Gõ một ký tự để cây mọc tầng đầu tiên.</p>';
+    return;
+  }
+  const width = box.clientWidth;
+  const levelGap = (width - 56) / 3; // 56 là chỗ cho gốc cây bên trái và ô cuối bên phải
+  let start = { x: 8, y: 134 };
+  let levels = '';
+  chars.forEach((char, index) => {
+    const x = 8 + levelGap * (index + 1);
+    levels += treeLevel(start, x, char, index + 1);
+    start = { x: x + 36, y: ROW_Y[HIT_ROW] }; // tầng sau mọc ra từ ô đúng của tầng này
+  });
+  box.innerHTML = `
+    <svg class="tree" viewBox="0 0 ${width} 248" role="img" aria-label="Cây mật khẩu ${chars.length} tầng, tầng cuối có ${formatNumber(CHOICES ** chars.length)} khả năng">
+      ${levels}<circle cx="8" cy="134" r="6"/>
+    </svg>`;
+}
+
+$('#password-text').addEventListener('input', drawPassword);
+$('#password-toggle').addEventListener('click', () => {
+  const input = $('#password-text');
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  $('#password-toggle').innerHTML = icon(isHidden ? 'eye-off' : 'eye');
+  $('#password-toggle').setAttribute('aria-label', isHidden ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  drawPassword();
+});
+window.addEventListener('resize', () => {
+  if (current?.kind === 'password') drawPassword();
+});
+
 /* ---------- Bảng khai báo các bài ---------- */
 const LABS = {
   caesar: { name: 'Caesar', draw: drawCaesar, detail: () => ($('#caesar-text').value.trim() ? { shift: Number($('#caesar-shift').value) } : null) },
   rsa: { name: 'RSA số nhỏ', draw: drawRsa, detail: () => (rsaLetters() ? { text: rsaLetters() } : null) },
   hash: { name: 'Hàm băm', draw: drawHash, detail: () => (hashDifference === null ? null : { different: hashDifference }) },
   signature: { name: 'Chữ ký số', draw: drawSignature, detail: () => (isValid === null ? null : { valid: isValid }) },
+  password: { name: 'Mật khẩu', draw: drawPassword, detail: passwordDetail },
 };
 
 /* ---------- Tab ---------- */
@@ -306,10 +389,14 @@ async function load() {
   let progress;
   let first;
   try {
-    const [rows, saved] = await Promise.all([
+    const [rows, saved, policies, common] = await Promise.all([
       api.list('cryptoLabs', { where: { status: 'published' }, sort: 'id' }),
       api.list('progress', { where: { userId: user.id, kind: 'cryptoLab' } }),
+      api.list('passwordPolicies', { where: { status: 'active' } }),
+      loadData('common-passwords'),
     ]);
+    [policy] = policies;
+    commonList = common;
     labs = rows.filter((lab) => LABS[lab.kind]);
     progress = saved;
     first = await labFromUrl();
