@@ -12,14 +12,14 @@ Lần đầu thì [cài máy](../huong-dan.md#cai-may) trước. Sau đó chỉ 
 | 27/12 | [TASK-12](#task-12) Chấm bài, quên mật khẩu, hồ sơ | 22:00 ngày 27 | 12, 19, 20 |
 | 28/12 | [TASK-07](#task-07) Kiểm thử đa trình duyệt | 18:00 ngày 28 | – |
 
-**PR bạn phải duyệt** ([cách duyệt](../huong-dan.md#duyet-pr), khoảng 15 phút một PR):
+**PR bạn duyệt** ([cách duyệt](../huong-dan.md#duyet-pr), khoảng 15 phút một PR). Không ai phải chờ bạn, làm lúc nào rảnh, xong trước ngày 29:
 
-| Hạn duyệt | PR của Bách | Màn hình |
-| --- | --- | --- |
-| 21:00 ngày 25/12 | [TASK-04](SV1-tran-xuan-bach.md#task-04) JS mô phỏng tấn công và bài nhận thức | 05, 06 |
-| 21:00 ngày 26/12 | [TASK-02](SV1-tran-xuan-bach.md#task-02) HTML role 1: ba màn Khách | 01, 02, 03 |
-| 21:00 ngày 27/12 | [TASK-09](SV1-tran-xuan-bach.md#task-09) Đăng nhập, đăng ký, phòng thủ | 17, 18, 08 |
-| 12:00 ngày 28/12 | [TASK-03](SV1-tran-xuan-bach.md#task-03) Responsive CSS toàn dự án | – |
+| PR của Bách | Màn hình |
+| --- | --- |
+| [TASK-04](SV1-tran-xuan-bach.md#task-04) JS mô phỏng tấn công và bài nhận thức | 05, 06 |
+| [TASK-02](SV1-tran-xuan-bach.md#task-02) HTML role 1: ba màn Khách | 01, 02, 03 |
+| [TASK-09](SV1-tran-xuan-bach.md#task-09) Đăng nhập, đăng ký, phòng thủ | 17, 18, 08 |
+| [TASK-03](SV1-tran-xuan-bach.md#task-03) Responsive CSS toàn dự án | – |
 
 **Luồng đầu-cuối phải tự giảng được:** Giảng viên soạn bài, chấm, sinh viên nhận kết quả. Các bước ở [bảng kiểm kê](../screen-list.md#luong-sv2).
 
@@ -37,7 +37,7 @@ Hiểu và giảng lại được lớp dữ liệu, viết kịch bản cho tì
 | Màn hình | [22 Thông báo](#man-22) |
 | Cần có trước | Không |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -170,7 +170,7 @@ Trang: <http://localhost:3000/notifications.html>. Vào nhanh vai Sinh viên, sa
 
 1. **Xem thiết kế.** [máy tính 22](../../design/mockups/desktop/22-notifications.png), [điện thoại 22](../../design/mockups/mobile/22-notifications.png), [wireframe 22](../../design/mockups/wireframe/22-notifications.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `22 · Thông báo / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-05`. Khung 22 (máy tính, điện thoại và wireframe) thừa một dòng thông báo bị lặp: xóa đi.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `22 · Thông báo / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-05`. Khung 22 (máy tính, điện thoại và wireframe) thừa một dòng thông báo bị lặp: xóa đi.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -262,7 +262,7 @@ Trang: <http://localhost:3000/notifications.html>. Vào nhanh vai Sinh viên, sa
    - admin@ có 2 thông báo chưa đọc, dẫn đúng tới Quản lý người dùng và Cấu hình.
    - `?state=empty` hiện trạng thái rỗng.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 22</summary>
@@ -320,29 +320,11 @@ Trang: <http://localhost:3000/notifications.html>. Vào nhanh vai Sinh viên, sa
 
 5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/vZepaIae), kéo sang **CHỜ DUYỆT**.
 
-### Bước 5 · Quay video và merge
+### Bước 5 · Merge
 
-Làm khi Hải Anh đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Hải Anh yêu cầu trong PR.
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
-
-   ```bash
-   git switch feature/task-05-mock-api-thong-bao
-   ```
-
-2. **Màn 22, tệp `SV2-08-notifications.mp4`.** Thêm nhóm theo ngày: “Hôm nay”, “Trước đó”.
-
-   ```bash
-   git commit -am "feat: nhóm thông báo theo ngày"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-05](https://trello.com/c/vZepaIae), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-4. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -358,7 +340,7 @@ Bảng điều khiển của sinh viên và sáu bài thực hành mã hóa, xá
 | Màn hình | [04 Bảng điều khiển sinh viên](#man-04), [07 Crypto & Auth Lab](#man-07) |
 | Cần có trước | Không |
 | Ai đang chờ | Bách ở TASK-09; chính bạn ở TASK-11, TASK-12 |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -390,7 +372,7 @@ Trang: <http://localhost:3000/pages/student/student-dashboard.html>. Vào nhanh 
 
 1. **Xem thiết kế.** [máy tính 04](../../design/mockups/desktop/04-student-dashboard.png), [máy tính 04b](../../design/mockups/desktop/04b-student-dashboard-doc-bai-giang.png), [điện thoại 04](../../design/mockups/mobile/04-student-dashboard.png), [wireframe 04](../../design/mockups/wireframe/04-student-dashboard.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `04 · Bảng điều khiển sinh viên / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-10`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `04 · Bảng điều khiển sinh viên / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-10`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -490,7 +472,7 @@ Trang: <http://localhost:3000/pages/student/student-dashboard.html>. Vào nhanh 
    - Đọc bài 2, bấm Đánh dấu đã học: thanh thành 5/9, tải lại vẫn 5/9.
    - Mở hộp thoại bằng Enter, đóng bằng Esc, con trỏ quay về đúng nút vừa bấm.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 04</summary>
@@ -519,7 +501,7 @@ Trang: <http://localhost:3000/pages/student/student-crypto-auth.html>. Vào nhan
 
 1. **Xem thiết kế.** [máy tính 07](../../design/mockups/desktop/07-student-crypto-auth.png), [máy tính 07b](../../design/mockups/desktop/07b-student-crypto-auth-cay-mat-khau.png), [máy tính 07c](../../design/mockups/desktop/07c-student-crypto-auth-ma-tran-xac-thuc.png), [điện thoại 07](../../design/mockups/mobile/07-student-crypto-auth.png), [wireframe 07](../../design/mockups/wireframe/07-student-crypto-auth.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `07 · Crypto & Auth Lab / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-10`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `07 · Crypto & Auth Lab / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-10`.
 
 3. **Tự viết phần lõi trước, AI chỉ hướng dẫn.** Khoảng 30 phút.
 
@@ -642,7 +624,7 @@ Trang: <http://localhost:3000/pages/student/student-crypto-auth.html>. Vào nhan
    - Mật khẩu ghép khóa bảo mật chống được 5/5. OTP SMS ghép ứng dụng tạo mã thì có cảnh báo cùng nhóm.
    - Lưu một bài hai lần, progress vẫn chỉ có một bản ghi cho bài đó.
 
-7. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+7. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 07</summary>
@@ -701,51 +683,13 @@ Trang: <http://localhost:3000/pages/student/student-crypto-auth.html>. Vào nhan
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/XeUFZPri), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-04](SV1-tran-xuan-bach.md#task-04) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/XeUFZPri), kéo sang **CHỜ DUYỆT**.
 
-### Bước 5 · Quay video và merge
+### Bước 5 · Merge
 
-Làm khi Hải Anh đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Hải Anh yêu cầu trong PR.
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
-
-   ```bash
-   git switch feature/task-10-tien-do-ma-hoa
-   ```
-
-2. **Màn 04, tệp `SV2-01-student-dashboard.mp4`.** Thêm chip “Chưa đạt” vào hàng lọc bài đã nộp.
-
-   ```bash
-   git commit -am "feat: lọc bài nộp chưa đạt"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 07, tệp `SV2-02-student-crypto-auth.mp4`.** Đổi khóa mặc định của Caesar từ 3 sang 13, chạy lại và giải thích vì sao mã hóa hai lần bằng khóa 13 lại ra bản rõ.
-
-   ```bash
-   git commit -am "feat: đổi khóa Caesar mặc định thành 13"
-   ```
-
-   ```bash
-   git push
-   ```
-
-   Thay đổi này chỉ để minh họa. Quay xong thì trả lại như cũ:
-
-   ```bash
-   git revert --no-edit HEAD
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-10](https://trello.com/c/XeUFZPri), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-5. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -761,7 +705,7 @@ Hai màn để giảng viên soạn học liệu, có xem thử trước khi m�
 | Màn hình | [10 Xây tình huống mô phỏng](#man-10), [11 Xây bài tập](#man-11) |
 | Cần có trước | `js/modules/attack-sim.js` từ TASK-04 (Bách); `js/modules/awareness.js` từ TASK-04 (Bách); `js/modules/lesson-view.js` từ TASK-10 (Huy). Chưa merge thì bản tạm trong tệp vẫn chạy được |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -793,7 +737,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-attack-scenario-build.html>.
 
 1. **Xem thiết kế.** [máy tính 10](../../design/mockups/desktop/10-teacher-attack-scenario-build.png), [điện thoại 10](../../design/mockups/mobile/10-teacher-attack-scenario-build.png), [wireframe 10](../../design/mockups/wireframe/10-teacher-attack-scenario-build.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `10 · Xây tình huống mô phỏng / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-11`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `10 · Xây tình huống mô phỏng / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-11`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -893,7 +837,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-attack-scenario-build.html>.
    - Viết đủ 3 bước cho tình huống đó, mở cho lớp, sang vai sinh viên chạy được.
    - Gõ {input} trong ô dữ liệu, bản xem thử thay bằng dữ liệu sinh viên chọn.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 10</summary>
@@ -922,7 +866,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-exercise-build.html>. Vào n
 
 1. **Xem thiết kế.** [máy tính 11](../../design/mockups/desktop/11-teacher-exercise-build.png), [máy tính 11b](../../design/mockups/desktop/11b-teacher-exercise-build-sua-cau-hoi.png), [điện thoại 11](../../design/mockups/mobile/11-teacher-exercise-build.png), [wireframe 11](../../design/mockups/wireframe/11-teacher-exercise-build.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `11 · Xây bài tập / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-11`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `11 · Xây bài tập / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-11`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1027,7 +971,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-exercise-build.html>. Vào n
    - Vô hiệu hóa câu 4 thì bài chương 4 của sinh viên còn 5 tình huống, bài đã nộp cũ vẫn xem được.
    - Dán `<script>alert(1)</script>` vào ô Nội dung: khung xem trước hiện chữ, không chạy.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 11</summary>
@@ -1084,51 +1028,13 @@ Trang: <http://localhost:3000/pages/teacher/teacher-exercise-build.html>. Vào n
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/gaVMajql), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-02](SV1-tran-xuan-bach.md#task-02) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/gaVMajql), kéo sang **CHỜ DUYỆT**.
 
-### Bước 5 · Quay video và merge
+### Bước 5 · Merge
 
-Làm khi Hải Anh đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Hải Anh yêu cầu trong PR.
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
-
-   ```bash
-   git switch feature/task-11-soan-hoc-lieu
-   ```
-
-2. **Màn 10, tệp `SV2-03-teacher-attack-scenario-build.mp4`.** Thêm mức độ “Nâng cao” vào ô Mức độ, lưu một tình huống với mức đó rồi xem ở vai sinh viên.
-
-   ```bash
-   git commit -am "feat: thêm mức độ Nâng cao cho tình huống"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 11, tệp `SV2-04-teacher-exercise-build.mp4`.** Đổi mức tối thiểu của ô Giải thích từ 20 lên 40 ký tự, mở một câu cũ rồi lưu để thấy thông báo đổi theo.
-
-   ```bash
-   git commit -am "feat: yêu cầu lời giải thích tối thiểu 40 ký tự"
-   ```
-
-   ```bash
-   git push
-   ```
-
-   Thay đổi này chỉ để minh họa. Quay xong thì trả lại như cũ:
-
-   ```bash
-   git revert --no-edit HEAD
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-11](https://trello.com/c/gaVMajql), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-5. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1144,7 +1050,7 @@ Màn chấm bài của giảng viên và hai màn dùng chung về tài khoản.
 | Màn hình | [12 Chấm bài](#man-12), [19 Quên mật khẩu](#man-19), [20 Hồ sơ cá nhân](#man-20) |
 | Cần có trước | `js/modules/awareness.js` từ TASK-04 (Bách); `js/modules/password-strength.js` từ TASK-10 (Huy). Chưa merge thì bản tạm trong tệp vẫn chạy được |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -1176,7 +1082,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-grading.html>. Vào nhanh va
 
 1. **Xem thiết kế.** [máy tính 12](../../design/mockups/desktop/12-teacher-grading.png), [điện thoại 12](../../design/mockups/mobile/12-teacher-grading.png), [wireframe 12](../../design/mockups/wireframe/12-teacher-grading.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `12 · Chấm bài / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `12 · Chấm bài / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1274,7 +1180,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-grading.html>. Vào nhanh va
    - Nhập 11 hoặc để trống nhận xét thì báo lỗi dưới ô.
    - Đăng nhập khanh@securelearn.test: chuông có thông báo mới, bảng điều khiển hiện điểm và nhận xét.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 12</summary>
@@ -1303,7 +1209,7 @@ Trang: <http://localhost:3000/forgot-password.html>.
 
 1. **Xem thiết kế.** [máy tính 19](../../design/mockups/desktop/19-forgot-password.png), [điện thoại 19](../../design/mockups/mobile/19-forgot-password.png), [wireframe 19](../../design/mockups/wireframe/19-forgot-password.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `19 · Quên mật khẩu / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `19 · Quên mật khẩu / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1398,7 +1304,7 @@ Trang: <http://localhost:3000/forgot-password.html>.
    - Email lạ: câu thông báo giống hệt email có thật.
    - Thử xong thì tắt và chạy lại npm start để đưa tài khoản mẫu về như cũ.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 19</summary>
@@ -1427,7 +1333,7 @@ Trang: <http://localhost:3000/profile.html>. Vào nhanh bằng vai trò nào cũ
 
 1. **Xem thiết kế.** [máy tính 20](../../design/mockups/desktop/20-profile.png), [điện thoại 20](../../design/mockups/mobile/20-profile.png), [wireframe 20](../../design/mockups/wireframe/20-profile.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `20 · Hồ sơ cá nhân / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `20 · Hồ sơ cá nhân / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-12`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1523,7 +1429,7 @@ Trang: <http://localhost:3000/profile.html>. Vào nhanh bằng vai trò nào cũ
    - Đăng xuất, đăng nhập bằng mật khẩu mới được.
    - Đặt tên `<i>An</i>`: đầu trang hiện đúng chữ đó, không nghiêng.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 20</summary>
@@ -1579,61 +1485,13 @@ Trang: <http://localhost:3000/profile.html>. Vào nhanh bằng vai trò nào cũ
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/ZN5pgnlD), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-09](SV1-tran-xuan-bach.md#task-09) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/ZN5pgnlD), kéo sang **CHỜ DUYỆT**.
 
-### Bước 6 · Quay video và merge
+### Bước 6 · Merge
 
-Làm khi Hải Anh đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Hải Anh yêu cầu trong PR.
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
-
-   ```bash
-   git switch feature/task-12-cham-bai-ho-so
-   ```
-
-2. **Màn 12, tệp `SV2-05-teacher-grading.mp4`.** Thêm chip “Tất cả” vào hàng lọc trạng thái.
-
-   ```bash
-   git commit -am "feat: xem tất cả bài nộp"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 19, tệp `SV2-06-forgot-password.mp4`.** Đổi thời gian sống của mã từ 120 xuống 20 giây, chạy lại để thấy mã hết hạn.
-
-   ```bash
-   git commit -am "feat: rút thời gian sống của mã còn 20 giây"
-   ```
-
-   ```bash
-   git push
-   ```
-
-   Thay đổi này chỉ để minh họa. Quay xong thì trả lại như cũ:
-
-   ```bash
-   git revert --no-edit HEAD
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Màn 20, tệp `SV2-07-profile.mp4`.** Thêm ô “Số điện thoại” không bắt buộc, có nhập thì phải đủ 10 chữ số.
-
-   ```bash
-   git commit -am "feat: thêm số điện thoại vào hồ sơ"
-   ```
-
-   ```bash
-   git push
-   ```
-
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-12](https://trello.com/c/ZN5pgnlD), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1646,10 +1504,10 @@ Chạy ba luồng đầu-cuối trên Chrome, Edge, Firefox và một điện th
 | | |
 | --- | --- |
 | Hạn | **18:00 ngày 28/12/2026**, mở PR trước 17:00 |
-| Màn hình | Không có, nên không phải quay video |
+| Màn hình | Không có |
 | Cần có trước | TASK-03 (Bách) |
 | Ai đang chờ | Hải Anh ở TASK-08 |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -1677,7 +1535,7 @@ Từ đây dùng một cửa sổ terminal khác để gõ lệnh, cửa sổ n�
 
 Bắt đầu sau 12:00 ngày 28/12, khi TASK-03 đã merge.
 
-1. **Đưa bản mới lên trang demo.** Điện thoại chỉ thử được trên trang demo, mà trang demo chạy từ nhánh `main`. Mở [PR từ dev vào main](https://github.com/hmmsmh/cse122-securelearn-data/compare/main...dev?quick_pull=1&title=C%E1%BA%ADp+nh%E1%BA%ADt+trang+demo+tr%C6%B0%E1%BB%9Bc+khi+ki%E1%BB%83m+th%E1%BB%AD), bấm **Create pull request**, chọn Hải Anh ở **Reviewers**, Hải Anh duyệt thì merge. **Không** xóa nhánh `dev`. Chờ khoảng 2 phút rồi mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) kèm `?reset=1`.
+1. **Đưa bản mới lên trang demo.** Điện thoại chỉ thử được trên trang demo, mà trang demo chạy từ nhánh `main`. Mở [PR từ dev vào main](https://github.com/hmmsmh/cse122-securelearn-data/compare/main...dev?quick_pull=1&title=C%E1%BA%ADp+nh%E1%BA%ADt+trang+demo+tr%C6%B0%E1%BB%9Bc+khi+ki%E1%BB%83m+th%E1%BB%AD), bấm **Create pull request**, chờ dấu ✓ xanh rồi merge. **Không** xóa nhánh `dev`. Chờ khoảng 2 phút rồi mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) kèm `?reset=1`.
 
 2. **Điền phần Môi trường.** Mở `docs/test-report.md`. Ghi phiên bản từng trình duyệt (menu ba chấm, Trợ giúp, Giới thiệu) và tên điện thoại.
 
@@ -1772,13 +1630,9 @@ Bắt đầu sau 12:00 ngày 28/12, khi TASK-03 đã merge.
 
 ### Bước 4 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-07-kiem-thu
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 

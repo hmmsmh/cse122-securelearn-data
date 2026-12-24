@@ -23,10 +23,6 @@ Kéo thả ảnh chụp từng màn vào đây, cả máy tính lẫn điện th
 - [ ] Đã chạy hết phần Tự thử, `npm run check` báo Ổn
 - [ ] Đã khai dòng của việc này trong `docs/ai-usage-report.md`
 
-Sau khi được duyệt, trước khi merge:
-
-- [ ] Mỗi màn một video OBS, đã dán link video và mã commit vào thẻ Trello
-
 ## Người duyệt
 
-Mỗi màn ghi một câu hỏi về code và một thao tác để tác giả làm lại trong video.
+Mỗi màn ghi một câu hỏi về code. Duyệt lúc nào cũng được, tác giả không phải chờ.
