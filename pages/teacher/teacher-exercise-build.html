@@ -25,9 +25,13 @@
           <h1>Bài tập và bài giảng</h1>
           <p>Soạn câu hỏi nhận thức có đáp án, lời giải thích và bài giảng theo chương.</p>
         </div>
-        <button class="btn btn-primary" type="button" id="add-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Thêm câu hỏi</button>
+        <button class="btn btn-primary" type="button" id="add-button" disabled><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg><span id="add-label">Thêm câu hỏi</span></button>
       </div>
-      <section aria-label="Câu hỏi nhận thức">
+      <div class="tabs" role="tablist" aria-label="Loại học liệu">
+        <button class="tab" type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="panel-questions" aria-selected="true">Câu hỏi nhận thức</button>
+        <button class="tab" type="button" role="tab" id="tab-lessons" data-tab="lessons" aria-controls="panel-lessons" aria-selected="false" tabindex="-1">Bài giảng</button>
+      </div>
+      <section id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
         <div class="toolbar" id="filters" role="search" aria-label="Lọc câu hỏi">
           <div class="field grow">
             <label for="search">Tìm câu hỏi</label>
@@ -53,6 +57,9 @@
         </div>
         <p class="muted" id="question-count" aria-live="polite"></p>
         <div id="question-list"></div>
+      </section>
+      <section id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons" hidden>
+        <div id="lesson-list"></div>
       </section>
 
       <dialog class="dialog editor-dialog" id="question-dialog" aria-labelledby="question-heading">
@@ -135,7 +142,7 @@
               </div>
               <div class="field">
                 <label class="required" for="action">Việc nên làm</label>
-                <input class="input" type="text" id="action" name="action" aria-describedby="action-error">
+                <textarea class="input" id="action" name="action" aria-describedby="action-error"></textarea>
                 <p class="field-error" id="action-error"></p>
               </div>
             </div>
@@ -148,6 +155,46 @@
           <div class="dialog-actions">
             <button class="btn" type="button" data-close>Hủy</button>
             <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu câu hỏi</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog editor-dialog" id="lesson-dialog" aria-labelledby="lesson-heading">
+        <form id="lesson-form" novalidate>
+          <h2 id="lesson-heading">Thêm bài giảng</h2>
+          <div class="grid grid-2">
+            <div class="stack">
+              <div class="field">
+                <label class="required" for="title">Tên bài</label>
+                <input class="input" type="text" id="title" name="title" aria-describedby="title-error">
+                <p class="field-error" id="title-error"></p>
+              </div>
+              <div class="form-2">
+                <div class="field">
+                  <label class="required" for="lessonChapter">Chương</label>
+                  <select class="input" id="lessonChapter" name="lessonChapter" aria-describedby="lessonChapter-error"></select>
+                  <p class="field-error" id="lessonChapter-error"></p>
+                </div>
+                <div class="field">
+                  <label class="required" for="minutes">Số phút đọc</label>
+                  <input class="input" type="number" id="minutes" name="minutes" min="1" max="60" aria-describedby="minutes-error">
+                  <p class="field-error" id="minutes-error"></p>
+                </div>
+              </div>
+              <h3>Các khối nội dung</h3>
+              <ol class="stack" id="blocks"></ol>
+              <p class="field-error" id="blocks-error" role="status"></p>
+              <div><button class="btn btn-sm" type="button" id="add-block"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Thêm khối</button></div>
+            </div>
+            <div class="stack preview">
+              <h3>Sinh viên sẽ thấy</h3>
+              <div id="lesson-preview"></div>
+            </div>
+          </div>
+          <p class="field-error" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="btn" type="button" data-close>Hủy</button>
+            <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu bài giảng</button>
           </div>
         </form>
       </dialog>

@@ -1,12 +1,14 @@
 /* Bài tập và bài giảng · pages/teacher/teacher-exercise-build.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
 
-   Lúc soạn, form là nơi duy nhất giữ nội dung. Xem trước, hỏi khi đóng và lưu đều đọc lại từ form. */
+   Hai tab, mỗi tab một danh sách và một hộp thoại soạn. Hai phần đầu tệp dùng chung cho cả hai.
+   Lúc soạn, xem trước, hỏi khi đóng và lưu đều gọi cùng một hàm đọc form: readQuestion() hoặc readLesson(). */
 import { api } from '../api.js';
 import { currentUser } from '../modules/auth.js';
 import { CHOICES, renderMessage } from '../modules/awareness.js';
+import { renderLesson } from '../modules/lesson-view.js';
 import { badge, confirmBox, escapeHtml, icon, renderState, toast } from '../modules/ui.js';
-import { checkForm, maxLength, minLength, required, setFieldError } from '../modules/validate.js';
+import { checkForm, inRange, maxLength, minLength, required, setFieldError } from '../modules/validate.js';
 
 const $ = (selector) => document.querySelector(selector);
 const user = currentUser();
@@ -14,7 +16,8 @@ const user = currentUser();
 const CHANNELS = { email: 'Email', message: 'Tin nhắn', qr: 'Mã QR', app: 'Ứng dụng', web: 'Trang web', phone: 'Cuộc gọi', usb: 'USB' };
 
 let chapters = []; // mọi chương, cả chương đã lưu trữ
-let questions = []; // các câu hỏi đang hiện trong bảng
+let questions = []; // các câu hỏi đang hiện trong bảng, đã qua bộ lọc
+let lessons = []; // mọi bài giảng
 
 /** Các <option> của một ô chọn. Mỗi phần tử là [giá trị, chữ hiện ra]. */
 const optionsHtml = (items, selected) =>
@@ -28,24 +31,35 @@ function chapterOptions(currentId) {
   return optionsHtml(choices.map((chapter) => [chapter.id, chapterName(chapter)]), currentId);
 }
 
-/* ---------- 1. Đổi trạng thái, dùng chung cho câu hỏi và bài giảng ---------- */
+/* ---------- 1. Nút Sửa và nút đổi trạng thái ở cuối mỗi dòng ---------- */
 
-/* Nút thứ hai trên mỗi dòng tùy trạng thái đang có: [chữ trên nút, trạng thái mới].
+/* Trạng thái đang có → [chữ trên nút, trạng thái mới].
    Khôi phục thì về bản nháp chứ không mở thẳng, để giảng viên xem lại trước khi lớp thấy. */
 const NEXT_STATUS = {
-  published: ['Vô hiệu hóa', 'disabled'],
-  draft: ['Mở', 'published'],
-  disabled: ['Khôi phục', 'draft'],
+  awarenessQuestions: { published: ['Vô hiệu hóa', 'disabled'], draft: ['Mở', 'published'], disabled: ['Khôi phục', 'draft'] },
+  lessons: { published: ['Lưu trữ', 'archived'], draft: ['Mở', 'published'], archived: ['Khôi phục', 'draft'] },
 };
 const STATUS_TOAST = {
   published: 'Đã mở. Sinh viên thấy ngay.',
   draft: 'Đã khôi phục thành bản nháp. Xem lại rồi bấm “Mở”.',
   disabled: 'Đã vô hiệu hóa.',
+  archived: 'Đã lưu trữ.',
 };
 
-/** Trả về true nếu đã đổi xong. */
-async function changeStatus(entity, item, status, confirmText) {
-  if (confirmText && !(await confirmBox({ ...confirmText, danger: true }))) return false;
+/** `name` đã qua escapeHtml(). Đưa vào aria-label để trình đọc màn hình phân biệt các nút giống chữ nhau. */
+function actionButtons(entity, { id, status }, name) {
+  const [nextLabel] = NEXT_STATUS[entity][status];
+  return `
+    <div class="actions">
+      <button class="btn btn-sm" type="button" data-action="edit" data-id="${id}" aria-label="Sửa: ${name}">Sửa</button>
+      <button class="btn btn-sm" type="button" data-action="status" data-id="${id}" aria-label="${nextLabel}: ${name}">${nextLabel}</button>
+    </div>`;
+}
+
+/** Đang mở mà thôi dùng thì hỏi trước, câu hỏi nằm trong `confirmText`. Trả về true nếu đã đổi xong. */
+async function changeStatus(entity, item, confirmText) {
+  const [label, status] = NEXT_STATUS[entity][item.status];
+  if (item.status === 'published' && !(await confirmBox({ ...confirmText, confirmLabel: label, danger: true }))) return false;
   try {
     await api.setStatus(entity, item.id, status);
     toast(STATUS_TOAST[status]);
@@ -55,6 +69,9 @@ async function changeStatus(entity, item, status, confirmText) {
     return false;
   }
 }
+
+/** Danh sách vẽ lại thì nút vừa bấm bị thay bằng nút mới. Đưa con trỏ về nút cùng việc ở đúng dòng. */
+const focusAction = (list, id, action) => $(`${list} [data-id="${id}"][data-action="${action}"]`)?.focus();
 
 /* ---------- 2. Hộp thoại soạn: mở, đóng, lưu ---------- */
 let openedText = ''; // nội dung lúc vừa mở hộp thoại. Khác lúc này nghĩa là còn thay đổi chưa lưu
@@ -121,22 +138,16 @@ function answerBadge(answer) {
   return `<span class="badge tone-${tone}">${icon(iconName)}${answer}</span>`;
 }
 
-function questionRow({ id, scenario, channel, answer, level, status }) {
-  const name = escapeHtml(scenario);
-  const [nextLabel] = NEXT_STATUS[status];
+function questionRow(question) {
+  const name = escapeHtml(question.scenario);
   return `
     <tr>
       <th scope="row" data-label="Tình huống">${name}</th>
-      <td data-label="Kênh" class="nowrap">${CHANNELS[channel]}</td>
-      <td data-label="Đáp án">${answerBadge(answer)}</td>
-      <td data-label="Mức độ" class="nowrap">${escapeHtml(level)}</td>
-      <td data-label="Trạng thái">${badge(status)}</td>
-      <td data-label="Thao tác">
-        <div class="actions">
-          <button class="btn btn-sm" type="button" data-action="edit" data-id="${id}" aria-label="Sửa: ${name}">Sửa</button>
-          <button class="btn btn-sm" type="button" data-action="status" data-id="${id}" aria-label="${nextLabel}: ${name}">${nextLabel}</button>
-        </div>
-      </td>
+      <td data-label="Kênh" class="nowrap">${CHANNELS[question.channel]}</td>
+      <td data-label="Đáp án">${answerBadge(question.answer)}</td>
+      <td data-label="Mức độ" class="nowrap">${escapeHtml(question.level)}</td>
+      <td data-label="Trạng thái">${badge(question.status)}</td>
+      <td data-label="Thao tác">${actionButtons('awarenessQuestions', question, name)}</td>
     </tr>`;
 }
 
@@ -196,19 +207,14 @@ $('#filters').addEventListener('change', (event) => {
   if (event.target.matches('select')) loadQuestions();
 });
 
-/** Bảng vẽ lại thì nút vừa bấm bị thay bằng nút mới. Đưa con trỏ về nút cùng việc ở đúng dòng. */
-const focusQuestion = (id, action) => $(`#question-list [data-id="${id}"][data-action="${action}"]`)?.focus();
-
 async function changeQuestionStatus(question) {
-  const [label, status] = NEXT_STATUS[question.status];
-  const confirmText = status === 'disabled' && {
+  const isDone = await changeStatus('awarenessQuestions', question, {
     title: 'Vô hiệu hóa câu hỏi này?',
     text: 'Sinh viên sẽ không thấy câu này trong bài mới. Bài đã nộp vẫn giữ nguyên câu trả lời và điểm.',
-    confirmLabel: label,
-  };
-  if (!(await changeStatus('awarenessQuestions', question, status, confirmText))) return;
+  });
+  if (!isDone) return;
   await loadQuestions();
-  focusQuestion(question.id, 'status');
+  focusAction('#question-list', question.id, 'status');
 }
 
 $('#question-list').addEventListener('click', (event) => {
@@ -346,7 +352,7 @@ questionForm.addEventListener('submit', async (event) => {
   if (!editingQuestion) resetFilters(saved.chapterId); // câu mới chắc chắn hiện trong bảng, không bị bộ lọc đang chọn che mất
   toast(editingQuestion ? 'Đã lưu câu hỏi.' : 'Đã thêm vào bản nháp. Bấm “Mở” để sinh viên thấy.');
   await loadQuestions();
-  focusQuestion(saved.id, 'edit');
+  focusAction('#question-list', saved.id, 'edit');
 });
 
 $('#add-signal').addEventListener('click', () => {
@@ -363,20 +369,314 @@ $('#signals').addEventListener('click', (event) => {
   rows[Math.min(index, rows.length - 1)].querySelector('input').focus();
 });
 
-$('#add-button').addEventListener('click', () => openQuestion());
+/* ---------- 5. Danh sách bài giảng ---------- */
+function lessonRow(lesson) {
+  const name = escapeHtml(lesson.title);
+  return `
+    <tr>
+      <th scope="row" data-label="Bài giảng">${name}</th>
+      <td data-label="Thời lượng" class="nowrap">${lesson.minutes} phút</td>
+      <td data-label="Nội dung" class="nowrap">${lesson.blocks.length} khối</td>
+      <td data-label="Trạng thái">${badge(lesson.status)}</td>
+      <td data-label="Thao tác">${actionButtons('lessons', lesson, name)}</td>
+    </tr>`;
+}
 
-/* ---------- Mở trang ---------- */
-async function load() {
-  renderState($('#question-list'), 'loading');
-  try {
-    chapters = await api.list('chapters', { sort: 'order' });
-  } catch (error) {
-    renderState($('#question-list'), 'error', { text: error.message, onRetry: load });
+/** Mỗi chương là một <tbody>: dòng đầu ghi tên chương, bên dưới là các bài của chương đó. */
+function chapterRows(chapter) {
+  const items = lessons.filter((lesson) => lesson.chapterId === chapter.id);
+  if (!items.length) return '';
+  return `
+    <tbody>
+      <tr class="chapter-row"><th scope="rowgroup" colspan="5"><div>${escapeHtml(chapterName(chapter))}${chapter.status === 'archived' ? badge('archived') : ''}</div></th></tr>
+      ${items.map(lessonRow).join('')}
+    </tbody>`;
+}
+
+function renderLessons() {
+  if (!lessons.length) {
+    renderState($('#lesson-list'), 'empty', { title: 'Chưa có bài giảng nào', text: 'Bấm “Thêm bài giảng” để soạn bài đầu tiên.' });
     return;
   }
+  $('#lesson-list').innerHTML = `
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Bài giảng</th><th scope="col">Thời lượng</th><th scope="col">Nội dung</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+        ${chapters.map(chapterRows).join('')}
+      </table>
+    </div>`;
+}
+
+async function loadLessons() {
+  if (!lessons.length) renderState($('#lesson-list'), 'loading');
+  try {
+    lessons = await api.list('lessons', { sort: 'order' });
+    renderLessons();
+  } catch (error) {
+    renderState($('#lesson-list'), 'error', { text: error.message, onRetry: loadLessons });
+  }
+}
+
+async function changeLessonStatus(lesson) {
+  if (lesson.status === 'draft' && !lesson.blocks.length) {
+    toast('Bài này chưa có nội dung. Bấm “Sửa” để viết khối đầu tiên.', 'wait');
+    return;
+  }
+  const isDone = await changeStatus('lessons', lesson, {
+    title: 'Lưu trữ bài giảng này?',
+    text: 'Sinh viên sẽ không thấy bài này nữa. Tiến độ học đã ghi vẫn giữ nguyên.',
+  });
+  if (!isDone) return;
+  await loadLessons();
+  focusAction('#lesson-list', lesson.id, 'status');
+}
+
+$('#lesson-list').addEventListener('click', (event) => {
+  const { action, id } = event.target.closest('[data-action]')?.dataset ?? {};
+  const lesson = lessons.find((item) => item.id === Number(id));
+  if (action === 'edit') openLesson(lesson);
+  if (action === 'status') changeLessonStatus(lesson);
+});
+
+/* ---------- 6. Soạn bài giảng ---------- */
+const toLines = (text) => text.split('\n').map((line) => line.trim()).filter(Boolean);
+
+/** Một bên của khối so sánh: dòng đầu là tên, mỗi dòng sau là một ý. */
+function toSide(text) {
+  const [title = '', ...items] = toLines(text);
+  return { title, items };
+}
+const fromSide = ({ title, items }) => [title, ...items].join('\n');
+
+/* Mỗi loại khối một dòng: tên, nhãn của một hoặc hai ô nhập,
+   build ghép chữ trong ô thành khối để lưu, split làm ngược lại khi mở bài cũ */
+const BLOCK_TYPES = {
+  text: { name: 'Đoạn văn', inputs: ['Nội dung'], build: ([text]) => ({ text }), split: ({ text }) => [text] },
+  note: { name: 'Điều cần nhớ', inputs: ['Nội dung'], build: ([text]) => ({ text }), split: ({ text }) => [text] },
+  code: { name: 'Đoạn mã', inputs: ['Mã'], build: ([text]) => ({ text }), split: ({ text }) => [text] },
+  steps: { name: 'Các bước', inputs: ['Mỗi dòng một bước'], build: ([text]) => ({ items: toLines(text) }), split: ({ items }) => [items.join('\n')] },
+  compare: {
+    name: 'So sánh hai bên',
+    inputs: ['Bên trái: dòng đầu là tên, mỗi dòng sau một ý', 'Bên phải: viết giống bên trái'],
+    build: ([left, right]) => ({ left: toSide(left), right: toSide(right) }),
+    split: ({ left, right }) => [fromSide(left), fromSide(right)],
+  },
+  lanes: {
+    name: 'Tấn công và phòng thủ',
+    inputs: ['Kẻ tấn công', 'Phòng thủ'],
+    build: ([attack, defense]) => ({ attack, defense }),
+    split: ({ attack, defense }) => [attack, defense],
+  },
+};
+const LESSON_RULES = {
+  title: [required('Nhập tên bài.'), maxLength(120)],
+  lessonChapter: [required('Chọn chương.')],
+  minutes: [inRange(1, 60)],
+};
+
+const lessonDialog = $('#lesson-dialog');
+const lessonForm = $('#lesson-form');
+let editingLesson = null; // bài đang sửa, null là đang thêm mới
+let blocks = []; // các khối đang soạn, giữ chữ đúng như đã gõ: { type, texts: [ô 1, ô 2] }
+
+const createBlock = () => ({ type: 'text', texts: ['', ''] });
+const buildBlock = ({ type, texts }) => ({ type, ...BLOCK_TYPES[type].build(texts.map((text) => text.trim())) });
+function splitBlock(block) {
+  const [first, second = ''] = BLOCK_TYPES[block.type].split(block);
+  return { type: block.type, texts: [first, second] };
+}
+
+/** Nội dung trong form, đúng dạng sẽ lưu. */
+function readLesson() {
+  const { title, lessonChapter, minutes } = lessonForm.elements;
+  return { title: title.value.trim(), chapterId: Number(lessonChapter.value), minutes: Number(minutes.value), blocks: blocks.map(buildBlock) };
+}
+
+function blockButton(action, iconName, label, isDisabled = false) {
+  return `<button class="btn btn-ghost btn-icon" type="button" data-action="${action}" aria-label="${label}"${isDisabled ? ' disabled' : ''}>${icon(iconName)}</button>`;
+}
+
+function blockCard({ type, texts }, index) {
+  const number = index + 1;
+  const typeOptions = Object.entries(BLOCK_TYPES).map(([value, { name }]) => [value, name]);
+  const inputs = BLOCK_TYPES[type].inputs.map((label, part) => `
+      <div class="field">
+        <label for="block-${index}-${part}">${label}</label>
+        <textarea class="input" id="block-${index}-${part}" data-part="${part}" aria-describedby="blocks-error">${escapeHtml(texts[part])}</textarea>
+      </div>`);
+  return `
+    <li class="block stack" data-index="${index}">
+      <div class="block-head">
+        <span class="mono muted" aria-hidden="true">${number}</span>
+        <select class="input" data-part="type" aria-label="Loại khối ${number}">${optionsHtml(typeOptions, type)}</select>
+        ${blockButton('up', 'arrow-up', `Đưa khối ${number} lên`, index === 0)}
+        ${blockButton('down', 'arrow-down', `Đưa khối ${number} xuống`, number === blocks.length)}
+        ${blockButton('remove', 'trash-2', `Xóa khối ${number}`)}
+      </div>
+      ${inputs.join('')}
+    </li>`;
+}
+
+/** Vẽ lại các khối và khung xem trước. Luôn còn ít nhất một khối để gõ. */
+function renderBlocks() {
+  if (!blocks.length) blocks.push(createBlock());
+  $('#blocks').innerHTML = blocks.map(blockCard).join('');
+  $('#blocks-error').textContent = '';
+  renderLessonPreview();
+}
+const renderLessonPreview = () => renderLesson($('#lesson-preview'), readLesson());
+
+/** Con trỏ về nút vừa bấm ở vị trí mới. Nút đó bị khóa (khối đã lên đầu hoặc xuống cuối) thì về ô chọn loại khối. */
+function focusBlock(index, action) {
+  const card = $('#blocks').children[index];
+  (card.querySelector(`[data-action="${action}"]:not(:disabled)`) ?? card.querySelector('select')).focus();
+}
+
+const blockIndex = (element) => Number(element.closest('[data-index]').dataset.index);
+
+function editBlock(input) {
+  const index = blockIndex(input);
+  const { part } = input.dataset;
+  if (part === 'type') {
+    blocks[index].type = input.value; // chữ đã gõ vẫn giữ, chỉ đổi cách hiện
+    renderBlocks();
+    focusBlock(index);
+  } else {
+    blocks[index].texts[part] = input.value;
+    $('#blocks-error').textContent = '';
+    input.removeAttribute('aria-invalid');
+    renderLessonPreview();
+  }
+}
+
+function moveBlock(index, target, action) {
+  [blocks[index], blocks[target]] = [blocks[target], blocks[index]];
+  renderBlocks();
+  focusBlock(target, action);
+}
+
+async function removeBlock(index) {
+  const isWritten = blocks[index].texts.some((text) => text.trim());
+  const confirmText = { title: `Xóa khối ${index + 1}?`, text: 'Chữ đã viết trong khối này sẽ mất.', confirmLabel: 'Xóa khối' };
+  if (isWritten && !(await confirmBox({ ...confirmText, danger: true }))) return;
+  blocks.splice(index, 1);
+  renderBlocks();
+  focusBlock(Math.min(index, blocks.length - 1), 'remove');
+}
+
+/** Khối nào còn ô trống thì báo đúng số khối và đưa con trỏ tới ô đó. */
+function checkBlocks() {
+  const emptyInput = [...document.querySelectorAll('#blocks textarea')].find((input) => !input.value.trim());
+  if (!emptyInput) return true;
+  $('#blocks-error').textContent = `Khối ${blockIndex(emptyInput) + 1} còn ô trống. Viết thêm hoặc xóa khối đó.`;
+  emptyInput.setAttribute('aria-invalid', 'true');
+  emptyInput.focus();
+  return false;
+}
+
+/** Mở hộp thoại để sửa một bài. Không truyền gì thì soạn bài mới. */
+function openLesson(lesson = null) {
+  editingLesson = lesson;
+  $('#lesson-heading').textContent = lesson ? 'Sửa bài giảng' : 'Thêm bài giảng';
+  lessonForm.elements.title.value = lesson?.title ?? '';
+  lessonForm.elements.minutes.value = lesson?.minutes ?? 5;
+  lessonForm.elements.lessonChapter.innerHTML = chapterOptions(lesson?.chapterId);
+  Object.keys(LESSON_RULES).forEach((name) => setFieldError(lessonForm, name, '')); // lỗi còn sót của lần mở trước
+  blocks = lesson ? lesson.blocks.map(splitBlock) : [];
+  renderBlocks();
+  openEditor(lessonDialog, readLesson);
+}
+
+/** Bài mới, hoặc bài vừa chuyển sang chương khác, thì xếp cuối chương. */
+function lessonOrder(chapterId) {
+  if (editingLesson?.chapterId === chapterId) return editingLesson.order;
+  const orders = lessons.filter((lesson) => lesson.chapterId === chapterId).map((lesson) => lesson.order);
+  return Math.max(0, ...orders) + 1;
+}
+
+function saveLesson() {
+  const lesson = readLesson();
+  const content = { ...lesson, order: lessonOrder(lesson.chapterId) };
+  if (editingLesson) return api.update('lessons', editingLesson.id, content);
+  return api.create('lessons', { ...content, status: 'draft' });
+}
+
+lessonForm.addEventListener('input', (event) => {
+  if (event.target.dataset.part) editBlock(event.target);
+  else setFieldError(lessonForm, event.target.name, '');
+});
+
+$('#blocks').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const index = blockIndex(button);
+  const { action } = button.dataset;
+  if (action === 'up') moveBlock(index, index - 1, action);
+  if (action === 'down') moveBlock(index, index + 1, action);
+  if (action === 'remove') removeBlock(index);
+});
+
+$('#add-block').addEventListener('click', () => {
+  blocks.push(createBlock());
+  renderBlocks();
+  $('#blocks').lastElementChild.querySelector('textarea').focus();
+});
+
+lessonForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const hasFullBlocks = checkBlocks(); // kiểm tra khối trước, để nếu ô phía trên cũng sai thì con trỏ dừng ở ô trên cùng
+  if (!checkForm(lessonForm, LESSON_RULES).ok || !hasFullBlocks) return;
+  const saved = await saveAndClose(lessonDialog, saveLesson);
+  if (!saved) return;
+  toast(editingLesson ? 'Đã lưu bài giảng.' : 'Đã thêm vào bản nháp. Bấm “Mở” để sinh viên thấy.');
+  await loadLessons();
+  focusAction('#lesson-list', saved.id, 'edit');
+});
+
+/* ---------- 7. Tab ---------- */
+const TABS = {
+  questions: { addLabel: 'Thêm câu hỏi', add: () => openQuestion() },
+  lessons: { addLabel: 'Thêm bài giảng', add: () => openLesson() },
+};
+let openTab = 'questions';
+
+function showTab(name) {
+  openTab = name;
+  document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    const isOpen = tab.dataset.tab === name;
+    tab.setAttribute('aria-selected', String(isOpen));
+    tab.tabIndex = isOpen ? 0 : -1; // phím Tab chỉ dừng ở tab đang mở, tab kia đi bằng mũi tên
+    $(`#panel-${tab.dataset.tab}`).hidden = !isOpen;
+  });
+  $('#add-label').textContent = TABS[name].addLabel;
+}
+
+$('[role="tablist"]').addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-tab]');
+  if (tab) showTab(tab.dataset.tab);
+});
+$('[role="tablist"]').addEventListener('keydown', (event) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  showTab(openTab === 'questions' ? 'lessons' : 'questions'); // chỉ có hai tab nên mũi tên nào cũng sang tab còn lại
+  $(`#tab-${openTab}`).focus();
+});
+$('#add-button').addEventListener('click', () => TABS[openTab].add());
+
+/* ---------- 8. Mở trang ---------- */
+async function load() {
+  const lists = [$('#question-list'), $('#lesson-list')];
+  lists.forEach((box) => renderState(box, 'loading'));
+  try {
+    chapters = await api.list('chapters', { sort: 'order' }); // cả hai tab đều cần tên chương nên tải trước
+  } catch (error) {
+    lists.forEach((box) => renderState(box, 'error', { text: error.message, onRetry: load }));
+    return;
+  }
+  $('#add-button').disabled = false;
   const openChapters = chapters.filter((chapter) => chapter.status !== 'archived');
   $('#filter-chapter').innerHTML = optionsHtml([['', 'Tất cả'], ...openChapters.map((chapter) => [chapter.id, chapterName(chapter)])]);
   $('#filter-answer').innerHTML = optionsHtml([['', 'Tất cả'], ...CHOICES.map(({ value }) => [value, value])]);
+  loadLessons();
   await loadQuestions();
   openLinkedQuestion();
 }
