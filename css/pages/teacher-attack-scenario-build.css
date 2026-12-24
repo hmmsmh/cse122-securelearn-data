@@ -11,3 +11,14 @@
 
 #editor:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên khung */
 .form-actions { padding-top: var(--s4); border-top: 1px solid var(--line); }
+
+/* Thẻ bước: số, tên, ba nút, mũi tên. Mỗi lúc chỉ một thẻ mở */
+.steps-head { margin: var(--s4) 0 0; }
+.step-card { border: 1px solid var(--line); }
+.step-head { position: relative; display: flex; align-items: center; gap: var(--s3); padding: var(--s1) var(--s4); }
+.step-toggle { flex: 1; min-width: 0; padding: var(--s2) 0; background: none; border: 0; text-align: left; }
+.step-toggle::after { content: ""; position: absolute; inset: 0; } /* phủ kín đầu thẻ, bấm chỗ nào cũng mở */
+.step-moves { position: relative; display: flex; } /* nằm trên lớp phủ nên vẫn bấm riêng được */
+.step-moves .icon { width: 18px; height: 18px; }
+.step-body { padding: var(--s4); border-top: 1px solid var(--line); }
+.input.step-data { min-height: 72px; font-family: var(--mono); font-size: var(--fs-sm); }
