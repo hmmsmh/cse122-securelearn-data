@@ -143,6 +143,7 @@ form.addEventListener('input', (event) => {
   else if (name === 'controlLabel') draft.control.label = value;
   else if (name === 'stopsAt') draft.control.stopsAt = Number(value);
   else draft[name] = value; // title, type, level
+  if (name) setFieldError(form, name, ''); // đang sửa ô nào thì bỏ lỗi cũ của ô đó
 });
 
 /* ---------- 4. Các bước ---------- */
@@ -228,26 +229,6 @@ function createStep() {
   return { title: '', from: nodes[from].id, to: nodes[to].id, data: '', attack: '', defense: '' };
 }
 
-function swapSteps(first, second) {
-  const { steps } = draft;
-  [steps[first], steps[second]] = [steps[second], steps[first]];
-}
-
-const isWritten = (step) => [step.title, step.data, step.attack, step.defense].some((text) => text.trim());
-
-async function removeStep(index) {
-  const step = draft.steps[index];
-  const agreed = !isWritten(step) || await confirmBox({
-    title: `Xóa bước ${index + 1}?`,
-    text: `Nội dung đã viết ở bước “${stepName(step)}” sẽ mất.`,
-    confirmLabel: 'Xóa bước',
-    danger: true,
-  });
-  if (!agreed) return false;
-  draft.steps.splice(index, 1);
-  return true;
-}
-
 /** Vẽ lại thì nút vừa bấm bị thay bằng nút mới. Đưa con trỏ về nút cùng việc để bấm tiếp được bằng phím. */
 function focusStep(index, action) {
   const card = $('#steps').children[index];
@@ -255,24 +236,66 @@ function focusStep(index, action) {
   (button ?? $('#add-step')).focus();
 }
 
-$('#steps').addEventListener('click', async (event) => {
+/**
+ * Mọi lần đổi chỗ hay xóa bước đều đi qua đây.
+ * `stopsAt` chỉ là số thứ tự: bước đổi chỗ mà số giữ nguyên thì phòng thủ sẽ chặn nhầm bước khác.
+ * Cách làm: nhớ lấy chính bước đó, sửa danh sách, rồi hỏi lại bước đó đang đứng thứ mấy.
+ */
+function changeSteps(change) {
+  const { control, inputs, steps } = draft;
+  const owners = [control, ...inputs].filter((owner) => steps[owner.stopsAt - 1]); // đầu vào vô hại cũng có thể có chỗ dừng riêng
+  const stopSteps = owners.map((owner) => steps[owner.stopsAt - 1]);
+  change(steps);
+  owners.forEach((owner, i) => {
+    owner.stopsAt = steps.indexOf(stopSteps[i]) + 1 || undefined; // bước đã xóa thì indexOf trả về -1: không còn chỗ dừng
+  });
+  renderSteps();
+}
+
+function toggleStep(index) {
+  const step = draft.steps[index];
+  openStep = step === openStep ? null : step;
+  renderSteps();
+  focusStep(index, 'toggle');
+}
+
+function moveStep(index, target, action) {
+  changeSteps((steps) => { [steps[index], steps[target]] = [steps[target], steps[index]]; });
+  focusStep(target, action);
+}
+
+const isWritten = (step) => [step.title, step.data, step.attack, step.defense].some((text) => text.trim());
+
+const confirmRemove = (step, index) => confirmBox({
+  title: `Xóa bước ${index + 1}?`,
+  text: `Nội dung đã viết ở bước “${stepName(step)}” sẽ mất.`,
+  confirmLabel: 'Xóa bước',
+  danger: true,
+});
+
+async function removeStep(index) {
+  const step = draft.steps[index];
+  const wasStopStep = index === draft.control.stopsAt - 1;
+  if (isWritten(step) && !(await confirmRemove(step, index))) return;
+
+  changeSteps((steps) => steps.splice(index, 1));
+  if (wasStopStep && draft.steps.length) {
+    setFieldError(form, 'stopsAt', 'Bước bị chặn vừa bị xóa. Chọn lại bước khác.');
+    form.elements.stopsAt.focus();
+  } else {
+    focusStep(Math.min(index, draft.steps.length - 1), 'remove'); // xóa bước cuối thì về bước ngay trước
+  }
+}
+
+$('#steps').addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
-  const { action } = button.dataset;
   const index = Number(button.closest('[data-index]').dataset.index);
-  let focusIndex = index;
-
-  if (action === 'toggle') {
-    openStep = draft.steps[index] === openStep ? null : draft.steps[index];
-  } else if (action === 'remove') {
-    if (!(await removeStep(index))) return;
-    focusIndex = Math.min(index, draft.steps.length - 1); // xóa bước cuối thì về bước ngay trước
-  } else {
-    focusIndex = action === 'up' ? index - 1 : index + 1;
-    swapSteps(index, focusIndex);
-  }
-  renderSteps();
-  focusStep(focusIndex, action);
+  const { action } = button.dataset;
+  if (action === 'toggle') toggleStep(index);
+  if (action === 'up') moveStep(index, index - 1, action);
+  if (action === 'down') moveStep(index, index + 1, action);
+  if (action === 'remove') removeStep(index);
 });
 
 $('#add-step').addEventListener('click', () => {
