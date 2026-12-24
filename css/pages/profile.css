@@ -1,3 +1,10 @@
 /* Hồ sơ của bạn · profile.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-12).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Hai thẻ dài ngắn khác nhau, mỗi thẻ giữ chiều cao của mình */
+#profile { align-items: start; gap: var(--s5); }
+#profile form:focus { outline: 0; } /* lưu xong con trỏ về khung của form, phím Tab đi tiếp từ đó */
+
+/* Ô chỉ đọc: viền và chữ nhạt hơn để thấy ngay là không sửa được */
+.input:read-only { border-color: var(--line); color: var(--muted); }

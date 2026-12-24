@@ -25,16 +25,35 @@
           <p>Sửa thông tin hiển thị và đổi mật khẩu.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-12, hạn 27/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Sửa họ tên, đổi mật khẩu</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-12-cham-bai-ho-so</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-20">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="page-state"></div>
+
+      <div class="grid grid-2" id="profile" hidden>
+        <form class="card stack" id="info-form" aria-labelledby="info-title" tabindex="-1" novalidate>
+          <h2 id="info-title">Thông tin</h2>
+          <div class="field">
+            <label class="required" for="name">Họ và tên</label>
+            <input class="input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <!-- Ba ô chỉ đọc không có name, nên không nằm trong dữ liệu gửi đi -->
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" aria-describedby="email-hint" readonly>
+            <p class="hint" id="email-hint">Email dùng để đăng nhập, không đổi được.</p>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="role">Vai trò</label>
+              <input class="input" type="text" id="role" readonly>
+            </div>
+            <div class="field">
+              <label for="class-name">Lớp</label>
+              <input class="input" type="text" id="class-name" readonly>
+            </div>
+          </div>
+          <div><button class="btn btn-primary" type="submit" disabled>Lưu thông tin</button></div>
+        </form>
+      </div>
     </main>
   </div>
 </body>
