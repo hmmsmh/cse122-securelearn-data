@@ -12,4 +12,10 @@
   if (localStorage.getItem('securelearn.motion') === 'reduce') {
     document.documentElement.dataset.motion = 'reduce';
   }
+
+  // Cỡ chữ: 'large' thì nâng cỡ chữ gốc trên thẻ html, mọi chữ tính theo rem sẽ to lên cùng lúc.
+  // 'normal' hoặc chưa chọn thì bỏ style để trang dùng cỡ mặc định. Đặt trước khi vẽ nên không bị nháy.
+  if (localStorage.getItem('securelearn.fontsize') === 'large') {
+    document.documentElement.style.fontSize = '112.5%'; // 18px thay cho 16px mặc định
+  }
 })();

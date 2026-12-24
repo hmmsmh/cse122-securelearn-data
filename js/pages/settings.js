@@ -14,11 +14,16 @@ import { confirmBox, icon, toast } from '../modules/ui.js';
 
 const THEME_KEY = 'securelearn.theme'; // 'dark' | 'light' | 'system'
 const MOTION_KEY = 'securelearn.motion'; // 'reduce' khi đã bật giảm chuyển động
+const FONTSIZE_KEY = 'securelearn.fontsize'; // 'normal' | 'large'
 const THEMES = ['dark', 'light', 'system'];
+const FONTSIZES = ['normal', 'large'];
+const LARGE_SIZE = '112.5%'; // cỡ chữ gốc khi chọn Lớn: 18px thay cho 16px mặc định
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 
 const themeInputs = [...document.querySelectorAll('input[name="theme"]')];
 const themeNote = document.querySelector('#theme-note');
+const fontsizeInputs = [...document.querySelectorAll('input[name="fontsize"]')];
+const fontsizeNote = document.querySelector('#fontsize-note');
 const motionInput = document.querySelector('#motion');
 const motionSection = motionInput.closest('.section');
 const sourceNote = document.querySelector('#source-note');
@@ -27,6 +32,7 @@ const resetNote = document.querySelector('#reset-note');
 const resetButton = document.querySelector('#reset-data');
 
 let savedTheme = readTheme(); // lựa chọn đang lưu; dùng để trả radio về khi ghi lỗi
+let savedFontsize = readFontsize(); // 'normal' | 'large', đọc một lần lúc mở trang
 
 /* ---------- 1. Giao diện ---------- */
 
@@ -99,6 +105,51 @@ themeInputs.forEach((input) => input.addEventListener('change', () => applyTheme
 document.addEventListener('theme:change', syncThemeRadio);
 
 // Đang chọn 'system' mà hệ điều hành đổi thì js/main.js đã đổi màu, không cần làm gì thêm.
+
+/* ---------- 1b. Cỡ chữ ---------- */
+
+/**
+ * Đọc cỡ chữ đã lưu. Giá trị lạ hoặc chưa có thì coi như 'normal'.
+ * Trình duyệt chặn localStorage (chế độ riêng tư) thì tin vào cỡ chữ js/theme.js đã đặt trên thẻ html.
+ */
+function readFontsize() {
+  try {
+    const value = localStorage.getItem(FONTSIZE_KEY);
+    return FONTSIZES.includes(value) ? value : 'normal';
+  } catch {
+    return document.documentElement.style.fontSize ? 'large' : 'normal';
+  }
+}
+
+/** Tick đúng ô radio theo cỡ chữ đã lưu, để mở trang là thấy đúng trạng thái. */
+function checkFontsizeRadio(value) {
+  fontsizeInputs.forEach((input) => {
+    input.checked = input.value === value;
+  });
+}
+
+/**
+ * Ghi cỡ chữ mới rồi áp dụng ngay cho trang đang mở: 'large' nâng cỡ chữ gốc trên thẻ html,
+ * 'normal' thì bỏ style để về mặc định. Các trang khác đọc lại khóa này lúc mở (js/theme.js).
+ * Ghi lỗi (chế độ riêng tư) thì trả radio về lựa chọn cũ và nói rõ, không giả vờ là đã đổi.
+ */
+function applyFontsize(value) {
+  try {
+    localStorage.setItem(FONTSIZE_KEY, value);
+  } catch {
+    checkFontsizeRadio(savedFontsize);
+    fontsizeNote.textContent = `Trình duyệt không cho lưu lựa chọn (chế độ riêng tư?). Vẫn đang dùng cỡ chữ ${fontsizeText(savedFontsize)}.`;
+    return;
+  }
+  savedFontsize = value;
+  document.documentElement.style.fontSize = value === 'large' ? LARGE_SIZE : '';
+  fontsizeNote.textContent = ''; // đổi được thì không còn gì phải nhắc
+}
+
+/** Câu nhắc cỡ chữ đang chọn, dùng chung cho lúc mở trang và lúc ghi lỗi. */
+function fontsizeText(value) {
+  return value === 'large' ? 'lớn' : 'vừa';
+}
 
 /* ---------- 2. Chuyển động ---------- */
 
@@ -208,6 +259,9 @@ resetButton.innerHTML = icon('rotate-ccw'); // HTML chừa chỗ cho icon, chữ
 resetButton.append('Đặt lại dữ liệu');
 checkThemeRadio(savedTheme);
 themeNote.textContent = themeText(savedTheme);
+checkFontsizeRadio(savedFontsize); // mở trang là thấy đúng ô cỡ chữ đang dùng
+fontsizeNote.textContent = `Đang dùng cỡ chữ ${fontsizeText(savedFontsize)}.`;
+fontsizeInputs.forEach((input) => input.addEventListener('change', () => applyFontsize(input.value)));
 motionInput.checked = readMotion();
 showSource().catch((error) => {
   sourceBadge.className = 'badge tone-off';

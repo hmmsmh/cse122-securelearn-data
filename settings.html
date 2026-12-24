@@ -61,6 +61,31 @@
         </fieldset>
 
         <p class="hint" id="theme-note" aria-live="polite"></p>
+
+        <!-- Cỡ chữ: đổi cho mọi trang, js/theme.js đọc lại khóa này lúc mở trang -->
+        <h3 class="settings-subtitle" id="fontsize-title">Cỡ chữ</h3>
+
+        <fieldset class="settings-themes settings-fonts" id="fontsize-group" aria-labelledby="fontsize-title">
+          <legend class="visually-hidden">Chọn cỡ chữ vừa hoặc lớn</legend>
+
+          <label class="choice">
+            <input type="radio" name="fontsize" value="normal">
+            <span class="settings-choice-text">
+              <strong>Vừa</strong>
+              <span class="hint">Mặc định</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="fontsize" value="large">
+            <span class="settings-choice-text">
+              <strong>Lớn</strong>
+              <span class="hint">Chữ to hơn cho dễ đọc</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <p class="hint" id="fontsize-note" aria-live="polite"></p>
       </section>
 
       <!-- 2. Chuyển động: tắt hiệu ứng chạy của mô phỏng, vẫn đi từng bước bình thường -->
