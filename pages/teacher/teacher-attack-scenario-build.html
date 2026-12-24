@@ -25,17 +25,76 @@
           <h1>Tình huống mô phỏng</h1>
           <p>Dựng kịch bản tấn công và cách phòng thủ cho từng bước, xem thử rồi mở cho lớp.</p>
         </div>
+        <button class="btn btn-primary" type="button" id="new-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Tình huống mới</button>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-11, hạn 26/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Dựng kịch bản tấn công / phòng thủ từng bước cho học liệu</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-11-soan-hoc-lieu</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-10">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div class="split is-left">
+        <section class="stack" aria-label="Danh sách tình huống">
+          <div class="field">
+            <label for="search">Tìm tình huống</label>
+            <input class="input" id="search" type="search" placeholder="Tên hoặc loại tấn công">
+          </div>
+          <div class="chips" id="filters">
+            <button class="chip" type="button" data-status="" aria-pressed="true">Tất cả</button>
+            <button class="chip" type="button" data-status="published" aria-pressed="false">Đang mở</button>
+            <button class="chip" type="button" data-status="draft" aria-pressed="false">Bản nháp</button>
+            <button class="chip" type="button" data-status="disabled" aria-pressed="false">Vô hiệu hóa</button>
+          </div>
+          <div id="scenario-list"></div>
+        </section>
+        <section id="editor" aria-label="Soạn tình huống" tabindex="-1">
+          <div id="editor-state"></div>
+          <form class="stack" id="scenario-form" novalidate hidden>
+            <div class="form-2">
+              <div class="field wide">
+                <label class="required" for="title">Tên tình huống</label>
+                <input class="input" type="text" id="title" name="title" aria-describedby="title-error">
+                <p class="field-error" id="title-error"></p>
+              </div>
+              <div class="field">
+                <label class="required" for="type">Loại tấn công</label>
+                <select class="input" id="type" name="type"></select>
+              </div>
+              <div class="field">
+                <label class="required" for="level">Mức độ</label>
+                <select class="input" id="level" name="level"></select>
+              </div>
+              <div class="field">
+                <label class="required" for="controlLabel">Biện pháp phòng thủ</label>
+                <input class="input" type="text" id="controlLabel" name="controlLabel" aria-describedby="controlLabel-error">
+                <p class="field-error" id="controlLabel-error"></p>
+              </div>
+              <div class="field">
+                <label class="required" for="stopsAt">Dừng ở bước</label>
+                <select class="input" id="stopsAt" name="stopsAt" aria-describedby="stopsAt-error"></select>
+                <p class="field-error" id="stopsAt-error"></p>
+              </div>
+            </div>
+            <div class="cluster form-actions">
+              <button class="btn btn-primary" type="submit" id="save-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu thay đổi</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <dialog class="dialog" id="new-dialog" aria-labelledby="new-title">
+        <form class="stack" id="new-form" novalidate>
+          <h2 id="new-title">Tình huống mới</h2>
+          <p>Sơ đồ và dữ liệu đầu vào được chép từ tình huống có sẵn cùng loại, bạn chỉ cần viết các bước.</p>
+          <div class="field">
+            <label class="required" for="newTitle">Tên tình huống</label>
+            <input class="input" type="text" id="newTitle" name="newTitle" aria-describedby="newTitle-error">
+            <p class="field-error" id="newTitle-error"></p>
+          </div>
+          <div class="field">
+            <label class="required" for="newType">Loại tấn công</label>
+            <select class="input" id="newType" name="newType"></select>
+          </div>
+          <p class="field-error" id="new-error" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="btn" type="button" id="new-cancel">Hủy</button>
+            <button class="btn btn-primary" type="submit" id="new-submit">Tạo bản nháp</button>
+          </div>
+        </form>
+      </dialog>
     </main>
   </div>
 </body>

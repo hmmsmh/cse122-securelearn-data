@@ -1,3 +1,13 @@
 /* Tình huống mô phỏng · pages/teacher/teacher-attack-scenario-build.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Danh sách bên trái: mỗi tình huống là một nút, tình huống đang sửa có vạch đỏ */
+.pick { display: grid; gap: var(--s1); width: 100%; padding: var(--s3) var(--s4); background: none; border: 1px solid var(--line); text-align: left; }
+.pick-list li + li .pick { border-top: 0; }
+.pick:hover { background: var(--panel); }
+.pick[aria-current="true"] { background: var(--raised); box-shadow: inset 3px 0 0 var(--brand); }
+.pick-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s2); }
+
+#editor:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên khung */
+.form-actions { padding-top: var(--s4); border-top: 1px solid var(--line); }
