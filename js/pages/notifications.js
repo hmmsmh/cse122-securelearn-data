@@ -2,10 +2,11 @@
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-05). */
 import { api } from '../api.js';
 import { currentUser } from '../modules/auth.js';
-import { escapeHtml, formatDate, renderState } from '../modules/ui.js';
+import { escapeHtml, formatDate, renderState, toast, url } from '../modules/ui.js';
 
 const filters = document.querySelector('#filters');
 const list = document.querySelector('#notification-list');
+const readAllButton = document.querySelector('#read-all');
 const user = currentUser();
 
 let notifications = []; // mọi thông báo của người đang đăng nhập, mới nhất đứng đầu
@@ -26,6 +27,7 @@ function itemHtml(item) {
         <p>${escapeHtml(item.body)}</p>
         <p class="small muted">${formatDate(item.createdAt)}</p>
       </div>
+      <button class="btn btn-sm" type="button" data-open="${item.id}" aria-label="Mở: ${escapeHtml(item.title)}">Mở</button>
     </li>`;
 }
 
@@ -49,9 +51,21 @@ function renderList() {
   }
 }
 
+/** Số trên chuông do js/main.js vẽ lúc mở trang. Đọc xong thì sửa lại cho khớp, khỏi phải tải lại trang. */
+function renderBell() {
+  const number = document.querySelector('.bell-count');
+  if (!number) return;
+  const count = getUnread().length;
+  number.textContent = count;
+  number.hidden = count === 0;
+  document.querySelector('[data-bell]').setAttribute('aria-label', count ? `Thông báo, ${count} chưa đọc` : 'Thông báo');
+}
+
 function render() {
   renderFilters();
   renderList();
+  renderBell();
+  readAllButton.disabled = getUnread().length === 0;
 }
 
 /* ---------- 2. Lấy dữ liệu ---------- */
@@ -65,12 +79,54 @@ async function load() {
   }
 }
 
-/* ---------- 3. Bắt sự kiện ---------- */
+/* ---------- 3. Đánh dấu đã đọc ---------- */
+async function markRead(items) {
+  await Promise.all(items.map((item) => api.update('notifications', item.id, { read: true })));
+  items.forEach((item) => (item.read = true));
+  render();
+}
+
+/** Chỉ mở trang nằm trong SecureLearn. "https://trang-la.example" hay "//trang-la.example" đều bị từ chối (chống open redirect). */
+const isInsideProject = (link) => new URL(link, url('')).href.startsWith(url(''));
+
+async function openNotification(button) {
+  const item = notifications.find((row) => row.id === Number(button.dataset.open));
+  button.disabled = true; // chờ ghi xong mới bấm tiếp được
+  try {
+    if (!isInsideProject(item.link)) throw new Error('Liên kết này dẫn ra ngoài SecureLearn nên không mở.');
+    if (!item.read) await markRead([item]);
+    location.href = url(item.link);
+  } catch (error) {
+    toast(error.message, 'attack');
+  }
+  button.disabled = false;
+}
+
+async function readAll() {
+  const unread = getUnread();
+  readAllButton.disabled = true;
+  try {
+    await markRead(unread);
+    toast(`Đã đánh dấu ${unread.length} thông báo là đã đọc.`);
+  } catch (error) {
+    readAllButton.disabled = false;
+    toast(error.message, 'attack');
+  }
+}
+
+/* ---------- 4. Bắt sự kiện ---------- */
 filters.addEventListener('click', (event) => {
   const chip = event.target.closest('[data-filter]');
   if (!chip) return;
   filter = chip.dataset.filter;
   render();
 });
+
+list.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-open]');
+  if (button) openNotification(button);
+});
+
+readAllButton.addEventListener('click', readAll);
 
 if (user) load(); // chưa đăng nhập thì js/main.js đang chuyển sang trang đăng nhập
