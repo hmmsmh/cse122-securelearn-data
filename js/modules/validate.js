@@ -23,8 +23,9 @@ export const minLength = (min) => (value) => (value.trim().length >= min ? '' : 
 export const maxLength = (max) => (value) => (value.trim().length <= max ? '' : `Tối đa ${max} ký tự, hiện có ${value.trim().length}.`);
 export const isEmail = () => (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'Email cần có dạng ten@truong.vn.');
 export const inRange = (min, max) => (value) => {
-  const number = Number(String(value).replace(',', '.'));
-  return value !== '' && number >= min && number <= max ? '' : `Nhập số từ ${min} đến ${max}.`;
+  const text = value.trim().replace(',', '.'); // nhận cả 6,5 lẫn 6.5
+  const isValid = text !== '' && Number(text) >= min && Number(text) <= max; // Number('') là 0, nên phải chặn ô trống
+  return isValid ? '' : `Nhập số từ ${min} đến ${max}.`;
 };
 export const sameAs = (otherName, message) => (value, all) => (value === all[otherName] ? '' : message);
 
