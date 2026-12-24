@@ -1,3 +1,83 @@
 /* Cài đặt · settings.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-01).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* ---------- 1. Ba lựa chọn giao diện ---------- */
+/* fieldset mặc định của trình duyệt có viền và padding riêng: style.css đã bỏ viền,
+   ở đây đặt lại display/gap để ba ô .choice xếp thành hàng đều nhau. */
+.settings-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Chữ trong ô lựa chọn: tên trên, gợi ý dưới. */
+.settings-choice-text { display: grid; gap: 2px; }
+
+/* Ô lựa chọn cao bằng nhau dù chữ dài ngắn khác nhau. */
+.settings-themes .choice {
+  align-items: flex-start;
+  height: 100%;
+}
+
+/* ---------- 2. Dòng có chữ một bên, điều khiển một bên ---------- */
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+}
+
+/* Dòng ngăn cách với dòng phía trên, giống nhịp của danh sách trong style.css. */
+.settings-row-sep {
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+/* Phần chữ co lại trước, để công tắc và nút không bị đẩy ra ngoài khung. */
+.settings-row > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* Note dưới nhóm lựa chọn: cách nhóm một khoảng nhỏ như các biểu mẫu khác. */
+#theme-note,
+#reset-note {
+  margin-top: var(--s3);
+}
+
+/* Nút và công tắc không co theo chữ. */
+.settings-row > .switch,
+.settings-row > .btn,
+.settings-row > .badge {
+  flex: none;
+}
+
+/* ---------- 3. Co giãn riêng của trang ---------- */
+/* Dưới 768px: hai cột cho ba lựa chọn vẫn đủ chỗ đọc chữ. */
+@media (max-width: 768px) {
+  .settings-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Dưới 480px: mỗi lựa chọn một dòng, dòng điều khiển xếp dọc, nút chiếm hết chiều ngang. */
+@media (max-width: 480px) {
+  .settings-themes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-row {
+    align-items: flex-start;
+  }
+
+  .settings-row > .btn {
+    width: 100%;
+  }
+}

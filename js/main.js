@@ -117,18 +117,57 @@ function setupMenu() {
   });
 }
 
-/* ---------- 4. Chế độ tối/sáng ---------- */
+/* ---------- 4. Chế độ tối/sáng ----------
+   Ba lựa chọn lưu trong localStorage khóa securelearn.theme: 'dark' | 'light' | 'system'.
+   'system' nghĩa là đi theo cài đặt của hệ điều hành, và đổi theo khi hệ điều hành đổi.
+   Nút trên đầu trang và lựa chọn ở màn 21 cùng đọc một khóa nên luôn khớp nhau. */
+const THEME_KEY = 'securelearn.theme';
+
+/** Từ lựa chọn đã lưu ra giao diện thật sự đang dùng: 'light' hoặc 'dark'. */
+function resolveTheme(saved) {
+  if (saved === 'system') return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return saved === 'light' ? 'light' : 'dark';
+}
+
+/**
+ * Đổi lựa chọn giao diện. Nơi nào đổi xong cũng gọi hàm này để mọi phần trên trang
+ * cùng cập nhật, nhờ vậy nút đầu trang và màn Cài đặt không bao giờ lệch nhau.
+ * Trả về lựa chọn đã lưu. Ném lỗi nếu trình duyệt không cho ghi localStorage.
+ */
+function setTheme(saved) {
+  localStorage.setItem(THEME_KEY, saved);
+  document.documentElement.dataset.theme = resolveTheme(saved);
+  document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: saved } }));
+  return saved;
+}
+
+function applySystemTheme() {
+  if (localStorage.getItem(THEME_KEY) === 'system') {
+    document.documentElement.dataset.theme = resolveTheme('system');
+    document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: 'system' } }));
+  }
+}
+
 function setupTheme() {
   const button = document.querySelector('[data-theme-toggle]');
   if (!button) return;
   const root = document.documentElement;
-  const draw = () => (button.innerHTML = icon(root.dataset.theme === 'light' ? 'moon' : 'sun')); // icon là chế độ sẽ chuyển sang
+  // icon vẽ chế độ sẽ chuyển sang, nên đang tối thì hiện mặt trời
+  const draw = () => (button.innerHTML = icon(root.dataset.theme === 'light' ? 'moon' : 'sun'));
   draw();
+  document.addEventListener('theme:change', draw); // màn Cài đặt đổi thì nút ở đây vẽ lại
+
   button.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('securelearn.theme', root.dataset.theme);
-    draw();
+    try {
+      // Nút chỉ gạt giữa hai chế độ có hình. Muốn "Theo máy" thì vào màn Cài đặt.
+      setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+    } catch {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      draw();
+    }
   });
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', applySystemTheme);
 }
 
 /* ---------- 5. Số thông báo chưa đọc ---------- */
