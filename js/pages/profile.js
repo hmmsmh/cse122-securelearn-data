@@ -21,11 +21,12 @@ let saving = false; // hai form cùng sửa một bản ghi, nên đang lưu for
 
 /* ---------- 1. Gửi form, dùng chung cho cả hai form ---------- */
 
-/** Nút chỉ bật khi có thay đổi: tên khác tên đang lưu, hoặc đã gõ vào ít nhất một ô mật khẩu. */
+/** Nút chỉ bật khi có thay đổi: thông tin khác bản đang lưu, hoặc đã gõ vào ít nhất một ô mật khẩu. */
 function updateButtons() {
-  const newName = infoForm.elements.name.value.trim();
+  const info = readInfo();
+  const isInfoChanged = Object.keys(info).some((key) => info[key] !== (user[key] ?? '')); // chưa từng lưu thì coi như ô trống
   const hasPassword = [...new FormData(passwordForm).values()].some((value) => value !== '');
-  infoForm.querySelector('[type="submit"]').disabled = saving || newName === user.name;
+  infoForm.querySelector('[type="submit"]').disabled = saving || !isInfoChanged;
   passwordForm.querySelector('[type="submit"]').disabled = saving || !hasPassword;
 }
 
@@ -52,7 +53,16 @@ function keepFocus(form) {
 }
 
 /* ---------- 2. Thông tin ---------- */
-const INFO_RULES = { name: [required('Nhập họ và tên.'), minLength(2), maxLength(40)] };
+const INFO_RULES = {
+  name: [required('Nhập họ và tên.'), minLength(2), maxLength(40)],
+};
+
+/** Những ô người dùng sửa được, đã cắt dấu cách thừa. Tên khóa trùng tên cột trong bảng users. */
+function readInfo() {
+  return {
+    name: infoForm.elements.name.value.trim(),
+  };
+}
 
 function showInfo() {
   $('#name').value = user.name;
@@ -67,22 +77,21 @@ function showNameInTopbar() {
   link.firstChild.textContent = user.name; // gán bằng textContent nên tên <i>An</i> hiện đúng nguyên chữ
 }
 
-async function saveName({ name }) {
-  user = await api.update('users', user.id, { name: name.trim() }); // trả về bản ghi sau khi sửa
+async function saveInfo() {
+  user = await api.update('users', user.id, readInfo()); // trả về bản ghi sau khi sửa
   startSession(user); // phiên đăng nhập cũng giữ tên, trang nào mở sau cũng thấy tên mới
   showInfo();
   showNameInTopbar();
-  toast('Đã lưu họ và tên mới.');
+  toast('Đã lưu thông tin.');
 }
 
-infoForm.addEventListener('input', () => {
-  setFieldError(infoForm, 'name', '');
+infoForm.addEventListener('input', ({ target }) => {
+  setFieldError(infoForm, target.name, '');
   updateButtons();
 });
 infoForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const { ok, values } = checkForm(infoForm, INFO_RULES);
-  if (ok) submitSafely(infoForm, () => saveName(values));
+  if (checkForm(infoForm, INFO_RULES).ok) submitSafely(infoForm, saveInfo);
 });
 
 /* ---------- 3. Đổi mật khẩu ---------- */
