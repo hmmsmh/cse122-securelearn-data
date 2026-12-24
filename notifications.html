@@ -25,16 +25,11 @@
           <p>Kết quả chấm bài, duyệt tài khoản và nhắc việc.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-05, hạn 24/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Xem thông báo chấm bài, đánh dấu đã đọc</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-05-mock-api-thong-bao</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-22">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div class="chips" id="filters" hidden>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả <span data-count="all"></span></button>
+        <button class="chip" type="button" data-filter="unread" aria-pressed="false">Chưa đọc <span data-count="unread"></span></button>
+      </div>
+      <div id="notification-list"></div>
     </main>
   </div>
 </body>

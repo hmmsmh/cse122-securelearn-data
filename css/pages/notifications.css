@@ -1,3 +1,10 @@
 /* Thông báo · notifications.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-05).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+#notification-list { margin-top: var(--s4); }
+
+/* Ba cột: chấm đã đọc hay chưa, nội dung, nút Mở */
+.noti { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.noti-dot { width: 10px; height: 10px; margin-top: 8px; border: 1px solid var(--line-strong); }
+.noti-dot.is-unread { border-color: var(--brand); background: var(--brand); }
