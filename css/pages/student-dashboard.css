@@ -14,3 +14,15 @@
 
 .feedback-score { display: flex; align-items: center; gap: var(--s2); margin: var(--s3) 0; }
 #feedback-dialog p + .small { margin-top: var(--s2); }
+
+/* Bài giảng xếp theo chương */
+.lesson-list { gap: var(--s5); }
+.lesson-list .list { margin-top: var(--s1); border-top: 1px solid var(--line); }
+.lesson-icon { color: var(--muted); }
+.lesson-icon.is-done { color: var(--defense); }
+
+/* Hộp thoại đọc bài */
+.lesson-dialog { width: min(720px, calc(100vw - 32px)); }
+.lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+#lesson-title:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên bài, tiêu đề không phải nút */
+#lesson-body { margin: var(--s3) 0 var(--s4); }

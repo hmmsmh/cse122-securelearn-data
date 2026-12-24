@@ -2,8 +2,8 @@
    SecureLearn · Vẽ nội dung một bài giảng
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
 
-   BẢN TẠM: mới in nội dung ra dạng chữ. TASK-10 vẽ đủ 6 loại khối.
-   Giữ nguyên tên hàm và tham số, vì hai màn 04 và 11 đều gọi tới.
+   Hai màn 04 và 11 đều gọi tới, nên giữ nguyên tên hàm và tham số.
+   Chỉ dùng lớp có sẵn trong css/style.css, để màn nào gọi cũng hiện đúng mà không cần thêm CSS.
 
    renderLesson(container, lesson)
      lesson.blocks là mảng các khối:
@@ -14,10 +14,32 @@
        { type: 'compare', left, right }       hai cột, mỗi bên { title, items }
        { type: 'lanes', attack, defense }     hai làn .lanes
    ========================================================================== */
-import { escapeHtml } from './ui.js';
+import { escapeHtml, icon } from './ui.js';
 
-const asText = (block) => block.text ?? block.items?.join('. ') ?? [block.left?.title, block.right?.title, block.attack, block.defense].filter(Boolean).join('. ');
+const listItems = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+
+const compareSide = ({ title, items }) => `
+  <div class="card card-tight">
+    <h3>${escapeHtml(title)}</h3>
+    <ul class="stack">${listItems(items)}</ul>
+  </div>`;
+
+/** Mỗi loại khối một hàm vẽ. Thêm loại mới thì thêm một dòng ở đây. */
+const DRAW = {
+  text: ({ text }) => `<p>${escapeHtml(text)}</p>`,
+  note: ({ text }) => `<p class="card card-tight"><strong>Cần nhớ:</strong> ${escapeHtml(text)}</p>`,
+  code: ({ text }) => `<code class="code">${escapeHtml(text)}</code>`,
+  steps: ({ items }) => `
+    <ol class="list">${items.map((item, i) => `<li><span class="mono muted">${i + 1}</span><span class="grow">${escapeHtml(item)}</span></li>`).join('')}</ol>`,
+  compare: ({ left, right }) => `<div class="grid grid-2">${compareSide(left)}${compareSide(right)}</div>`,
+  lanes: ({ attack, defense }) => `
+    <div class="lanes">
+      <div class="lane lane-attack"><h3 class="lane-title">${icon('bug')}Kẻ tấn công</h3><p>${escapeHtml(attack)}</p></div>
+      <div class="lane lane-defense"><h3 class="lane-title">${icon('shield')}Phòng thủ</h3><p>${escapeHtml(defense)}</p></div>
+    </div>`,
+};
 
 export function renderLesson(container, lesson) {
-  container.innerHTML = lesson.blocks.map((block) => `<p>${escapeHtml(asText(block))}</p>`).join('');
+  const known = lesson.blocks.filter((block) => DRAW[block.type]);
+  container.innerHTML = `<div class="stack">${known.map((block) => DRAW[block.type](block)).join('')}</div>`;
 }
