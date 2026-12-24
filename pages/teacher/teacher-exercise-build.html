@@ -26,15 +26,32 @@
           <p>Soạn câu hỏi nhận thức có đáp án, lời giải thích và bài giảng theo chương.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-11, hạn 26/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Tạo bài tập nhận thức kèm đáp án giải thích, soạn bài giảng</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-11-soan-hoc-lieu</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-11">Mở hướng dẫn của màn hình này</a>
+      <section aria-label="Câu hỏi nhận thức">
+        <div class="toolbar" id="filters" role="search" aria-label="Lọc câu hỏi">
+          <div class="field grow">
+            <label for="search">Tìm câu hỏi</label>
+            <input class="input" type="search" id="search" placeholder="Gõ không dấu cũng tìm được">
+          </div>
+          <div class="field">
+            <label for="filter-chapter">Chương</label>
+            <select class="input" id="filter-chapter"><option value="">Tất cả</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-answer">Đáp án</label>
+            <select class="input" id="filter-answer"><option value="">Tất cả</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-status">Trạng thái</label>
+            <select class="input" id="filter-status">
+              <option value="">Tất cả</option>
+              <option value="published">Đang mở</option>
+              <option value="draft">Bản nháp</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+          </div>
+        </div>
+        <p class="muted" id="question-count" aria-live="polite"></p>
+        <div id="question-list"></div>
       </section>
     </main>
   </div>

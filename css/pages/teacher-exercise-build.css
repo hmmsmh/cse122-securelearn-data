@@ -1,3 +1,6 @@
 /* Bài tập và bài giảng · pages/teacher/teacher-exercise-build.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+#question-count { margin-bottom: var(--s3); }
+#question-count:empty { display: none; }
