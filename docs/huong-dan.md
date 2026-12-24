@@ -40,13 +40,13 @@ Việc nào không ghi giờ thì hạn là 22:00. Dự án vẫn đủ 24 màn 
 
 2. **Cho hai bạn sửa được Figma.** Ở trang chủ Figma, bấm chuột phải vào tệp SecureLearn, chọn **Move file…**, chọn thư mục của team, bấm **Move**. Mở tệp, bấm **Share**: đặt **Anyone** là **can view**, rồi mời email của hai bạn với quyền **can edit**.
 
-3. **Tạo bảng Trello.** Mở tệp tạo bảng đã nhận riêng, làm theo ba bước trên màn hình. Xong thì mở bảng, bấm **Share**, mời hai bạn.
+3. **Mời hai bạn vào Trello.** Mở [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan), bấm **Share** (Chia sẻ), mời Bách và Hải Anh. Ai vào rồi thì mở từng thẻ của mình, thêm tên mình vào mục **Members** (Thành viên).
 
 4. **Họp 30 phút.**
 
    | Phút | Làm gì |
    | --- | --- |
-   | 0 đến 5 | Mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) và bảng Trello. Chỉ bảng lịch ở trên: ai làm gì, ngày nào |
+   | 0 đến 5 | Mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) và [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan). Chỉ bảng lịch ở trên: ai làm gì, ngày nào |
    | 5 đến 20 | Cả nhóm cùng [cài máy](#cai-may), tới khi ai cũng mở được <http://localhost:3000> |
    | 20 đến 30 | Huy làm mẫu trọn một vòng cho hai bạn xem (mục 5 dưới đây) |
 
@@ -145,7 +145,7 @@ Lần đầu chạy `git push`, máy mở cửa sổ đăng nhập GitHub. Chọ
 
 ## 3. Làm một việc từ đầu tới cuối
 
-Việc nào cũng đi đúng vòng này. Lệnh cụ thể, prompt và link đã có sẵn trong tệp của từng người. Chữ in hoa trong sơ đồ là cột trên bảng Trello.
+Việc nào cũng đi đúng vòng này. Lệnh cụ thể, prompt và link đã có sẵn trong tệp của từng người. Chữ in hoa trong sơ đồ là cột trên [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan).
 
 ```mermaid
 flowchart LR
@@ -366,7 +366,7 @@ Mỗi người tự chạy và giảng trọn [luồng đầu-cuối của mình
 
 3. **Mỗi người tự làm** phần đánh giá chéo trên LMS, viết bằng lời của mình.
 
-4. **Kéo thẻ NỘP BÀI** sang HOÀN THÀNH.
+4. **Kéo thẻ NỘP BÀI** ([mở thẻ](https://trello.com/c/AvKDJi4N)) sang HOÀN THÀNH.
 
 **Nếu trễ** thì giữ theo thứ tự này: 16 màn bắt buộc (01 đến 16), rồi Đăng nhập, Đăng ký, 403, 404, rồi bốn màn dùng chung còn lại. Việc tùy chọn TASK-06 chỉ làm khi mọi thứ đã xong.
 

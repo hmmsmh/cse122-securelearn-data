@@ -220,7 +220,7 @@ Bốn thực thể cuối là phần nhóm thêm để nghiệp vụ chạy tr�
 
 Mục 23 của đề: Ngữ cảnh → Vấn đề → Mục tiêu → Vai trò → Màn hình → Bản mô phỏng → Công việc → Nhánh → Commit → PR → Video OBS → Làm lại được → Sản phẩm. Ngữ cảnh, vấn đề (P), mục tiêu (O) nằm ở [project-proposal.md](project-proposal.md).
 
-**Ô trống nghĩa là chưa làm.** Trong lúc làm, mã commit và các link nằm ở thẻ Trello. Hải Anh chép vào bảng này ngày 28/12 ([TASK-08](prompts/SV3-dinh-hai-anh.md#task-08)). Commit là thay đổi nhỏ đã làm ngay trong video. Làm lại được là chữ viết tắt và ngày của người đã xem tác giả làm lại, ví dụ GH 25/12.
+**Ô trống nghĩa là chưa làm.** Trong lúc làm, mã commit và các link nằm ở thẻ trên [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan). Hải Anh chép vào bảng này ngày 28/12 ([TASK-08](prompts/SV3-dinh-hai-anh.md#task-08)). Commit là thay đổi nhỏ đã làm ngay trong video. Làm lại được là chữ viết tắt và ngày của người đã xem tác giả làm lại, ví dụ GH 25/12.
 
 | # | Vấn đề → Mục tiêu | Vai trò | Màn hình | Mockup | Công việc | Nhánh | Commit | PR | Video | Làm lại được |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

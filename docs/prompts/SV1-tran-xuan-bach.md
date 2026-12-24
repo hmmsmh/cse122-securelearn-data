@@ -40,7 +40,7 @@ Viết hai máy chạy dùng chung và hai màn chính của đề tài. Đây l
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-04 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-04](https://trello.com/c/7Dudt3pa) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -593,7 +593,7 @@ Trang: <http://localhost:3000/pages/student/student-security-awareness.html>. V�
 
    Ở cột bên phải, mục **Reviewers**, chọn **Huy**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/7Dudt3pa), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 7 · Quay video và merge
 
@@ -625,7 +625,7 @@ Làm khi Huy đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt
    git push
    ```
 
-4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-04](https://trello.com/c/7Dudt3pa), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 5. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -647,7 +647,7 @@ Ba màn người chưa đăng nhập nhìn thấy đầu tiên. Dựng HTML ng�
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-02 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-02](https://trello.com/c/5GKWI7aE) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -1069,7 +1069,7 @@ Trang: <http://localhost:3000/pages/visitor/visitor-topic-feedback.html>. Trang 
 
    Ở cột bên phải, mục **Reviewers**, chọn **Huy**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-13](SV3-dinh-hai-anh.md#task-13) của Hải Anh.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/5GKWI7aE), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-13](SV3-dinh-hai-anh.md#task-13) của Hải Anh.
 
 ### Bước 6 · Quay video và merge
 
@@ -1111,7 +1111,7 @@ Làm khi Huy đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt
    git push
    ```
 
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-02](https://trello.com/c/5GKWI7aE), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -1133,7 +1133,7 @@ Hai màn vào hệ thống và màn ôn tập phòng thủ của sinh viên.
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-09 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-09](https://trello.com/c/MUGSFccO) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -1562,7 +1562,7 @@ Trang: <http://localhost:3000/pages/student/student-defense-guide.html>. Vào nh
 
    Ở cột bên phải, mục **Reviewers**, chọn **Huy**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-14](SV3-dinh-hai-anh.md#task-14) của Hải Anh.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/MUGSFccO), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-14](SV3-dinh-hai-anh.md#task-14) của Hải Anh.
 
 ### Bước 6 · Quay video và merge
 
@@ -1624,7 +1624,7 @@ Làm khi Huy đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt
    git push
    ```
 
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-09](https://trello.com/c/MUGSFccO), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -1646,7 +1646,7 @@ Rà cả 24 màn ở 360, 768, 1024, 1440px sau khi mọi màn đã vào dev.
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-03 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-03](https://trello.com/c/16rsayz1) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -1796,7 +1796,7 @@ Chỉ bắt đầu khi mọi PR của ngày 27/12 đã merge vào `dev`. Mở m�
 
    Ở cột bên phải, mục **Reviewers**, chọn **Huy**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/16rsayz1), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 4 · Merge
 

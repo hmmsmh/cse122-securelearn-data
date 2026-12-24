@@ -41,7 +41,7 @@ Chốt file Figma cho cả nhóm, rồi dựng ba trang nhỏ: không có quyề
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-01 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-01](https://trello.com/c/SKD5Mouh) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -488,7 +488,7 @@ Trang: <http://localhost:3000/settings.html>. Vào nhanh bằng vai trò nào c�
 
    Ở cột bên phải, mục **Reviewers**, chọn **Bách**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-05](SV2-vu-gia-huy.md#task-05) của Huy.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/SKD5Mouh), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-05](SV2-vu-gia-huy.md#task-05) của Huy.
 
 ### Bước 7 · Quay video và merge
 
@@ -530,7 +530,7 @@ Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục b�
    git push
    ```
 
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-01](https://trello.com/c/SKD5Mouh), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -552,7 +552,7 @@ Duyệt tài khoản, bảng điều khiển quản trị, cấu hình và phân
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-13 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-13](https://trello.com/c/qG0pjAfS) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -996,7 +996,7 @@ Trang: <http://localhost:3000/pages/admin/admin-scenario-config.html>. Vào nhan
 
    Ở cột bên phải, mục **Reviewers**, chọn **Bách**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-11](SV2-vu-gia-huy.md#task-11) của Huy.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/qG0pjAfS), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-11](SV2-vu-gia-huy.md#task-11) của Huy.
 
 ### Bước 6 · Quay video và merge
 
@@ -1038,7 +1038,7 @@ Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục b�
    git push
    ```
 
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-13](https://trello.com/c/qG0pjAfS), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -1060,7 +1060,7 @@ Hai màn số liệu của giảng viên và 5 tình huống nhận thức tự 
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-14 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-14](https://trello.com/c/YPzrymJi) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -1437,7 +1437,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-class-analysis.html>. Vào n
 
    Ở cột bên phải, mục **Reviewers**, chọn **Bách**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-12](SV2-vu-gia-huy.md#task-12) của Huy.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/YPzrymJi), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-12](SV2-vu-gia-huy.md#task-12) của Huy.
 
 ### Bước 6 · Quay video và merge
 
@@ -1479,7 +1479,7 @@ Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục b�
    git push
    ```
 
-4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
+4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-14](https://trello.com/c/YPzrymJi), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 5. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
@@ -1501,7 +1501,7 @@ Gom link video, PR vào bảng chuỗi nghiệm thu, đưa dev lên main, tạo 
 
 ### Bước 1 · Mở việc
 
-Trên Trello kéo thẻ TASK-08 sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
+Trên Trello kéo [thẻ TASK-08](https://trello.com/c/RvavzKPb) sang **ĐANG LÀM**. Tắt `npm start` nếu đang chạy (Ctrl+C), rồi gõ từng lệnh:
 
 ```bash
 git switch dev
@@ -1617,7 +1617,7 @@ Bắt đầu khi TASK-07 đã merge.
 
    Ở cột bên phải, mục **Reviewers**, chọn **Bách**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào thẻ, kéo sang **CHỜ DUYỆT**.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/RvavzKPb), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 4 · Merge
 
