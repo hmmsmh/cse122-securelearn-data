@@ -8,3 +8,5 @@
 
 /* Ô chỉ đọc: viền và chữ nhạt hơn để thấy ngay là không sửa được */
 .input:read-only { border-color: var(--line); color: var(--muted); }
+
+#meter { gap: var(--s2); }

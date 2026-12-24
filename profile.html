@@ -53,6 +53,27 @@
           </div>
           <div><button class="btn btn-primary" type="submit" disabled>Lưu thông tin</button></div>
         </form>
+
+        <form class="card stack" id="password-form" aria-labelledby="password-title" tabindex="-1" novalidate>
+          <h2 id="password-title">Đổi mật khẩu</h2>
+          <div class="field">
+            <label class="required" for="current">Mật khẩu hiện tại</label>
+            <input class="input" type="password" id="current" name="current" autocomplete="current-password" aria-describedby="current-error">
+            <p class="field-error" id="current-error"></p>
+          </div>
+          <div class="field">
+            <label class="required" for="password">Mật khẩu mới</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-error">
+            <p class="field-error" id="password-error"></p>
+          </div>
+          <div class="stack" id="meter" aria-live="polite"></div>
+          <div class="field">
+            <label class="required" for="confirm">Nhập lại mật khẩu mới</label>
+            <input class="input" type="password" id="confirm" name="confirm" autocomplete="new-password" aria-describedby="confirm-error">
+            <p class="field-error" id="confirm-error"></p>
+          </div>
+          <div><button class="btn btn-primary" type="submit" disabled>Đổi mật khẩu</button></div>
+        </form>
       </div>
     </main>
   </div>

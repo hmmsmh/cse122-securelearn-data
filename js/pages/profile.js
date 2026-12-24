@@ -1,24 +1,32 @@
 /* Hồ sơ của bạn · profile.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-12).
 
-   Người dùng sửa họ tên. Email, vai trò, lớp chỉ để xem. */
-import { api } from '../api.js';
-import { currentUser, ROLE_LABEL, startSession } from '../modules/auth.js';
+   Hai form tách rời: sửa họ tên và đổi mật khẩu. Email, vai trò, lớp chỉ để xem.
+
+   GIỚI HẠN: đây là mô phỏng. Hệ thống thật so mật khẩu ở máy chủ, trình duyệt không bao giờ thấy mã băm. */
+import { api, loadData } from '../api.js';
+import { currentUser, hashPassword, ROLE_LABEL, startSession } from '../modules/auth.js';
+import { meterHtml, scorePassword } from '../modules/password-strength.js';
 import { renderState, toast } from '../modules/ui.js';
-import { checkForm, maxLength, minLength, required, setFieldError } from '../modules/validate.js';
+import { checkForm, maxLength, minLength, required, sameAs, setFieldError } from '../modules/validate.js';
 
 const $ = (selector) => document.querySelector(selector);
 const infoForm = $('#info-form');
+const passwordForm = $('#password-form');
 
 let user = null; // bản ghi đầy đủ trong bảng users. currentUser() chỉ có id, tên, email và vai trò
-let saving = false;
+let policy = null; // chính sách mật khẩu đang dùng
+let commonList = []; // danh sách mật khẩu phổ biến
+let saving = false; // hai form cùng sửa một bản ghi, nên đang lưu form này thì khóa luôn nút của form kia
 
-/* ---------- 1. Gửi form ---------- */
+/* ---------- 1. Gửi form, dùng chung cho cả hai form ---------- */
 
-/** Nút Lưu chỉ bật khi có thay đổi và không có lần lưu nào đang chạy. */
+/** Nút chỉ bật khi có thay đổi: tên khác tên đang lưu, hoặc đã gõ vào ít nhất một ô mật khẩu. */
 function updateButtons() {
   const newName = infoForm.elements.name.value.trim();
+  const hasPassword = [...new FormData(passwordForm).values()].some((value) => value !== '');
   infoForm.querySelector('[type="submit"]').disabled = saving || newName === user.name;
+  passwordForm.querySelector('[type="submit"]').disabled = saving || !hasPassword;
 }
 
 /** Khóa nút trong lúc chờ. Lỗi thì báo và giữ nguyên chữ đã gõ. */
@@ -77,16 +85,78 @@ infoForm.addEventListener('submit', (event) => {
   if (ok) submitSafely(infoForm, () => saveName(values));
 });
 
-/* ---------- 3. Tải hồ sơ ---------- */
+/* ---------- 3. Đổi mật khẩu ---------- */
+const strengthOf = (password) => scorePassword(password, policy, commonList);
+
+/** Nêu đúng những tiêu chí còn thiếu, ví dụ: Mật khẩu cần ít nhất 12 ký tự, có chữ số. */
+function meetsPolicy(password) {
+  const missing = strengthOf(password).checks.filter((check) => !check.ok).map((check) => check.label.toLowerCase());
+  return missing.length ? `Mật khẩu cần ${missing.join(', ')}.` : '';
+}
+
+const PASSWORD_RULES = {
+  current: [required('Nhập mật khẩu hiện tại.')],
+  password: [
+    required('Nhập mật khẩu mới.'),
+    meetsPolicy,
+    (password, all) => (password === all.current ? 'Mật khẩu mới phải khác mật khẩu hiện tại.' : ''),
+  ],
+  confirm: [required('Nhập lại mật khẩu mới.'), sameAs('password', 'Hai lần nhập chưa giống nhau.')],
+};
+
+function renderMeter() {
+  $('#meter').innerHTML = meterHtml(strengthOf(passwordForm.elements.password.value));
+}
+
+/** Kho chỉ có mã băm, không có mật khẩu. Băm chữ vừa gõ với muối đã lưu, ra đúng mã băm đã lưu thì mật khẩu đúng. */
+async function isCurrentPassword(password) {
+  const saved = await api.get('users', user.id); // đọc lại, vì mật khẩu có thể vừa đổi ở tab khác
+  const { passwordHash } = await hashPassword(password, saved.salt);
+  return passwordHash === saved.passwordHash;
+}
+
+async function savePassword({ current, password }) {
+  if (!(await isCurrentPassword(current))) {
+    setFieldError(passwordForm, 'current', 'Mật khẩu hiện tại chưa đúng.');
+    passwordForm.elements.current.focus();
+    return;
+  }
+  await api.update('users', user.id, await hashPassword(password)); // không truyền muối thì hashPassword tạo muối mới
+  passwordForm.reset();
+  renderMeter();
+  toast('Đã đổi mật khẩu. Lần sau bạn đăng nhập bằng mật khẩu mới.');
+}
+
+passwordForm.addEventListener('input', ({ target }) => {
+  setFieldError(passwordForm, target.name, '');
+  updateButtons();
+  if (target.name !== 'password') return;
+  setFieldError(passwordForm, 'confirm', ''); // đổi ô trên thì câu “chưa giống nhau” ở ô dưới có thể không còn đúng
+  renderMeter();
+});
+passwordForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const { ok, values } = checkForm(passwordForm, PASSWORD_RULES);
+  if (ok) submitSafely(passwordForm, () => savePassword(values));
+});
+
+/* ---------- 4. Tải hồ sơ ---------- */
 async function load() {
   renderState($('#page-state'), 'loading');
   try {
-    user = await api.get('users', currentUser().id);
+    const [row, policies, common] = await Promise.all([
+      api.get('users', currentUser().id),
+      api.list('passwordPolicies', { where: { status: 'active' } }),
+      loadData('common-passwords'),
+    ]);
+    user = row;
+    [policy] = policies;
+    commonList = common;
   } catch (error) {
     renderState($('#page-state'), 'error', { text: error.message, onRetry: load });
     return;
   }
-  if (!user) {
+  if (!user || !policy) {
     renderState($('#page-state'), 'empty', {
       title: 'Không tìm thấy hồ sơ của bạn',
       text: 'Dữ liệu có thể vừa được đưa về ban đầu. Đăng xuất rồi đăng nhập lại.',
@@ -96,6 +166,7 @@ async function load() {
   $('#page-state').innerHTML = '';
   $('#profile').hidden = false;
   showInfo();
+  renderMeter();
 }
 
 if (currentUser()) load(); // chưa đăng nhập thì js/main.js đang chuyển sang trang đăng nhập
