@@ -13,10 +13,10 @@ Mỗi người có 4 hoặc 5 việc, mỗi ngày làm một việc. Mở tệp 
 | 26/12 | [TASK-02](prompts/SV1-tran-xuan-bach.md#task-02) HTML role 1: ba màn Khách | [TASK-11](prompts/SV2-vu-gia-huy.md#task-11) Soạn tình huống và bài tập | [TASK-13](prompts/SV3-dinh-hai-anh.md#task-13) Ba màn Quản trị viên (xong) |
 | 27/12 | [TASK-09](prompts/SV1-tran-xuan-bach.md#task-09) Đăng nhập, đăng ký, phòng thủ | [TASK-12](prompts/SV2-vu-gia-huy.md#task-12) Chấm bài, quên mật khẩu, hồ sơ | [TASK-14](prompts/SV3-dinh-hai-anh.md#task-14) Giảng viên xem lớp và bộ nhận thức |
 | 28/12 | [TASK-03](prompts/SV1-tran-xuan-bach.md#task-03) Responsive CSS toàn dự án, xong trước 12:00 | [TASK-07](prompts/SV2-vu-gia-huy.md#task-07) Kiểm thử đa trình duyệt, xong trước 18:00 | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08) OBS, README và phát hành v1.0 |
-| 29/12 | Cả nhóm: làm bù nếu trễ, [luyện bảo vệ](#ngay-29) | | |
+| 29/12 | Cả nhóm: làm bù nếu trễ, [quay video](#quay-video), [luyện bảo vệ](#ngay-29) | | |
 | 30/12 | Cả nhóm: [nộp bài](#ngay-30) | | |
 
-Việc nào không ghi giờ thì hạn là 22:00. Dự án vẫn đủ 24 màn hình và mỗi màn một video, vì đề bắt buộc. Số thẻ việc ít đi là nhờ gộp các màn liên quan vào chung một nhánh và một PR.
+Việc nào không ghi giờ thì hạn là 22:00. Trong lúc làm từng việc không phải quay gì. [Video](#quay-video) quay một lượt ngày 29, khi web đã xong.
 
 **Trong tài liệu này**
 
@@ -24,11 +24,10 @@ Việc nào không ghi giờ thì hạn là 22:00. Dự án vẫn đủ 24 màn 
 2. [Cài máy, chỉ làm một lần](#cai-may)
 3. [Làm một việc từ đầu tới cuối](#mot-viec)
 4. [Duyệt PR cho bạn](#duyet-pr)
-5. [Quay video](#quay-video)
-6. [Ngày 28: ghép, kiểm thử, phát hành](#ngay-28)
-7. [Ngày 29: luyện bảo vệ](#ngay-29)
-8. [Ngày 30: nộp bài](#ngay-30)
-9. [Gặp sự cố](#su-co)
+5. [Ngày 28: ghép, kiểm thử, phát hành](#ngay-28)
+6. [Ngày 29: quay video, luyện bảo vệ](#ngay-29)
+7. [Ngày 30: nộp bài](#ngay-30)
+8. [Gặp sự cố](#su-co)
 
 ---
 
@@ -95,7 +94,7 @@ Khoảng 15 phút. Hướng dẫn viết cho Windows. Dùng máy Mac thì bỏ b
    - [Visual Studio Code](https://code.visualstudio.com/download)
    - [Git](https://git-scm.com/downloads): tới màn hình “Choosing the default editor” thì chọn **Use Visual Studio Code as Git's default editor**. Máy Mac thì mở Terminal, gõ `xcode-select --install`
    - [Node.js](https://nodejs.org/en/download): bản có chữ LTS
-   - [OBS Studio](https://obsproject.com/download): để quay video, cài sau cũng được
+   - [OBS Studio](https://obsproject.com/download): để quay video ngày 29, cài sau cũng được
 
 3. **Đặt Git Bash làm terminal của VS Code.** Mở VS Code, bấm Ctrl+Shift+P, gõ `Terminal: Select Default Profile`, Enter, chọn **Git Bash**. Mở terminal bằng menu **Terminal**, **New Terminal**. Dòng nhắc lệnh có chữ `MINGW64` là đúng.
 
@@ -149,10 +148,10 @@ Việc nào cũng đi đúng vòng này. Lệnh cụ thể, prompt và link đã
 
 ```mermaid
 flowchart LR
-  A["ĐANG LÀM<br>Tạo nhánh,<br>dựng từng màn,<br>commit từng phần"] --> B["CHỜ DUYỆT<br>Mở PR,<br>bạn chạy thử"] --> C["Được duyệt<br>Quay video,<br>commit thêm"] --> D["HOÀN THÀNH<br>Merge vào dev"]
+  A["ĐANG LÀM<br>Tạo nhánh,<br>dựng từng màn,<br>commit từng phần"] --> B["CHỜ DUYỆT<br>Mở PR,<br>bạn chạy thử"] --> C["HOÀN THÀNH<br>Được duyệt,<br>merge vào dev"]
   B -. "cần sửa" .-> A
-  D ~~~ E[" "]
-  style E fill:none,stroke:none
+  C ~~~ D[" "]
+  style D fill:none,stroke:none
 ```
 
 | Bước | Làm gì | Đúng thì thấy |
@@ -164,8 +163,7 @@ flowchart LR
 | 5. Tự thử | Làm hết danh sách “Tự thử”, trả lời prompt kiểm tra hiểu | Không cần nhìn lại câu trả lời của AI |
 | 6. Mở PR | Đẩy nhánh lên, mở PR vào `dev`, chọn người duyệt | PR có dấu ✓ xanh sau khoảng một phút |
 | 7. Được duyệt | Bị yêu cầu sửa thì sửa, commit, `git push`, bấm mũi tên tròn cạnh tên người duyệt | Chữ **Approved** màu xanh |
-| 8. Quay video | Mỗi màn một video, có thay đổi nhỏ và commit ngay trong video | Link mở được ở cửa sổ ẩn danh |
-| 9. Merge | Bấm **Merge pull request** (đừng đổi sang Squash hay Rebase, mã commit sẽ khác trong video), xóa nhánh, kéo thẻ sang HOÀN THÀNH | `dev` có thêm màn mới |
+| 8. Merge | Bấm **Merge pull request** (đừng đổi sang Squash hay Rebase), xóa nhánh, kéo thẻ sang HOÀN THÀNH | `dev` có thêm màn mới |
 
 **Nhịp một ngày**
 
@@ -174,7 +172,7 @@ flowchart LR
 | Trong ngày | Bước 1 đến 5 |
 | Trước 20:00 | Mở PR |
 | 20:00 đến 21:00 | Duyệt PR cho bạn. Cả nhóm trao đổi 15 phút: hôm nay xong gì, mai làm gì, đang vướng gì. Bách xem bảng Trello, nhắc thẻ nào đang trễ |
-| 21:00 đến 22:00 | Quay video, merge, dán link vào thẻ |
+| 21:00 đến 22:00 | Merge, kéo thẻ sang HOÀN THÀNH |
 
 Nghỉ giữa chừng thì commit phần đang chạy được rồi đẩy lên để khỏi mất bài:
 
@@ -229,12 +227,7 @@ Khoảng 15 phút một PR. Huy duyệt cho Bách, Hải Anh duyệt cho Huy, B�
 
 4. **Xem code.** Trên trang PR mở thẻ **Files changed**. Rê chuột vào một dòng, bấm dấu **+** để hỏi hoặc góp ý ngay tại dòng đó.
 
-5. **Kết luận.** Bấm **Review changes**, viết hai ý cho mỗi màn:
-
-   - một câu hỏi về code, tác giả trả lời ngay dưới PR
-   - một thao tác để tác giả làm lại trong video, ví dụ “chạy tình huống 4 với đầu vào c rồi bật phòng thủ”
-
-   Chọn **Approve** nếu ổn, **Request changes** nếu có lỗi, rồi bấm **Submit review**.
+5. **Kết luận.** Bấm **Review changes**, viết cho mỗi màn một câu hỏi về code, tác giả trả lời ngay dưới PR. Chọn **Approve** nếu ổn, **Request changes** nếu có lỗi, rồi bấm **Submit review**.
 
 6. **Về lại nhánh của mình.** Dấu gạch ngang nghĩa là nhánh vừa rời đi.
 
@@ -242,41 +235,21 @@ Khoảng 15 phút một PR. Huy duyệt cho Bách, Hải Anh duyệt cho Huy, B�
    git switch -
    ```
 
-7. **Sau khi tác giả quay xong,** xem video và tích mục “Người duyệt đã xem, tác giả làm lại được” trên thẻ Trello.
-
 Muốn AI giúp hiểu PR thì có [prompt duyệt PR](prompts/README.md#khi-bạn-duyệt-pr-của-người-khác). Lời nhận xét phải tự viết.
-
----
-
-<a id="quay-video"></a>
-
-## 5. Quay video
-
-Mỗi màn một video 5 đến 8 phút, quay khi PR đã được duyệt. Đây là minh chứng chính, chiếm 30% điểm cùng với khả năng làm lại.
-
-1. **Cài OBS một lần** theo [phần cài đặt OBS](video-obs.md#cài-đặt-obs), quay thử 10 giây và nghe lại tiếng.
-
-2. **Mở sẵn bốn thứ:** khung Figma của màn, ba tệp HTML, CSS, JavaScript trong VS Code, trang đang chạy, terminal.
-
-3. **Quay theo [bảy mục bắt buộc](video-obs.md#bảy-mục-bắt-buộc).** Thay đổi nhỏ và lệnh commit của từng màn có sẵn ở bước “Quay video và merge” trong tệp của bạn.
-
-4. **Tải lên** YouTube (chọn **Không công khai**) hoặc Google Drive (bất kỳ ai có đường liên kết). Mở thử bằng cửa sổ ẩn danh.
-
-5. **Dán vào thẻ Trello** mỗi màn một dòng: số màn, link video, mã commit vừa đọc trong video.
 
 ---
 
 <a id="ngay-28"></a>
 
-## 6. Ngày 28: ghép, kiểm thử, phát hành
+## 5. Ngày 28: ghép, kiểm thử, phát hành
 
 | Giờ | Ai | Làm gì |
 | --- | --- | --- |
 | Sáng | Cả nhóm | Mọi PR của ngày 27 đã merge vào `dev` |
 | 12:00 | Bách | [TASK-03](prompts/SV1-tran-xuan-bach.md#task-03) xong, đã merge |
 | 12:00 đến 18:00 | Huy | [TASK-07](prompts/SV2-vu-gia-huy.md#task-07): đưa bản mới lên trang demo rồi kiểm thử |
-| 13:00 đến 18:00 | Bách, Hải Anh | Sửa lỗi Huy giao, quay nốt video còn thiếu |
-| 18:00 đến 22:00 | Hải Anh | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08): gom link, phát hành v1.0 |
+| 13:00 đến 18:00 | Bách, Hải Anh | Sửa lỗi Huy giao |
+| 18:00 đến 22:00 | Hải Anh | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08): gom link PR, phát hành v1.0 |
 
 <a id="sua-loi"></a>
 
@@ -310,9 +283,19 @@ Mở trang [Pull requests](https://github.com/hmmsmh/cse122-securelearn-data/pul
 
 <a id="ngay-29"></a>
 
-## 7. Ngày 29: luyện bảo vệ
+## 6. Ngày 29: quay video, luyện bảo vệ
 
-Buổi sáng làm bù phần còn trễ. Buổi chiều luyện, mỗi người hai lượt:
+Buổi sáng làm bù phần còn trễ rồi quay video. Buổi chiều luyện bảo vệ.
+
+<a id="quay-video"></a>
+
+### Quay video
+
+Mỗi người quay các màn của mình, một lượt. [Trang quay video](video-obs.md) có sẵn những gì đề yêu cầu trong mỗi video, cách cài OBS, tên tệp và thay đổi nhỏ gợi ý cho từng màn.
+
+### Luyện bảo vệ
+
+Mỗi người hai lượt:
 
 1. **Một bạn chọn đề** trong mục “Bài làm lại” ở cuối tệp của người đang luyện, và ngồi xem.
 
@@ -352,7 +335,7 @@ Mỗi người tự chạy và giảng trọn [luồng đầu-cuối của mình
 
 <a id="ngay-30"></a>
 
-## 8. Ngày 30: nộp bài
+## 7. Ngày 30: nộp bài
 
 1. **Bách mở ba link bằng cửa sổ ẩn danh.** Link nào cũng phải xem được mà không cần đăng nhập.
 
@@ -374,7 +357,7 @@ Mỗi người tự chạy và giảng trọn [luồng đầu-cuối của mình
 
 <a id="su-co"></a>
 
-## 9. Gặp sự cố
+## 8. Gặp sự cố
 
 Vướng quá một tiếng thì nhắn nhóm, đừng ngồi một mình.
 
@@ -451,5 +434,3 @@ git push
 ```
 
 **Lỡ xóa nhánh `dev` trên GitHub** sau khi merge vào `main`. Mở lại PR vừa merge, bấm **Restore branch**.
-
-**Chưa kịp quay video mà người khác đang chờ code.** Cứ merge trước, để thẻ ở CHỜ DUYỆT. Hôm sau tạo nhánh mới từ `dev` (ví dụ `feature/video-man-05`), quay, commit thay đổi nhỏ trong video, mở PR như thường.

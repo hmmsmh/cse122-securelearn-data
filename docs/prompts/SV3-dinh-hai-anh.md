@@ -92,7 +92,7 @@ Bản Figma hiện tại là bản nháp do AI dựng. Nhóm phải hiểu, sử
 
 3. **Sửa trong Figma.**
 
-   - Khung 23, 24, 21 ở trang 2: mỗi khung sửa ít nhất một chỗ và nhớ lý do để nói trong video.
+   - Khung 23, 24, 21 ở trang 2: mỗi khung sửa ít nhất một chỗ và nhớ lý do để giảng lại.
    - Dòng ghi chú phía trên ba khung đó: đổi mã thành `TASK-01`.
    - Trang 3: bấm đúp vào tên hai khung chưa đặt tên, đổi thành “Thành phần” và “Trạng thái”.
 
@@ -202,7 +202,7 @@ Trang: <http://localhost:3000/403.html>. Thử cả khi đã đăng nhập và c
    - Nút chính đưa về đúng bảng điều khiển của vai trò đang dùng.
    - Mở 403.html khi chưa đăng nhập: có nút Đăng nhập.
 
-5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 23</summary>
@@ -312,7 +312,7 @@ Trang: <http://localhost:3000/404.html>.
    - Địa chỉ dài 200 ký tự không làm tràn ngang ở 360px.
    - Liên kết “Bỏ qua điều hướng” vẫn đưa con trỏ tới nội dung.
 
-5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 24</summary>
@@ -432,7 +432,7 @@ Trang: <http://localhost:3000/settings.html>. Vào nhanh bằng vai trò nào c�
    - Bật Giảm chuyển động: gõ document.documentElement.dataset.motion trong Console ra reduce, sang trang khác vẫn vậy.
    - Mở bằng npm start: nút đặt lại bị khóa và có hướng dẫn. Mở bằng Live Server: đổi tên một tài khoản, đặt lại dữ liệu thì tên trở về như cũ.
 
-5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+5. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 21</summary>
@@ -490,49 +490,15 @@ Trang: <http://localhost:3000/settings.html>. Vào nhanh bằng vai trò nào c�
 
 5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/SKD5Mouh), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-05](SV2-vu-gia-huy.md#task-05) của Huy.
 
-### Bước 7 · Quay video và merge
+### Bước 7 · Merge
 
-Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Bách yêu cầu trong PR.
-
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
+1. **Chờ Bách duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
 
    ```bash
    git switch feature/task-01-mockup-trang-he-thong
    ```
 
-2. **Màn 23, tệp `SV3-07-403.mp4`.** Thêm một dòng nói rõ cần liên hệ ai để được cấp quyền.
-
-   ```bash
-   git commit -am "feat: chỉ rõ người cấp quyền ở trang 403"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 24, tệp `SV3-08-404.mp4`.** Thêm ba liên kết gợi ý: Mô phỏng mẫu, Góp ý chủ đề, Đăng nhập.
-
-   ```bash
-   git commit -am "feat: gợi ý trang hay dùng ở trang 404"
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Màn 21, tệp `SV3-06-settings.mp4`.** Thêm lựa chọn cỡ chữ “Vừa” và “Lớn”, đổi biến cỡ chữ gốc.
-
-   ```bash
-   git commit -am "feat: chọn cỡ chữ vừa hoặc lớn"
-   ```
-
-   ```bash
-   git push
-   ```
-
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-01](https://trello.com/c/SKD5Mouh), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -580,7 +546,7 @@ Trang: <http://localhost:3000/pages/admin/admin-user-management.html>. Vào nhan
 
 1. **Xem thiết kế.** [máy tính 15](../../design/mockups/desktop/15-admin-user-management.png), [máy tính 15b](../../design/mockups/desktop/15b-admin-user-management-tu-choi-dang-ky.png), [điện thoại 15](../../design/mockups/mobile/15-admin-user-management.png), [wireframe 15](../../design/mockups/wireframe/15-admin-user-management.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `15 · Quản lý người dùng / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `15 · Quản lý người dùng / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -682,7 +648,7 @@ Trang: <http://localhost:3000/pages/admin/admin-user-management.html>. Vào nhan
    - Dòng của Lê Minh Quân không có nút Vô hiệu hóa.
    - Ở 360px bảng thành thẻ, nút xuống dòng, không tràn.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 15</summary>
@@ -711,7 +677,7 @@ Trang: <http://localhost:3000/pages/admin/admin-dashboard.html>. Vào nhanh vai 
 
 1. **Xem thiết kế.** [máy tính 14](../../design/mockups/desktop/14-admin-dashboard.png), [điện thoại 14](../../design/mockups/mobile/14-admin-dashboard.png), [wireframe 14](../../design/mockups/wireframe/14-admin-dashboard.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `14 · Bảng điều khiển Admin / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `14 · Bảng điều khiển Admin / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -804,7 +770,7 @@ Trang: <http://localhost:3000/pages/admin/admin-dashboard.html>. Vào nhanh vai 
    - Duyệt một tài khoản: số việc còn 3, thanh Đang hoạt động thành 9.
    - Xem ở chế độ sáng: chữ và thanh vẫn rõ.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 14</summary>
@@ -832,7 +798,7 @@ Trang: <http://localhost:3000/pages/admin/admin-scenario-config.html>. Vào nhan
 
 1. **Xem thiết kế.** [máy tính 16](../../design/mockups/desktop/16-admin-scenario-config.png), [máy tính 16b](../../design/mockups/desktop/16b-admin-scenario-config-quyen-truy-cap.png), [điện thoại 16](../../design/mockups/mobile/16-admin-scenario-config.png), [wireframe 16](../../design/mockups/wireframe/16-admin-scenario-config.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `16 · Cấu hình tình huống / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `16 · Cấu hình tình huống / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-13`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -939,7 +905,7 @@ Trang: <http://localhost:3000/pages/admin/admin-scenario-config.html>. Vào nhan
    - Lưu trữ chương 1: trang chủ và bảng điều khiển sinh viên không còn chương đó.
    - Bấm Hoàn tác: các ô trở về như đã lưu.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 16</summary>
@@ -998,49 +964,15 @@ Trang: <http://localhost:3000/pages/admin/admin-scenario-config.html>. Vào nhan
 
 5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/qG0pjAfS), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-11](SV2-vu-gia-huy.md#task-11) của Huy.
 
-### Bước 6 · Quay video và merge
+### Bước 6 · Merge
 
-Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Bách yêu cầu trong PR.
-
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
+1. **Chờ Bách duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
 
    ```bash
    git switch feature/task-13-quan-tri
    ```
 
-2. **Màn 15, tệp `SV3-04-admin-user-management.mp4`.** Thêm bộ lọc theo Lớp vào thanh công cụ.
-
-   ```bash
-   git commit -am "feat: lọc người dùng theo lớp"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 14, tệp `SV3-03-admin-dashboard.mp4`.** Thêm một thanh “Bản nháp” vào biểu đồ nội dung.
-
-   ```bash
-   git commit -am "feat: thêm số bản nháp vào biểu đồ nội dung"
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Màn 16, tệp `SV3-05-admin-scenario-config.mp4`.** Thêm một dòng quyền mới “Ôn tập và thẻ ghi nhớ”, gắn data-feature cho trang student-defense-guide rồi tắt thử.
-
-   ```bash
-   git commit -am "feat: thêm quyền ôn tập và thẻ ghi nhớ"
-   ```
-
-   ```bash
-   git push
-   ```
-
-5. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-13](https://trello.com/c/qG0pjAfS), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-6. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1088,7 +1020,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-dashboard.html>. Vào nhanh 
 
 1. **Xem thiết kế.** [máy tính 09](../../design/mockups/desktop/09-teacher-dashboard.png), [điện thoại 09](../../design/mockups/mobile/09-teacher-dashboard.png), [wireframe 09](../../design/mockups/wireframe/09-teacher-dashboard.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `09 · Bảng điều khiển giảng viên / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-14`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `09 · Bảng điều khiển giảng viên / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-14`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1185,7 +1117,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-dashboard.html>. Vào nhanh 
    - Nhắc Hoàng Nhật Nam, đăng nhập nam@securelearn.test thấy thông báo.
    - Chấm xong một bài rồi quay lại: số bài chờ giảm.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 09</summary>
@@ -1213,7 +1145,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-class-analysis.html>. Vào n
 
 1. **Xem thiết kế.** [máy tính 13](../../design/mockups/desktop/13-teacher-class-analysis.png), [điện thoại 13](../../design/mockups/mobile/13-teacher-class-analysis.png), [wireframe 13](../../design/mockups/wireframe/13-teacher-class-analysis.png).
 
-2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `13 · Phân tích lớp / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để nói trong video. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-14`.
+2. **Sửa một chỗ trong Figma.** Mở [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr), trang 2, khung `13 · Phân tích lớp / Desktop`. Sửa ít nhất một chỗ và nhớ lý do để giảng lại. Đổi mã ở dòng ghi chú phía trên khung thành `TASK-14`.
 
 3. **Dựng từng phần cùng AI.** Mở cuộc trò chuyện mới, dán prompt. AI dừng sau mỗi phần: bạn xem trên trình duyệt, đúng thì commit rồi mới bảo làm tiếp.
 
@@ -1308,7 +1240,7 @@ Trang: <http://localhost:3000/pages/teacher/teacher-class-analysis.html>. Vào n
    - Chọn chương 4: các khối chỉ còn dữ liệu chương 4.
    - Tổng số bài bằng tổng số bài chưa hủy trong db.json là 8.
 
-6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì chưa quay video.
+6. **Kiểm tra mình đã hiểu.** Trả lời bằng lời của mình. Còn câu nào bí thì đọc lại đoạn code đó.
 
    <details>
    <summary>Prompt kiểm tra hiểu màn 13</summary>
@@ -1439,49 +1371,15 @@ Trang: <http://localhost:3000/pages/teacher/teacher-class-analysis.html>. Vào n
 
 5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/YPzrymJi), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-12](SV2-vu-gia-huy.md#task-12) của Huy.
 
-### Bước 6 · Quay video và merge
+### Bước 6 · Merge
 
-Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục bắt buộc](../video-obs.md). Mục 5 và 6 của video là thay đổi nhỏ dưới đây: sửa, tải lại trang cho thấy kết quả, commit và đẩy lên ngay trong lúc quay. Mục 7 là thao tác Bách yêu cầu trong PR.
-
-1. **Về đúng nhánh của việc này.** Vừa duyệt PR cho bạn khác thì máy vẫn đang ở nhánh của bạn đó. Gõ lệnh dưới, rồi tắt và chạy lại `npm start`:
+1. **Chờ Bách duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
 
    ```bash
    git switch feature/task-14-xem-lop-nhan-thuc
    ```
 
-2. **Màn 09, tệp `SV3-01-teacher-dashboard.mp4`.** Đổi điều kiện cần hỗ trợ: thêm trường hợp điểm từ 5 đến dưới 6.
-
-   ```bash
-   git commit -am "feat: báo sớm sinh viên có điểm từ 5 đến dưới 6"
-   ```
-
-   ```bash
-   git push
-   ```
-
-3. **Màn 13, tệp `SV3-02-teacher-class-analysis.mp4`.** Đổi mốc “Từ 8” thành “Từ 7” cho nền xanh, sửa cả chú thích.
-
-   ```bash
-   git commit -am "feat: tô xanh điểm từ 7"
-   ```
-
-   ```bash
-   git push
-   ```
-
-   Thay đổi này chỉ để minh họa. Quay xong thì trả lại như cũ:
-
-   ```bash
-   git revert --no-edit HEAD
-   ```
-
-   ```bash
-   git push
-   ```
-
-4. **Dán link vào thẻ Trello.** Tải video lên YouTube (Không công khai) hoặc Google Drive. Trên [thẻ TASK-14](https://trello.com/c/YPzrymJi), mỗi màn ghi một dòng: số màn, link video, mã commit vừa đọc trong video.
-
-5. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1489,13 +1387,13 @@ Làm khi Bách đã bấm **Approve**. Mỗi màn một video, theo [7 mục b�
 
 ## TASK-08 · OBS, README và phát hành v1.0
 
-Gom link video, PR vào bảng chuỗi nghiệm thu, đưa dev lên main, tạo bản phát hành v1.0.
+Gom link PR vào bảng chuỗi nghiệm thu, đưa dev lên main, tạo bản phát hành v1.0.
 
 | | |
 | --- | --- |
 | Hạn | **22:00 ngày 28/12/2026**, mở PR trước 20:00 |
-| Màn hình | Không có, nên không phải quay video |
-| Cần có trước | TASK-07 (Huy), đủ link video trên Trello |
+| Màn hình | Không có |
+| Cần có trước | TASK-07 (Huy) |
 | Ai đang chờ | Không ai |
 | Người duyệt PR | Trần Xuân Bách |
 
@@ -1525,13 +1423,11 @@ Từ đây dùng một cửa sổ terminal khác để gõ lệnh, cửa sổ n�
 
 Bắt đầu khi TASK-07 đã merge.
 
-1. **Điền bảng chuỗi nghiệm thu.** Mở `docs/screen-list.md`, kéo xuống bảng cuối. Mở từng thẻ Trello, chép sang bốn cột: mã commit, link PR, link video, và chữ viết tắt kèm ngày của người đã xác nhận làm lại được. Ô nào chưa có thì để trống và nhắn chủ màn. Không tự bịa.
+1. **Điền bảng chuỗi nghiệm thu.** Mở `docs/screen-list.md`, kéo xuống bảng cuối. Mở từng thẻ Trello, chép link PR vào cột PR. Ô nào chưa có thì để trống và nhắn chủ màn. Ba cột Commit, Video, Làm lại được điền sau [lượt quay ngày 29](../video-obs.md#sau-khi-quay).
 
-2. **Mở thử cả 24 link video.** Dùng cửa sổ ẩn danh (Ctrl+Shift+N). Link nào đòi đăng nhập thì nhắn chủ video đổi quyền xem.
+2. **Thử README như người mới.** Tải dự án về một thư mục khác, làm đúng từng lệnh trong README, tới khi trang mở được. Vướng chỗ nào thì sửa README chỗ đó.
 
-3. **Thử README như người mới.** Tải dự án về một thư mục khác, làm đúng từng lệnh trong README, tới khi trang mở được. Vướng chỗ nào thì sửa README chỗ đó.
-
-4. **Nhờ AI soát lại.**
+3. **Nhờ AI soát lại.**
 
    <details>
    <summary>Prompt soát trước khi phát hành</summary>
@@ -1547,7 +1443,7 @@ Bắt đầu khi TASK-07 đã merge.
    - README.md, docs/screen-list.md, docs/ai-usage-report.md (chỉ phần của tôi)
 
    CÁCH LÀM
-   1. Đọc bảng chuỗi nghiệm thu trong docs/screen-list.md, liệt kê ô còn trống và người cần điền. Không tự điền link.
+   1. Đọc bảng chuỗi nghiệm thu trong docs/screen-list.md, liệt kê ô PR còn trống và người cần điền. Không tự điền link.
    2. Đọc README như người lần đầu thấy dự án: chỗ nào khó hiểu, câu nào không còn đúng với bản hiện tại.
    3. Xem docs/ai-usage-report.md: ai chưa điền đủ dòng của mình.
    4. Giúp tôi viết ghi chú phát hành ngắn: có gì, chạy thế nào, phần nào là mô phỏng.
@@ -1555,7 +1451,7 @@ Bắt đầu khi TASK-07 đã merge.
 
    </details>
 
-5. **Commit.**
+4. **Commit.**
 
    ```bash
    git add README.md docs/screen-list.md
@@ -1565,7 +1461,7 @@ Bắt đầu khi TASK-07 đã merge.
    git commit -m "docs: cập nhật README và bảng chuỗi nghiệm thu"
    ```
 
-6. **Kiểm tra mình đã hiểu.**
+5. **Kiểm tra mình đã hiểu.**
 
    <details>
    <summary>Prompt kiểm tra hiểu</summary>
@@ -1627,7 +1523,7 @@ Bắt đầu khi TASK-07 đã merge.
    git switch feature/task-08-obs-readme
    ```
 
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ đúng mã commit trong video. Thẻ Trello để nguyên, còn bước phát hành. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Thẻ Trello để nguyên, còn bước phát hành. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ### Bước 5 · Phát hành v1.0
 

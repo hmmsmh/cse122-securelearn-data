@@ -1,6 +1,6 @@
 # Phân công nhóm ĐáTan
 
-Lớp 67ANM01. Bài tập lớn CSE122, đề BTL-24 SecureLearn. 13 việc, xong hết trong ngày 28/12/2026, dự phòng ngày 29, nộp ngày 30. Lịch theo ngày và cách làm từng bước ở [hướng dẫn](huong-dan.md).
+Lớp 67ANM01. Bài tập lớn CSE122, đề BTL-24 SecureLearn. 13 việc, xong hết trong ngày 28/12/2026. Ngày 29 quay video và làm bù, ngày 30 nộp. Lịch theo ngày và cách làm từng bước ở [hướng dẫn](huong-dan.md).
 
 ## Thành viên
 
@@ -20,7 +20,7 @@ Bách là trưởng nhóm. Cả ba đều có phần HTML, CSS, JavaScript, Git,
 
 ## Việc của từng người
 
-Mã 01 đến 08 theo các công việc mẫu trong đề, mã 09 đến 14 nhóm đặt thêm. Mỗi việc là một thẻ trên [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan), một nhánh, một PR. Link PR, link video và mã commit nằm trên thẻ.
+Mã 01 đến 08 theo các công việc mẫu trong đề, mã 09 đến 14 nhóm đặt thêm. Mỗi việc là một thẻ trên [bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan), một nhánh, một PR, link PR nằm trên thẻ. Cột Video là tên tệp theo quy tắc của đề, dùng khi [quay một lượt ngày 29/12](video-obs.md).
 
 ### Trần Xuân Bách (SV1): 4 việc
 
@@ -82,7 +82,7 @@ Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ t
 
 1. **[Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan)** có 5 cột: Tồn đọng, Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Mỗi người chỉ có một thẻ ở Đang làm. LMS có 4 cột thì Tồn đọng gộp vào Cần làm.
 2. **Một việc, một nhánh, một PR** vào `dev`. Không ai tự duyệt PR của mình.
-3. **Thẻ chỉ sang Hoàn thành** khi PR đã merge và đủ link video.
+3. **Thẻ chỉ sang Hoàn thành** khi PR đã merge.
 4. **Trễ hạn** thì ưu tiên 16 màn bắt buộc, rồi đăng nhập, đăng ký, 403, 404, rồi bốn màn dùng chung còn lại.
 
 ## Chỗ đề chưa nói rõ và cách nhóm chọn
@@ -94,4 +94,4 @@ Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ t
 | Không có trang riêng để đọc bài giảng | Đọc trong Bảng điều khiển sinh viên, soạn trong tab Bài giảng của Xây bài tập |
 | “Cây mật khẩu” không gắn với màn nào | Đặt trong tab Mật khẩu của phòng thí nghiệm mã hóa |
 | Mục 15 giao SV3 thiết kế bộ nhận thức bảo mật | Hải Anh soạn nội dung (TASK-14), Bách viết phần chạy (TASK-04) |
-| Video phải có commit thay đổi tại chỗ | Quay khi PR còn mở, commit thay đổi đó vào cùng nhánh |
+| Video phải có commit thay đổi tại chỗ | Quay một lượt ngày 29/12, mỗi người commit vào một nhánh `feature/video-…` của mình |
