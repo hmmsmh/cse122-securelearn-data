@@ -61,7 +61,7 @@ Ví dụ một dòng đủ ý: *TASK-02; ChatGPT; prompt dựng màn 01, 02, 03;
 
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASK-05 |  |  |  |  |  |  |  |
+| TASK-05 | Claude Code | “Bạn hoàn thành phần việc của tôi (Huy) trong hôm nay”, làm theo mô tả TASK-05 trong [tệp việc của Huy](prompts/SV2-vu-gia-huy.md#task-05) | Toàn bộ mã: tình huống 5 trong `db.json`; HTML, CSS, JavaScript của màn 22 |  | Nút “Mở” bị kéo cao theo hàng, khác mockup. Sửa bằng `align-self: start` | AI chạy Chromium tự động trên JSON Server và LocalStorage: mọi mục Tự thử, 360 đến 1440px, tối và sáng, `?state=`, chỉ dùng bàn phím, liên kết lạ, tiêu đề chứa thẻ HTML, axe-core. Kiểm tra khóa ngoài của cả `db.json` |  |
 | TASK-10 |  |  |  |  |  |  |  |
 | TASK-11 |  |  |  |  |  |  |  |
 | TASK-12 |  |  |  |  |  |  |  |
