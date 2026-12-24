@@ -10,3 +10,8 @@
 .input:read-only { border-color: var(--line); color: var(--muted); }
 
 #meter { gap: var(--s2); }
+
+/* Màn hẹp thì hai thẻ cạnh nhau quá chật, chữ trong ô Vai trò và Lớp bị cắt */
+@media (max-width: 1024px) {
+  #profile { grid-template-columns: minmax(0, 1fr); }
+}
