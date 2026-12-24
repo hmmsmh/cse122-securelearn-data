@@ -1,9 +1,12 @@
 /* Bài tập và bài giảng · pages/teacher/teacher-exercise-build.html
-   Người phụ trách: SV2 – Vũ Gia Huy (TASK-11). */
+   Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
+
+   Lúc soạn, form là nơi duy nhất giữ nội dung. Xem trước, hỏi khi đóng và lưu đều đọc lại từ form. */
 import { api } from '../api.js';
 import { currentUser } from '../modules/auth.js';
-import { CHOICES } from '../modules/awareness.js';
+import { CHOICES, renderMessage } from '../modules/awareness.js';
 import { badge, confirmBox, escapeHtml, icon, renderState, toast } from '../modules/ui.js';
+import { checkForm, maxLength, minLength, required, setFieldError } from '../modules/validate.js';
 
 const $ = (selector) => document.querySelector(selector);
 const user = currentUser();
@@ -18,6 +21,12 @@ const optionsHtml = (items, selected) =>
   items.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === selected ? ' selected' : ''}>${escapeHtml(label)}</option>`).join('');
 
 const chapterName = (chapter) => `${chapter.order}. ${chapter.title}`;
+
+/** Các chương để chọn lúc soạn. Chương đã lưu trữ chỉ hiện khi học liệu đang sửa nằm ở đó. */
+function chapterOptions(currentId) {
+  const choices = chapters.filter((chapter) => chapter.status !== 'archived' || chapter.id === currentId);
+  return optionsHtml(choices.map((chapter) => [chapter.id, chapterName(chapter)]), currentId);
+}
 
 /* ---------- 1. Đổi trạng thái, dùng chung cho câu hỏi và bài giảng ---------- */
 
@@ -47,7 +56,57 @@ async function changeStatus(entity, item, status, confirmText) {
   }
 }
 
-/* ---------- 2. Danh sách câu hỏi ---------- */
+/* ---------- 2. Hộp thoại soạn: mở, đóng, lưu ---------- */
+let openedText = ''; // nội dung lúc vừa mở hộp thoại. Khác lúc này nghĩa là còn thay đổi chưa lưu
+let readOpenForm = null; // hàm đọc form của hộp thoại đang mở, mỗi lúc chỉ mở một hộp
+
+function openEditor(dialog, readForm) {
+  readOpenForm = readForm;
+  openedText = JSON.stringify(readForm());
+  dialog.querySelector('[role="alert"]').textContent = '';
+  dialog.showModal();
+}
+
+const isChanged = () => JSON.stringify(readOpenForm()) !== openedText;
+
+async function closeEditor(dialog) {
+  const canClose = !isChanged() || (await confirmBox({
+    title: 'Bỏ thay đổi chưa lưu?',
+    text: 'Những gì vừa gõ trong hộp thoại này sẽ mất.',
+    confirmLabel: 'Bỏ thay đổi',
+    danger: true,
+  }));
+  if (canClose) dialog.close();
+}
+
+/** Lưu xong thì đóng hộp thoại và trả về bản ghi. Lỗi thì báo ngay trong hộp, giữ nguyên chữ đã gõ và trả về null. */
+async function saveAndClose(dialog, save) {
+  const button = dialog.querySelector('[type="submit"]');
+  button.disabled = true; // khóa nút để bấm hai lần không lưu trùng
+  try {
+    const saved = await save();
+    dialog.close();
+    return saved;
+  } catch (error) {
+    dialog.querySelector('[role="alert"]').textContent = error.message;
+    return null;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.querySelectorAll('.editor-dialog').forEach((dialog) => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => closeEditor(dialog));
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault(); // phím Esc cũng phải hỏi như nút Hủy
+    closeEditor(dialog);
+  });
+});
+window.addEventListener('beforeunload', (event) => {
+  if (document.querySelector('.editor-dialog[open]') && isChanged()) event.preventDefault(); // tải lại trang thì trình duyệt hỏi
+});
+
+/* ---------- 3. Danh sách câu hỏi ---------- */
 
 /** Những gì đang chọn trên thanh lọc. Ô nào để trống thì api.list() tự bỏ qua. */
 const readFilters = () => ({
@@ -74,6 +133,7 @@ function questionRow({ id, scenario, channel, answer, level, status }) {
       <td data-label="Trạng thái">${badge(status)}</td>
       <td data-label="Thao tác">
         <div class="actions">
+          <button class="btn btn-sm" type="button" data-action="edit" data-id="${id}" aria-label="Sửa: ${name}">Sửa</button>
           <button class="btn btn-sm" type="button" data-action="status" data-id="${id}" aria-label="${nextLabel}: ${name}">${nextLabel}</button>
         </div>
       </td>
@@ -154,6 +214,7 @@ async function changeQuestionStatus(question) {
 $('#question-list').addEventListener('click', (event) => {
   const { action, id } = event.target.closest('[data-action]')?.dataset ?? {};
   const question = questions.find((item) => item.id === Number(id));
+  if (action === 'edit') openQuestion(question);
   if (action === 'status') changeQuestionStatus(question);
   if (action === 'clear-filters') {
     resetFilters();
@@ -161,6 +222,148 @@ $('#question-list').addEventListener('click', (event) => {
     $('#search').focus();
   }
 });
+
+/* ---------- 4. Soạn câu hỏi ---------- */
+const LEVELS = ['Cơ bản', 'Trung bình'];
+const SIGNAL_PLACES = { sender: 'Người gửi', subject: 'Tiêu đề', body: 'Nội dung', link: 'Liên kết' };
+const NEW_QUESTION = {
+  scenario: '', channel: 'email', level: 'Cơ bản', sender: '', senderAddress: '', subject: '', body: [],
+  linkText: '', linkUrl: '', attachment: '', answer: '', explanation: '', signals: [], action: '',
+};
+/* Tên ô nhập trùng tên trường trong db.json, nên đổ dữ liệu vào form chỉ cần một vòng lặp */
+const QUESTION_INPUTS = ['scenario', 'chapterId', 'channel', 'level', 'sender', 'senderAddress', 'subject', 'linkText', 'linkUrl', 'answer', 'explanation', 'action'];
+
+const questionDialog = $('#question-dialog');
+const questionForm = $('#question-form');
+let editingQuestion = null; // câu đang sửa, null là đang thêm mới
+
+questionForm.elements.channel.innerHTML = optionsHtml(Object.entries(CHANNELS));
+questionForm.elements.level.innerHTML = optionsHtml(LEVELS.map((level) => [level, level]));
+
+/* Luật riêng của câu hỏi. Mỗi luật nhận (giá trị, mọi giá trị) và trả về câu báo lỗi, giống các luật trong validate.js */
+const requiredWith = (otherName, message) => (value, all) => (all[otherName].trim() && !value.trim() ? message : '');
+
+/** Đọc tên miền bằng URL của trình duyệt chứ không tìm chữ trong chuỗi: http://a.example@b.com nhìn như a.example nhưng dẫn tới b.com. */
+function isDemoUrl(value) {
+  if (!value.trim()) return '';
+  const { protocol, hostname } = URL.canParse(value) ? new URL(value) : {};
+  const isSafe = ['http:', 'https:'].includes(protocol) && /\.(example|test)$/.test(hostname);
+  return isSafe ? '' : 'Dùng tên miền .example hoặc .test, ví dụ http://nhan-qua.example/dang-nhap.';
+}
+
+const needsSignal = (_, { answer }) =>
+  (['Nghi ngờ', 'Nguy hiểm'].includes(answer) && !readQuestion().signals.length ? 'Viết ít nhất 1 dấu hiệu để sinh viên biết nhìn vào đâu.' : '');
+
+const QUESTION_RULES = {
+  scenario: [minLength(10), maxLength(120)],
+  chapterId: [required('Chọn chương.')],
+  sender: [required('Nhập người gửi.')],
+  senderAddress: [required('Nhập địa chỉ gửi. Không có thì ghi cách gửi, ví dụ “Cuộc gọi thoại”.')],
+  body: [required('Nhập nội dung tình huống.')],
+  linkText: [requiredWith('linkUrl', 'Nhập chữ sinh viên nhìn thấy trên liên kết.')],
+  linkUrl: [requiredWith('linkText', 'Nhập địa chỉ thật của liên kết.'), isDemoUrl],
+  answer: [required('Chọn một đáp án.')],
+  signal: [needsSignal],
+  explanation: [minLength(20)],
+  action: [minLength(10)],
+};
+
+/** Các dòng dấu hiệu đúng như đang gõ, kể cả dòng còn trống. */
+function readSignals() {
+  const data = new FormData(questionForm);
+  const places = data.getAll('at');
+  return data.getAll('signal').map((text, i) => ({ at: places[i], text }));
+}
+
+/** Nội dung trong form, đúng dạng sẽ lưu. */
+function readQuestion() {
+  const values = Object.fromEntries(QUESTION_INPUTS.map((name) => [name, questionForm.elements[name].value.trim()]));
+  return {
+    ...values,
+    chapterId: Number(values.chapterId),
+    body: questionForm.elements.body.value.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean), // dòng trống tách đoạn
+    signals: readSignals().map(({ at, text }) => ({ at, text: text.trim() })).filter(({ text }) => text),
+  };
+}
+
+function signalRow({ at, text }, index) {
+  const number = index + 1;
+  return `
+    <li class="signal">
+      <span class="mono muted" aria-hidden="true">${number}</span>
+      <select class="input" name="at" aria-label="Dấu hiệu ${number} nằm ở">${optionsHtml(Object.entries(SIGNAL_PLACES), at)}</select>
+      <button class="btn btn-ghost btn-icon" type="button" data-index="${index}" aria-label="Xóa dấu hiệu ${number}">${icon('trash-2')}</button>
+      <input class="input" type="text" name="signal" value="${escapeHtml(text)}" aria-label="Dấu hiệu ${number}" aria-describedby="signal-error">
+    </li>`;
+}
+
+/** Luôn còn ít nhất một dòng để gõ. Dòng để trống thì lúc lưu bỏ qua. */
+function renderSignals(signals) {
+  const rows = signals.length ? signals : [{ at: 'sender', text: '' }];
+  $('#signals').innerHTML = rows.map(signalRow).join('');
+}
+
+function renderQuestionPreview() {
+  renderMessage($('#question-preview'), { ...editingQuestion, ...readQuestion() }, { reveal: true });
+}
+
+/** Mở hộp thoại để sửa một câu. Không truyền gì thì soạn câu mới. */
+function openQuestion(question = null) {
+  editingQuestion = question;
+  const content = question ?? { ...NEW_QUESTION, chapterId: Number(readFilters().chapterId) || chapters[0]?.id };
+  $('#question-heading').textContent = question ? 'Sửa câu hỏi' : 'Thêm câu hỏi';
+  questionForm.reset();
+  questionForm.elements.chapterId.innerHTML = chapterOptions(content.chapterId);
+  QUESTION_INPUTS.forEach((name) => { questionForm.elements[name].value = content[name]; });
+  questionForm.elements.body.value = content.body.join('\n\n');
+  renderSignals(content.signals);
+  Object.keys(QUESTION_RULES).forEach((name) => setFieldError(questionForm, name, '')); // lỗi còn sót của lần mở trước
+  renderQuestionPreview();
+  openEditor(questionDialog, readQuestion);
+}
+
+function saveQuestion() {
+  const content = readQuestion();
+  if (editingQuestion) return api.update('awarenessQuestions', editingQuestion.id, content);
+  return api.create('awarenessQuestions', { ...NEW_QUESTION, ...content, status: 'draft', createdBy: user.id });
+}
+
+/* Sửa ô này thì lỗi ở ô kia cũng có thể hết: đổi đáp án sang An toàn thì không cần dấu hiệu nữa */
+const RELATED_INPUT = { answer: 'signal', linkText: 'linkUrl', linkUrl: 'linkText' };
+
+questionForm.addEventListener('input', (event) => {
+  const { name } = event.target;
+  setFieldError(questionForm, name, '');
+  if (RELATED_INPUT[name]) setFieldError(questionForm, RELATED_INPUT[name], '');
+  renderQuestionPreview();
+});
+
+questionForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!checkForm(questionForm, QUESTION_RULES).ok) return;
+  const saved = await saveAndClose(questionDialog, saveQuestion);
+  if (!saved) return;
+  if (!editingQuestion) resetFilters(saved.chapterId); // câu mới chắc chắn hiện trong bảng, không bị bộ lọc đang chọn che mất
+  toast(editingQuestion ? 'Đã lưu câu hỏi.' : 'Đã thêm vào bản nháp. Bấm “Mở” để sinh viên thấy.');
+  await loadQuestions();
+  focusQuestion(saved.id, 'edit');
+});
+
+$('#add-signal').addEventListener('click', () => {
+  renderSignals([...readSignals(), { at: 'body', text: '' }]);
+  $('#signals').lastElementChild.querySelector('input').focus();
+});
+$('#signals').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-index]');
+  if (!button) return;
+  const index = Number(button.dataset.index);
+  renderSignals(readSignals().filter((_, i) => i !== index));
+  renderQuestionPreview();
+  const rows = $('#signals').children;
+  rows[Math.min(index, rows.length - 1)].querySelector('input').focus();
+});
+
+$('#add-button').addEventListener('click', () => openQuestion());
 
 /* ---------- Mở trang ---------- */
 async function load() {
@@ -175,6 +378,16 @@ async function load() {
   $('#filter-chapter').innerHTML = optionsHtml([['', 'Tất cả'], ...openChapters.map((chapter) => [chapter.id, chapterName(chapter)])]);
   $('#filter-answer').innerHTML = optionsHtml([['', 'Tất cả'], ...CHOICES.map(({ value }) => [value, value])]);
   await loadQuestions();
+  openLinkedQuestion();
+}
+
+/** ?question=9 mở thẳng câu 9. Trang Phân tích lớp dẫn tới đây. */
+function openLinkedQuestion() {
+  const id = Number(new URLSearchParams(location.search).get('question'));
+  if (!id) return;
+  const question = questions.find((item) => item.id === id);
+  if (question) openQuestion(question);
+  else toast('Không tìm thấy câu hỏi này.', 'attack');
 }
 
 if (user) load(); // chưa đăng nhập thì js/main.js đang chuyển sang trang đăng nhập

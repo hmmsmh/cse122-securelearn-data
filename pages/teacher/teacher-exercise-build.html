@@ -25,6 +25,7 @@
           <h1>Bài tập và bài giảng</h1>
           <p>Soạn câu hỏi nhận thức có đáp án, lời giải thích và bài giảng theo chương.</p>
         </div>
+        <button class="btn btn-primary" type="button" id="add-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Thêm câu hỏi</button>
       </div>
       <section aria-label="Câu hỏi nhận thức">
         <div class="toolbar" id="filters" role="search" aria-label="Lọc câu hỏi">
@@ -53,6 +54,103 @@
         <p class="muted" id="question-count" aria-live="polite"></p>
         <div id="question-list"></div>
       </section>
+
+      <dialog class="dialog editor-dialog" id="question-dialog" aria-labelledby="question-heading">
+        <form id="question-form" novalidate>
+          <h2 id="question-heading">Thêm câu hỏi</h2>
+          <div class="grid grid-2">
+            <div class="stack">
+              <div class="field">
+                <label class="required" for="scenario">Tên tình huống</label>
+                <input class="input" type="text" id="scenario" name="scenario" aria-describedby="scenario-error">
+                <p class="field-error" id="scenario-error"></p>
+              </div>
+              <div class="field">
+                <label class="required" for="chapterId">Chương</label>
+                <select class="input" id="chapterId" name="chapterId" aria-describedby="chapterId-error"></select>
+                <p class="field-error" id="chapterId-error"></p>
+              </div>
+              <div class="form-2">
+                <div class="field">
+                  <label class="required" for="channel">Kênh</label>
+                  <select class="input" id="channel" name="channel"></select>
+                </div>
+                <div class="field">
+                  <label class="required" for="level">Mức độ</label>
+                  <select class="input" id="level" name="level"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="required" for="sender">Người gửi</label>
+                <input class="input" type="text" id="sender" name="sender" aria-describedby="sender-error">
+                <p class="field-error" id="sender-error"></p>
+              </div>
+              <div class="field">
+                <label class="required" for="senderAddress">Địa chỉ gửi</label>
+                <input class="input mono" type="text" id="senderAddress" name="senderAddress" aria-describedby="senderAddress-error">
+                <p class="field-error" id="senderAddress-error"></p>
+              </div>
+              <div class="field">
+                <label for="subject">Tiêu đề</label>
+                <input class="input" type="text" id="subject" name="subject">
+              </div>
+              <div class="field">
+                <label class="required" for="body">Nội dung</label>
+                <textarea class="input" id="body" name="body" aria-describedby="body-hint body-error"></textarea>
+                <p class="hint" id="body-hint">Để trống một dòng thì tách thành đoạn mới.</p>
+                <p class="field-error" id="body-error"></p>
+              </div>
+              <div class="form-2">
+                <div class="field">
+                  <label for="linkText">Chữ trên liên kết</label>
+                  <input class="input" type="text" id="linkText" name="linkText" aria-describedby="linkText-error">
+                  <p class="field-error" id="linkText-error"></p>
+                </div>
+                <div class="field">
+                  <label for="linkUrl">Địa chỉ thật</label>
+                  <input class="input mono" type="text" id="linkUrl" name="linkUrl" aria-describedby="linkUrl-error">
+                  <p class="field-error" id="linkUrl-error"></p>
+                </div>
+              </div>
+              <fieldset class="field">
+                <legend class="label required">Đáp án</legend>
+                <div class="chips">
+                  <label class="chip"><input class="visually-hidden" type="radio" name="answer" value="An toàn" aria-describedby="answer-error">An toàn</label>
+                  <label class="chip"><input class="visually-hidden" type="radio" name="answer" value="Nghi ngờ" aria-describedby="answer-error">Nghi ngờ</label>
+                  <label class="chip"><input class="visually-hidden" type="radio" name="answer" value="Nguy hiểm" aria-describedby="answer-error">Nguy hiểm</label>
+                </div>
+                <p class="field-error" id="answer-error"></p>
+              </fieldset>
+              <fieldset class="field">
+                <legend class="label">Dấu hiệu nhận biết</legend>
+                <p class="hint">Mỗi dòng thành một số ghim trong khung xem trước. Đáp án “An toàn” thì có thể để trống.</p>
+                <ol class="stack" id="signals"></ol>
+                <p class="field-error" id="signal-error"></p>
+                <div><button class="btn btn-sm" type="button" id="add-signal"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Thêm dấu hiệu</button></div>
+              </fieldset>
+              <div class="field">
+                <label class="required" for="explanation">Giải thích</label>
+                <textarea class="input" id="explanation" name="explanation" aria-describedby="explanation-error"></textarea>
+                <p class="field-error" id="explanation-error"></p>
+              </div>
+              <div class="field">
+                <label class="required" for="action">Việc nên làm</label>
+                <input class="input" type="text" id="action" name="action" aria-describedby="action-error">
+                <p class="field-error" id="action-error"></p>
+              </div>
+            </div>
+            <div class="stack preview">
+              <h3>Sinh viên sẽ thấy</h3>
+              <div id="question-preview"></div>
+            </div>
+          </div>
+          <p class="field-error" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="btn" type="button" data-close>Hủy</button>
+            <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu câu hỏi</button>
+          </div>
+        </form>
+      </dialog>
     </main>
   </div>
 </body>
