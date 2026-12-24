@@ -26,3 +26,8 @@
 .lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
 #lesson-title:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên bài, tiêu đề không phải nút */
 #lesson-body { margin: var(--s3) 0 var(--s4); }
+
+@media (max-width: 480px) {
+  .lesson-list .list > li { gap: var(--s3); }
+  .lesson-dialog { padding: var(--s4); } /* nhường chỗ cho chữ */
+}
