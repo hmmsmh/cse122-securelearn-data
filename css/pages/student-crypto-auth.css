@@ -73,3 +73,31 @@
 .level.is-no { color: var(--attack); }
 button.level { margin-left: calc(-1 * var(--s2)); padding: var(--s1) var(--s2); background: none; border: 1px solid transparent; }
 button.level:hover, button.level[aria-expanded="true"] { border-color: currentColor; }
+
+@media (max-width: 768px) {
+  /* Bảng RSA và bảng thời gian dò ít cột, số ngắn: giữ dạng bảng để so các dòng, không đổi thành thẻ */
+  .short-table .table { display: table; }
+  .short-table .table thead { position: static; display: table-header-group; clip-path: none; }
+  .short-table .table tbody { display: table-row-group; }
+  .short-table .table tr { display: table-row; }
+  .short-table .table :is(th, td) { display: table-cell; width: auto; padding: var(--s3) var(--s2); border-top: 1px solid var(--line); text-align: right; }
+  .short-table .table tr > :first-child { text-align: left; }
+  .short-table .table thead th { white-space: normal; } /* tên cột dài thì xuống dòng, còn số thì không */
+  .short-table .table tbody :is(th, td) { white-space: nowrap; }
+  .short-table .table :is(th, td)::before { content: none; }
+
+  /* Ma trận: mỗi cách xác thực là một thẻ, ô tích đứng cùng dòng với tên */
+  #matrix-table .table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s3); }
+  #matrix-table .table :is(th, td) { grid-column: 1 / -1; padding-inline: 0; }
+  #matrix-table .table td:first-child { grid-column: 1; }
+  #matrix-table .table th { grid-column: 2; text-align: left; }
+  #matrix-table .table :is(th, td:first-child)::before { content: none; }
+  #matrix-table #matrix-best td:first-child { display: none; }
+  #matrix-table #matrix-best th { grid-column: 1; }
+  #matrix-table #matrix-reason td { grid-column: 1 / -1; display: block; text-align: left; }
+  button.level { margin: 0 calc(-1 * var(--s2)) 0 0; }
+}
+
+@media (max-width: 480px) {
+  .alphabet { grid-template-columns: repeat(13, minmax(0, 1fr)); } /* 26 chữ chia hai hàng, đủ rộng để đọc */
+}

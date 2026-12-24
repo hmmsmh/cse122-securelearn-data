@@ -116,7 +116,7 @@ function drawRsa() {
     return;
   }
   $('#rsa-table').innerHTML = `
-    <div class="table-wrap">
+    <div class="table-wrap short-table">
       <table class="table">
         <thead><tr><th scope="col">Chữ</th><th scope="col" class="num">Số gốc</th><th scope="col" class="num">Mã gửi đi</th><th scope="col" class="num">Giải lại</th></tr></thead>
         <tbody>${[...letters].map(rsaRow).join('')}</tbody>
