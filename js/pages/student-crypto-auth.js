@@ -282,6 +282,122 @@ window.addEventListener('resize', () => {
   if (current?.kind === 'password') drawPassword();
 });
 
+/* ---------- 6. Ma trận xác thực ---------- */
+let matrix = null; // { attacks, methods } đọc từ assets/data/auth-matrix.json
+let chosen = ['password']; // mã các cách đang tích, nhiều nhất là hai
+
+/* Ba mức chống, xếp từ tốt nhất tới kém nhất */
+const LEVELS = [
+  { id: 'yes', label: 'Chống được', iconName: 'shield-check' },
+  { id: 'part', label: 'Một phần', iconName: 'triangle-alert' },
+  { id: 'no', label: 'Không', iconName: 'shield-off' },
+];
+const levelById = (id) => LEVELS.find((level) => level.id === id);
+
+/** Tên gọn để ghép vào câu: "Khóa bảo mật / passkey (FIDO2)" còn "Khóa bảo mật". */
+const shortName = (method) => method.label.split(/ \/| \(/)[0];
+
+function matrixRow(method) {
+  const name = escapeHtml(method.label);
+  const cells = matrix.attacks.map((attack) => {
+    const level = levelById(method.cells[attack.id][0]);
+    const label = escapeHtml(attack.label);
+    return `
+      <td data-label="${label}">
+        <button class="level is-${level.id}" type="button" data-method="${method.id}" data-attack="${attack.id}" aria-expanded="false" aria-label="${name}, ${label}: ${level.label}">${icon(level.iconName)}${level.label}</button>
+      </td>`;
+  });
+  return `
+    <tr>
+      <td data-label="Ghép"><input type="checkbox" value="${method.id}" aria-label="Ghép ${name}"${chosen.includes(method.id) ? ' checked' : ''}></td>
+      <th scope="row" data-label="Cách xác thực"><div>${name}<br><span class="small muted">${escapeHtml(method.factor)}</span></div></th>
+      ${cells.join('')}
+    </tr>`;
+}
+
+function drawMatrix() {
+  $('#matrix-table').innerHTML = `
+    <table class="table">
+      <thead><tr><th scope="col">Ghép</th><th scope="col">Cách xác thực</th>${matrix.attacks.map((attack) => `<th scope="col">${escapeHtml(attack.label)}</th>`).join('')}</tr></thead>
+      <tbody>${matrix.methods.map(matrixRow).join('')}</tbody>
+      <tbody id="matrix-best"></tbody>
+    </table>`;
+  drawCombination();
+}
+
+/** Ghép nhiều cách thì mỗi kiểu tấn công tính theo cách chống tốt nhất. */
+function bestLevel(attack, methods) {
+  const ids = methods.map((method) => method.cells[attack.id][0]);
+  return LEVELS.find((level) => ids.includes(level.id));
+}
+
+/** Vẽ lại phần đổi theo ô tích: khóa ô thứ ba, dòng "Ghép lại" và câu kết luận. */
+function drawCombination() {
+  const methods = matrix.methods.filter((method) => chosen.includes(method.id));
+  document.querySelectorAll('#matrix-table input').forEach((box) => {
+    box.disabled = methods.length === 2 && !box.checked;
+  });
+  $('#matrix-best').innerHTML = methods.length < 2 ? '' : `
+    <tr>
+      <td></td>
+      <th scope="row">Ghép lại</th>
+      ${matrix.attacks.map((attack) => {
+        const level = bestLevel(attack, methods);
+        return `<td data-label="${escapeHtml(attack.label)}"><span class="level is-${level.id}">${icon(level.iconName)}${level.label}</span></td>`;
+      }).join('')}
+    </tr>`;
+  $('#matrix-result').innerHTML = methods.length ? combinationMessage(methods) : '<p class="hint">Tích một cách xác thực để bắt đầu.</p>';
+}
+
+/** Nhận xét về nhóm yếu tố: một cách thì gợi ý ghép, cùng nhóm thì cảnh báo vàng, khác nhóm thì xanh. */
+function factorAdvice([first, second]) {
+  if (!second) return ['tone-off', 'info', 'Tích thêm một cách thuộc nhóm khác để che chỗ yếu.'];
+  const [firstFactor, secondFactor] = [first.factor.toLowerCase(), second.factor.toLowerCase()];
+  if (firstFactor === secondFactor) {
+    return ['tone-wait', 'triangle-alert', `Hai cách cùng nhóm “${firstFactor}” nên chưa phải xác thực hai yếu tố. Chọn hai nhóm khác nhau sẽ chắc hơn.`];
+  }
+  return ['tone-defense', 'shield-check', `Hai yếu tố thuộc hai nhóm khác nhau: ${firstFactor} và ${secondFactor}.`];
+}
+
+function combinationMessage(methods) {
+  const total = matrix.attacks.length;
+  const weakSpots = matrix.attacks.filter((attack) => bestLevel(attack, methods).id !== 'yes').map((attack) => attack.label);
+  const blocked = total - weakSpots.length;
+  const [tone, iconName, advice] = factorAdvice(methods);
+  const rest = weakSpots.length ? `Còn yếu trước: ${weakSpots.join(', ')}.` : 'Chỗ yếu của cách này được cách kia che.';
+  return `
+    <div class="callout ${tone}">${icon(iconName)}
+      <div>
+        <strong>${escapeHtml(methods.map(shortName).join(' + '))} chống được ${blocked === total ? `cả ${total}` : `${blocked}/${total}`} kiểu tấn công</strong>
+        <p>${escapeHtml(`${advice} ${rest}`)}</p>
+      </div>
+    </div>`;
+}
+
+/** Bấm một ô thì lý do hiện ở dòng ngay dưới, bấm lại thì đóng. */
+function toggleReason(button) {
+  const wasOpen = button.getAttribute('aria-expanded') === 'true';
+  $('#matrix-reason')?.remove();
+  $('#matrix-table [aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
+  if (wasOpen) return;
+
+  const method = matrix.methods.find((item) => item.id === button.dataset.method);
+  const attack = matrix.attacks.find((item) => item.id === button.dataset.attack);
+  const reason = method.cells[attack.id][1];
+  button.setAttribute('aria-expanded', 'true');
+  button.closest('tr').insertAdjacentHTML('afterend', `
+    <tr id="matrix-reason"><td colspan="${matrix.attacks.length + 2}"><strong>${escapeHtml(method.label)}, ${escapeHtml(attack.label)}:</strong> ${escapeHtml(reason)}</td></tr>`);
+}
+
+$('#matrix-table').addEventListener('change', () => {
+  chosen = [...document.querySelectorAll('#matrix-table input:checked')].map((box) => box.value);
+  drawCombination();
+});
+$('#matrix-table').addEventListener('click', (event) => {
+  const button = event.target.closest('button.level');
+  if (button) toggleReason(button);
+});
+
 /* ---------- Bảng khai báo các bài ---------- */
 const LABS = {
   caesar: { name: 'Caesar', draw: drawCaesar, detail: () => ($('#caesar-text').value.trim() ? { shift: Number($('#caesar-shift').value) } : null) },
@@ -289,6 +405,7 @@ const LABS = {
   hash: { name: 'Hàm băm', draw: drawHash, detail: () => (hashDifference === null ? null : { different: hashDifference }) },
   signature: { name: 'Chữ ký số', draw: drawSignature, detail: () => (isValid === null ? null : { valid: isValid }) },
   password: { name: 'Mật khẩu', draw: drawPassword, detail: passwordDetail },
+  'auth-matrix': { name: 'Ma trận xác thực', draw: drawMatrix, detail: () => (chosen.length === 2 ? { methods: chosen } : null) },
 };
 
 /* ---------- Tab ---------- */
@@ -389,14 +506,16 @@ async function load() {
   let progress;
   let first;
   try {
-    const [rows, saved, policies, common] = await Promise.all([
+    const [rows, saved, policies, common, authMatrix] = await Promise.all([
       api.list('cryptoLabs', { where: { status: 'published' }, sort: 'id' }),
       api.list('progress', { where: { userId: user.id, kind: 'cryptoLab' } }),
       api.list('passwordPolicies', { where: { status: 'active' } }),
       loadData('common-passwords'),
+      loadData('auth-matrix'),
     ]);
     [policy] = policies;
     commonList = common;
+    matrix = authMatrix;
     labs = rows.filter((lab) => LABS[lab.kind]);
     progress = saved;
     first = await labFromUrl();

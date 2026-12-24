@@ -57,3 +57,19 @@
 .tree .is-hit path { stroke: var(--attack); stroke-width: 3; }
 .tree .is-hit rect { fill: var(--attack-soft); stroke: var(--attack); }
 .tree .is-hit text { fill: var(--attack); font-weight: 700; }
+
+/* Ma trận xác thực */
+#matrix-table :is(th, td) { padding-inline: var(--s3); }
+#matrix-table thead th { white-space: normal; } /* tên kiểu tấn công dài thì xuống dòng, bảng đỡ phải cuộn ngang */
+#matrix-table input { display: block; width: 24px; height: 24px; margin: 0; accent-color: var(--defense); }
+#matrix-table th .small { font-weight: 400; }
+#matrix-best, #matrix-reason { background: var(--raised); color: var(--text); }
+
+/* Mức chống của một ô. Trong bảng là nút bấm được, ở dòng ghép lại chỉ là chữ */
+.level { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-sm); vertical-align: middle; white-space: nowrap; }
+.level .icon { width: 18px; height: 18px; }
+.level.is-yes { color: var(--defense); }
+.level.is-part { color: var(--wait); }
+.level.is-no { color: var(--attack); }
+button.level { margin-left: calc(-1 * var(--s2)); padding: var(--s1) var(--s2); background: none; border: 1px solid transparent; }
+button.level:hover, button.level[aria-expanded="true"] { border-color: currentColor; }
