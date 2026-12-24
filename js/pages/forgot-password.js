@@ -15,10 +15,17 @@ const emailForm = $('#email-form');
 const codeForm = $('#code-form');
 const passwordForm = $('#password-form');
 
+const CODE_LIFETIME = 120; // mã dùng được trong bao nhiêu giây
+const RESEND_AFTER = 30; // sau bao nhiêu giây mới được gửi lại mã
+const MAX_TRIES = 5;
+
 let account = null; // tài khoản tìm theo email, null nếu email không có trong hệ thống
 let policy = null; // chính sách mật khẩu đang dùng
 let commonList = []; // danh sách mật khẩu phổ biến
-let code = ''; // mã đang có hiệu lực, chỉ nằm trong bộ nhớ của trang này
+let code = ''; // mã đang có hiệu lực, chỉ nằm trong bộ nhớ của trang này. Để trống nghĩa là không còn mã nào dùng được
+let sentAt = 0; // lúc gửi mã, tính bằng mili giây
+let triesLeft = MAX_TRIES;
+let timer = null; // đồng hồ chạy mỗi giây một lần
 
 /* ---------- 1. Chuyển bước và gửi form, dùng chung cho cả ba bước ---------- */
 
@@ -85,11 +92,53 @@ function createCode() {
   return String(number % 1_000_000).padStart(6, '0'); // padStart: 4821 thành 004821
 }
 
+/** Gửi mã mới. Biến code bị ghi đè nên mã cũ hết hiệu lực ngay. */
 function sendCode() {
   code = createCode();
+  sentAt = Date.now();
+  triesLeft = MAX_TRIES;
   codeInput.value = '';
   setFieldError(codeForm, 'code', '');
+  setLocked(false);
   renderDemo();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+  tick();
+}
+
+/** Mỗi giây: vẽ lại đồng hồ và nút gửi lại, hết giờ thì khóa ô mã.
+    Tính từ giờ thật chứ không trừ dần từng giây, vì tab chạy nền thì trình duyệt cho đồng hồ chạy chậm. */
+function tick() {
+  const passed = Math.floor((Date.now() - sentAt) / 1000);
+  const left = Math.max(0, CODE_LIFETIME - passed);
+  const wait = Math.max(0, RESEND_AFTER - passed);
+  $('#countdown').textContent = formatTime(left);
+  $('#resend').disabled = wait > 0;
+  $('#resend').textContent = wait > 0 ? `Gửi lại mã sau ${wait} giây` : 'Gửi lại mã';
+  if (left === 0 && code) lockCode('Mã đã hết hạn. Bấm “Gửi lại mã” để nhận mã mới.');
+  if (left === 0 && wait === 0) clearInterval(timer);
+}
+
+/** 102 giây thành 01:42 */
+function formatTime(seconds) {
+  const twoDigits = (number) => String(number).padStart(2, '0');
+  return `${twoDigits(Math.floor(seconds / 60))}:${twoDigits(seconds % 60)}`;
+}
+
+/** Hủy mã đang có và nói rõ vì sao. */
+function lockCode(message) {
+  code = '';
+  setLocked(true);
+  setFieldError(codeForm, 'code', message);
+  if (codeForm.contains(document.activeElement)) codeInput.focus(); // con trỏ đang ở nút vừa bị khóa thì về ô mã
+}
+
+/** Khóa ô mã thì chỉ còn một việc làm được là gửi lại mã. */
+function setLocked(isLocked) {
+  codeInput.readOnly = isLocked; // readonly vẫn giữ con trỏ và vẫn được trình đọc màn hình đọc, disabled thì không
+  codeForm.querySelector('[type="submit"]').disabled = isLocked;
+  $('#time-left').hidden = isLocked;
+  $('#demo').hidden = isLocked;
 }
 
 /** Khối vàng thay cho hộp thư. Chỉ bản demo mới có. */
@@ -109,15 +158,34 @@ codeInput.addEventListener('input', () => {
 codeForm.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!checkForm(codeForm, CODE_RULES).ok) return;
-  if (account && codeInput.value === code) {
-    code = ''; // mỗi mã chỉ dùng một lần
-    renderStrength();
-    showStep(3);
+  tick(); // xem lại giờ thật trước khi so mã
+  if (!code) return; // vừa hết hạn
+  if (account && codeInput.value === code) acceptCode();
+  else rejectCode();
+});
+
+function acceptCode() {
+  code = ''; // mỗi mã chỉ dùng một lần
+  clearInterval(timer);
+  renderStrength();
+  showStep(3);
+}
+
+function rejectCode() {
+  triesLeft -= 1;
+  if (triesLeft === 0) {
+    lockCode(`Bạn nhập sai ${MAX_TRIES} lần nên mã này bị hủy. Bấm “Gửi lại mã” để nhận mã mới.`);
     return;
   }
-  setFieldError(codeForm, 'code', 'Mã chưa đúng.');
+  setFieldError(codeForm, 'code', `Mã chưa đúng. Bạn còn ${triesLeft} lần thử.`);
   codeInput.focus();
   codeInput.select(); // bôi đen để gõ đè luôn
+}
+
+$('#resend').addEventListener('click', () => {
+  sendCode();
+  toast('Đã gửi mã mới. Mã cũ không dùng được nữa.');
+  codeInput.focus();
 });
 
 /* ---------- 4. Bước 3: mật khẩu mới ---------- */
