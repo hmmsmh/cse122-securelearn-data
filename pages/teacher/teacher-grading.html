@@ -46,6 +46,39 @@
               <h3>Sinh viên viết</h3>
               <p class="reflection" id="reflection"></p>
             </div>
+            <div class="callout tone-off" id="cancelled-note">
+              <svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#ban"></use></svg>
+              <p>Sinh viên đã hủy bài này nên không chấm nữa.</p>
+            </div>
+            <form class="card stack" id="grade-form" aria-label="Chấm điểm" novalidate>
+              <div class="form-2">
+                <div class="field">
+                  <label class="required" for="score">Điểm</label>
+                  <input class="input" type="text" inputmode="decimal" autocomplete="off" id="score" name="score" aria-describedby="score-hint score-error">
+                  <p class="hint" id="score-hint"></p>
+                  <p class="field-error" id="score-error"></p>
+                </div>
+                <fieldset class="field">
+                  <legend class="label required">Kết quả</legend>
+                  <div class="chips">
+                    <label class="chip"><input class="visually-hidden" type="radio" name="result" value="passed" aria-describedby="result-hint result-error">Đạt</label>
+                    <label class="chip"><input class="visually-hidden" type="radio" name="result" value="failed" aria-describedby="result-hint result-error">Chưa đạt</label>
+                  </div>
+                  <p class="hint" id="result-hint">Gợi ý theo điểm: từ 5 trở lên là Đạt.</p>
+                  <p class="field-error" id="result-error"></p>
+                </fieldset>
+                <div class="field wide">
+                  <label class="required" for="feedback">Nhận xét</label>
+                  <textarea class="input" id="feedback" name="feedback" aria-describedby="feedback-hint feedback-error"></textarea>
+                  <p class="hint" id="feedback-hint">Sinh viên đọc được phần này.</p>
+                  <p class="field-error" id="feedback-error"></p>
+                </div>
+              </div>
+              <div class="cluster">
+                <button class="btn btn-primary" type="submit" id="save-next"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#check"></use></svg>Lưu và chấm bài tiếp</button>
+                <button class="btn" type="submit" id="save">Lưu</button>
+              </div>
+            </form>
           </div>
         </section>
       </div>
