@@ -71,7 +71,7 @@ Ví dụ một dòng đủ ý: *TASK-02; ChatGPT; prompt dựng màn 01, 02, 03;
 
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASK-01 |  |  |  |  |  |  |  |
+| TASK-01 | OpenCode (AI điều phối + worker lập trình) | Prompt dựng màn 23, 24, 21 trong `SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` của repo | HTML/CSS/JS của 403, 404, Cài đặt; phần giảm chuyển động trong `js/theme.js` và đồng bộ nút sáng/tối trong `js/main.js`; kiểm thử trên Edge và mở PR | Chốt phạm vi và cách làm việc (mở Edge local qua OpenCode extension, cho phép tự commit, push, mở PR và điền khai báo này); chưa tự sửa Figma, đã gửi yêu cầu quyền sửa tới chủ file | Server cổng 3000 đang phục vụ một bản cũ khác nên kết quả test đầu lệch với file trên đĩa; `settings.html` bị `npm run check` chặn vì inline style | Chạy `npm run check` báo Ổn; trên Edge: sinh viên vào trang Admin về 403 đúng hai tên vai trò, payload `?can=<img onerror>` không chèn được thẻ nào, 404 ở 360px không tràn, Cài đặt giữ lựa chọn sau tải lại và khóa nút đặt lại khi nguồn là JSON Server | `textContent` và đối chiếu `?can=` với ROLE_LABEL giúp trang 403 không dính XSS; sự kiện `theme:change` giữ nút đầu trang và màn Cài đặt khớp nhau |  |
 | TASK-13 |  |  |  |  |  |  |  |
 | TASK-14 |  |  |  |  |  |  |  |
 | TASK-08 |  |  |  |  |  |  |  |
