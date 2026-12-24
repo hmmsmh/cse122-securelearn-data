@@ -35,3 +35,7 @@
 .key-list li { display: flex; gap: var(--s3); padding: var(--s1) var(--s2); color: var(--muted); overflow-wrap: anywhere; }
 .key-list .is-hit { background: var(--attack-soft); color: var(--attack); }
 .key-list .icon { margin-left: auto; }
+
+/* Mã băm: ký tự giống nhau để mờ, ký tự khác nhau nổi lên. Không dùng màu đỏ vì khác nhau không phải là nguy hiểm */
+.hash-code { color: var(--muted); }
+.hash-code mark { display: inline; background: var(--raised); color: var(--text); font-weight: 700; outline: 0; }

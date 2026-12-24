@@ -6,7 +6,7 @@
      detail()  thứ sẽ lưu vào progress, trả về null khi chưa có gì để lưu
    Tab, câu hỏi và nút lưu dùng chung, viết ở cuối tệp. */
 import { api, fold } from '../api.js';
-import { currentUser } from '../modules/auth.js';
+import { currentUser, sha256 } from '../modules/auth.js';
 import { escapeHtml, icon, renderState, toast } from '../modules/ui.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -126,10 +126,86 @@ function drawRsa() {
 }
 $('#rsa-text').addEventListener('input', drawRsa);
 
+/* ---------- 3. Hàm băm ---------- */
+const NEED_HTTPS = 'Trình duyệt chỉ cho dùng bộ công cụ mã hóa khi trang chạy ở https hoặc localhost.';
+let hashDifference = null; // số ký tự khác nhau giữa hai mã băm
+
+/** Bọc <mark> quanh những ký tự khác với mã băm kia ở cùng vị trí. */
+const markChanges = (hash, other) => [...hash].map((char, i) => (char === other[i] ? char : `<mark>${char}</mark>`)).join('');
+
+async function drawHash() {
+  if (!crypto.subtle) {
+    $('#hash-count').textContent = NEED_HTTPS;
+    return;
+  }
+  const first = $('#hash-first').value;
+  const second = $('#hash-second').value;
+  const [firstHash, secondHash] = await Promise.all([sha256(first), sha256(second)]);
+  if (first !== $('#hash-first').value || second !== $('#hash-second').value) return; // đã gõ tiếp, kết quả này cũ rồi
+
+  hashDifference = [...firstHash].filter((char, i) => char !== secondHash[i]).length;
+  $('#hash-first-code').innerHTML = markChanges(firstHash, secondHash);
+  $('#hash-second-code').innerHTML = markChanges(secondHash, firstHash);
+  $('#hash-count').innerHTML = hashDifference
+    ? `<strong>Khác ${hashDifference}/64 ký tự.</strong> Sửa một chữ trong văn bản là mã băm đổi gần hết.`
+    : '<strong>Khác 0/64 ký tự.</strong> Hai văn bản giống hệt nhau thì hai mã băm giống hệt nhau.';
+}
+$('#hash-first').addEventListener('input', drawHash);
+$('#hash-second').addEventListener('input', drawHash);
+
+/* ---------- 4. Chữ ký số ---------- */
+const CURVE = { name: 'ECDSA', namedCurve: 'P-256' };
+const SIGNING = { name: 'ECDSA', hash: 'SHA-256' }; // văn bản được băm trước, rồi ký lên mã băm
+let keyPair = null; // { privateKey, publicKey }
+let signature = null;
+let isValid = null; // kết quả lần kiểm tra gần nhất, null là chưa kiểm tra bản đang có trong ô
+
+const signText = () => new TextEncoder().encode($('#sign-text').value);
+const toHex = (buffer) => [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
+async function sign() {
+  if (!crypto.subtle) {
+    $('#sign-result').textContent = NEED_HTTPS;
+    return;
+  }
+  keyPair ??= await crypto.subtle.generateKey(CURVE, false, ['sign', 'verify']); // false: không cho lấy khóa bí mật ra ngoài
+  signature = await crypto.subtle.sign(SIGNING, keyPair.privateKey, signText());
+  isValid = null;
+  drawSignature();
+}
+
+async function verify() {
+  isValid = await crypto.subtle.verify(SIGNING, keyPair.publicKey, signature, signText());
+  drawSignature();
+}
+
+function signatureMessage() {
+  if (!signature) return '<p class="hint">Bấm ký trước. Sau đó đổi thử một dấu phẩy rồi kiểm tra.</p>';
+  if (isValid === null) return '<p class="hint">Chưa kiểm tra bản đang có trong ô. Đổi thử một dấu phẩy rồi bấm kiểm tra.</p>';
+  const [tone, iconName, title, text] = isValid
+    ? ['tone-defense', 'shield-check', 'Chữ ký khớp', 'Đây đúng là văn bản đã ký, chưa bị sửa chữ nào.']
+    : ['tone-attack', 'shield-off', 'Chữ ký không khớp', 'Văn bản đã bị sửa sau khi ký. Bạn vẫn đọc được nó, nhưng không nên tin.'];
+  return `<div class="callout ${tone}">${icon(iconName)}<div><strong>${title}</strong><p>${text}</p></div></div>`;
+}
+
+function drawSignature() {
+  $('#sign-code').textContent = signature ? toHex(signature) : 'Chưa ký';
+  $('#verify-button').disabled = !signature;
+  $('#sign-result').innerHTML = signatureMessage();
+}
+$('#sign-button').addEventListener('click', sign);
+$('#verify-button').addEventListener('click', verify);
+$('#sign-text').addEventListener('input', () => {
+  isValid = null; // văn bản vừa đổi nên kết luận cũ không còn đúng
+  drawSignature();
+});
+
 /* ---------- Bảng khai báo các bài ---------- */
 const LABS = {
   caesar: { name: 'Caesar', draw: drawCaesar, detail: () => ($('#caesar-text').value.trim() ? { shift: Number($('#caesar-shift').value) } : null) },
   rsa: { name: 'RSA số nhỏ', draw: drawRsa, detail: () => (rsaLetters() ? { text: rsaLetters() } : null) },
+  hash: { name: 'Hàm băm', draw: drawHash, detail: () => (hashDifference === null ? null : { different: hashDifference }) },
+  signature: { name: 'Chữ ký số', draw: drawSignature, detail: () => (isValid === null ? null : { valid: isValid }) },
 };
 
 /* ---------- Tab ---------- */

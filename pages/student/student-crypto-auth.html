@@ -95,6 +95,76 @@
             <p class="small muted">n = p × q = 5 × 11. Hai khóa khớp nhau vì e × d = 81, chia cho (p − 1) × (q − 1) = 40 thì dư 1.</p>
           </aside>
         </section>
+        <section class="split" id="panel-hash" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="form-2">
+              <div class="field">
+                <label for="hash-first">Văn bản 1</label>
+                <textarea class="input" id="hash-first" rows="3" spellcheck="false">Hẹn gặp ở thư viện lúc 8 giờ.</textarea>
+              </div>
+              <div class="field">
+                <label for="hash-second">Văn bản 2</label>
+                <textarea class="input" id="hash-second" rows="3" spellcheck="false">Hẹn gặp ở thư viện lúc 9 giờ.</textarea>
+              </div>
+            </div>
+            <div>
+              <p class="hint">Mã SHA-256 của văn bản 1</p>
+              <p class="code hash-code" id="hash-first-code"></p>
+            </div>
+            <div>
+              <p class="hint">Mã SHA-256 của văn bản 2</p>
+              <p class="code hash-code" id="hash-second-code"></p>
+            </div>
+            <p id="hash-count" aria-live="polite"></p>
+            <div class="cluster">
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Vì hàm băm làm mất thông tin và không có khóa để đi ngược. Văn bản dài bao nhiêu cũng ép còn 64 ký tự, nên nhiều văn bản có thể ra cùng một mã. Kẻ tấn công chỉ còn cách đoán văn bản, băm thử rồi so.</p>
+            </details>
+          </div>
+          <aside class="card card-tight notes" aria-labelledby="hash-aside">
+            <h3 id="hash-aside">Băm khác mã hóa ở đâu</h3>
+            <p><strong>Không có khóa.</strong> Mã hóa có khóa thì mở lại được. Băm thì không có gì để mở.</p>
+            <p><strong>Luôn dài 64 ký tự.</strong> Một chữ hay cả cuốn sách cũng vậy.</p>
+            <p><strong>Cùng văn bản, cùng mã.</strong> Nhờ vậy so hai mã là biết tệp tải về có bị sửa không.</p>
+          </aside>
+        </section>
+
+        <section class="split" id="panel-signature" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="field">
+              <label for="sign-text">Văn bản</label>
+              <textarea class="input" id="sign-text" rows="3" spellcheck="false" aria-describedby="sign-hint">Tôi đồng ý cho nhóm mượn phòng 302, sáng thứ Sáu.</textarea>
+              <p class="hint" id="sign-hint">Ký xong văn bản vẫn đọc được, vì chữ ký không giấu nội dung.</p>
+            </div>
+            <div class="cluster">
+              <button class="btn" type="button" id="sign-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#signature"></use></svg>Ký bằng khóa bí mật</button>
+              <button class="btn" type="button" id="verify-button" disabled><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#shield-check"></use></svg>Kiểm tra bằng khóa công khai</button>
+            </div>
+            <div>
+              <p class="hint">Chữ ký gửi kèm văn bản</p>
+              <p class="code" id="sign-code"></p>
+            </div>
+            <div id="sign-result" aria-live="polite"></div>
+            <div class="cluster">
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Không. Văn bản đi kèm chữ ký và ai cũng đọc được. Chữ ký chỉ cho biết ai đã ký và văn bản có bị sửa không. Muốn giấu nội dung thì phải mã hóa thêm.</p>
+            </details>
+          </div>
+          <aside class="card card-tight notes" aria-labelledby="sign-aside">
+            <h3 id="sign-aside">Ngược với mã hóa RSA</h3>
+            <p><strong>Khóa bí mật để ký.</strong> Chỉ người ký giữ, nên không ai ký thay được.</p>
+            <p><strong>Khóa công khai để kiểm tra.</strong> Ai cũng kiểm tra được.</p>
+            <p class="small muted">Trình duyệt tạo một cặp khóa ECDSA P-256 mới khi bạn ký lần đầu. Ký lại cùng văn bản sẽ ra chữ ký khác, vì mỗi lần ký có trộn thêm số ngẫu nhiên.</p>
+          </aside>
+        </section>
       </div>
     </main>
   </div>
