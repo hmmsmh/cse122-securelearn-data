@@ -1,2 +1,255 @@
 /* Mã hóa và xác thực · pages/student/student-crypto-auth.html
-   Người phụ trách: SV2 – Vũ Gia Huy (TASK-10). */
+   Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
+
+   Mỗi bài thí nghiệm là một tab, khai báo trong bảng LABS với hai hàm:
+     draw()    vẽ lại theo thứ người dùng vừa nhập
+     detail()  thứ sẽ lưu vào progress, trả về null khi chưa có gì để lưu
+   Tab, câu hỏi và nút lưu dùng chung, viết ở cuối tệp. */
+import { api, fold } from '../api.js';
+import { currentUser } from '../modules/auth.js';
+import { escapeHtml, icon, renderState, toast } from '../modules/ui.js';
+
+const $ = (selector) => document.querySelector(selector);
+const user = currentUser();
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/** "Hẹn gặp" thành "HEN GAP". Caesar và RSA ở trang này chỉ tính trên 26 chữ A đến Z. */
+const toPlainText = (text) => fold(text).toUpperCase();
+
+/* ---------- 1. Caesar ---------- */
+let isDecrypted = false; // đang xem bản mã hay bản đã giải mã
+let showAllKeys = false;
+
+/** Dịch mỗi chữ đi `key` vị trí, quá Z thì vòng lại A. Dấu cách và số giữ nguyên. `key` âm là dịch ngược để giải mã. */
+function shiftText(text, key) {
+  return [...text].map((char) => {
+    const place = ALPHABET.indexOf(char);
+    if (place === -1) return char;
+    return ALPHABET[(place + key + 26) % 26]; // cộng 26 để dịch ngược không ra số âm
+  }).join('');
+}
+
+function drawCaesar() {
+  const plain = toPlainText($('#caesar-text').value);
+  const key = Number($('#caesar-shift').value);
+  const cipher = shiftText(plain, key);
+  $('#caesar-key').textContent = key;
+  drawAlphabet(plain, key);
+  drawKeyList(cipher, key);
+  $('#caesar-label').textContent = isDecrypted ? `Bản rõ sau khi giải mã bằng khóa ${key}` : 'Bản mã gửi đi';
+  $('#caesar-output').textContent = (isDecrypted ? shiftText(cipher, -key) : cipher) || 'Gõ vài chữ để thấy bản mã.';
+  $('#caesar-decrypt').innerHTML = isDecrypted ? `${icon('lock')}Xem lại bản mã` : `${icon('lock-open')}Giải mã bằng khóa ${key}`;
+}
+
+/** Bảng chữ hai hàng. Tô chữ cái cuối cùng trong ô nhập, nên gõ tới đâu bảng sáng tới đó. */
+function drawAlphabet(plain, key) {
+  const lastLetter = plain.replace(/[^A-Z]/g, '').at(-1) ?? 'A';
+  $('#caesar-pair').textContent = `Chữ ${lastLetter} được thay bằng chữ ${shiftText(lastLetter, key)}`;
+  $('#caesar-alphabet').innerHTML = [...ALPHABET].map((letter) => `
+    <li${letter === lastLetter ? ' class="is-hit"' : ''}><span>${letter}</span><span>${shiftText(letter, key)}</span></li>`).join('');
+}
+
+/** Kẻ nghe lén không biết khóa nên thử lần lượt. Dòng nào đọc được thì đó là bản rõ. */
+function drawKeyList(cipher, rightKey) {
+  const count = showAllKeys ? 25 : 8;
+  let rows = '';
+  for (let key = 1; key <= count; key += 1) {
+    const guess = `<span>${String(key).padStart(2, '0')}</span><span>${escapeHtml(shiftText(cipher, -key))}</span>`;
+    rows += key === rightKey ? `<li class="is-hit">${guess}${icon('lock-open')}<span class="visually-hidden">trùng bản rõ</span></li>` : `<li>${guess}</li>`;
+  }
+  $('#caesar-keys').innerHTML = rows;
+  $('#caesar-more').textContent = showAllKeys ? 'Thu gọn' : 'Xem đủ 25 khóa';
+  $('#caesar-more').setAttribute('aria-expanded', String(showAllKeys));
+}
+
+/** Đổi chữ hoặc đổi khóa thì có bản mã mới, nên quay về xem bản mã. */
+function changeCaesar() {
+  isDecrypted = false;
+  drawCaesar();
+}
+$('#caesar-text').addEventListener('input', changeCaesar);
+$('#caesar-shift').addEventListener('input', changeCaesar);
+$('#caesar-decrypt').addEventListener('click', () => {
+  isDecrypted = !isDecrypted;
+  drawCaesar();
+});
+$('#caesar-more').addEventListener('click', () => {
+  showAllKeys = !showAllKeys;
+  drawCaesar();
+});
+
+/* ---------- 2. RSA số nhỏ ---------- */
+const RSA = { n: 55, e: 3, d: 27 }; // n = p × q = 5 × 11
+
+/** Tính base^exponent chia cho n lấy dư. Lấy dư ngay sau mỗi lần nhân để số luôn nhỏ:
+    17 ** 27 dài 34 chữ số, JavaScript chỉ giữ đúng khoảng 16 chữ số nên lấy dư sau cùng sẽ sai. */
+function powerMod(base, exponent, n) {
+  let result = 1;
+  for (let turn = 1; turn <= exponent; turn += 1) result = (result * base) % n;
+  return result;
+}
+
+const rsaLetters = () => toPlainText($('#rsa-text').value).replace(/[^A-Z]/g, '');
+
+/** A là 1, B là 2, tới Z là 26. */
+const letterNumber = (letter) => ALPHABET.indexOf(letter) + 1;
+
+function rsaRow(letter) {
+  const number = letterNumber(letter);
+  const locked = powerMod(number, RSA.e, RSA.n); // ai cũng làm được, vì e công khai
+  const opened = powerMod(locked, RSA.d, RSA.n); // chỉ người giữ d làm được
+  return `
+    <tr>
+      <th scope="row">${letter}</th>
+      <td class="num">${number}</td>
+      <td class="num">${locked}</td>
+      <td class="num">${opened}, chữ ${ALPHABET[opened - 1]}</td>
+    </tr>`;
+}
+
+function drawRsa() {
+  const letters = rsaLetters();
+  if (!letters) {
+    $('#rsa-table').innerHTML = '<p class="hint">Gõ ít nhất một chữ cái để thấy từng bước.</p>';
+    $('#rsa-example').textContent = 'Chưa có chữ nào.';
+    return;
+  }
+  $('#rsa-table').innerHTML = `
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Chữ</th><th scope="col" class="num">Số gốc</th><th scope="col" class="num">Mã gửi đi</th><th scope="col" class="num">Giải lại</th></tr></thead>
+        <tbody>${[...letters].map(rsaRow).join('')}</tbody>
+      </table>
+    </div>`;
+  const number = letterNumber(letters[0]);
+  $('#rsa-example').textContent = `Chữ ${letters[0]} là ${number}. Lấy ${number} × ${number} × ${number} = ${number ** 3}, chia cho 55 dư ${powerMod(number, RSA.e, RSA.n)}.`;
+}
+$('#rsa-text').addEventListener('input', drawRsa);
+
+/* ---------- Bảng khai báo các bài ---------- */
+const LABS = {
+  caesar: { name: 'Caesar', draw: drawCaesar, detail: () => ($('#caesar-text').value.trim() ? { shift: Number($('#caesar-shift').value) } : null) },
+  rsa: { name: 'RSA số nhỏ', draw: drawRsa, detail: () => (rsaLetters() ? { text: rsaLetters() } : null) },
+};
+
+/* ---------- Tab ---------- */
+let labs = []; // các bài đang mở, theo thứ tự tab
+let current = null; // bài đang xem
+
+const tabOf = (lab) => $(`#tab-${lab.id}`);
+
+function renderTabs() {
+  $('#lab-tabs').innerHTML = labs.map((lab) => `
+    <button class="tab" type="button" role="tab" id="tab-${lab.id}" data-lab="${lab.id}" aria-controls="panel-${lab.kind}">${LABS[lab.kind].name}</button>`).join('');
+}
+
+function showSavedMark(lab) {
+  if (tabOf(lab).querySelector('.icon')) return;
+  tabOf(lab).insertAdjacentHTML('beforeend', `${icon('circle-check')}<span class="visually-hidden">, đã lưu</span>`);
+}
+
+function openLab(lab) {
+  current = lab;
+  for (const item of labs) {
+    tabOf(item).setAttribute('aria-selected', String(item === lab));
+    tabOf(item).tabIndex = item === lab ? 0 : -1; // phím Tab chỉ dừng ở tab đang mở, các tab khác đi bằng mũi tên
+    $(`#panel-${item.kind}`).hidden = item !== lab;
+  }
+  tabOf(lab).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+  const panel = $(`#panel-${lab.kind}`);
+  panel.setAttribute('aria-labelledby', `tab-${lab.id}`);
+  panel.querySelector('.lab-head').innerHTML = `<h2>${escapeHtml(lab.title)}</h2><p>${escapeHtml(lab.goal)}</p>`;
+  panel.querySelector('.lab-question summary').textContent = `Câu hỏi: ${lab.question}`;
+  LABS[lab.kind].draw();
+}
+
+$('#lab-tabs').addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-lab]');
+  if (tab) openLab(labs.find((lab) => lab.id === Number(tab.dataset.lab)));
+});
+
+$('#lab-tabs').addEventListener('keydown', (event) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const next = labs[(labs.indexOf(current) + step + labs.length) % labs.length]; // hết bên phải thì vòng về đầu
+  openLab(next);
+  tabOf(next).focus();
+});
+
+/* ---------- Lưu kết quả ---------- */
+
+/** Mỗi người chỉ có một bản ghi cho một bài: có rồi thì sửa, chưa có mới tạo. */
+async function saveProgress(lab, detail) {
+  const key = { userId: user.id, kind: 'cryptoLab', refId: lab.id };
+  const [old] = await api.list('progress', { where: key });
+  if (old) return api.update('progress', old.id, { detail });
+  return api.create('progress', { ...key, status: 'completed', detail, updatedAt: new Date().toISOString() });
+}
+
+async function save(button) {
+  const lab = current;
+  const { name, detail } = LABS[lab.kind];
+  const result = detail();
+  if (!result) {
+    toast('Chưa có gì để lưu. Thử bài này trước đã.', 'wait');
+    return;
+  }
+  button.disabled = true; // chờ ghi xong, bấm đúp cũng chỉ lưu một lần
+  try {
+    await saveProgress(lab, result);
+    showSavedMark(lab);
+    toast(`Đã lưu kết quả bài ${name}.`);
+  } catch (error) {
+    toast(error.message, 'attack');
+  }
+  button.disabled = false;
+  if (document.activeElement === document.body) button.focus(); // nút bị khóa thì mất con trỏ, trả lại
+}
+
+document.querySelectorAll('[data-save]').forEach((button) => button.addEventListener('click', () => save(button)));
+
+/* ---------- Lấy dữ liệu ---------- */
+
+/** ?lab=5 mở thẳng bài 5. Bài không còn mở thì nói lý do rồi mở bài đầu. */
+async function labFromUrl() {
+  const wanted = new URLSearchParams(location.search).get('lab');
+  const lab = labs.find((item) => item.id === Number(wanted));
+  if (lab || !wanted) return lab ?? labs[0];
+
+  const closed = await api.get('cryptoLabs', wanted);
+  const reason = closed ? `Bài “${closed.title}” đã được lưu trữ` : 'Không có bài thí nghiệm này';
+  $('#lab-notice').innerHTML = `
+    <div class="callout tone-wait">${icon('archive')}<div><strong>${escapeHtml(reason)}</strong><p>Trang mở bài đầu tiên thay cho bài đó.</p></div></div>`;
+  return labs[0];
+}
+
+async function load() {
+  renderState($('#page-state'), 'loading');
+  let progress;
+  let first;
+  try {
+    const [rows, saved] = await Promise.all([
+      api.list('cryptoLabs', { where: { status: 'published' }, sort: 'id' }),
+      api.list('progress', { where: { userId: user.id, kind: 'cryptoLab' } }),
+    ]);
+    labs = rows.filter((lab) => LABS[lab.kind]);
+    progress = saved;
+    first = await labFromUrl();
+  } catch (error) {
+    renderState($('#page-state'), 'error', { text: error.message, onRetry: load });
+    return;
+  }
+  if (!labs.length) {
+    renderState($('#page-state'), 'empty', { title: 'Chưa có bài thí nghiệm nào', text: 'Giảng viên mở bài nào thì bài đó hiện ở đây.' });
+    return;
+  }
+  $('#page-state').innerHTML = '';
+  $('#labs').hidden = false;
+  renderTabs();
+  labs.filter((lab) => progress.some((row) => row.refId === lab.id)).forEach(showSavedMark);
+  openLab(first);
+}
+
+if (user) load(); // chưa đăng nhập thì js/main.js đang chuyển sang trang đăng nhập

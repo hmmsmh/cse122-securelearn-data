@@ -1,3 +1,37 @@
 /* Mã hóa và xác thực · pages/student/student-crypto-auth.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+#lab-notice .callout { margin-bottom: var(--s5); }
+
+/* Tab: bài đã lưu có dấu tích */
+#lab-tabs .tab { display: inline-flex; flex: none; align-items: center; gap: var(--s2); }
+#lab-tabs .icon { width: 16px; height: 16px; color: var(--defense); }
+#lab-tabs .tab:focus-visible { outline-offset: -2px; } /* thanh tab cuộn ngang được nên viền vẽ ra ngoài sẽ bị cắt */
+
+/* Dùng chung cho sáu bài */
+.lab-output { font-size: var(--fs-lg); }
+.lab-question { background: var(--panel); border: 1px solid var(--line); }
+.lab-question summary { padding: var(--s3) var(--s4); color: var(--text); font-weight: 500; }
+.lab-question p { padding: 0 var(--s4) var(--s4); }
+.notes > * + * { margin-top: var(--s3); }
+
+/* Caesar: thanh trượt vuông góc cho hợp với các nút. Chrome và Firefox đặt tên hai bộ phận khác nhau nên phải viết hai lần */
+.range { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 4px; background: var(--line-strong); }
+.range::-moz-range-track { height: 4px; background: var(--line-strong); }
+.range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; appearance: none; background: var(--brand); }
+.range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 0; background: var(--brand); }
+
+/* Bảng chữ: mỗi ô có chữ gốc ở trên, chữ thay thế ở dưới */
+.alphabet { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); margin-top: var(--s1); border-left: 1px solid var(--line); font-family: var(--mono); text-align: center; }
+.alphabet span { display: block; padding: var(--s1) 0; border: solid var(--line); border-width: 1px 1px 0 0; }
+.alphabet span + span { border-bottom-width: 1px; color: var(--defense); }
+.alphabet .is-hit span { background: var(--text); color: var(--bg); font-weight: 700; }
+.alphabet .is-hit span + span { background: var(--defense); }
+
+/* Danh sách khóa mà kẻ nghe lén thử */
+.key-list { margin: var(--s3) 0 var(--s2); font-family: var(--mono); font-size: var(--fs-sm); }
+.key-list li { display: flex; gap: var(--s3); padding: var(--s1) var(--s2); color: var(--muted); overflow-wrap: anywhere; }
+.key-list .is-hit { background: var(--attack-soft); color: var(--attack); }
+.key-list .icon { margin-left: auto; }
