@@ -39,3 +39,22 @@ if (history.length > 1) {
 
 // Nút "Về trang chủ" dùng địa chỉ tính từ thư mục gốc, đúng cả khi trang nằm sâu nhiều cấp
 document.querySelector('.error-actions .btn-primary').href = url('index.html');
+
+/* Ba liên kết gợi ý: hai trang khách xem thử và trang đăng nhập.
+   Địa chỉ lấy từ url() (tính từ thư mục gốc) thay vì viết tay, để đúng cả trên GitHub Pages
+   khi trang 404 mở ở địa chỉ sâu. Chữ điền bằng textContent, không dựng HTML từ chuỗi. */
+const SUGGESTIONS = [
+  ['pages/visitor/visitor-attack-preview.html', 'Mô phỏng mẫu'],
+  ['pages/visitor/visitor-topic-feedback.html', 'Góp ý chủ đề'],
+  ['login.html', 'Đăng nhập'],
+];
+
+const suggestBox = document.querySelector('#error-suggest');
+
+SUGGESTIONS.forEach(([path, label]) => {
+  const link = document.createElement('a');
+  link.className = 'btn';
+  link.href = url(path);
+  link.textContent = label;
+  suggestBox.append(link);
+});
