@@ -84,7 +84,7 @@ Thêm vào cuối địa chỉ của trang bất kỳ:
 
 Mở [hướng dẫn từng bước](docs/huong-dan.md): lịch từng ngày, cách cài máy, làm một việc từ đầu tới cuối, duyệt PR, xử lý sự cố, quay video một lượt ở cuối. Lệnh và prompt cho từng màn nằm trong tệp của mỗi người ở [docs/prompts](docs/prompts/README.md).
 
-- Mỗi việc một nhánh `feature/task-…` tạo từ `dev`, một PR vào `dev`, có người khác duyệt.
+- Mỗi việc một nhánh `feature/task-…` tạo từ `dev`, một PR vào `dev`. Mục “Kiểm tra” ✓ xanh thì tác giả tự merge, người duyệt xem sau.
 - Commit nhỏ, dùng `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
 - `main` là bản đang chạy trên trang demo, chỉ nhận PR từ `dev`.
 

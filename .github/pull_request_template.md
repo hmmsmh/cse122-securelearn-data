@@ -25,4 +25,4 @@ Kéo thả ảnh chụp từng màn vào đây, cả máy tính lẫn điện th
 
 ## Người duyệt
 
-Mỗi màn ghi một câu hỏi về code.
+Mỗi màn ghi một câu hỏi về code. Duyệt lúc nào cũng được, tác giả không phải chờ.

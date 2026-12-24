@@ -147,4 +147,5 @@ Thử bằng địa chỉ: `?state=loading`, `?state=empty`, `?state=error`. Đ�
 - Tạo nhánh từ `dev`, đúng tên trong prompt, ví dụ `feature/task-04-mo-phong-nhan-thuc`. Mỗi việc một nhánh, có thể gồm vài màn.
 - Commit nhỏ, mỗi commit một ý, chỉ dùng năm loại của đề: `feat:` `fix:` `style:` `refactor:` `docs:`. Ví dụ `feat: thêm điều khiển tiến lùi cho mô phỏng`. Không dùng `update`, `done`, `final`.
 - Đừng tự commit. Sinh viên tự commit bằng tài khoản GitHub của mình.
-- Mở PR vào `dev`, điền mẫu PR, nhờ đúng người duyệt. Không đẩy thẳng lên `main` hay `dev`.
+- Mở PR vào `dev`, điền mẫu PR, chọn người duyệt. Mục “Kiểm tra” ✓ xanh là tác giả merge được, không phải chờ duyệt.
+- Màn mới luôn đi qua PR. Sửa nhỏ như chính tả, tài liệu thì sinh viên được commit thẳng lên `dev`. Không đẩy thẳng lên `main`.

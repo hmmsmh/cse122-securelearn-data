@@ -16,7 +16,7 @@ Mỗi người có 4 hoặc 5 việc, mỗi ngày làm một việc. Mở tệp 
 | 29/12 | Cả nhóm: làm bù nếu trễ, [quay video](#quay-video), [luyện bảo vệ](#ngay-29) | | |
 | 30/12 | Cả nhóm: [nộp bài](#ngay-30) | | |
 
-Việc nào không ghi giờ thì hạn là 22:00. Trong lúc làm từng việc không phải quay gì. [Video](#quay-video) quay một lượt ngày 29, khi web đã xong.
+Việc nào không ghi giờ thì hạn là 22:00. Trong lúc làm từng việc không phải quay gì, cũng không phải chờ ai duyệt. [Video](#quay-video) quay một lượt ngày 29, khi web đã xong.
 
 **Trong tài liệu này**
 
@@ -77,7 +77,7 @@ Việc nào không ghi giờ thì hạn là 22:00. Trong lúc làm từng việc
    git push -u origin docs/ten-github
    ```
 
-   Mở [trang tạo PR](https://github.com/hmmsmh/cse122-securelearn-data/compare/dev...docs/ten-github?quick_pull=1&title=docs%3A+%C4%91i%E1%BB%81n+t%C3%AAn+GitHub+c%E1%BB%A7a+hai+th%C3%A0nh+vi%C3%AAn), chọn Hải Anh ở **Reviewers**, bấm **Create pull request**. Hải Anh [duyệt](#duyet-pr) ngay tại chỗ, Huy bấm **Merge pull request**, **Confirm merge**, **Delete branch**, rồi cả nhóm gõ `git switch dev`, `git pull` để lấy thay đổi về máy.
+   Mở [trang tạo PR](https://github.com/hmmsmh/cse122-securelearn-data/compare/dev...docs/ten-github?quick_pull=1&title=docs%3A+%C4%91i%E1%BB%81n+t%C3%AAn+GitHub+c%E1%BB%A7a+hai+th%C3%A0nh+vi%C3%AAn), chọn Hải Anh ở **Reviewers**, bấm **Create pull request**. Chờ dấu ✓ xanh, Huy bấm **Merge pull request**, **Confirm merge**, **Delete branch**, rồi cả nhóm gõ `git switch dev`, `git pull` để lấy thay đổi về máy.
 
 ---
 
@@ -148,8 +148,8 @@ Việc nào cũng đi đúng vòng này. Lệnh cụ thể, prompt và link đã
 
 ```mermaid
 flowchart LR
-  A["ĐANG LÀM<br>Tạo nhánh,<br>dựng từng màn,<br>commit từng phần"] --> B["CHỜ DUYỆT<br>Mở PR,<br>bạn chạy thử"] --> C["HOÀN THÀNH<br>Được duyệt,<br>merge vào dev"]
-  B -. "cần sửa" .-> A
+  A["ĐANG LÀM<br>Tạo nhánh,<br>dựng từng màn,<br>commit từng phần"] --> B["CHỜ DUYỆT<br>Mở PR,<br>chờ dấu ✓ xanh"] --> C["HOÀN THÀNH<br>Tự merge<br>vào dev"]
+  B -. "dấu ✗ đỏ" .-> A
   C ~~~ D[" "]
   style D fill:none,stroke:none
 ```
@@ -162,17 +162,16 @@ flowchart LR
 | 4. Commit | Phần nào chạy đúng thì commit phần đó | `git log --oneline` có từng dòng rõ nghĩa |
 | 5. Tự thử | Làm hết danh sách “Tự thử”, trả lời prompt kiểm tra hiểu | Không cần nhìn lại câu trả lời của AI |
 | 6. Mở PR | Đẩy nhánh lên, mở PR vào `dev`, chọn người duyệt | PR có dấu ✓ xanh sau khoảng một phút |
-| 7. Được duyệt | Bị yêu cầu sửa thì sửa, commit, `git push`, bấm mũi tên tròn cạnh tên người duyệt | Chữ **Approved** màu xanh |
-| 8. Merge | Bấm **Merge pull request** (đừng đổi sang Squash hay Rebase), xóa nhánh, kéo thẻ sang HOÀN THÀNH | `dev` có thêm màn mới |
+| 7. Merge | Dấu ✓ xanh thì tự bấm **Merge pull request** (đừng đổi sang Squash hay Rebase), xóa nhánh, kéo thẻ sang HOÀN THÀNH | `dev` có thêm màn mới |
 
 **Nhịp một ngày**
 
 | Giờ | Làm gì |
 | --- | --- |
 | Trong ngày | Bước 1 đến 5 |
-| Trước 20:00 | Mở PR |
-| 20:00 đến 21:00 | Duyệt PR cho bạn. Cả nhóm trao đổi 15 phút: hôm nay xong gì, mai làm gì, đang vướng gì. Bách xem bảng Trello, nhắc thẻ nào đang trễ |
-| 21:00 đến 22:00 | Merge, kéo thẻ sang HOÀN THÀNH |
+| Trước 20:00 | Mở PR, dấu ✓ xanh thì merge |
+| 20:00 | Cả nhóm trao đổi 15 phút: hôm nay xong gì, mai làm gì, đang vướng gì. Bách xem bảng Trello, nhắc thẻ nào đang trễ |
+| Lúc rảnh | [Duyệt PR](#duyet-pr) cho bạn |
 
 Nghỉ giữa chừng thì commit phần đang chạy được rồi đẩy lên để khỏi mất bài:
 
@@ -180,7 +179,29 @@ Nghỉ giữa chừng thì commit phần đang chạy được rồi đẩy lên
 git push -u origin HEAD
 ```
 
-**Ba điều không làm:** đẩy thẳng lên `dev` hay `main`; commit hoặc duyệt bằng tài khoản của người khác; merge khi chưa ai duyệt.
+**Commit thẳng lên `dev`** thì nhanh hơn, dùng cho sửa nhỏ như chính tả, tài liệu:
+
+```bash
+git switch dev
+```
+
+```bash
+git pull
+```
+
+Sửa, chạy `npm run check` thấy “Ổn”, rồi:
+
+```bash
+git commit -am "docs: sửa lỗi chính tả trong README"
+```
+
+```bash
+git push
+```
+
+Màn mới thì vẫn đi qua PR, vì đề đòi minh chứng nhánh và PR.
+
+**Ba điều không làm:** đẩy thẳng lên `main`; commit hoặc duyệt bằng tài khoản của người khác; merge khi dấu ✗ còn đỏ.
 
 ---
 
@@ -188,15 +209,7 @@ git push -u origin HEAD
 
 ## 4. Duyệt PR cho bạn
 
-Khoảng 15 phút một PR. Huy duyệt cho Bách, Hải Anh duyệt cho Huy, Bách duyệt cho Hải Anh.
-
-| Ngày | Bách duyệt | Huy duyệt | Hải Anh duyệt |
-| --- | --- | --- | --- |
-| 24/12 | [TASK-01](prompts/SV3-dinh-hai-anh.md#task-01) của Hải Anh, trước 21:00 | – | [TASK-05](prompts/SV2-vu-gia-huy.md#task-05) của Huy, trước 21:00 |
-| 25/12 | – | [TASK-04](prompts/SV1-tran-xuan-bach.md#task-04) của Bách, trước 21:00 | [TASK-10](prompts/SV2-vu-gia-huy.md#task-10) của Huy, trước 21:00 |
-| 26/12 | [TASK-13](prompts/SV3-dinh-hai-anh.md#task-13) của Hải Anh, trước 21:00 | [TASK-02](prompts/SV1-tran-xuan-bach.md#task-02) của Bách, trước 21:00 | [TASK-11](prompts/SV2-vu-gia-huy.md#task-11) của Huy, trước 21:00 |
-| 27/12 | [TASK-14](prompts/SV3-dinh-hai-anh.md#task-14) của Hải Anh, trước 21:00 | [TASK-09](prompts/SV1-tran-xuan-bach.md#task-09) của Bách, trước 21:00 | [TASK-12](prompts/SV2-vu-gia-huy.md#task-12) của Huy, trước 21:00 |
-| 28/12 | [TASK-08](prompts/SV3-dinh-hai-anh.md#task-08) của Hải Anh, trước 21:00 | [TASK-03](prompts/SV1-tran-xuan-bach.md#task-03) của Bách, trước 12:00 | [TASK-07](prompts/SV2-vu-gia-huy.md#task-07) của Huy, trước 18:00 |
+Huy duyệt cho Bách, Hải Anh duyệt cho Huy, Bách duyệt cho Hải Anh. Tác giả không phải chờ, nên làm lúc nào rảnh cũng được, khoảng 15 phút một PR. Đề ghi “PR đã review”, vì vậy trước ngày 29 mỗi PR cần có nhận xét của người duyệt. Danh sách PR của bạn nằm ở đầu tệp việc của bạn.
 
 1. **Cất phần của mình.** Gõ lệnh dưới đây. Phải thấy `nothing to commit`. Còn dở thì commit trước.
 
@@ -204,30 +217,30 @@ Khoảng 15 phút một PR. Huy duyệt cho Bách, Hải Anh duyệt cho Huy, B�
    git status
    ```
 
-2. **Lấy nhánh của bạn về.** Thay tên nhánh bằng nhánh ghi trong PR.
+2. **Lấy bản mới về.** PR còn mở thì thay `dev` bằng tên nhánh ghi trong PR.
 
    ```bash
    git fetch
    ```
 
    ```bash
-   git switch feature/task-04-mo-phong-nhan-thuc
+   git switch dev
    ```
 
    ```bash
    git pull
    ```
 
-3. **Chạy thử.** Tắt `npm start` bằng Ctrl+C rồi chạy lại để có đúng dữ liệu của nhánh đó. Mở từng màn trong PR và làm:
+3. **Chạy thử.** Tắt `npm start` bằng Ctrl+C rồi chạy lại để có đúng dữ liệu mới. Mở từng màn trong PR và làm:
 
    - danh sách **Tự thử** của màn đó, trong tệp việc của tác giả
    - thêm `?state=error` vào địa chỉ: có báo lỗi và nút Thử lại
    - bấm F12, Ctrl+Shift+M, chỉnh 360px: không cuộn ngang
    - dán `<b>thử</b>` vào một ô nhập: hiện đúng chữ đó, không in đậm
 
-4. **Xem code.** Trên trang PR mở thẻ **Files changed**. Rê chuột vào một dòng, bấm dấu **+** để hỏi hoặc góp ý ngay tại dòng đó.
+4. **Xem code.** Mở PR từ [danh sách PR](https://github.com/hmmsmh/cse122-securelearn-data/pulls?q=is%3Apr), sang thẻ **Files changed**. Rê chuột vào một dòng, bấm dấu **+** để hỏi hoặc góp ý ngay tại dòng đó.
 
-5. **Kết luận.** Bấm **Review changes**, viết cho mỗi màn một câu hỏi về code, tác giả trả lời ngay dưới PR. Chọn **Approve** nếu ổn, **Request changes** nếu có lỗi, rồi bấm **Submit review**.
+5. **Viết nhận xét.** Mỗi màn một câu hỏi về code, tác giả trả lời ngay dưới PR. Thấy lỗi thì nhắn tác giả sửa theo [cách sửa lỗi](#sua-loi). PR còn mở mà đã ổn thì bấm thêm **Review changes**, **Approve**, **Submit review**.
 
 6. **Về lại nhánh của mình.** Dấu gạch ngang nghĩa là nhánh vừa rời đi.
 
@@ -277,7 +290,7 @@ git commit -am "fix: nhận điểm viết bằng dấu phẩy"
 git push -u origin HEAD
 ```
 
-Mở trang [Pull requests](https://github.com/hmmsmh/cse122-securelearn-data/pulls), bấm **Compare & pull request**, chọn người duyệt như mọi khi, merge vào `dev`.
+Mở trang [Pull requests](https://github.com/hmmsmh/cse122-securelearn-data/pulls), bấm **Compare & pull request**, tạo PR vào `dev`, dấu ✓ xanh thì merge.
 
 ---
 
@@ -400,6 +413,8 @@ Nhánh của việc đã có sẵn thì thay lệnh đầu bằng `git switch` s
 ```bash
 git restore css/style.css
 ```
+
+<a id="dau-do"></a>
 
 **Dấu ✗ đỏ ở “Kiểm tra” trong PR.** Chạy lệnh dưới đây trên máy, đọc dòng báo lỗi, sửa, commit, `git push`.
 

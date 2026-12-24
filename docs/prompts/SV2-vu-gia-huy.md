@@ -12,14 +12,14 @@ Lần đầu thì [cài máy](../huong-dan.md#cai-may) trước. Sau đó chỉ 
 | 27/12 | [TASK-12](#task-12) Chấm bài, quên mật khẩu, hồ sơ | 22:00 ngày 27 | 12, 19, 20 |
 | 28/12 | [TASK-07](#task-07) Kiểm thử đa trình duyệt | 18:00 ngày 28 | – |
 
-**PR bạn phải duyệt** ([cách duyệt](../huong-dan.md#duyet-pr), khoảng 15 phút một PR):
+**PR bạn duyệt** ([cách duyệt](../huong-dan.md#duyet-pr), khoảng 15 phút một PR). Không ai phải chờ bạn, làm lúc nào rảnh, xong trước ngày 29:
 
-| Hạn duyệt | PR của Bách | Màn hình |
-| --- | --- | --- |
-| 21:00 ngày 25/12 | [TASK-04](SV1-tran-xuan-bach.md#task-04) JS mô phỏng tấn công và bài nhận thức | 05, 06 |
-| 21:00 ngày 26/12 | [TASK-02](SV1-tran-xuan-bach.md#task-02) HTML role 1: ba màn Khách | 01, 02, 03 |
-| 21:00 ngày 27/12 | [TASK-09](SV1-tran-xuan-bach.md#task-09) Đăng nhập, đăng ký, phòng thủ | 17, 18, 08 |
-| 12:00 ngày 28/12 | [TASK-03](SV1-tran-xuan-bach.md#task-03) Responsive CSS toàn dự án | – |
+| PR của Bách | Màn hình |
+| --- | --- |
+| [TASK-04](SV1-tran-xuan-bach.md#task-04) JS mô phỏng tấn công và bài nhận thức | 05, 06 |
+| [TASK-02](SV1-tran-xuan-bach.md#task-02) HTML role 1: ba màn Khách | 01, 02, 03 |
+| [TASK-09](SV1-tran-xuan-bach.md#task-09) Đăng nhập, đăng ký, phòng thủ | 17, 18, 08 |
+| [TASK-03](SV1-tran-xuan-bach.md#task-03) Responsive CSS toàn dự án | – |
 
 **Luồng đầu-cuối phải tự giảng được:** Giảng viên soạn bài, chấm, sinh viên nhận kết quả. Các bước ở [bảng kiểm kê](../screen-list.md#luong-sv2).
 
@@ -37,7 +37,7 @@ Hiểu và giảng lại được lớp dữ liệu, viết kịch bản cho tì
 | Màn hình | [22 Thông báo](#man-22) |
 | Cần có trước | Không |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -322,13 +322,9 @@ Trang: <http://localhost:3000/notifications.html>. Vào nhanh vai Sinh viên, sa
 
 ### Bước 5 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-05-mock-api-thong-bao
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -344,7 +340,7 @@ Bảng điều khiển của sinh viên và sáu bài thực hành mã hóa, xá
 | Màn hình | [04 Bảng điều khiển sinh viên](#man-04), [07 Crypto & Auth Lab](#man-07) |
 | Cần có trước | Không |
 | Ai đang chờ | Bách ở TASK-09; chính bạn ở TASK-11, TASK-12 |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -687,17 +683,13 @@ Trang: <http://localhost:3000/pages/student/student-crypto-auth.html>. Vào nhan
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/XeUFZPri), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-04](SV1-tran-xuan-bach.md#task-04) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/XeUFZPri), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 5 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-10-tien-do-ma-hoa
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -713,7 +705,7 @@ Hai màn để giảng viên soạn học liệu, có xem thử trước khi m�
 | Màn hình | [10 Xây tình huống mô phỏng](#man-10), [11 Xây bài tập](#man-11) |
 | Cần có trước | `js/modules/attack-sim.js` từ TASK-04 (Bách); `js/modules/awareness.js` từ TASK-04 (Bách); `js/modules/lesson-view.js` từ TASK-10 (Huy). Chưa merge thì bản tạm trong tệp vẫn chạy được |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -1036,17 +1028,13 @@ Trang: <http://localhost:3000/pages/teacher/teacher-exercise-build.html>. Vào n
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/gaVMajql), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-02](SV1-tran-xuan-bach.md#task-02) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/gaVMajql), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 5 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-11-soan-hoc-lieu
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1062,7 +1050,7 @@ Màn chấm bài của giảng viên và hai màn dùng chung về tài khoản.
 | Màn hình | [12 Chấm bài](#man-12), [19 Quên mật khẩu](#man-19), [20 Hồ sơ cá nhân](#man-20) |
 | Cần có trước | `js/modules/awareness.js` từ TASK-04 (Bách); `js/modules/password-strength.js` từ TASK-10 (Huy). Chưa merge thì bản tạm trong tệp vẫn chạy được |
 | Ai đang chờ | Không ai |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -1497,17 +1485,13 @@ Trang: <http://localhost:3000/profile.html>. Vào nhanh bằng vai trò nào cũ
 
    Ở cột bên phải, mục **Reviewers**, chọn **Hải Anh**. Bấm **Create pull request**.
 
-5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/ZN5pgnlD), kéo sang **CHỜ DUYỆT**. Trong lúc chờ, [duyệt PR](../huong-dan.md#duyet-pr) [TASK-09](SV1-tran-xuan-bach.md#task-09) của Bách.
+5. **Báo trên Trello.** Dán link PR vào [thẻ](https://trello.com/c/ZN5pgnlD), kéo sang **CHỜ DUYỆT**.
 
 ### Bước 6 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-12-cham-bai-ho-so
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 
@@ -1523,7 +1507,7 @@ Chạy ba luồng đầu-cuối trên Chrome, Edge, Firefox và một điện th
 | Màn hình | Không có |
 | Cần có trước | TASK-03 (Bách) |
 | Ai đang chờ | Hải Anh ở TASK-08 |
-| Người duyệt PR | Đinh Hải Anh |
+| Người duyệt PR | Đinh Hải Anh (không phải chờ) |
 
 ### Bước 1 · Mở việc
 
@@ -1551,7 +1535,7 @@ Từ đây dùng một cửa sổ terminal khác để gõ lệnh, cửa sổ n�
 
 Bắt đầu sau 12:00 ngày 28/12, khi TASK-03 đã merge.
 
-1. **Đưa bản mới lên trang demo.** Điện thoại chỉ thử được trên trang demo, mà trang demo chạy từ nhánh `main`. Mở [PR từ dev vào main](https://github.com/hmmsmh/cse122-securelearn-data/compare/main...dev?quick_pull=1&title=C%E1%BA%ADp+nh%E1%BA%ADt+trang+demo+tr%C6%B0%E1%BB%9Bc+khi+ki%E1%BB%83m+th%E1%BB%AD), bấm **Create pull request**, chọn Hải Anh ở **Reviewers**, Hải Anh duyệt thì merge. **Không** xóa nhánh `dev`. Chờ khoảng 2 phút rồi mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) kèm `?reset=1`.
+1. **Đưa bản mới lên trang demo.** Điện thoại chỉ thử được trên trang demo, mà trang demo chạy từ nhánh `main`. Mở [PR từ dev vào main](https://github.com/hmmsmh/cse122-securelearn-data/compare/main...dev?quick_pull=1&title=C%E1%BA%ADp+nh%E1%BA%ADt+trang+demo+tr%C6%B0%E1%BB%9Bc+khi+ki%E1%BB%83m+th%E1%BB%AD), bấm **Create pull request**, chờ dấu ✓ xanh rồi merge. **Không** xóa nhánh `dev`. Chờ khoảng 2 phút rồi mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) kèm `?reset=1`.
 
 2. **Điền phần Môi trường.** Mở `docs/test-report.md`. Ghi phiên bản từng trình duyệt (menu ba chấm, Trợ giúp, Giới thiệu) và tên điện thoại.
 
@@ -1646,13 +1630,9 @@ Bắt đầu sau 12:00 ngày 28/12, khi TASK-03 đã merge.
 
 ### Bước 4 · Merge
 
-1. **Chờ Hải Anh duyệt.** Có góp ý thì về lại nhánh, sửa, commit, `git push`, rồi nhờ xem lại:
+1. **Chờ dấu ✓ xanh.** Khoảng một phút sau khi tạo PR, mục “Kiểm tra” ở cuối trang có kết quả. Thấy ✗ đỏ thì xem [cách sửa](../huong-dan.md#dau-do).
 
-   ```bash
-   git switch feature/task-07-kiem-thu
-   ```
-
-2. **Merge.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
+2. **Merge, không phải chờ duyệt.** Trên trang PR bấm **Merge pull request**, **Confirm merge**, rồi **Delete branch**. Nút hiện chữ Squash hay Rebase thì bấm mũi tên cạnh nút, chọn lại **Create a merge commit**, để giữ nguyên từng commit. Kéo thẻ Trello sang **HOÀN THÀNH**. Nút merge bị khóa vì xung đột thì xem [cách gỡ](../huong-dan.md#xung-dot).
 
 ---
 

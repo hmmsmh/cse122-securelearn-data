@@ -81,7 +81,7 @@ Ai cần sửa tệp của người khác thì nhắn chủ tệp, để chủ t
 ## Quy ước
 
 1. **[Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan)** có 5 cột: Tồn đọng, Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Mỗi người chỉ có một thẻ ở Đang làm. LMS có 4 cột thì Tồn đọng gộp vào Cần làm.
-2. **Một việc, một nhánh, một PR** vào `dev`. Không ai tự duyệt PR của mình.
+2. **Một việc, một nhánh, một PR** vào `dev`. Mục “Kiểm tra” ✓ xanh thì tác giả tự merge, không phải chờ duyệt. Người duyệt xem sau, xong trước ngày 29.
 3. **Thẻ chỉ sang Hoàn thành** khi PR đã merge.
 4. **Trễ hạn** thì ưu tiên 16 màn bắt buộc, rồi đăng nhập, đăng ký, 403, 404, rồi bốn màn dùng chung còn lại.
 
