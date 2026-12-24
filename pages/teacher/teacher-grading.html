@@ -26,16 +26,35 @@
           <p>Đọc bài nộp, cho điểm và viết nhận xét. Sinh viên nhận thông báo ngay khi bạn lưu.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-12, hạn 27/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Duyệt bài nộp nhận thức, chấm điểm, nhận xét</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-12-cham-bai-ho-so</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-12">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="page-state"></div>
+      <div class="split is-left" id="grading" hidden>
+        <section class="stack" aria-label="Danh sách bài nộp">
+          <div class="chips" id="filters">
+            <button class="chip" type="button" data-status="pending" aria-pressed="true">Đang chờ <span></span></button>
+            <button class="chip" type="button" data-status="passed" aria-pressed="false">Đạt <span></span></button>
+            <button class="chip" type="button" data-status="failed" aria-pressed="false">Chưa đạt <span></span></button>
+            <button class="chip" type="button" data-status="cancelled" aria-pressed="false">Đã hủy <span></span></button>
+          </div>
+          <div id="submission-list"></div>
+        </section>
+        <section id="detail" aria-label="Bài đang mở" tabindex="-1">
+          <div id="detail-state"></div>
+          <div class="stack" id="submission" hidden>
+            <div class="submission-head" id="submission-head"></div>
+            <div id="answers"></div>
+            <div>
+              <h3>Sinh viên viết</h3>
+              <p class="reflection" id="reflection"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <dialog class="dialog question-dialog" id="question-dialog" aria-labelledby="question-title">
+        <h2 id="question-title">Tình huống</h2>
+        <div id="question-preview"></div>
+        <form class="dialog-actions" method="dialog"><button class="btn" type="submit">Đóng</button></form>
+      </dialog>
     </main>
   </div>
 </body>

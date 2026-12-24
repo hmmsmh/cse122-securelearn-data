@@ -1,3 +1,28 @@
 /* Chấm bài · pages/teacher/teacher-grading.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-12).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Danh sách bên trái: mỗi bài là một nút, bài đang mở có vạch đỏ */
+.pick { display: grid; gap: var(--s1); width: 100%; padding: var(--s3) var(--s4); background: none; border: 1px solid var(--line); text-align: left; }
+.pick-list li + li .pick { border-top: 0; }
+.pick:hover { background: var(--panel); }
+.pick[aria-current="true"] { background: var(--raised); box-shadow: inset 3px 0 0 var(--brand); }
+.pick-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s2); }
+
+/* Bài đang mở */
+#detail:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên khung */
+#submission { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } /* minmax(0, …): bảng rộng thì cuộn trong khung của nó, không đẩy cả cột ra ngoài */
+.submission-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.link-button { padding: 0; background: none; border: 0; color: var(--text); font-weight: 600; text-align: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.link-button:hover { color: var(--attack); }
+.result { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-sm); vertical-align: middle; white-space: nowrap; }
+.result.is-right { color: var(--defense); }
+.result.is-wrong { color: var(--attack); }
+.reflection { margin-top: var(--s2); padding: var(--s3) var(--s4); background: var(--field); border: 1px solid var(--line); white-space: pre-line; overflow-wrap: anywhere; } /* pre-line: giữ chỗ xuống dòng sinh viên đã gõ */
+
+.question-dialog { width: min(720px, calc(100vw - 32px)); }
+.question-dialog h2 { margin-bottom: var(--s4); }
+
+@media (max-width: 1200px) {
+  #grading { grid-template-columns: minmax(0, 1fr); } /* còn hai cột ở khổ này thì bảng bị ép, tên tình huống xuống 6 dòng */
+}
