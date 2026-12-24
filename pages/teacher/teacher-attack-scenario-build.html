@@ -78,12 +78,34 @@
               <button class="btn" type="button" id="add-step"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#plus"></use></svg>Thêm bước</button>
               <p class="hint">Từ 3 đến 8 bước thì mở được cho lớp.</p>
             </div>
+            <div id="missing" role="alert"></div>
             <div class="cluster form-actions">
               <button class="btn btn-primary" type="submit" id="save-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu thay đổi</button>
+              <button class="btn" type="button" id="preview-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#play"></use></svg>Xem thử</button>
+              <button class="btn" type="button" id="status-button">Mở cho lớp</button>
             </div>
           </form>
         </section>
       </div>
+      <dialog class="dialog preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+        <div class="preview-head">
+          <h2 id="preview-title">Xem thử bản nháp</h2>
+          <button class="btn btn-ghost btn-icon" type="button" id="preview-close" aria-label="Đóng xem thử"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#x"></use></svg></button>
+        </div>
+        <div class="stack">
+          <p id="preview-control"></p>
+          <div class="field">
+            <label for="preview-input" id="preview-label">Dữ liệu đầu vào</label>
+            <select class="input" id="preview-input"></select>
+          </div>
+          <div id="preview-stage"></div>
+          <p id="preview-result" aria-live="polite"></p>
+          <div class="cluster">
+            <button class="btn" type="button" id="preview-prev"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-left"></use></svg>Bước trước</button>
+            <button class="btn btn-primary" type="button" id="preview-next"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-right"></use></svg>Bước tiếp</button>
+          </div>
+        </div>
+      </dialog>
       <dialog class="dialog" id="new-dialog" aria-labelledby="new-title">
         <form class="stack" id="new-form" novalidate>
           <h2 id="new-title">Tình huống mới</h2>

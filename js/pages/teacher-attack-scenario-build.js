@@ -5,9 +5,10 @@
      draft      bản nháp, mọi ô nhập sửa vào đây
      savedText  nội dung lúc vừa mở hoặc vừa lưu. Khác với draft nghĩa là còn thay đổi chưa lưu */
 import { api } from '../api.js';
+import { createSimulation } from '../modules/attack-sim.js';
 import { currentUser } from '../modules/auth.js';
 import { badge, confirmBox, escapeHtml, icon, renderState, toast } from '../modules/ui.js';
-import { checkForm, maxLength, required } from '../modules/validate.js';
+import { checkForm, maxLength, required, setFieldError } from '../modules/validate.js';
 
 const $ = (selector) => document.querySelector(selector);
 const user = currentUser();
@@ -126,6 +127,8 @@ function renderForm() {
   form.elements.level.innerHTML = optionsHtml(LEVELS.map((level) => [level, level]), draft.level);
   form.elements.controlLabel.value = draft.control.label;
   renderSteps();
+  renderStatusButton();
+  $('#missing').innerHTML = '';
   checkForm(form, { title: [], controlLabel: [], stopsAt: [] }); // xóa lỗi còn sót của tình huống trước
 }
 
@@ -143,6 +146,7 @@ form.addEventListener('input', (event) => {
 });
 
 /* ---------- 4. Các bước ---------- */
+const MIN_STEPS = 3;
 const MAX_STEPS = 8;
 const stepName = (step) => step.title.trim() || 'Bước chưa đặt tên';
 
@@ -280,7 +284,7 @@ $('#add-step').addEventListener('click', () => {
 
 /* ---------- 5. Lưu ---------- */
 
-/** Ghi bản nháp. Trả về true nếu đã ghi xong. */
+/** Ghi bản nháp, chưa đổi trạng thái. Trả về true nếu đã ghi xong. */
 async function saveDraft() {
   const { ok } = checkForm(form, {
     title: [required('Đặt tên cho tình huống.'), maxLength(80)],
@@ -291,7 +295,6 @@ async function saveDraft() {
   const text = JSON.stringify(changes);
   await api.update('attackScenarios', draft.id, changes);
   savedText = text;
-  await loadList();
   return true;
 }
 
@@ -310,12 +313,131 @@ async function runWithLock(button, work) {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (draft.status === 'published' && !checkReady('Lớp đang dùng tình huống này nên chưa lưu được, còn thiếu:')) return;
   runWithLock($('#save-button'), async () => {
-    if (await saveDraft()) toast('Đã lưu tình huống.');
+    if (!(await saveDraft())) return;
+    await loadList();
+    toast('Đã lưu tình huống.');
   });
 });
 
-/* ---------- 6. Tình huống mới ---------- */
+/* ---------- 6. Mở cho lớp, vô hiệu hóa ---------- */
+const STEP_TEXTS = { title: 'tên bước', data: 'dữ liệu máy đang thấy', attack: 'kẻ tấn công làm gì', defense: 'phòng thủ thế nào' };
+
+/** Những chỗ còn thiếu để lớp dùng được. Mảng rỗng nghĩa là đã đủ. */
+function findMissing() {
+  const { steps, inputs, control } = draft;
+  const missing = [];
+  if (steps.length < MIN_STEPS || steps.length > MAX_STEPS) missing.push(`Cần từ ${MIN_STEPS} đến ${MAX_STEPS} bước, hiện có ${steps.length}.`);
+  steps.forEach((step, index) => {
+    const blanks = Object.keys(STEP_TEXTS).filter((part) => !step[part].trim());
+    if (blanks.length) missing.push(`Bước ${index + 1}: chưa điền ${blanks.map((part) => STEP_TEXTS[part]).join(', ')}.`);
+    if (step.from === step.to) missing.push(`Bước ${index + 1}: “Từ” và “Đến” đang trùng nhau.`);
+  });
+  if (steps.length && !steps[control.stopsAt - 1]) missing.push('Chưa chọn “Dừng ở bước”.');
+  if (!inputs.some((input) => input.risky)) missing.push('Chưa có dữ liệu đầu vào nào nguy hiểm, nên cuộc tấn công không xảy ra.');
+  return missing;
+}
+
+/** Đủ thì trả về true. Thiếu thì liệt kê từng chỗ ngay trên hàng nút. */
+function checkReady(heading) {
+  const missing = findMissing();
+  $('#missing').innerHTML = missing.length === 0 ? '' : `
+    <div class="callout tone-wait">${icon('triangle-alert')}
+      <div><strong>${heading}</strong><ul>${missing.map((text) => `<li>${text}</li>`).join('')}</ul></div>
+    </div>`;
+  return missing.length === 0;
+}
+
+function renderStatusButton() {
+  const isOpen = draft.status === 'published';
+  $('#status-button').className = isOpen ? 'btn btn-danger' : 'btn';
+  $('#status-button').innerHTML = isOpen ? `${icon('ban')}Vô hiệu hóa` : `${icon('circle-check')}Mở cho lớp`;
+}
+
+async function changeStatus(status) {
+  await api.setStatus('attackScenarios', draft.id, status);
+  draft.status = status;
+  renderStatusButton();
+  await loadList();
+}
+
+function openForClass() {
+  if (!checkReady('Chưa mở được cho lớp, còn thiếu:')) return;
+  runWithLock($('#status-button'), async () => {
+    if (!(await saveDraft())) return; // lớp phải thấy đúng bản đang hiện trong form
+    await changeStatus('published');
+    toast('Đã mở cho lớp. Sinh viên chạy được ngay.');
+  });
+}
+
+async function disableScenario() {
+  const agreed = await confirmBox({
+    title: 'Vô hiệu hóa tình huống này?',
+    text: 'Sinh viên sẽ không thấy nó nữa. Kết quả các bạn đã chạy vẫn được giữ, bạn mở lại lúc nào cũng được.',
+    confirmLabel: 'Vô hiệu hóa',
+    danger: true,
+  });
+  if (!agreed) return;
+  runWithLock($('#status-button'), async () => {
+    await changeStatus('disabled');
+    toast('Đã vô hiệu hóa tình huống.');
+  });
+}
+
+$('#status-button').addEventListener('click', () => (draft.status === 'published' ? disableScenario() : openForClass()));
+
+/* ---------- 7. Xem thử bản nháp ---------- */
+const previewDialog = $('#preview-dialog');
+let simulation = null;
+
+/** Module mô phỏng gọi hàm này mỗi khi đổi bước. */
+function showPreviewState({ index, total, result }) {
+  const { control, outcomes } = draft;
+  const note = { running: '', blocked: `“${control.label}” chặn ở bước này. ${outcomes.blocked}`, success: outcomes.success, safe: outcomes.safe }[result];
+  $('#preview-result').textContent = `Bước ${index + 1}/${total}. ${note}`;
+
+  const isFirst = index === 0;
+  const isLast = result !== 'running' || index === total - 1;
+  if (isLast && document.activeElement === $('#preview-next')) $('#preview-prev').focus(); // nút sắp bị khóa thì chuyển con trỏ trước
+  if (isFirst && document.activeElement === $('#preview-prev')) $('#preview-next').focus();
+  $('#preview-prev').disabled = isFirst;
+  $('#preview-next').disabled = isLast;
+}
+
+function startPreview() {
+  simulation?.stop();
+  simulation = createSimulation($('#preview-stage'), draft, { inputId: $('#preview-input').value, defense: true, onChange: showPreviewState });
+  showPreviewState(simulation.state());
+}
+
+function openPreview() {
+  const { steps, control, inputs, inputLabel } = draft;
+  if (!steps.length) {
+    toast('Thêm ít nhất một bước rồi mới xem thử được.', 'wait');
+    return;
+  }
+  setFieldError(form, 'stopsAt', steps[control.stopsAt - 1] ? '' : 'Chọn bước mà biện pháp phòng thủ chặn lại.');
+  if (!steps[control.stopsAt - 1]) {
+    form.elements.stopsAt.focus();
+    return;
+  }
+  const risky = inputs.find((input) => input.risky) ?? inputs[0]; // chọn sẵn đầu vào nguy hiểm để thấy phòng thủ làm việc
+  $('#preview-control').textContent = `Đang bật phòng thủ: ${control.label}, chặn ở bước ${control.stopsAt}.`;
+  $('#preview-label').textContent = inputLabel;
+  $('#preview-input').innerHTML = optionsHtml(inputs.map((input) => [input.id, `${input.label}: ${input.value}`]), risky.id);
+  previewDialog.showModal();
+  startPreview();
+}
+
+$('#preview-button').addEventListener('click', openPreview);
+$('#preview-input').addEventListener('change', startPreview);
+$('#preview-prev').addEventListener('click', () => simulation.prev());
+$('#preview-next').addEventListener('click', () => simulation.next());
+$('#preview-close').addEventListener('click', () => previewDialog.close());
+previewDialog.addEventListener('close', () => simulation.stop()); // đóng bằng Esc cũng dừng
+
+/* ---------- 8. Tình huống mới ---------- */
 const newDialog = $('#new-dialog');
 const newForm = $('#new-form');
 

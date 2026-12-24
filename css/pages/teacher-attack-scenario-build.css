@@ -11,6 +11,9 @@
 
 #editor:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên khung */
 .form-actions { padding-top: var(--s4); border-top: 1px solid var(--line); }
+#status-button { margin-left: auto; } /* tách khỏi nút Lưu để khỏi bấm nhầm */
+#missing:empty { display: none; }
+#missing ul { margin: var(--s1) 0 0 var(--s4); color: var(--text); list-style: square; }
 
 /* Thẻ bước: số, tên, ba nút, mũi tên. Mỗi lúc chỉ một thẻ mở */
 .steps-head { margin: var(--s4) 0 0; }
@@ -22,3 +25,7 @@
 .step-moves .icon { width: 18px; height: 18px; }
 .step-body { padding: var(--s4); border-top: 1px solid var(--line); }
 .input.step-data { min-height: 72px; font-family: var(--mono); font-size: var(--fs-sm); }
+
+/* Hộp xem thử: rộng hơn hộp thoại thường để đủ chỗ cho sơ đồ */
+.preview-dialog { width: min(960px, calc(100vw - 32px)); }
+.preview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
