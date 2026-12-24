@@ -17,22 +17,19 @@
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
   <main id="main" tabindex="-1">
-    <div class="page-head">
-      <div>
+    <div class="error-page">
+      <!-- Hình mũi tên tấn công bị bức tường chặn lại, cùng ý với logo -->
+      <div class="error-mark" aria-hidden="true">
+        <span class="mark-arrow"></span>
+        <span class="mark-wall"></span>
+      </div>
+
+      <div class="error-body">
         <h1>Bạn không có quyền vào trang này</h1>
-        <p>Trang này dành cho vai trò khác. Quay về bảng điều khiển của bạn hoặc đổi tài khoản.</p>
+        <p id="error-text">Trang này dành cho vai trò khác.</p>
+        <div class="cluster error-actions" id="error-actions" hidden></div>
       </div>
     </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-01, hạn 24/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Báo sai vai trò và chỉ đường về đúng chỗ</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-01-mockup-trang-he-thong</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-23">Mở hướng dẫn của màn hình này</a>
-    </section>
   </main>
 </body>
 </html>
