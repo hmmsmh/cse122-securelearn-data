@@ -12,5 +12,6 @@ Thumbs.db
 test-results/
 playwright-report/
 
-# Mô tả PR đang soạn, npm run submit dùng xong thì xóa
+# Mô tả PR và ghi chú phát hành đang soạn, lệnh submit và release dùng xong thì xóa
 PR.md
+RELEASE.md

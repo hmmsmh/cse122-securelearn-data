@@ -8,10 +8,10 @@ import { pathToFileURL } from 'node:url';
 export const REPO = 'hmmsmh/cse122-securelearn-data';
 export const { people, tasks, screens } = JSON.parse(readFileSync('scripts/tasks.json', 'utf8'));
 
-/** Gọi API của GitHub. path tính từ repo này, ví dụ github('pulls?state=open') hay github('pulls', 'POST', { title, head }) */
+/** Gọi API của GitHub. path tính từ repo này, ví dụ github('pulls?state=open') hay github('pulls', 'POST', { title, head }). Để trống là chính repo. */
 export function github(path, method = 'GET', body) {
   const input = body ? ['--input', '-'] : [];
-  const answer = execFileSync('gh', ['api', '-X', method, `repos/${REPO}/${path}`, ...input], {
+  const answer = execFileSync('gh', ['api', '-X', method, `repos/${REPO}${path && `/${path}`}`, ...input], {
     encoding: 'utf8', maxBuffer: 50e6, input: body && JSON.stringify(body), stdio: ['pipe', 'pipe', 'pipe'],
   });
   return answer ? JSON.parse(answer) : null;

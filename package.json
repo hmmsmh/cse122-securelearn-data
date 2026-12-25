@@ -11,7 +11,8 @@
     "test": "playwright test --project=local",
     "shots": "playwright test --project=shots",
     "submit": "node scripts/submit.mjs",
-    "progress": "node scripts/github.mjs"
+    "progress": "node scripts/github.mjs",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
