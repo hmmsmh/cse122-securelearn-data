@@ -16,23 +16,68 @@
 <body data-role="public">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
+
   <main id="main" tabindex="-1">
-    <div class="page-head">
-      <div>
-        <h1>Học an toàn thông tin bằng cách xem tấn công diễn ra từng bước</h1>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">Học an toàn thông tin bằng cách xem tấn công diễn ra từng bước</h1>
         <p>Xem kẻ tấn công làm gì, bật phòng thủ để chặn lại, rồi luyện nhận diện lừa đảo trước khi gặp thật.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="pages/visitor/visitor-attack-preview.html"><span data-play-icon aria-hidden="true"></span> Xem thử mô phỏng</a>
+          <a class="btn" data-study-link href="register.html">Đăng ký học</a>
+        </div>
       </div>
-    </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-02, hạn 26/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Xem khóa học, các module tấn công / nhận thức / mã hóa</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-02-trang-khach</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-01">Mở hướng dẫn của màn hình này</a>
+
+      <section class="sql-demo" aria-labelledby="sql-demo-title">
+        <div class="demo-head">
+          <h2 id="sql-demo-title">Ô đăng nhập của một trang web</h2>
+          <label class="switch">
+            <input id="defense-toggle" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Phòng thủ</span>
+          </label>
+        </div>
+        <div class="demo-body">
+          <div class="field">
+            <label for="username-input">Tên đăng nhập</label>
+            <input class="input mono" id="username-input" name="username" type="text" value="' OR '1'='1" autocomplete="off">
+          </div>
+          <div class="sql-output">
+            <p class="label">Máy đang thấy</p>
+            <div class="code" id="sql-query" aria-live="polite"></div>
+          </div>
+          <div id="sql-conclusion" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section practice-section" aria-labelledby="practice-title">
+      <div class="section-head">
+        <h2 id="practice-title">Ba phần thực hành</h2>
+      </div>
+      <div class="module-grid" id="module-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section course-section" aria-labelledby="course-title">
+      <div class="section-head">
+        <h2 id="course-title">Khóa An toàn thông tin</h2>
+        <p class="muted" id="course-count"></p>
+      </div>
+      <div class="chapter-list" id="chapter-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section feedback-cta" aria-labelledby="feedback-title">
+      <div>
+        <h2 id="feedback-title">Chưa thấy chủ đề bạn cần?</h2>
+        <p>Gửi góp ý, quản trị viên trả lời từng cái.</p>
+      </div>
+      <a class="btn" href="pages/visitor/visitor-topic-feedback.html"><span data-feedback-icon aria-hidden="true"></span> Góp ý chủ đề</a>
     </section>
   </main>
+
+  <footer class="footer">
+    <span>SecureLearn, bài tập lớn CSE122 của nhóm ĐáTan</span>
+    <span>Dữ liệu mô phỏng, không dùng để tấn công hệ thống thật</span>
+  </footer>
 </body>
 </html>
