@@ -2,15 +2,40 @@
    SecureLearn · Duyệt và từ chối tài khoản
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
 
-   BẢN TẠM: mới đổi trạng thái. TASK-13 thêm phần gửi thông báo cho người đăng ký.
-   Giữ nguyên tên hàm và tham số, vì hai màn 14 và 15 đều gọi tới.
+   Tách riêng để hai màn cùng dùng: màn 15 (Quản lý người dùng) duyệt từng dòng,
+   màn 14 (Bảng điều khiển) duyệt ngay trong khối việc chờ. Đổi trạng thái và gửi
+   thông báo phải đi cùng nhau, nếu không người đăng ký không biết mình đã được duyệt.
 
    await approveUser(user)          đổi sang 'active', trả về bản ghi mới
    await rejectUser(user, reason)   đổi sang 'rejected', lưu rejectReason.
                                     Trang đăng nhập hiện lý do này (xem signIn trong auth.js)
    ========================================================================== */
 import { api } from '../api.js';
+import { HOME } from './auth.js';
 
-export const approveUser = (user) => api.setStatus('users', user.id, 'active');
+/** Trang người nhận vào sau khi đăng nhập, để liên kết trong thông báo không dẫn sai chỗ. */
+const homeLink = (user) => HOME[user.role] ?? HOME.student;
 
-export const rejectUser = (user, reason) => api.update('users', user.id, { status: 'rejected', rejectReason: reason });
+export async function approveUser(user) {
+  const updated = await api.setStatus('users', user.id, 'active');
+  await api.create('notifications', {
+    userId: user.id,
+    title: 'Tài khoản đã được duyệt',
+    body: 'Quản trị viên đã duyệt đăng ký của bạn. Bạn đăng nhập và bắt đầu học được rồi.',
+    link: homeLink(user),
+    read: false,
+  });
+  return updated;
+}
+
+export async function rejectUser(user, reason) {
+  const updated = await api.update('users', user.id, { status: 'rejected', rejectReason: reason.trim() });
+  await api.create('notifications', {
+    userId: user.id,
+    title: 'Đăng ký bị từ chối',
+    body: `Quản trị viên chưa duyệt được đăng ký của bạn. Lý do: ${reason.trim()}`,
+    link: homeLink(user),
+    read: false,
+  });
+  return updated;
+}

@@ -24,17 +24,50 @@
           <h1>Quản lý người dùng</h1>
           <p>Duyệt đăng ký, đổi vai trò và vô hiệu hóa tài khoản.</p>
         </div>
+        <!-- Nút chính của trang, icon do js vẽ cùng các nút khác -->
+        <button class="btn btn-primary" type="button" id="add-user">Thêm tài khoản</button>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-13, hạn 26/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Quản lý tài khoản SV/GV, duyệt đăng ký, phân quyền</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-13-quan-tri</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-15">Mở hướng dẫn của màn hình này</a>
-      </section>
+
+      <!-- Bộ lọc: gõ tới đâu lọc tới đó, đổi ô chọn là tải lại danh sách -->
+      <div class="toolbar" role="search" aria-label="Tìm và lọc người dùng">
+        <div class="field grow">
+          <label for="filter-search">Tìm người dùng</label>
+          <input class="input" type="search" id="filter-search" name="search" placeholder="Tên hoặc email" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-role">Vai trò</label>
+          <select class="input" id="filter-role">
+            <option value="">Tất cả</option>
+            <option value="student">Sinh viên</option>
+            <option value="teacher">Giảng viên</option>
+            <option value="admin">Quản trị viên</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-status">Trạng thái</label>
+          <select class="input" id="filter-status">
+            <option value="">Tất cả</option>
+            <option value="pending">Đang chờ</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="rejected">Bị từ chối</option>
+            <option value="disabled">Vô hiệu hóa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-sort">Sắp xếp</label>
+          <select class="input" id="filter-sort">
+            <option value="id">Cũ nhất</option>
+            <option value="-createdAt" selected>Mới nhất</option>
+            <option value="name">Tên A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Đếm theo toàn bộ tài khoản, không theo bộ lọc, nên không đổi khi gõ tìm -->
+      <p class="user-count" id="user-count" aria-live="polite"></p>
+
+      <!-- Bảng do js/pages/admin-user-management.js vẽ, kèm trạng thái tải, rỗng, lỗi -->
+      <div id="user-table"></div>
     </main>
   </div>
 </body>
