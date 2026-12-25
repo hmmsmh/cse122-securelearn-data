@@ -65,8 +65,9 @@ function drawTabs() {
   }
 }
 
-/** Đổi tab. Quyền đang sửa dở thì hỏi lại trước, vì đổi tab mà không lưu là mất công gõ. */
-async function openTab(name, { ask = true } = {}) {
+/** Đổi tab. Quyền đang sửa dở thì hỏi lại trước, vì đổi tab mà không lưu là mất công gõ.
+    Lúc mở trang không có ?tab= thì giữ nguyên địa chỉ, chỉ ghi ?tab= khi người dùng tự đổi tab. */
+async function openTab(name, { ask = true, remember = true } = {}) {
   if (!TABS.includes(name)) return;
   if (ask && name !== state.tab && dirtyChanges().length) {
     const yes = await confirmBox({
@@ -80,7 +81,7 @@ async function openTab(name, { ask = true } = {}) {
   }
   state.tab = name;
   drawTabs();
-  rememberTab(name);
+  if (remember) rememberTab(name);
   await ensureLoaded(name);
 }
 
@@ -766,4 +767,5 @@ feedbackBox.addEventListener('click', (event) => {
    ========================================================================== */
 
 setupTabs();
-openTab(tabFromUrl(), { ask: false });
+// Địa chỉ không có ?tab= thì giữ nguyên địa chỉ (liên kết thông báo dẫn tới đây kỳ vọng URL sạch).
+openTab(tabFromUrl(), { ask: false, remember: new URLSearchParams(location.search).has('tab') });
