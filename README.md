@@ -77,30 +77,26 @@ Thêm vào cuối địa chỉ của trang bất kỳ:
 ├── db.json                       14 thực thể dữ liệu mẫu
 ├── assets/                       icons, fonts, data
 ├── design/                       figma-link.txt, mockups
-└── docs/                         hướng dẫn, đề cương, kiểm kê, phân công, prompt, kiểm thử, khai báo AI
+├── tests/                        bài thử tự động: mở từng trang bằng trình duyệt thật
+├── scripts/                      kiểm tra, nộp việc, tiến độ, phát hành, đồng bộ Trello
+├── AGENTS.md                     quy tắc cho agent AI
+└── docs/                         hướng dẫn, đề cương, kiểm kê, phân công, đặc tả, kiểm thử, khai báo AI
 ```
 
 ## Làm việc trong nhóm
 
-Mở [hướng dẫn từng bước](docs/huong-dan.md): lịch từng ngày, cách cài máy, làm một việc từ đầu tới cuối, duyệt PR, xử lý sự cố, quay video một lượt ở cuối. Lệnh và prompt cho từng màn nằm trong tệp của mỗi người ở [docs/prompts](docs/prompts/README.md).
+Mỗi việc là một câu gõ cho agent AI đang mở trong thư mục này, ví dụ `Làm TASK-04`. Agent theo [AGENTS.md](AGENTS.md) mà tạo nhánh, viết mã, thử, mở PR và merge. Các câu khác và lịch nằm trong [hướng dẫn](docs/huong-dan.md).
 
-- Mỗi việc một nhánh `feature/task-…` tạo từ `dev`, một PR vào `dev`. Mục “Kiểm tra” ✓ xanh thì tác giả tự merge, người duyệt xem sau.
+- Mỗi việc một nhánh `feature/task-…` tạo từ `dev`, một PR vào `dev`, có người khác nhận xét.
 - Commit nhỏ, dùng `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
 - `main` là bản đang chạy trên trang demo, chỉ nhận PR từ `dev`.
 
-Kiểm tra trước khi đẩy lên:
-
-```bash
-npm run check
-```
-
-Quy tắc cho trợ lý AI: [AGENTS.md](AGENTS.md). Quay video: [docs/video-obs.md](docs/video-obs.md). Kiểm thử: [docs/test-report.md](docs/test-report.md). Khai báo dùng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md).
-
-## Phần nào là mô phỏng
-
-Sản phẩm chỉ có frontend. Đăng nhập, phân quyền, gửi mã xác nhận và cuộc tấn công đều là mô phỏng trong trình duyệt, dùng để học. Đừng dùng mật khẩu thật. Không có yêu cầu nào gửi ra ngoài, tên miền trong bài học đều là tên giả.
-
-## Nguồn sử dụng
-
-- Icon: [Lucide](https://lucide.dev), giấy phép ISC.
-- Chữ: Space Grotesk và JetBrains Mono, giấy phép SIL OFL 1.1, kèm trong `assets/fonts`.
+| Lệnh | Làm gì |
+| --- | --- |
+| `npm start` | Chạy web ở <http://localhost:3000> bằng JSON Server |
+| `npm run check` | Kiểm tra HTML, đường dẫn, dữ liệu |
+| `npm test` | Mở từng trang bằng Chrome hoặc Edge, tự thử mọi chức năng |
+| `npm run shots` | Chụp ảnh các màn vào `docs/screens` |
+| `npm run progress` | Bảng tiến độ 13 việc, lấy từ GitHub |
+| `npm run submit` | Kiểm tra lại, đẩy nhánh, mở PR, chờ xanh rồi merge vào `dev` |
+| `npm run release` | Đưa `dev` lên `main`, cập nhật trang demo. Thêm `-- v1.0` để phát hành |

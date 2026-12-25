@@ -1,6 +1,6 @@
 # Quay video
 
-Quay một lượt ngày 29/12, khi mọi màn đã chạy trên `dev`. Mỗi người quay các màn của mình.
+Quay một lượt ngày 29/12, khi mọi màn đã chạy trên `dev`. Mỗi người quay các màn của mình. Trước mỗi màn, gõ cho agent `Chuẩn bị quay màn 05`: nó mở sẵn trang, mockup, ba tệp và đưa một tờ nhắc.
 
 Đề yêu cầu mỗi màn một video giảng giải. Phần này chiếm 30% điểm cùng với khả năng làm lại. Mỗi video khoảng 5 đến 8 phút.
 
@@ -14,7 +14,7 @@ Quay một lượt ngày 29/12, khi mọi màn đã chạy trên `dev`. Mỗi ng
 ## Bảy mục đề yêu cầu
 
 - [ ] **1. Khuôn mặt và giọng của bạn** trong suốt video.
-- [ ] **2. Mở mockup Figma** của màn đó, nói vì sao thiết kế như vậy và bạn đã tự sửa chỗ nào.
+- [ ] **2. Mở mockup Figma** của màn đó, nói vì sao thiết kế như vậy, trang thật khác mockup chỗ nào.
 - [ ] **3. Mở đúng ba tệp** HTML, CSS, JavaScript của màn.
 - [ ] **4. Giải thích** bố cục, nghiệp vụ, ý nghĩa từng phần giao diện. Nói theo thứ tự người dùng nhìn thấy.
 - [ ] **5. Thay đổi nhỏ tại chỗ**, chạy lại cho thấy kết quả. Có [gợi ý sẵn cho từng màn](#thay-đổi-nhỏ-gợi-ý-cho-từng-màn).
@@ -42,29 +42,7 @@ Quay một lượt ngày 29/12, khi mọi màn đã chạy trên `dev`. Mỗi ng
 
 ## Commit trong lúc quay
 
-Mỗi người một nhánh cho cả lượt quay. Thay `huy` bằng tên mình:
-
-```bash
-git switch dev
-```
-
-```bash
-git pull
-```
-
-```bash
-git switch -c feature/video-huy
-```
-
-```bash
-git push -u origin HEAD
-```
-
-```bash
-npm start
-```
-
-Ở mỗi màn: sửa, tải lại trang cho thấy kết quả, rồi commit bằng câu ghi sẵn trong bảng dưới đây và đẩy lên:
+Agent đã mở sẵn nhánh `feature/video-…` của bạn. Phần này **tự gõ trên hình**, vì đó là minh chứng đề đòi. Ở mỗi màn: sửa, tải lại trang cho thấy kết quả, rồi commit bằng câu ghi sẵn trong bảng dưới đây và đẩy lên:
 
 ```bash
 git commit -am "feat: xem tất cả bài nộp"
@@ -74,15 +52,7 @@ git commit -am "feat: xem tất cả bài nộp"
 git push
 ```
 
-Màn nào ghi “Hoàn lại sau khi quay” thì thay đổi chỉ để minh họa. Tắt máy quay rồi trả lại như cũ:
-
-```bash
-git revert --no-edit HEAD
-```
-
-```bash
-git push
-```
+Màn nào ghi “Hoàn lại sau khi quay” thì thay đổi chỉ để minh họa, agent tự trả lại như cũ khi bạn báo quay xong.
 
 ## Thay đổi nhỏ gợi ý cho từng màn
 
@@ -92,7 +62,7 @@ Chọn thay đổi khác cũng được, miễn là nhỏ và thấy ngay trên 
 
 | Màn | Tệp video | Thay đổi nhỏ | Câu commit |
 | --- | --- | --- | --- |
-| 01 Trang chủ | `SV1-01-index.mp4` | Đổi giá trị mặc định của ô demo từ `' OR '1'='1` sang `' OR 1=1 --` , tải lại và giải thích vì sao kết luận không đổi. | `feat: đổi dữ liệu mẫu của ô demo SQL injection` |
+| 01 Trang chủ | `SV1-01-index.mp4` | Đổi giá trị mặc định của ô demo từ `' OR '1'='1` sang `' OR 1=1 --`, tải lại và giải thích vì sao kết luận không đổi. | `feat: đổi dữ liệu mẫu của ô demo SQL injection` |
 | 02 Xem mô phỏng mẫu | `SV1-02-visitor-attack-preview.mp4` | Thêm số bước vào nhãn tab, ví dụ “Email giả mạo ngân hàng (5 bước)”. | `feat: hiện số bước trên nhãn tab mô phỏng mẫu` |
 | 03 Góp ý chủ đề | `SV1-03-visitor-topic-feedback.mp4` | Thêm một lựa chọn “Mã độc tống tiền” vào ô Loại tấn công, gửi thử một góp ý với loại đó. | `feat: thêm loại mã độc tống tiền vào form góp ý` |
 | 05 Attack Simulation | `SV1-04-student-attack-sim.mp4` | Thêm chip lọc theo loại tấn công phía trên hàng tình huống. Phần này cố ý chưa có trong mockup để dành cho video và buổi bảo vệ. | `feat: lọc tình huống theo loại tấn công` |
@@ -131,6 +101,6 @@ Chọn thay đổi khác cũng được, miễn là nhỏ và thấy ngay trên 
 
 1. Tải lên YouTube (chọn **Không công khai**, ai có link đều xem được) hoặc Google Drive (bất kỳ ai có đường liên kết). Không đưa tệp video vào repo.
 2. Mở link bằng cửa sổ ẩn danh để chắc người khác xem được.
-3. Dán vào thẻ Trello của việc đó, mỗi màn một dòng: số màn, link video, mã commit.
-4. Mở PR từ nhánh `feature/video-…` vào `dev` rồi merge.
-5. Hải Anh chép link sang bảng [chuỗi nghiệm thu](screen-list.md#chuỗi-nghiệm-thu), rồi mở [PR từ dev vào main](https://github.com/hmmsmh/cse122-securelearn-data/compare/main...dev?quick_pull=1&title=C%E1%BA%ADp+nh%E1%BA%ADt+sau+khi+quay+video) để trang demo có bản mới nhất. Không xóa nhánh `dev`.
+3. Gõ cho agent `Quay xong màn 05: <link>`. Agent điền link và mã commit vào bảng [chuỗi nghiệm thu](screen-list.md#chuỗi-nghiệm-thu).
+4. Quay hết các màn thì gõ `Nộp nhánh video của tôi`. Người cuối cùng gõ thêm `Cập nhật trang demo`.
+5. Một bạn xem tác giả làm lại được thì gõ `Màn 05 làm lại được, người xem là Huy`, agent điền cột cuối của bảng.
