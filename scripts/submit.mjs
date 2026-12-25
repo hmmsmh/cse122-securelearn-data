@@ -1,13 +1,14 @@
 /* Nộp một việc: npm run submit
    Kiểm tra, tự thử, chụp ảnh, đẩy nhánh, mở PR vào dev, chờ mục "Kiểm tra" trên GitHub xanh rồi merge.
-   Trước khi chạy: commit hết, viết PR.md (mỗi dòng một thay đổi và vì sao; phần dưới dòng --- đặt ở cuối PR).
+   Trước khi chạy: commit hết, viết PR.md: mỗi dòng một thay đổi và vì sao. Dòng đầu "# …" là tên PR,
+   chỉ cần khi nhánh không phải của một TASK. Phần dưới dòng --- đặt ở cuối PR.
    Bị dừng ở đâu thì sửa theo lời nhắc rồi chạy lại, PR đã mở thì dùng tiếp.
      npm run submit -- --open-only    mở PR rồi dừng, để người khác xem trước khi merge */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { declaration, github, people, REPO, screens, tasks, waitForChecks } from './github.mjs';
 
-const TYPES = /^(feat|fix|style|refactor|docs): \S/;
+const TYPES = /^(feat|fix|style|refactor|docs)(\([^)]+\))?: \S/;
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const lines = (text) => text.split('\n').filter(Boolean);
 const step = (text) => console.log(`\n▸ ${text}`);
@@ -25,6 +26,8 @@ const attempt = (work, otherwise) => {
     console.log(`${otherwise}: ${(error.stderr || error.message).toString().trim().split('\n')[0]}`);
   }
 };
+/** Ghi rõ nhánh cần lấy: thư mục chỉ tải về một nhánh thì "git fetch origin" không cập nhật dev. */
+const fetchDev = () => git('fetch', 'origin', '+refs/heads/dev:refs/remotes/origin/dev');
 const pageFiles = (screen) => [screen.path, `css/pages/${screen.slug}.css`, `js/pages/${screen.slug}.js`];
 
 /* ---------- 1. Nhánh sạch, đã có bản mới nhất của dev ---------- */
@@ -33,9 +36,16 @@ if (['', 'dev', 'main'].includes(branch)) stop('phải đứng ở nhánh của 
 const dirty = git('status', '--porcelain');
 if (dirty) stop(`còn tệp chưa commit:\n${dirty}`);
 const task = tasks.find((row) => row.branch === branch);
+let access;
+try {
+  access = github('').permissions.push;
+} catch (error) {
+  console.error((error.stderr || error.message).toString().trim());
+}
+if (!access) stop('lệnh gh trên máy này chưa đăng nhập bằng tài khoản có quyền ghi vào repo. Làm mục "Cài máy" trong docs/prompts/README.md.');
 
 step('Lấy bản mới nhất của dev');
-git('fetch', 'origin', 'dev');
+fetchDev();
 if (git('rev-list', '--count', 'HEAD..origin/dev') !== '0') {
   try {
     git('merge', '--no-edit', 'origin/dev');
@@ -63,6 +73,10 @@ if (task) {
   if ([1, 2, 3, 5, 6].some((i) => !cells[i])) stop(`dòng ${task.id} trong docs/ai-usage-report.md còn trống: công cụ, prompt chính, phần AI sinh, lỗi gặp phải, cách kiểm chứng.`);
 }
 
+let [pull] = github(`pulls?state=open&base=dev&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
+const draft = existsSync('PR.md') ? readFileSync('PR.md', 'utf8') : '';
+if (!pull && !draft) stop('viết PR.md trước: mỗi dòng một thay đổi và vì sao làm như vậy.');
+
 /* ---------- 3. Kiểm tra và tự thử trên máy này ---------- */
 step('npm run check');
 run('npm run check');
@@ -86,13 +100,13 @@ if (stale.length) {
 step('Đẩy nhánh lên GitHub');
 git('push', '-u', 'origin', 'HEAD');
 const sha = git('rev-parse', 'HEAD');
-let [pull] = github(`pulls?state=open&base=dev&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
-if (!pull && !existsSync('PR.md')) stop('viết PR.md trước: mỗi dòng một thay đổi và vì sao làm như vậy.');
 
 const image = (path, width, alt) => `<img src="https://raw.githubusercontent.com/${REPO}/${sha}/${path}" width="${width}" alt="${alt}">`;
 const ownerOf = (file) => people.find((person) => person.owns.some((own) => file === own || file.startsWith(`${own}/`)))?.short;
+const heading = /^\s*# (.+)/;
+const title = task?.title ?? draft.match(heading)?.[1].trim() ?? commits[0];
 function describe() {
-  const [note, footer = ''] = readFileSync('PR.md', 'utf8').split(/^---$/m);
+  const [note, footer = ''] = draft.replace(heading, '').split(/^---$/m);
   const me = task?.owner;
   const others = changed.filter((file) => me && ownerOf(file) && ownerOf(file) !== me);
   const shown = screens.filter((screen) => drawn.includes(screen) && existsSync(shot(screen)));
@@ -122,9 +136,8 @@ ${task ? `- [x] Khai báo dùng AI: dòng ${task.id} trong \`docs/ai-usage-repor
 ${task ? `${task.reviewer}. ` : ''}PR do agent mở bằng \`npm run submit\` và tự merge khi mục “Kiểm tra” xanh. Nhận xét sau khi merge vẫn được.
 ${footer.trim() ? `\n${footer.trim()}\n` : ''}`;
 }
-const title = task?.title ?? commits[0];
 if (!pull) pull = github('pulls', 'POST', { title, head: branch, base: 'dev', body: describe() });
-else if (existsSync('PR.md')) github(`pulls/${pull.number}`, 'PATCH', { title, body: describe() });
+else if (draft) github(`pulls/${pull.number}`, 'PATCH', { title, body: describe() });
 console.log(pull.html_url);
 const reviewer = people.find((person) => person.short === task?.reviewer)?.github;
 if (reviewer && reviewer !== pull.user.login) attempt(() => github(`pulls/${pull.number}/requested_reviewers`, 'POST', { reviewers: [reviewer] }), `Chưa mời được ${task.reviewer} duyệt`);
@@ -148,8 +161,11 @@ try {
 rmSync('PR.md', { force: true });
 attempt(() => github(`git/refs/heads/${branch}`, 'DELETE'), 'Chưa xóa được nhánh trên GitHub');
 attempt(() => {
-  git('switch', 'dev');
-  git('pull', '--ff-only');
+  fetchDev();
+  if (git('branch', '--list', 'dev')) {
+    git('switch', 'dev');
+    git('merge', '--ff-only', 'origin/dev');
+  } else git('switch', '-c', 'dev', 'origin/dev');
   git('branch', '-D', branch);
 }, 'Chưa về được nhánh dev');
 console.log(`\n✓ Đã vào dev: ${pull.html_url}`);
