@@ -915,13 +915,107 @@
       "status": "draft",
       "isPublicSample": false,
       "createdBy": 2,
-      "summary": "Bản nháp, chưa có bước nào. Dùng để thử trạng thái rỗng.",
-      "nodes": [],
-      "inputLabel": "",
-      "inputs": [],
-      "control": null,
-      "outcomes": {},
-      "steps": []
+      "summary": "Trên Wi-Fi lạ, người ngồi bàn bên có thể đọc được những gì bạn gửi.",
+      "nodes": [
+        {
+          "id": "victim",
+          "label": "Máy của bạn",
+          "icon": "monitor"
+        },
+        {
+          "id": "wifi",
+          "label": "Wi-Fi giả của quán",
+          "icon": "wifi"
+        },
+        {
+          "id": "attacker",
+          "label": "Kẻ nghe lén",
+          "icon": "user-x"
+        },
+        {
+          "id": "server",
+          "label": "Diễn đàn lớp",
+          "icon": "server"
+        }
+      ],
+      "inputLabel": "Bạn làm gì trên mạng đó?",
+      "inputs": [
+        {
+          "id": "a",
+          "label": "Xem lịch học công khai, không đăng nhập",
+          "value": "trang=lich-hoc",
+          "risky": false,
+          "stopsAt": 3,
+          "note": "Có bị đọc cũng không mất gì: không có mật khẩu, không có phiên đăng nhập."
+        },
+        {
+          "id": "b",
+          "label": "Đăng nhập diễn đàn qua http://",
+          "value": "matkhau=An2008",
+          "risky": true,
+          "note": "HTTP gửi nguyên chữ, ai ở giữa đường cũng đọc được."
+        },
+        {
+          "id": "c",
+          "label": "Mở lại diễn đàn đã đăng nhập sẵn, vẫn qua http://",
+          "value": "Cookie: session=7f3a",
+          "risky": true,
+          "note": "Không gõ mật khẩu vẫn mất tài khoản, vì mã phiên được gửi kèm mỗi lần tải trang."
+        }
+      ],
+      "control": {
+        "label": "HTTPS",
+        "stopsAt": 3,
+        "hint": "Gói tin vẫn đi qua tay kẻ nghe lén, nhưng nội dung đã được mã hóa.",
+        "blockedData": "Tên miền: dien-dan.example\nNội dung: 17 03 03 00 5c 8e a1 d4 … (đã mã hóa)"
+      },
+      "outcomes": {
+        "success": "Kẻ nghe lén vào tài khoản của bạn mà không cần dò mật khẩu.",
+        "blocked": "Kẻ nghe lén biết bạn vào trang nào nhưng không đọc được mật khẩu hay mã phiên.",
+        "safe": "Thứ bị đọc trộm không đủ để chiếm tài khoản."
+      },
+      "steps": [
+        {
+          "title": "Phát Wi-Fi trùng tên với quán",
+          "from": "attacker",
+          "to": "wifi",
+          "data": "Tên mạng: CaPhe_Free\nBảo mật: không",
+          "attack": "Kẻ nghe lén ngồi trong quán, phát một mạng trùng tên với Wi-Fi của quán và để sóng mạnh hơn.",
+          "defense": "Hỏi nhân viên tên mạng đúng. Tắt chế độ tự kết nối, dùng xong thì chọn quên mạng này."
+        },
+        {
+          "title": "Máy của bạn kết nối",
+          "from": "victim",
+          "to": "wifi",
+          "data": "Kết nối: CaPhe_Free (mạng mở, không mã hóa)",
+          "attack": "Máy thấy tên mạng từng dùng nên tự kết nối, không hỏi lại. Từ lúc này, mọi thứ bạn gửi đều đi qua thiết bị của kẻ nghe lén.",
+          "defense": "Việc quan trọng thì dùng 4G, 5G. Buộc phải dùng Wi-Fi công cộng thì bật VPN đáng tin cậy."
+        },
+        {
+          "title": "Đọc gói tin đi qua",
+          "from": "wifi",
+          "to": "attacker",
+          "data": "http://dien-dan.example\n{input}",
+          "attack": "HTTP không mã hóa, nên phần mềm bắt gói tin hiện nguyên văn {input}.",
+          "defense": "HTTPS mã hóa nội dung trước khi rời máy bạn. Kẻ ở giữa chỉ thấy tên miền và một dãy byte."
+        },
+        {
+          "title": "Chuyển tiếp như không có gì",
+          "from": "attacker",
+          "to": "server",
+          "data": "http://dien-dan.example\n{input}",
+          "attack": "Kẻ nghe lén gửi tiếp yêu cầu tới máy chủ thật. Trang vẫn mở bình thường nên bạn không nghi ngờ.",
+          "defense": "Máy chủ bật HSTS: trình duyệt đã vào một lần thì những lần sau chỉ dùng HTTPS, kể cả khi bạn gõ http://."
+        },
+        {
+          "title": "Vào tài khoản của bạn",
+          "from": "server",
+          "to": "attacker",
+          "data": "200 OK\nXin chào, An",
+          "attack": "Kẻ nghe lén gửi lại {input}. Máy chủ tưởng là bạn nên trả về trang tài khoản.",
+          "defense": "Bật xác thực hai lớp, đăng xuất khi xong việc. Lỡ đăng nhập qua http:// thì đổi mật khẩu ngay."
+        }
+      ]
     },
     {
       "id": 6,
