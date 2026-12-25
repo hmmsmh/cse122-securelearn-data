@@ -28,7 +28,8 @@ const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 export const test = base.extend({
   /** Lỗi gặp trong lúc chạy. Bài nào cố ý gây lỗi thì xóa đi: problems.length = 0 */
   problems: [
-    async ({ context, baseURL }, use) => {
+    async ({ context, baseURL, browser, browserName }, use, testInfo) => {
+      testInfo.annotations.push({ type: 'browser', description: `${browserName} ${browser.version()}` }); // có trong results.json, để điền báo cáo kiểm thử
       const problems = [];
       context.on('console', (message) => message.type() === 'error' && problems.push(`Console: ${message.text()}`));
       context.on('weberror', (error) => problems.push(`Lỗi JavaScript: ${error.error().message}`));
@@ -84,6 +85,27 @@ export async function settle(page) {
 
 /** Cả bảng dữ liệu đang lưu, để kiểm tra trang đã ghi đúng. */
 export const rows = (page, entity) => page.evaluate((name) => JSON.parse(localStorage.getItem('securelearn.db.v1'))[name], entity);
+
+/** Sửa thẳng dữ liệu đang lưu rồi tải lại trang: await change(page, (db) => { db.users[3].status = 'locked'; }); */
+export async function change(page, edit) {
+  await page.evaluate(`{
+    const db = JSON.parse(localStorage.getItem('securelearn.db.v1'));
+    (${edit})(db);
+    localStorage.setItem('securelearn.db.v1', JSON.stringify(db));
+  }`);
+  await page.reload();
+  await settle(page);
+}
+
+/** Đăng nhập bằng chính hàm của dự án. Trả về tên người dùng, hoặc câu báo lỗi. */
+export const signIn = (page, email, password) =>
+  page.evaluate(
+    async ([who, secret]) => {
+      const auth = await import(new URL('js/modules/auth.js', document.querySelector('.logo').href).href);
+      return auth.signIn(who, secret).then((user) => user.name, (error) => error.message);
+    },
+    [email, password],
+  );
 
 /** Không cuộn ngang, đúng một h1, không lỗi tiếp cận. Gọi lại sau khi mở hộp thoại hay đổi tab để xem phần vừa hiện. */
 export async function checkPage(page, widths = [1440, 1024, 768, 360]) {
