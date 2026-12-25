@@ -1,3 +1,33 @@
-/* Việc học của bạn · pages/student/student-dashboard.html
+/* Bảng điều khiển sinh viên · student-dashboard.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Việc nên làm tiếp: chữ bên trái, nút bên phải. Hẹp quá thì nút tự xuống dòng. */
+.next-step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+.next-step > div { flex: 1 1 280px; }
+.next-step h2 { margin: var(--s1) 0; }
+
+.dashboard-main { gap: var(--s7); }
+
+.progress-label { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.progress-label strong { margin-left: auto; }
+
+.feedback-score { display: flex; align-items: center; gap: var(--s2); margin: var(--s3) 0; }
+#feedback-dialog p + .small { margin-top: var(--s2); }
+
+/* Bài giảng xếp theo chương */
+.lesson-list { gap: var(--s5); }
+.lesson-list .list { margin-top: var(--s1); border-top: 1px solid var(--line); }
+.lesson-icon { color: var(--muted); }
+.lesson-icon.is-done { color: var(--defense); }
+
+/* Hộp thoại đọc bài */
+.lesson-dialog { width: min(720px, calc(100vw - 32px)); }
+.lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+#lesson-title:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên bài, tiêu đề không phải nút */
+#lesson-body { margin: var(--s3) 0 var(--s4); }
+
+@media (max-width: 480px) {
+  .lesson-list .list > li { gap: var(--s3); }
+  .lesson-dialog { padding: var(--s4); } /* nhường chỗ cho chữ */
+}

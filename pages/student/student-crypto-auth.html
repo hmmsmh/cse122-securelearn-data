@@ -25,16 +25,200 @@
           <p>Tự tay mã hóa, băm, ký và đo độ mạnh mật khẩu.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-10, hạn 25/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Thử mã hóa, đo mật khẩu, xem cây mật khẩu và ma trận xác thực</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-10-tien-do-ma-hoa</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-07">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="page-state"></div>
+      <div id="lab-notice"></div>
+      <div id="labs" hidden>
+        <div class="tabs" id="lab-tabs" role="tablist" aria-label="Bài thí nghiệm"></div>
+
+        <!-- Sáu bài, mỗi bài một khung. Tên bài, mục tiêu và câu hỏi lấy từ bảng cryptoLabs rồi điền vào .lab-head và <summary> -->
+        <section class="split" id="panel-caesar" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="form-2">
+              <div class="field">
+                <label for="caesar-text">Bản rõ</label>
+                <input class="input mono" type="text" id="caesar-text" value="HEN GAP O THU VIEN" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="caesar-hint">
+                <p class="hint" id="caesar-hint">Chỉ dùng chữ không dấu, gõ có dấu sẽ tự bỏ.</p>
+              </div>
+              <div class="field">
+                <label for="caesar-shift">Khóa: dịch <span id="caesar-key">3</span> chữ</label>
+                <input class="range" type="range" id="caesar-shift" min="1" max="25" value="3">
+              </div>
+            </div>
+            <div>
+              <p class="hint" id="caesar-pair"></p>
+              <ul class="alphabet" id="caesar-alphabet" aria-hidden="true"></ul>
+            </div>
+            <div aria-live="polite">
+              <p class="hint" id="caesar-label"></p>
+              <p class="code lab-output" id="caesar-output"></p>
+            </div>
+            <div class="cluster">
+              <button class="btn" type="button" id="caesar-decrypt">Giải mã</button>
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Chưa tới một giây, vì chỉ có 25 khóa để thử. Khóa của AES-128 có 2<sup>128</sup> khả năng, thử hết là không thể.</p>
+            </details>
+          </div>
+          <aside class="card card-tight" aria-labelledby="caesar-aside">
+            <h3 id="caesar-aside">Người thứ ba thử mọi khóa</h3>
+            <p class="small">Chỉ 25 khóa, liếc qua là thấy dòng đọc được.</p>
+            <ol class="key-list" id="caesar-keys"></ol>
+            <button class="btn btn-ghost btn-sm" type="button" id="caesar-more" aria-controls="caesar-keys" aria-expanded="false">Xem đủ 25 khóa</button>
+          </aside>
+        </section>
+
+        <section class="split" id="panel-rsa" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="field">
+              <label for="rsa-text">Chữ cần gửi</label>
+              <input class="input mono" type="text" id="rsa-text" value="HEN GAP" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="rsa-hint">
+              <p class="hint" id="rsa-hint">Mỗi chữ đổi thành một số: A là 1, B là 2, tới Z là 26.</p>
+            </div>
+            <div id="rsa-table" aria-live="polite"></div>
+            <div class="cluster">
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Vì khóa công khai chỉ dùng để khóa. Muốn mở phải có khóa bí mật d, mà muốn tính ra d thì phải tách được n thành p và q. Số 55 thì nhẩm ra ngay 5 × 11, còn n thật dài hơn 600 chữ số.</p>
+            </details>
+          </div>
+          <aside class="card card-tight notes" aria-labelledby="rsa-aside">
+            <h3 id="rsa-aside">Hai khóa, hai việc</h3>
+            <p><strong>Khóa công khai</strong> <code>e = 3, n = 55</code><br>Đưa cho mọi người. Ai cũng khóa được.</p>
+            <p><strong>Khóa bí mật</strong> <code>d = 27, n = 55</code><br>Chỉ người nhận giữ. Chỉ khóa này mở được.</p>
+            <p><strong>Khóa một chữ</strong><br><span id="rsa-example"></span></p>
+            <p class="small muted">n = p × q = 5 × 11. Hai khóa khớp nhau vì e × d = 81, chia cho (p − 1) × (q − 1) = 40 thì dư 1.</p>
+          </aside>
+        </section>
+        <section class="split" id="panel-hash" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="form-2">
+              <div class="field">
+                <label for="hash-first">Văn bản 1</label>
+                <textarea class="input" id="hash-first" rows="3" spellcheck="false">Hẹn gặp ở thư viện lúc 8 giờ.</textarea>
+              </div>
+              <div class="field">
+                <label for="hash-second">Văn bản 2</label>
+                <textarea class="input" id="hash-second" rows="3" spellcheck="false">Hẹn gặp ở thư viện lúc 9 giờ.</textarea>
+              </div>
+            </div>
+            <div>
+              <p class="hint">Mã SHA-256 của văn bản 1</p>
+              <p class="code hash-code" id="hash-first-code"></p>
+            </div>
+            <div>
+              <p class="hint">Mã SHA-256 của văn bản 2</p>
+              <p class="code hash-code" id="hash-second-code"></p>
+            </div>
+            <p id="hash-count" aria-live="polite"></p>
+            <div class="cluster">
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Vì hàm băm làm mất thông tin và không có khóa để đi ngược. Văn bản dài bao nhiêu cũng ép còn 64 ký tự, nên nhiều văn bản có thể ra cùng một mã. Kẻ tấn công chỉ còn cách đoán văn bản, băm thử rồi so.</p>
+            </details>
+          </div>
+          <aside class="card card-tight notes" aria-labelledby="hash-aside">
+            <h3 id="hash-aside">Băm khác mã hóa ở đâu</h3>
+            <p><strong>Không có khóa.</strong> Mã hóa có khóa thì mở lại được. Băm thì không có gì để mở.</p>
+            <p><strong>Luôn dài 64 ký tự.</strong> Một chữ hay cả cuốn sách cũng vậy.</p>
+            <p><strong>Cùng văn bản, cùng mã.</strong> Nhờ vậy so hai mã là biết tệp tải về có bị sửa không.</p>
+          </aside>
+        </section>
+
+        <section class="split" id="panel-signature" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="field">
+              <label for="sign-text">Văn bản</label>
+              <textarea class="input" id="sign-text" rows="3" spellcheck="false" aria-describedby="sign-hint">Tôi đồng ý cho nhóm mượn phòng 302, sáng thứ Sáu.</textarea>
+              <p class="hint" id="sign-hint">Ký xong văn bản vẫn đọc được, vì chữ ký không giấu nội dung.</p>
+            </div>
+            <div class="cluster">
+              <button class="btn" type="button" id="sign-button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#signature"></use></svg>Ký bằng khóa bí mật</button>
+              <button class="btn" type="button" id="verify-button" disabled><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#shield-check"></use></svg>Kiểm tra bằng khóa công khai</button>
+            </div>
+            <div>
+              <p class="hint">Chữ ký gửi kèm văn bản</p>
+              <p class="code" id="sign-code"></p>
+            </div>
+            <div id="sign-result" aria-live="polite"></div>
+            <div class="cluster">
+              <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+            </div>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Không. Văn bản đi kèm chữ ký và ai cũng đọc được. Chữ ký chỉ cho biết ai đã ký và văn bản có bị sửa không. Muốn giấu nội dung thì phải mã hóa thêm.</p>
+            </details>
+          </div>
+          <aside class="card card-tight notes" aria-labelledby="sign-aside">
+            <h3 id="sign-aside">Ngược với mã hóa RSA</h3>
+            <p><strong>Khóa bí mật để ký.</strong> Chỉ người ký giữ, nên không ai ký thay được.</p>
+            <p><strong>Khóa công khai để kiểm tra.</strong> Ai cũng kiểm tra được.</p>
+            <p class="small muted">Trình duyệt tạo một cặp khóa ECDSA P-256 mới khi bạn ký lần đầu. Ký lại cùng văn bản sẽ ra chữ ký khác, vì mỗi lần ký có trộn thêm số ngẫu nhiên.</p>
+          </aside>
+        </section>
+        <section class="split" id="panel-password" role="tabpanel" hidden>
+          <div class="stack">
+            <div class="lab-head"></div>
+            <div class="field">
+              <label for="password-text">Gõ thử một mật khẩu</label>
+              <div class="password-box">
+                <input class="input mono" type="text" id="password-text" value="meo-Xanh-an-pho-2" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="password-hint">
+                <button class="btn btn-ghost btn-icon" type="button" id="password-toggle" aria-label="Ẩn mật khẩu"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#eye-off"></use></svg></button>
+              </div>
+              <p class="hint" id="password-hint">Tính ngay trên máy bạn, không gửi đi đâu. Đừng gõ mật khẩu thật.</p>
+            </div>
+            <div class="stack" id="password-meter" aria-live="polite"></div>
+            <div class="card card-tight">
+              <div class="section-head"><h3>Cây mật khẩu</h3><span class="small muted">3 ký tự đầu</span></div>
+              <div id="password-tree"></div>
+              <p class="small">Số ở trên mỗi tầng là số khả năng kẻ dò phải thử. Thêm một ký tự là nhân thêm 62 lần: 26 chữ thường, 26 chữ hoa và 10 chữ số.</p>
+            </div>
+            <div class="table-wrap short-table">
+              <table class="table">
+                <thead><tr><th scope="col">Độ dài</th><th scope="col" class="num">Số khả năng</th><th scope="col" class="num">Dò hết, 10 tỷ lần mỗi giây</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">6 ký tự</th><td class="num">57 tỷ</td><td class="num">6 giây</td></tr>
+                  <tr><th scope="row">8 ký tự</th><td class="num">218 nghìn tỷ</td><td class="num">6 giờ</td></tr>
+                  <tr><th scope="row">12 ký tự</th><td class="num">3,2 × 10<sup>21</sup></td><td class="num">10.000 năm</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="stack" aria-label="Tiêu chí và câu hỏi">
+            <section class="card card-tight" aria-labelledby="password-aside">
+              <h3 id="password-aside">Theo chính sách của khóa học</h3>
+              <div id="password-checks"></div>
+            </section>
+            <details class="lab-question">
+              <summary>Câu hỏi</summary>
+              <p>Thêm 4 ký tự: số khả năng tăng 62<sup>4</sup>, gần 15 triệu lần. Đổi a thành @ gần như không thêm gì, vì kẻ dò biết mẹo này và thử luôn cả hai cách viết.</p>
+            </details>
+            <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu kết quả</button>
+          </aside>
+        </section>
+        <section class="stack" id="panel-auth-matrix" role="tabpanel" hidden>
+          <div class="lab-head"></div>
+          <p class="hint">Chọn một ô để đọc lý do. Tích hai cách để ghép, cùng nhóm thì trang sẽ cảnh báo.</p>
+          <div class="table-wrap" id="matrix-table"></div>
+          <div class="split">
+            <div id="matrix-result" aria-live="polite"></div>
+            <button class="btn btn-primary" type="button" data-save><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#save"></use></svg>Lưu cách ghép này</button>
+          </div>
+          <details class="lab-question">
+            <summary>Câu hỏi</summary>
+            <p>Khóa bảo mật ghép với mật khẩu, hoặc với vân tay, khuôn mặt: cả hai cặp đều che đủ 5 ô. Cặp nào cũng cần khóa bảo mật, vì chỉ nó chống hẳn được phishing.</p>
+          </details>
+        </section>
+      </div>
     </main>
   </div>
 </body>
