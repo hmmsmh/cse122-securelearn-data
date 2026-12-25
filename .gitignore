@@ -9,3 +9,8 @@ db.local.json
 .DS_Store
 Thumbs.db
 .env
+test-results/
+playwright-report/
+
+# Mô tả PR đang soạn, npm run submit dùng xong thì xóa
+PR.md

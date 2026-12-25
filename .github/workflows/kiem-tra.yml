@@ -1,4 +1,5 @@
-# Chạy "npm run check" cho mỗi PR vào dev hoặc main
+# Kiểm tra mỗi PR vào dev hoặc main: đường dẫn, HTML, dữ liệu, rồi mở từng trang bằng Chrome và tự thử.
+# npm run submit chờ mục này xanh mới merge.
 name: Kiểm tra
 
 on:
@@ -13,6 +14,7 @@ permissions:
 jobs:
   kiem-tra:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,3 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: anh-loi
+          path: test-results
