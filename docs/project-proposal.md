@@ -60,6 +60,6 @@ O1 (hành trình rõ ràng) và O2 (đủ giao diện từng vai trò) thể hi�
 | Rủi ro | Cách phòng |
 | --- | --- |
 | Thời gian ngắn, 24 màn trong bốn ngày | Khung, dữ liệu, mockup có sẵn. Phần dùng chung xong trước. Ngày 29 để dự phòng |
-| AI viết code mà người làm không hiểu | Mỗi màn có prompt kiểm tra hiểu, video có thay đổi tại chỗ, luyện làm lại ngày 29 |
+| AI viết code mà người làm không hiểu | Mỗi việc có buổi hỏi đáp `Hỏi tôi TASK-xx`, video có thay đổi tại chỗ, luyện làm lại ngày 29 |
 | Sửa trùng tệp chung | Mỗi tệp chung có một chủ, xem [phân công](team-assignment.md#tệp-dùng-chung) |
 | Trang dạy XSS lại dính XSS | Mọi dữ liệu qua `escapeHtml()`, người duyệt PR thử dán thẻ `<script>` |

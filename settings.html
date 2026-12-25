@@ -25,15 +25,115 @@
           <p>Giao diện, chuyển động và dữ liệu demo trên trình duyệt này.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-01, hạn 24/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Chế độ tối/sáng, giảm chuyển động, đặt lại dữ liệu demo</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-01-mockup-trang-he-thong</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-21">Mở hướng dẫn của màn hình này</a>
+
+      <!-- 1. Giao diện: chọn là áp dụng ngay, không có nút Lưu -->
+      <section class="section" aria-labelledby="theme-title">
+        <div class="section-head">
+          <h2 id="theme-title">Giao diện</h2>
+        </div>
+
+        <fieldset class="settings-themes" id="theme-group">
+          <legend class="visually-hidden">Chọn giao diện tối, sáng hoặc theo máy</legend>
+
+          <label class="choice">
+            <input type="radio" name="theme" value="dark">
+            <span class="settings-choice-text">
+              <strong>Tối</strong>
+              <span class="hint">Mặc định</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="theme" value="light">
+            <span class="settings-choice-text">
+              <strong>Sáng</strong>
+              <span class="hint">Hợp khi chiếu lên màn</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="theme" value="system">
+            <span class="settings-choice-text">
+              <strong>Theo máy</strong>
+              <span class="hint">Đổi cùng hệ điều hành</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <p class="hint" id="theme-note" aria-live="polite"></p>
+
+        <!-- Cỡ chữ: đổi cho mọi trang, js/theme.js đọc lại khóa này lúc mở trang -->
+        <h3 class="settings-subtitle" id="fontsize-title">Cỡ chữ</h3>
+
+        <fieldset class="settings-themes settings-fonts" id="fontsize-group" aria-labelledby="fontsize-title">
+          <legend class="visually-hidden">Chọn cỡ chữ vừa hoặc lớn</legend>
+
+          <label class="choice">
+            <input type="radio" name="fontsize" value="normal">
+            <span class="settings-choice-text">
+              <strong>Vừa</strong>
+              <span class="hint">Mặc định</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="fontsize" value="large">
+            <span class="settings-choice-text">
+              <strong>Lớn</strong>
+              <span class="hint">Chữ to hơn cho dễ đọc</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <p class="hint" id="fontsize-note" aria-live="polite"></p>
+      </section>
+
+      <!-- 2. Chuyển động: tắt hiệu ứng chạy của mô phỏng, vẫn đi từng bước bình thường -->
+      <section class="section" aria-labelledby="motion-title">
+        <div class="section-head">
+          <h2 id="motion-title">Chuyển động</h2>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <label class="label" for="motion">Giảm chuyển động</label>
+            <p class="hint">Tắt hiệu ứng mũi tên chạy trong mô phỏng. Vẫn đi từng bước bình thường.</p>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="motion">
+            <span class="switch-track"></span>
+            <span class="visually-hidden">Giảm chuyển động</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. Dữ liệu demo: tên nguồn đang dùng và nút đưa về như ban đầu -->
+      <section class="section" aria-labelledby="data-title">
+        <div class="section-head">
+          <h2 id="data-title">Dữ liệu demo</h2>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <span class="label">Nguồn dữ liệu</span>
+            <p class="hint" id="source-note">Đang kiểm tra…</p>
+          </div>
+          <span class="badge tone-off" id="source-badge">…</span>
+        </div>
+
+        <div class="settings-row settings-row-sep">
+          <div>
+            <span class="label">Đưa dữ liệu về ban đầu</span>
+            <p class="hint">Xóa mọi thay đổi bạn đã thử: bài nộp, tài khoản, tình huống.</p>
+            <p class="hint" id="reset-note" aria-live="polite"></p>
+          </div>
+
+          <button class="btn btn-danger" type="button" id="reset-data">
+            <!-- icon và chữ do JS điền, nút bị khóa khi không thể đặt lại -->
+            Đặt lại dữ liệu
+          </button>
+        </div>
       </section>
     </main>
   </div>
