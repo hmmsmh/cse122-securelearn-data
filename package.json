@@ -7,9 +7,15 @@
   "scripts": {
     "prestart": "node -e \"require('fs').copyFileSync('db.json','db.local.json')\"",
     "start": "json-server db.local.json --static . --port 3000",
-    "check": "html-validate \"*.html\" \"pages/**/*.html\" && node scripts/check.mjs"
+    "check": "html-validate \"*.html\" \"pages/**/*.html\" && node scripts/check.mjs",
+    "test": "playwright test --project=local",
+    "shots": "playwright test --project=shots",
+    "submit": "node scripts/submit.mjs",
+    "progress": "node scripts/github.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.14.1",
     "html-validate": "^9.5.0",
     "json-server": "0.17.4"
   }
