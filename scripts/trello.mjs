@@ -40,6 +40,10 @@ const memberOf = Object.fromEntries(people.map(({ short }) => {
   const found = board.members.filter((member) => [member.fullName, member.username].some((name) => plain(name ?? '').includes(plain(short))));
   return [short, found.length === 1 ? found[0].id : null];
 }));
+// Bảng chỉ có người trong nhóm. Còn đúng một người và đúng một tài khoản chưa khớp tên thì hai bên là một: tài khoản đó đặt biệt danh.
+const nameless = people.filter(({ short }) => !memberOf[short]);
+const strangers = board.members.filter((member) => !Object.values(memberOf).includes(member.id));
+if (nameless.length === 1 && strangers.length === 1) memberOf[nameless[0].short] = strangers[0].id;
 
 const guide = board.cards.find((card) => card.name.startsWith('ĐỌC TRƯỚC'));
 const intro = guide?.desc.split('**Cách dùng bảng**')[0];

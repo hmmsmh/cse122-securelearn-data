@@ -6,7 +6,7 @@ Lớp 67ANM01. Bài tập lớn CSE122, đề BTL-24 SecureLearn. 13 việc, xon
 
 | Mã | Họ tên | GitHub | Vai trò phụ trách | Trách nhiệm chéo | Người duyệt PR |
 | --- | --- | --- | --- | --- | --- |
-| SV1 | Trần Xuân Bách | (agent điền lúc cài máy) | Khách, Sinh viên | Mô phỏng tấn công, bài nhận thức, đăng nhập và đăng ký, co giãn toàn dự án | Huy |
+| SV1 | Trần Xuân Bách | [bach113b-prog](https://github.com/bach113b-prog) | Khách, Sinh viên | Mô phỏng tấn công, bài nhận thức, đăng nhập và đăng ký, co giãn toàn dự án | Huy |
 | SV2 | Vũ Gia Huy | [hmmsmh](https://github.com/hmmsmh) | Giảng viên | Dữ liệu, mock API, tiến độ và phòng thí nghiệm mã hóa, chấm điểm, kiểm thử | Hải Anh |
 | SV3 | Đinh Hải Anh | [Banhmimohanh](https://github.com/Banhmimohanh) | Quản trị viên | Thiết kế, bố cục và điều hướng, bảng điều khiển và phân tích, bộ nhận thức bảo mật, phát hành | Bách |
 
