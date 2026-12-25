@@ -38,6 +38,12 @@ Còn lại: [mọi câu lệnh](prompts/README.md). Đặc tả từng việc: [
 
 4. **Mở agent trong thư mục `cse122-securelearn-data`,** gõ `Tôi là Bách. Làm hết việc của tôi.`
 
+**Đã tải dự án trước ngày 25/12** thì bản trên máy chưa có các lệnh tự động. Gõ câu này một lần thay cho bốn bước trên:
+
+```text
+Gộp bản mới nhất của nhánh dev trên GitHub vào nhánh đang đứng, làm mục “Cài máy” trong docs/prompts/README.md, rồi làm tiếp hết việc của tôi. Tôi là Bách.
+```
+
 Agent hỏi có cho chạy lệnh không thì chọn cho phép luôn trong thư mục này, để khỏi phải bấm đồng ý từng lệnh.
 
 ---

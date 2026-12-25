@@ -20,7 +20,7 @@ Tạo nhánh, viết mã, thử, commit, đẩy lên, mở PR, chờ kiểm tra,
 | `Tôi là Bách. Làm hết việc của tôi.` | `npm run progress`, rồi làm lần lượt từng việc chưa xong của người đó theo hạn, mỗi việc trọn một vòng. Việc nào phải chờ người khác thì để lại, nói rõ đang chờ ai |
 | `Nhóm đang tới đâu?` | `npm run progress`, rồi nói gọn: xong gì, trễ gì, mỗi người gõ câu nào tiếp theo |
 | `Chạy web cho tôi xem màn 05` | `npm start` chạy nền, mở đúng trang đó trong trình duyệt, nói tài khoản để đăng nhập |
-| `Cài máy`, `Sửa lỗi: …`, `Duyệt PR giúp tôi`, `Hỏi tôi TASK-04`, `Luyện bảo vệ màn 05`, `Chuẩn bị quay màn 05`, `Phát hành v1.0` | Mục cùng tên trong [docs/prompts/README.md](docs/prompts/README.md) |
+| `Cài máy`, `Sửa lỗi: …`, `Duyệt PR giúp tôi`, `Hỏi tôi TASK-04`, `Luyện bảo vệ màn 05`, `Chuẩn bị quay màn 05`, `Quay xong màn 05: <link>`, `Cập nhật trang demo`, `Phát hành v1.0` | Mục cùng tên trong [docs/prompts/README.md](docs/prompts/README.md) |
 
 Cần biết đang giúp ai mà câu lệnh không nói thì chạy `gh api user --jq .login`, tra trong `scripts/tasks.json`. Vẫn không rõ thì hỏi tên.
 
@@ -30,7 +30,7 @@ Cần biết đang giúp ai mà câu lệnh không nói thì chạy `gh api user
 2. **Mở nhánh** từ bản mới nhất của `dev`, đúng tên ghi trong đặc tả:
 
    ```bash
-   git fetch origin
+   git fetch origin +dev:refs/remotes/origin/dev
    git switch -c feature/task-04-mo-phong-nhan-thuc origin/dev
    npm ci
    ```
@@ -41,7 +41,7 @@ Cần biết đang giúp ai mà câu lệnh không nói thì chạy `gh api user
 5. **Chạy `npm run check` và `npm test`** tới khi xanh. Trang sai thì sửa trang, không nới bài thử cho qua. Chỉ thử một trang: `npm test -- -g student-attack-sim`.
 6. **Nhìn bằng mắt.** `npm run shots -- -g "05 "` chụp màn 05 vào `docs/screens`. Mở ảnh, đặt cạnh mockup, sửa chỗ lệch. Commit ảnh cuối cùng.
 7. **Khai báo.** Trong `docs/ai-usage-report.md`, dòng của việc này, điền đúng sự thật: công cụ, prompt chính, phần AI sinh, lỗi gặp phải, cách kiểm chứng. Để trống hai cột "Tự sửa phần nào" và "Điều học được", đó là lời của sinh viên. Commit bằng `docs:`.
-8. **Viết `PR.md`** ở thư mục gốc, 3 đến 6 gạch đầu dòng: đổi gì, vì sao chọn cách đó, điều gì chưa kiểm chứng. Tệp này không commit.
+8. **Viết `PR.md`** ở thư mục gốc, 3 đến 6 gạch đầu dòng: đổi gì, vì sao chọn cách đó, điều gì chưa kiểm chứng. Nhánh không phải của một TASK thì thêm dòng đầu `# <tên PR>`. Tệp này không commit.
 9. **Chạy `npm run submit`.** Lệnh này gộp `dev` mới nhất, kiểm tra lại, đẩy nhánh, mở PR kèm ảnh, chờ mục "Kiểm tra" xanh, merge vào `dev`, xóa nhánh. Bị dừng ở đâu thì sửa theo lời nhắc rồi chạy lại. Chờ vài phút là bình thường.
 10. **Báo sinh viên** trong vài dòng: link PR, màn nào đã chạy, điều gì chưa kiểm chứng. Nhắc gõ `Hỏi tôi TASK-xx`.
 
@@ -49,7 +49,7 @@ Cần biết đang giúp ai mà câu lệnh không nói thì chạy `gh api user
 
 ## Không bao giờ
 
-- Đẩy lên `main` ngoài mục "Phát hành v1.0", force push, xóa nhánh `dev`, merge khi "Kiểm tra" còn đỏ, bỏ hoặc nới bài thử để qua.
+- Đẩy lên `main` ngoài hai mục "Cập nhật trang demo" và "Phát hành v1.0", force push, xóa nhánh `dev`, merge khi "Kiểm tra" còn đỏ, bỏ hoặc nới bài thử để qua.
 - Commit, mở PR hay nhận xét bằng tài khoản của người khác. Không đổi tên và email Git đã có trên máy.
 - Viết thay lời sinh viên: hai cột tự khai, đánh giá chéo, lời thoại video.
 - Bịa link, kết quả thử, ảnh chụp. Chưa chạy thì nói là chưa chạy.
