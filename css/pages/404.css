@@ -1,3 +1,62 @@
 /* Không tìm thấy trang này · 404.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-01).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Cùng bố cục với trang 403: một hình ở trên, tiêu đề, câu giải thích, hai nút */
+.error-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--s6);
+  padding: var(--s8) var(--s4);
+  text-align: center;
+}
+
+.error-body { display: grid; justify-items: center; gap: var(--s4); max-width: 62ch; }
+.error-body h1 { max-width: 22ch; }
+.error-actions { justify-content: center; }
+
+/* Địa chỉ sai hiện bằng chữ mono vì đó là thứ máy nhìn thấy.
+   break-word: địa chỉ dài 200 ký tự vẫn xuống dòng, không đẩy trang rộng ra. */
+.error-address {
+  padding: 1px var(--s2);
+  background: var(--attack-soft);
+  outline: 1px solid var(--attack-line);
+  color: var(--attack);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Đường đi bị đứt: một đoạn liền, vài mảnh rời, rồi mũi tên trượt sang phải */
+.error-mark { display: flex; align-items: center; gap: var(--s2); }
+
+.mark-line { width: 92px; height: 6px; background: var(--attack); }
+
+.mark-dashes {
+  width: 66px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px);
+}
+
+.mark-arrow {
+  width: 0;
+  height: 0;
+  border-left: 22px solid var(--line-strong);
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+}
+
+/* ---- Co giãn riêng của trang ---- */
+@media (max-width: 768px) {
+  .error-page { padding: var(--s7) var(--s4); gap: var(--s5); }
+  .mark-line { width: 68px; height: 5px; }
+  .mark-dashes { width: 48px; height: 5px; }
+  .mark-arrow { border-left-width: 18px; border-top-width: 14px; border-bottom-width: 14px; }
+}
+
+@media (max-width: 480px) {
+  .error-page { padding: var(--s6) var(--s3); }
+  .error-actions { width: 100%; }
+  .error-actions .btn { flex: 1 1 100%; }
+  .mark-line { width: 52px; }
+  .mark-dashes { width: 34px; }
+}
