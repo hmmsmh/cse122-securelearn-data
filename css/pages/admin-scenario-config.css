@@ -1,3 +1,77 @@
 /* Cấu hình tình huống · pages/admin/admin-scenario-config.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* ---------- Bốn tab ----------
+   .tabs trong style.css là một hàng linh hoạt; .tab cần thêm vì đây là <button> chứ không phải link. */
+.tab[aria-selected="true"] { font-weight: 600; }
+
+/* Vùng nội dung của tab. Không dùng .section để không bị thêm khoảng cách trên của mục. */
+.tabpanel { outline: 0; }
+.tabpanel:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+.section-note { margin-top: var(--s3); }
+
+/* ---------- Tab 1: tình huống mẫu ---------- */
+.sample-table th[scope="row"] { font-weight: 600; min-width: 220px; }
+.sample-table td .switch { min-height: 44px; }
+.switch-text { color: var(--body); }
+
+/* Nút Mở bị khóa vì thiếu bước: câu giải thích đứng ngay dưới, chữ nhỏ màu chờ. */
+.row-note { margin-top: var(--s1); color: var(--wait); font-size: var(--fs-sm); }
+
+/* ---------- Tab 2: chương trình học ---------- */
+.course-card .section-head { margin-bottom: var(--s3); }
+.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+
+.chapter-list > li { align-items: flex-start; }
+.chapter-order {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.chapter-side { display: grid; justify-items: end; gap: var(--s2); }
+.chapter-side .btn-icon { width: 36px; min-height: 36px; padding: 0; }
+
+/* ---------- Tab 3: quyền truy cập ---------- */
+.access-table td { text-align: center; }
+.access-table th[scope="row"] { min-width: 240px; }
+.access-table input { width: 18px; height: 18px; accent-color: var(--defense); cursor: pointer; }
+.access-table input:disabled { accent-color: var(--muted); cursor: not-allowed; }
+.access-actions { margin-top: var(--s4); }
+#access-dirty { margin: 0; }
+#access-dirty[data-dirty="true"] { color: var(--wait); }
+
+/* ---------- Tab 4: góp ý của khách ---------- */
+.feedback-list { display: grid; gap: var(--s4); }
+.feedback-item { padding: var(--s4); background: var(--panel); border: 1px solid var(--line); }
+.feedback-head { align-items: flex-start; }
+.feedback-head .grow { flex: 1; min-width: 0; }
+.feedback-item > p { margin-top: var(--s2); }
+.feedback-item .field { margin-top: var(--s4); }
+.feedback-item textarea { min-height: 80px; }
+.feedback-actions { margin-top: var(--s3); }
+
+/* ---------- Co giãn: đặt ở cuối tệp ---------- */
+
+@media (max-width: 768px) {
+  /* Bảng đổi thành thẻ, nên mỗi dòng chương xếp dọc cho dễ đọc. */
+  .chapter-list > li { flex-wrap: wrap; }
+  .chapter-side { width: 100%; justify-items: start; }
+  .chapter-side .cluster { flex-wrap: wrap; }
+
+  .sample-table td .switch { margin-left: auto; }
+  .sample-table td[data-label="Cho khách xem"] .switch { justify-content: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .feedback-actions { display: grid; }
+  .feedback-actions .btn { width: 100%; }
+}

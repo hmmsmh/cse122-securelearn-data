@@ -6,7 +6,8 @@
      data-role="public" ai cũng xem được      data-role="any"     cần đăng nhập, vai trò nào cũng được
      data-role="student" | "teacher" | "admin" chỉ vai trò đó
    Một số trang có thêm data-feature="...", trùng cột feature trong bảng rolePermissions của db.json.
-   Hiện guard() mới xét data-role. Khi dựng màn 16 (TASK-13) thì nối thêm phần tra bảng rolePermissions.
+   Trang có data-feature thì xét quyền tính năng trước (bất đồng bộ), rồi mới tới data-role;
+   trang không có data-feature giữ luật data-role đồng bộ như trước.
    ========================================================================== */
 import { api } from './api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
@@ -47,18 +48,58 @@ const PERSONAL = [
 const need = document.body.dataset.role ?? 'public';
 const user = currentUser();
 
-/* ---------- 1. Phân quyền ---------- */
-function guard() {
+/* ---------- 1. Phân quyền ----------
+   Hai nhánh:
+   - Trang KHÔNG có data-feature: xét data-role ngay, đồng bộ như trước. Không chờ mạng.
+   - Trang CÓ data-feature: phải đọc bảng rolePermissions nên là bất đồng bộ. Trong lúc chờ
+     thì <main> bị ẩn để nội dung không loé lên trước khi biết người dùng có quyền hay không. */
+const feature = document.body.dataset.feature ?? '';
+const main = document.querySelector('#main');
+const here = () => location.href.replace(url(''), '');
+
+/** Luật cũ theo data-role. Đồng bộ: quyết định ngay, không cần dữ liệu. */
+function guardByRole() {
   if (need === 'public') return true;
   if (!user) {
-    const here = location.href.replace(url(''), '');
-    location.replace(url(`login.html?next=${encodeURIComponent(here)}`));
+    location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
     return false;
   }
   if (need !== 'any' && user.role !== need) {
     location.replace(url(`403.html?can=${need}`));
     return false;
   }
+  return true;
+}
+
+/** Giá trị quyền có thể là true/false, 0/1 hoặc "1"/"true"; đưa hết về true/false.
+    Còn lại, kể cả undefined, là không có quyền. */
+const permissionOn = (value) => value === true || value === 1 || value === '1' || value === 'true';
+
+/** Tra bảng quyền xem vai trò hiện tại (chưa đăng nhập là visitor) có tính năng của trang không.
+    Bảng chưa có dòng cho tính năng này thì coi như không chặn, để thêm tính năng mới không khóa oan cả hệ thống. */
+async function featureAllowed() {
+  const [row] = await api.list('rolePermissions', { where: { feature } });
+  if (!row) return true;
+  return permissionOn(row[user?.role ?? 'visitor']);
+}
+
+async function guardWithFeature() {
+  // Trang đang ở ?state=loading thì phải cho khung chờ hiện ra, nếu ẩn <main> thì người xem không thấy gì.
+  const showWhileChecking = new URLSearchParams(location.search).get('state') === 'loading';
+  if (main && !showWhileChecking) main.hidden = true;
+  try {
+    if (!(await featureAllowed())) {
+      // Vào được trang nhưng thiếu quyền tính năng: khách được mời đăng nhập, người đã đăng nhập thấy 403.
+      if (!user) location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
+      else location.replace(url(`403.html?feature=${encodeURIComponent(feature)}`));
+      return false;
+    }
+  } catch {
+    // Không đọc được bảng quyền thì rơi về luật data-role, không khóa cả hệ thống vì một lần lỗi mạng.
+  }
+  // Quyền tính năng không thay cho data-role: trang "chỉ giảng viên" vẫn phải là giảng viên.
+  if (!guardByRole()) return false;
+  if (main) main.hidden = false;
   return true;
 }
 
@@ -181,7 +222,9 @@ async function showUnread() {
   }
 }
 
-if (guard()) {
+const ok = feature ? await guardWithFeature() : guardByRole();
+
+if (ok) {
   renderTopbar();
   renderSidebar();
   setupMenu();

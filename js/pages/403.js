@@ -7,6 +7,7 @@
 
    Giới hạn: chặn ở đây là chặn phía trình duyệt để học giao diện. Hệ thống thật phải kiểm tra
    quyền ở máy chủ, vì người dùng luôn sửa được JavaScript trong trình duyệt của họ. */
+import { api } from '../api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from '../modules/auth.js';
 import { url } from '../modules/ui.js';
 
@@ -19,11 +20,33 @@ function readWantedRole() {
   return value !== null && Object.hasOwn(ROLE_LABEL, value) ? value : null;
 }
 
-/** Câu giải thích. Giá trị lấy từ ROLE_LABEL nên không bao giờ in thẳng thứ người dùng gõ vào địa chỉ. */
-function describe(wantedRole, user) {
+/** Đọc ?feature= (tên tính năng trong rolePermissions). Không phải chuỗi thì trả về null. */
+function readWantedFeature() {
+  const value = new URLSearchParams(location.search).get('feature');
+  return value && /^[a-z0-9-]{1,40}$/.test(value) ? value : null;
+}
+
+/**
+ * Tên hiển thị của tính năng, lấy từ bảng rolePermissions chứ không in thẳng thứ người dùng gõ vào địa chỉ.
+ * Đọc lỗi hoặc không thấy thì trả về null để câu giải thích dùng bản chung.
+ */
+async function featureLabel(feature) {
+  try {
+    const [row] = await api.list('rolePermissions', { where: { feature } });
+    return row?.label ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Câu giải thích. Mọi giá trị hiển thị đều đến từ ROLE_LABEL hoặc bảng quyền, không từ địa chỉ. */
+function describe(wantedRole, wantedFeature, label) {
   if (!user) return 'Bạn cần đăng nhập để xem trang này.';
-  if (!wantedRole) return `Trang này dành cho vai trò khác. Bạn đang đăng nhập với vai trò ${ROLE_LABEL[user.role]}.`;
-  return `Trang này dành cho ${ROLE_LABEL[wantedRole]}. Bạn đang đăng nhập với vai trò ${ROLE_LABEL[user.role]}.`;
+  const role = ROLE_LABEL[user.role];
+  if (label) return `Tính năng “${label}” chưa được mở cho ${role}. Quản trị viên bật ở màn Cấu hình tình huống.`;
+  if (wantedFeature) return `Trang này dùng một tính năng chưa được mở cho ${role}.`;
+  if (!wantedRole) return `Trang này dành cho vai trò khác. Bạn đang đăng nhập với vai trò ${role}.`;
+  return `Trang này dành cho ${ROLE_LABEL[wantedRole]}. Bạn đang đăng nhập với vai trò ${role}.`;
 }
 
 /** Nút chỉ đường về. Đã đăng nhập thì về bảng điều khiển, chưa thì mời đăng nhập. */
@@ -49,5 +72,15 @@ function renderActions(user) {
 }
 
 const user = currentUser();
-textBox.textContent = describe(readWantedRole(), user); // textContent: chuỗi luôn hiện ra như chữ, không chạy như mã
-renderActions(user);
+const wantedRole = readWantedRole();
+const wantedFeature = readWantedFeature();
+
+/* Chưa đăng nhập thì chỉ mời đăng nhập: không đọc bảng quyền, để tên quyền không lộ cho khách.
+   Đã đăng nhập thì tra bảng quyền lấy tên tính năng cho câu giải thích; đọc lỗi vẫn còn câu chung. */
+async function start() {
+  const label = user && wantedFeature ? await featureLabel(wantedFeature) : null;
+  textBox.textContent = describe(wantedRole, wantedFeature, label); // textContent: chuỗi luôn hiện ra như chữ, không chạy như mã
+  renderActions(user);
+}
+
+start();
