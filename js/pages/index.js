@@ -57,6 +57,13 @@ function renderSqlCallout(defended, alwaysTrue) {
     </div>`;
   }
 
+  if (/[']/.test(usernameInput.value)) {
+    return `<div class="callout tone-wait">
+      ${icon('triangle-alert')}
+      <div><strong>Câu lệnh bị lỗi cú pháp</strong><p>Dấu nháy đã làm thay đổi câu lệnh nhưng chưa tạo thành điều kiện luôn đúng.</p></div>
+    </div>`;
+  }
+
   return `<div class="callout tone-defense">
     ${icon('lock')}
     <div><strong>Truy vấn chạy đúng ý định</strong><p>Giá trị tên đăng nhập được đưa vào đúng vị trí trong câu truy vấn minh họa.</p></div>
