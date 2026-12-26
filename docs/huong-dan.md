@@ -6,6 +6,7 @@ Mở agent AI trong thư mục dự án và gõ một câu. Agent tự tạo nh�
 | --- | --- |
 | Làm hết việc của mình | `Tôi là Bách. Làm hết việc của tôi.` |
 | Làm một việc | `Làm TASK-04` |
+| Merge việc đã làm xong, PR còn mở | `Nộp TASK-04` |
 | Kiểm tra mình đã hiểu, điền nốt khai báo AI | `Hỏi tôi TASK-04` |
 | Nhận xét PR của bạn cùng nhóm | `Tôi là Bách. Duyệt PR giúp tôi.` |
 | Xem nhóm tới đâu | `Nhóm đang tới đâu?` |
