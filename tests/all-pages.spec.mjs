@@ -38,7 +38,7 @@ for (const screen of screens) {
       const stops = await page.evaluate(() => {
         const name = (el) => `${el.localName}${el.id && `#${el.id}`} “${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 40)}”`;
         const list = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')].filter((el) => {
-          if (el.disabled || el.tabIndex < 0 || el.type === 'hidden' || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+          if (el.disabled || el.tabIndex < 0 || el.type === 'hidden' || !el.checkVisibility() || getComputedStyle(el).visibility === 'hidden') return false;
           if (el.type !== 'radio') return true; // cả nhóm radio chỉ có một chỗ dừng: ô đang chọn, hoặc ô đầu tiên
           const group = [...document.querySelectorAll('input[type=radio]')].filter((item) => item.name === el.name && item.form === el.form && !item.disabled);
           return el === (group.find((item) => item.checked) ?? group[0]);
@@ -63,7 +63,7 @@ for (const screen of screens) {
       expect.soft(noRing, 'Tới được nhưng không thấy khung chọn').toEqual([]);
       const mouseOnly = await page.evaluate(() =>
         [...document.querySelectorAll('main *')]
-          .filter((el) => getComputedStyle(el).cursor === 'pointer' && el.getClientRects().length && !el.closest('a, button, label, input, select, textarea, summary, [tabindex="0"]'))
+          .filter((el) => getComputedStyle(el).cursor === 'pointer' && el.checkVisibility() && !el.closest('a, button, label, input, select, textarea, summary, [tabindex="0"]'))
           .slice(0, 5)
           .map((el) => `${el.localName}.${[...el.classList].join('.')}`),
       );

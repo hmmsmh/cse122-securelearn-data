@@ -168,6 +168,7 @@ Phần lớn trường hợp: chép nguyên dòng lỗi, dán cho agent.
 | --- | --- |
 | Agent dừng giữa chừng, hết lượt dùng, tắt máy | Mở lại, gõ lại đúng câu cũ. Phần đã commit vẫn còn, agent làm tiếp trên nhánh đó |
 | Báo 403 hoặc “Permission denied” khi đẩy lên | Chưa nhận lời mời vào repo, hoặc máy đang đăng nhập tài khoản khác. Gõ `Cài máy` |
+| PR đã xanh mà vẫn mở | Gõ `Nộp TASK-xx`. Đừng bấm Merge trên web: lượt kiểm tra đó có thể chạy với bản `dev` cũ |
 | Agent làm xong mà không mở PR | Gõ `Nộp việc này bằng npm run submit` |
 | <a id="dau-do"></a>“Kiểm tra” trên PR có dấu ✗ đỏ | Gõ `Kiểm tra đang đỏ, xem lỗi rồi sửa` |
 | <a id="xung-dot"></a>PR báo xung đột | Gõ `Gộp dev vào nhánh này, giữ phần của cả hai bên, thử lại rồi nộp` |

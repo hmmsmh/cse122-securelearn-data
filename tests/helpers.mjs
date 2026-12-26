@@ -10,7 +10,9 @@
      });
 
    Mỗi bài thử có dữ liệu riêng, nạp mới từ db.json. Các tab mở trong cùng một bài thì chung dữ liệu,
-   nên thử được luồng nhiều vai trò. Có dòng đỏ trong Console là bài thử hỏng, không phải tự kiểm tra. */
+   nên thử được luồng nhiều vai trò. Có dòng đỏ trong Console là bài thử hỏng, không phải tự kiểm tra.
+   Bài thử còn chạy trên Firefox và Safari khi đưa dev lên main. Safari không đưa con trỏ vào nút khi bấm chuột,
+   nên bài “đóng hộp thoại thì con trỏ về nút cũ” phải mở hộp thoại bằng nút.press('Enter'), không dùng click(). */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test as base, expect } from '@playwright/test';
@@ -24,6 +26,9 @@ export const screens = JSON.parse(readFileSync('scripts/tasks.json', 'utf8')).sc
   return { ...screen, need, who: need === 'public' ? undefined : need === 'any' ? 'student' : need, built: !html.includes('class="todo"') };
 });
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+/* Trang chuyển đi nơi khác khi còn đang tải dở thì hai trình duyệt vẫn ghi thành lỗi: Firefox với phông chữ (mã này nghĩa là "bị ngắt"),
+   Safari với dữ liệu. Thiếu tệp thật thì vẫn bị bắt nhờ mã 404, gọi ra ngoài thì bị bắt ở dòng "Gọi ra ngoài thư mục dự án". */
+const INTERRUPTED = /status=2152398850|due to access control checks/;
 
 export const test = base.extend({
   /** Lỗi gặp trong lúc chạy. Bài nào cố ý gây lỗi thì xóa đi: problems.length = 0 */
@@ -31,8 +36,8 @@ export const test = base.extend({
     async ({ context, baseURL, browser, browserName }, use, testInfo) => {
       testInfo.annotations.push({ type: 'browser', description: `${browserName} ${browser.version()}` }); // có trong results.json, để điền báo cáo kiểm thử
       const problems = [];
-      context.on('console', (message) => message.type() === 'error' && problems.push(`Console: ${message.text()}`));
-      context.on('weberror', (error) => problems.push(`Lỗi JavaScript: ${error.error().message}`));
+      context.on('console', (message) => message.type() === 'error' && !INTERRUPTED.test(message.text()) && problems.push(`Console: ${message.text()}`));
+      context.on('weberror', (error) => !INTERRUPTED.test(error.error().message) && problems.push(`Lỗi JavaScript: ${error.error().message}`));
       context.on('response', (response) => response.status() >= 400 && problems.push(`Mã ${response.status()}: ${response.url()}`));
       context.on('request', (request) => {
         if (!request.url().startsWith(baseURL) && /^https?:/.test(request.url())) problems.push(`Gọi ra ngoài thư mục dự án: ${request.url()}`);
@@ -116,7 +121,7 @@ export async function checkPage(page, widths = [1440, 1024, 768, 360]) {
     const found = await page.evaluate(async () => {
       const edge = document.documentElement.clientWidth;
       const name = (el) => `${el.localName}${el.id && `#${el.id}`}${[...el.classList].map((c) => `.${c}`).join('')}`;
-      const seen = (el) => el.getClientRects().length > 0;
+      const seen = (el) => el.checkVisibility(); // không tính phần đang gập trong <details>
       const scrollsInside = '.tabs, .table-wrap, .visually-hidden';
       const wide = [...document.querySelectorAll('body *')].filter((el) => seen(el) && !el.closest(scrollsInside) && getComputedStyle(el).position !== 'fixed' && el.getBoundingClientRect().right > edge + 1);
       const result = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] });
