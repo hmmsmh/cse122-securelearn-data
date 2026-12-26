@@ -67,7 +67,7 @@ test('chấm dở mà sang bài khác thì hỏi lại', async ({ open }) => {
 test('mở lại đúng tình huống sinh viên đã đọc, đóng thì con trỏ về chỗ cũ', async ({ open }) => {
   const page = await open(PAGE, 'teacher');
   const name = page.locator('[data-question="6"]');
-  await name.click();
+  await name.press('Enter'); // mở bằng bàn phím: Safari không đưa con trỏ vào nút khi bấm chuột
   await expect(page.locator('#question-title')).toHaveText('Bạn cũ nhờ đọc giúp mã OTP “gửi nhầm”');
   await expect(page.locator('#question-preview')).not.toBeEmpty();
   await page.keyboard.press('Escape');

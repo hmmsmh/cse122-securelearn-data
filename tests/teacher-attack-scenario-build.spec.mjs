@@ -86,7 +86,7 @@ test('còn thay đổi chưa lưu thì hỏi lại, chọn Hủy thì chữ còn
 test('xem thử nói rõ bước bị chặn, đóng thì con trỏ về nút Xem thử', async ({ open }) => {
   const page = await open(PAGE, 'teacher');
   await pick(page, 'Chiếm quyền form đăng nhập');
-  await page.locator('#preview-button').click();
+  await page.locator('#preview-button').press('Enter'); // mở bằng bàn phím: Safari không đưa con trỏ vào nút khi bấm chuột
   await expect(page.locator('#preview-control')).toHaveText('Đang bật phòng thủ: Prepared Statement, chặn ở bước 3.');
   await checkPage(page, [1440, 360]);
   await page.keyboard.press('Escape');
