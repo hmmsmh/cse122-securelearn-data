@@ -42,11 +42,12 @@ export function progress() {
     const open = own.find((pull) => pull.state === 'open');
     const merged = own.find((pull) => pull.merged_at);
     const pull = open ?? merged;
+    const reviewer = people.find((person) => person.short === task.reviewer).github; // chỉ tính đúng người này, không tính bot
     return {
       ...task,
       status: open ? 'chờ merge' : merged ? 'xong' : branches.has(task.branch) ? 'đang làm' : 'chưa mở',
       pull: pull && { number: pull.number, url: pull.html_url, author: pull.user.login, sha: pull.head.sha },
-      reviewed: Boolean(pull) && github(`pulls/${pull.number}/reviews`).some((review) => review.user.login !== pull.user.login),
+      reviewed: Boolean(pull) && github(`pulls/${pull.number}/reviews`).some((review) => review.user?.login === reviewer),
     };
   });
 }
