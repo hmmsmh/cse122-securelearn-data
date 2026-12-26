@@ -715,6 +715,18 @@ function setFeedbackFilter(filter) {
   renderFeedback();
 }
 
+/** Khóa mọi thứ dùng để quyết định một góp ý: cả cặp Duyệt/Từ chối và ô trả lời của đúng góp ý đó.
+    Trả về hàm mở khóa để dùng lại khi ghi lỗi; thành công thì loadFeedback() vẽ lại cả danh sách. */
+function lockFeedback(id) {
+  const item = feedbackBox.querySelector(`li[data-feedback="${id}"]`);
+  const fields = item ? [...item.querySelectorAll('button, textarea')] : [];
+  const wasDisabled = fields.map((field) => field.disabled);
+  for (const field of fields) field.disabled = true;
+  return () => fields.forEach((field, i) => {
+    field.disabled = wasDisabled[i];
+  });
+}
+
 /** Ghi trạng thái và câu trả lời của một góp ý. Lỗi nhập nằm ngay dưới ô, không dùng alert(). */
 async function handleFeedback(button) {
   const id = Number(button.dataset.id);
@@ -722,7 +734,7 @@ async function handleFeedback(button) {
   if (!row) return;
   const textarea = feedbackBox.querySelector(`[data-reply="${id}"]`);
   const errorBox = feedbackBox.querySelector(`#reply-${id}-error`);
-  const reply = textarea.value.trim();
+  const reply = textarea.value.trim(); // chốt giá trị tại lúc bấm, khóa ô rồi vẫn ghi đúng câu này
   const rejecting = button.dataset.feedbackAction === 'reject';
 
   const message = rejecting ? REPLY_RULE(reply) : '';
@@ -733,13 +745,21 @@ async function handleFeedback(button) {
     return;
   }
 
-  button.disabled = true;
+  const unlock = lockFeedback(id);
   try {
+    // Duyệt và Từ chối là hai quyết định trái chiều trên cùng một góp ý: đọc lại bản ghi trước khi ghi,
+    // để một lượt bấm cũ không ghi đè quyết định vừa có ở nơi khác.
+    const fresh = await api.get('topicFeedbacks', id);
+    if (fresh?.status !== 'pending') {
+      toast('Góp ý này vừa được xử lý ở nơi khác.', 'wait');
+      await loadFeedback();
+      return;
+    }
     await api.update('topicFeedbacks', id, { status: rejecting ? 'rejected' : 'approved', reply });
     toast(rejecting ? 'Đã từ chối góp ý và gửi câu trả lời.' : 'Đã duyệt góp ý.');
     await loadFeedback();
   } catch (error) {
-    button.disabled = false;
+    unlock();
     errorBox.textContent = error.message;
   }
 }

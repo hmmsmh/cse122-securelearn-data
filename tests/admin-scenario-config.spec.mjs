@@ -260,6 +260,44 @@ test('thêm chương: tên 3 đến 60 ký tự, tóm tắt tối đa 160, lỗi
   expect(created).toMatchObject({ courseId: 1, order: 6, status: 'published', module: 'crypto' });
 });
 
+/* ---------- 7. Đóng khóa học ---------- */
+
+test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nút đổi thành Mở khóa; mở lại thì về open', async ({ open }) => {
+  const admin = await open(`${CONFIG}?tab=program`, 'admin');
+  const box = admin.locator('#course-box');
+  await expect(box.locator('[data-course="close"]')).toBeVisible();
+  await expect(box.locator('.badge')).toHaveText('Đang mở');
+
+  await box.locator('[data-course="close"]').click();
+  await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
+  await settle(admin);
+
+  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
+  await expect(box.locator('.badge')).toHaveText('Đã đóng');
+  await expect(box.locator('[data-course="open"]')).toBeVisible(); // cùng một chỗ, giờ là nút mở lại
+  await expect(box.locator('[data-course="close"]')).toHaveCount(0);
+
+  await box.locator('[data-course="open"]').click();
+  await settle(admin);
+
+  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
+  await expect(box.locator('.badge')).toHaveText('Đang mở');
+  await expect(box.locator('[data-course="close"]')).toBeVisible();
+});
+
+test('hủy hộp thoại đóng khóa học: dữ liệu vẫn open, không ghi gì xuống kho', async ({ open }) => {
+  const admin = await open(`${CONFIG}?tab=program`, 'admin');
+  const before = (await rows(admin, 'courses')).find((item) => item.id === 1);
+
+  await admin.locator('#course-box [data-course="close"]').click();
+  await admin.locator('dialog[open] .btn').first().click(); // Hủy: đứng đầu nhóm nút của hộp thoại
+  await settle(admin);
+
+  expect((await rows(admin, 'courses')).find((item) => item.id === 1)).toEqual(before);
+  await expect(admin.locator('#course-box .badge')).toHaveText('Đang mở');
+  await expect(admin.locator('dialog[open]')).toHaveCount(0); // hộp thoại đã đóng hẳn
+});
+
 /* ---------- Phụ: trạng thái tải / rỗng / lỗi cho từng tab ---------- */
 
 for (const tab of ['samples', 'program', 'access', 'feedback']) {

@@ -126,16 +126,37 @@ function renderQueue() {
   queueBox.innerHTML = `<ul class="list queue-list">${items.join('')}</ul>`;
 }
 
-/* Duyệt tại chỗ: khóa nút để bấm hai lần không ghi hai lần, xong thì tải lại để
-   dòng biến mất, số việc đổi và biểu đồ vẽ lại theo dữ liệu mới. */
+/* Duyệt tại chỗ: khóa cả cặp Duyệt/Từ chối của dòng để bấm hai lần không ghi hai lần, xong thì
+   tải lại để dòng biến mất, số việc đổi và biểu đồ vẽ lại theo dữ liệu mới. */
+function lockQueueItem(id) {
+  const item = queueBox.querySelector(`li[data-user="${id}"]`);
+  const buttons = item ? [...item.querySelectorAll('button')] : [];
+  const wasDisabled = buttons.map((button) => button.disabled);
+  for (const button of buttons) button.disabled = true;
+  return () => buttons.forEach((button, i) => {
+    button.disabled = wasDisabled[i];
+  });
+}
+
+/** Đọc lại dòng trong kho trước khi ghi: người khác vừa quyết định thì không ghi đè quyết định đó. */
+async function stillPendingUser(id) {
+  const fresh = await api.get('users', id);
+  return fresh?.status === 'pending';
+}
+
 async function approve(button, user) {
-  button.disabled = true;
+  const unlock = lockQueueItem(user.id);
   try {
+    if (!(await stillPendingUser(user.id))) {
+      toast(`Tài khoản ${user.name} vừa được xử lý ở nơi khác.`, 'wait');
+      await load(); // vẽ lại theo dữ liệu thật, không báo đã duyệt
+      return;
+    }
     await approveUser(user);
     toast(`Đã duyệt ${user.name}.`);
     await load();
   } catch (error) {
-    button.disabled = false;
+    unlock();
     toast(error.message, 'attack');
   }
 }
