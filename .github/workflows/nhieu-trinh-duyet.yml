@@ -1,0 +1,42 @@
+# TASK-07: chạy mọi bài thử trên nhiều trình duyệt và hệ điều hành.
+# Tự chạy cho PR vào main. Chạy tay: gh workflow run nhieu-trinh-duyet.yml --ref dev
+name: Nhiều trình duyệt
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  thu:
+    name: ${{ matrix.ten }}
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ten: Chrome trên Linux, may: ubuntu-latest, project: chrome }
+          - { ten: Edge trên Windows, may: windows-latest, project: edge }
+          - { ten: Firefox trên Linux, may: ubuntu-latest, project: firefox, cai: firefox }
+          - { ten: Nhân Safari trên macOS, may: macos-latest, project: safari, cai: webkit }
+          - { ten: Điện thoại giả lập, may: ubuntu-latest, project: phone }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - if: matrix.cai
+        run: npx playwright install --with-deps ${{ matrix.cai }}
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ket-qua-${{ matrix.project }}
+          path: test-results

@@ -1,82 +1,111 @@
-# Prompt dùng chung
+# Câu lệnh cho agent
 
-Việc của từng người, kèm lệnh và prompt cho từng màn: [Bách](SV1-tran-xuan-bach.md), [Huy](SV2-vu-gia-huy.md), [Hải Anh](SV3-dinh-hai-anh.md). Trang này chỉ giữ những prompt cả ba đều dùng. Quy tắc chung cho AI nằm ở [AGENTS.md](../../AGENTS.md).
+Mở agent trong thư mục dự án, gõ một câu dưới đây. Agent đọc [AGENTS.md](../../AGENTS.md) và trang này nên biết phải làm gì.
 
-Đề yêu cầu: prompt có ngữ cảnh, vai trò, yêu cầu cụ thể, giới hạn phạm vi; làm hai vòng (nháp, rồi giải thích và cải thiện); luôn chạy thử và giảng lại bằng lời của mình. **Không nộp phần bạn chưa hiểu.**
-
-<a id="dua-ngu-canh"></a>
-
-## Đưa ngữ cảnh cho công cụ của bạn
-
-| Bạn dùng | Cách làm |
+| Bạn muốn | Gõ |
 | --- | --- |
-| Công cụ đọc được cả thư mục: Claude Code, Codex, Cursor, Copilot (chế độ agent), Gemini CLI | Mở thư mục dự án, chuyển sang đúng nhánh, dán prompt. Chúng tự đọc `AGENTS.md`. |
-| Khung chat trên web: ChatGPT, Gemini, Claude | Đính kèm `AGENTS.md`, `css/style.css`, `js/api.js`, `js/modules/ui.js`, các tệp ghi trong mục CHỈ ĐƯỢC SỬA và DÙNG LẠI, cùng ảnh mockup. Dán prompt. AI trả lại tệp nào thì dán đè vào đúng tệp đó trong VS Code. |
+| Làm hết việc của mình | `Tôi là Bách. Làm hết việc của tôi.` |
+| Làm một việc | `Làm TASK-04` |
+| Xem nhóm tới đâu | `Nhóm đang tới đâu?` |
+| Xem một trang | `Chạy web cho tôi xem màn 05` |
+| Sửa một lỗi | `Sửa lỗi: bấm Nộp bài hai lần thì ra hai bài` |
+| Nhận xét PR của bạn cùng nhóm | `Tôi là Bách. Duyệt PR giúp tôi.` |
+| Kiểm tra mình đã hiểu, điền nốt khai báo AI | `Hỏi tôi TASK-04` |
+| Luyện bảo vệ | `Luyện bảo vệ màn 05` |
+| Quay video | `Chuẩn bị quay màn 05`, quay xong thì `Quay xong màn 05: <link video>` |
+| Đưa bản mới lên trang demo | `Cập nhật trang demo` |
+| Cài máy, chỉ một lần | `Cài máy` |
 
-Mỗi màn hình dùng một cuộc trò chuyện mới. Trò chuyện dài quá thì AI quên quy tắc.
+Đặc tả từng việc: [Bách](SV1-tran-xuan-bach.md), [Huy](SV2-vu-gia-huy.md), [Hải Anh](SV3-dinh-hai-anh.md).
 
-## Prompt mở phiên
+**Phần dưới đây viết cho agent.** “Làm một việc” nằm trong [AGENTS.md](../../AGENTS.md#làm-một-việc). Trong các lệnh, `<…>` là chỗ phải thay.
 
-Dán trước prompt đầu tiên nếu là lần đầu dùng công cụ với dự án này.
+## Cài máy
 
-```text
-Đọc AGENTS.md, docs/screen-list.md và js/modules/ui.js. Chưa viết code.
-Tóm tắt lại trong 6 gạch đầu dòng: dự án làm gì, một trang gồm những tệp nào, lấy dữ liệu ra sao, những việc bạn không được làm, khi nào thì được nói là xong.
-Nếu có chỗ nào trong AGENTS.md mâu thuẫn hoặc chưa rõ, hỏi tôi.
-```
+Kiểm tra từng thứ, có rồi thì bỏ qua.
 
-## Khi bị lỗi
+1. **Phần mềm:** Git, Node.js 20 trở lên, GitHub CLI, Chrome hoặc Edge.
+   - Windows: `winget install -e --id Git.Git`, `winget install -e --id OpenJS.NodeJS.LTS`, `winget install -e --id GitHub.cli`, thêm `--accept-source-agreements --accept-package-agreements`.
+   - macOS: `brew install git node gh`. Chưa có Homebrew thì tải bộ cài ở nodejs.org và cli.github.com.
+   - Cài xong mà gọi lệnh không thấy thì nhờ sinh viên tắt hẳn công cụ, mở lại rồi gõ tiếp `Cài máy`.
+2. **Đăng nhập GitHub.** `gh auth status` chưa có tài khoản thì chạy nền `gh auth login --hostname github.com --git-protocol https --web`. Lệnh in ra một mã 8 ký tự và địa chỉ `https://github.com/login/device`: đưa cả hai cho sinh viên tự mở và nhập, chờ lệnh kết thúc. Sau đó `gh auth setup-git`.
+3. **Quyền vào repo.** Lời mời còn treo thì nhận luôn:
 
-```text
-Trang [tên trang] bị lỗi.
-- Tôi đã làm: [các bước bấm, địa chỉ trang]
-- Tôi mong thấy: [kết quả đúng]
-- Tôi thấy: [kết quả thật, dán nguyên văn dòng đỏ trong Console]
-Đừng sửa ngay. Nêu 2 đến 3 nguyên nhân có thể, xếp theo khả năng, và chỉ tôi cách kiểm tra từng cái. Tìm ra đúng nguyên nhân rồi mới sửa, sửa ít dòng nhất có thể.
-```
+   ```bash
+   gh api user/repository_invitations --jq '.[] | select(.repository.name == "cse122-securelearn-data") | .id'
+   ```
 
-## Trước khi mở PR
+   ```bash
+   gh api -X PATCH user/repository_invitations/<id>
+   ```
 
-```text
-Xem các thay đổi trên nhánh này so với dev như một người duyệt khó tính. Đối chiếu với AGENTS.md và prompt của [TASK-XX].
-Liệt kê lỗi thật sự trước, góp ý nhỏ sau. Với mỗi mục: tệp, dòng, sai ở đâu, thử thế nào để thấy sai.
-Đặc biệt xem: chỗ nào đưa dữ liệu vào innerHTML mà chưa escapeHtml, chỗ nào thiếu trạng thái tải, rỗng, lỗi, chỗ nào không dùng được bằng bàn phím, có sửa tệp ngoài phạm vi không.
-Không tự sửa.
-```
+   Rồi `gh api repos/hmmsmh/cse122-securelearn-data --jq .permissions.push` phải ra `true`. Ra `false` thì dừng, bảo sinh viên nhắn Huy mời, kèm tên GitHub của mình.
+4. **Tải dự án.** Chưa có thư mục thì `git clone https://github.com/hmmsmh/cse122-securelearn-data.git` rồi `git switch dev`. Đã có thì ở yên nhánh đang đứng, commit phần đang làm dở, lấy `dev` mới nhất gộp vào: `git fetch origin +dev:refs/remotes/origin/dev`, `git merge origin/dev`. Cuối cùng `npm ci`.
+5. **Tên và email Git.** `git config user.name` và `git config user.email` đã có thì giữ nguyên. Còn trống thì đặt cho riêng repo này: họ tên trong `docs/team-assignment.md`, email ẩn của GitHub lấy bằng `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`. Repo công khai nên không dùng email thật.
+6. **Thử.** `npm run check` rồi `npm test`, cả hai xanh là xong.
+7. Báo đã cài gì, và câu nên gõ tiếp theo.
 
-## Khi bạn duyệt PR của người khác
+## Sửa lỗi
 
-```text
-Tôi đang duyệt PR [link] của bạn cùng nhóm, việc [TASK-XX]. Tôi đã mở trang và chạy thử.
-Giúp tôi hiểu thay đổi này: từng tệp đổi gì, luồng chạy ra sao. Sau đó gợi ý 3 câu hỏi tôi nên hỏi tác giả và 2 chỗ tôi nên thử phá.
-Tôi tự viết nhận xét trên GitHub.
-```
+1. Nhánh `fix/<mô-tả-ngắn>` từ `dev` mới nhất, như bước 2 của [Làm một việc](../../AGENTS.md#làm-một-việc).
+2. Viết bài thử tái hiện đúng lỗi trước, chạy thấy nó hỏng. Không tái hiện được thì hỏi thêm: trang nào, bấm gì, trình duyệt nào.
+3. Tìm đúng nguyên nhân rồi mới sửa, ít dòng nhất có thể. Chạy lại cả `npm test`.
+4. Commit `fix: …`, viết `PR.md` (dòng đầu `# fix: …`, rồi nguyên nhân và cách sửa), `npm run submit`.
 
-## Chuẩn bị video
+## Duyệt PR giúp tôi
 
-```text
-Tôi sắp quay video giảng giải màn [tên màn], khoảng 5 đến 8 phút, theo 7 mục trong docs/video-obs.md.
-Hỏi tôi từng mục một, như giảng viên hỏi. Tôi trả lời bằng lời của tôi. Bạn chỉ ra chỗ tôi nói sai, nói thiếu hoặc đang đọc thuộc.
-Không viết kịch bản hộ tôi.
-```
+1. `npm run progress` ghi PR nào còn thiếu nhận xét của ai. Làm hết các PR của người này.
+2. Với mỗi PR: đọc đặc tả của việc, đọc `gh pr diff <số>`, về bản mới nhất của `dev` rồi mở từng màn làm theo mục “Phải thử được”. Tìm thứ bài thử tự động khó bắt: sai nghiệp vụ, sai so với mockup, câu chữ khó hiểu, code khó giảng lại.
+3. Lỗi chắc chắn thì sửa luôn theo mục [Sửa lỗi](#sửa-lỗi).
+4. Viết nhận xét vào một tệp tạm ngoài thư mục dự án. Dòng đầu: “Nhận xét do agent của <tên> viết.” Sau đó: đã chạy gì, lỗi thấy được (tệp, dòng, cách làm lại, link PR sửa), mỗi màn một câu hỏi về code cho tác giả. Sinh viên có dặn thêm ý nào thì ghi riêng, nói rõ là ý của người đó. Gửi:
 
-## Khai báo dùng AI
+   ```bash
+   gh api repos/hmmsmh/cse122-securelearn-data/pulls/<số>/reviews -f event=COMMENT -F body=@<tệp>
+   ```
 
-```text
-Phỏng vấn tôi để tôi tự điền dòng [TASK-XX] trong docs/ai-usage-report.md. Hỏi lần lượt: dùng công cụ nào, prompt chính là gì, AI sinh ra phần nào, tôi tự sửa phần nào, gặp lỗi gì, kiểm chứng bằng cách nào, học được gì.
-Hỏi từng câu, đợi tôi trả lời. Câu trả lời nào chung chung thì hỏi lại cho cụ thể. Đừng viết hộ.
-```
+5. Chỉ gửi `event=APPROVE` khi sinh viên nói rõ là đồng ý.
 
-## Luyện bảo vệ
+## Hỏi tôi TASK-xx
 
-```text
-Đóng vai giảng viên chấm bài tập lớn CSE122. Chọn một màn của tôi: [tên màn].
-Yêu cầu tôi làm một thay đổi nhỏ trong 10 phút, kiểu: thêm bộ lọc, đổi bảng thành thẻ, thêm ô nhập có kiểm tra, xử lý danh sách rỗng, đổi co giãn, thêm một trạng thái.
-Trong lúc tôi làm, hỏi tôi 3 câu về code tôi đang sửa. Không gợi ý. Hết giờ thì nhận xét thẳng.
-```
+Đề chấm cả phần tự giảng lại. Mục này giúp sinh viên hiểu phần agent đã viết, khoảng 15 phút một việc.
 
-## Việc AI không được làm thay
+1. Lấy mục “Câu hỏi” của từng màn trong đặc tả. Mỗi lần hỏi một câu, kèm chỗ cần mở xem (tệp và dòng). Chờ trả lời rồi mới nói đúng, thiếu, sai chỗ nào. Sai thì giảng ngắn trên đúng đoạn code đó rồi hỏi lại bằng cách khác.
+2. Giao một thay đổi trong mục “Bài làm lại”. Sinh viên tự gõ. Gợi ý bằng câu hỏi, không đưa đáp án khi chưa thử. Chạy đúng thì commit thay đổi đó trên nhánh `docs/khai-bao-task-<xx>`.
+3. Hỏi hai câu cuối: “Bạn đã tự sửa chỗ nào?”, “Bạn học được gì?”. Ghi đúng ý sinh viên nói vào hai cột “Tự sửa phần nào”, “Điều học được” trong `docs/ai-usage-report.md`. Không sửa gì thì ghi “Không”. Trả lời chung chung thì hỏi lại cho cụ thể, không nghĩ hộ.
+4. Commit `docs: …`, viết `PR.md` (dòng đầu `# docs: …`), `npm run submit`.
 
-- Commit, mở PR hay duyệt PR bằng tài khoản của người khác.
-- Viết phần tự khai, đánh giá chéo, nhận xét khi duyệt PR.
-- Bịa link video, kết quả kiểm thử, ảnh chụp màn hình.
+## Luyện bảo vệ màn xx
+
+1. Tạo nhánh nháp `thu/luyen-<tên>` từ `origin/dev`, chạy `npm start`, mở màn đó.
+2. Đóng vai giảng viên: chọn ngẫu nhiên một thay đổi trong mục “Bài làm lại”, bấm giờ 10 phút. Sinh viên tự gõ, bạn không gợi ý. Trong lúc đó hỏi ba câu về đoạn đang sửa.
+3. Hết giờ thì nhận xét thẳng: làm được gì, câu nào trả lời chưa đúng, nên đọc lại tệp nào.
+4. Bỏ nhánh nháp, không đẩy lên GitHub. Về lại nhánh cũ.
+
+## Chuẩn bị quay màn xx
+
+Quay ngày 29/12, theo [trang quay video](../video-obs.md).
+
+1. Nhánh `feature/video-<tên>` từ `dev` mới nhất (đã có thì dùng tiếp). Lần đầu đẩy luôn bằng `git push -u origin HEAD`, để lúc quay sinh viên chỉ cần gõ `git push`. `npm start`, mở trang trong trình duyệt, mở ảnh mockup và ba tệp HTML, CSS, JavaScript của màn trong trình soạn mã.
+2. Đưa sinh viên một tờ nhắc vừa một màn hình, gạch đầu dòng theo [bảy mục đề yêu cầu](../video-obs.md#bảy-mục-đề-yêu-cầu): vấn đề và mục tiêu của màn, hai lý do thiết kế, đường đi của dữ liệu kèm tệp và dòng, thay đổi nhỏ gợi ý, câu commit. Không viết lời thoại để đọc.
+3. Sinh viên tự sửa và tự commit trong lúc quay. Đó là minh chứng đề đòi nên không làm thay.
+
+## Quay xong màn xx
+
+Câu `Quay xong màn 05: <link>`, vẫn trên nhánh `feature/video-<tên>`.
+
+1. Điền mã commit và link video vào dòng của màn trong [bảng chuỗi nghiệm thu](../screen-list.md#chuỗi-nghiệm-thu). Màn có ghi “Hoàn lại sau khi quay” thì `git revert` commit đó.
+2. `Màn 05 làm lại được, người xem là Huy`: điền cột “Làm lại được” của màn, ví dụ `GH 29/12`. Chỉ điền khi có người xem thật và khác tác giả.
+3. `Nộp nhánh video của tôi`: chạy `npm test`. Thay đổi trong video cố ý làm khác đặc tả nên có thể khiến một bài thử hỏng, khi đó sửa đúng dòng liên quan của bài thử và ghi vào `PR.md`. Dòng đầu của `PR.md` là `# feat: thay đổi nhỏ trong video của <tên>`. Rồi `npm run submit`.
+
+## Cập nhật trang demo
+
+`npm run release` mở PR từ `dev` vào `main`, chờ mọi kiểm tra xanh (gồm Chrome, Edge, Firefox, nhân Safari, điện thoại giả lập), merge, rồi chờ trang demo có bản mới.
+
+## Phát hành v1.0
+
+Làm sau khi TASK-03 và TASK-07 đã xong, thường nằm trong TASK-08.
+
+1. `npm run progress`: mọi việc đã xong. Còn thiếu thì nói thiếu gì và hỏi có phát hành luôn không.
+2. Viết `RELEASE.md` ở thư mục gốc: có gì, chạy thế nào, phần nào là mô phỏng, giới hạn đã biết. Tệp này không commit.
+3. `npm run release -- v1.0`. Lệnh này làm như trên rồi tạo bản phát hành `v1.0` từ `main`.
+4. Mở [trang demo](https://hmmsmh.github.io/cse122-securelearn-data/?reset=1), đi một luồng, báo nhóm.
