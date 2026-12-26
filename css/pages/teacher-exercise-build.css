@@ -1,3 +1,45 @@
 /* Bài tập và bài giảng · pages/teacher/teacher-exercise-build.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+#question-count { margin-bottom: var(--s3); }
+#question-count:empty { display: none; }
+
+/* Hộp thoại soạn: form bên trái, khung xem trước bên phải đứng yên khi cuộn form */
+.editor-dialog { width: min(1040px, calc(100vw - 32px)); }
+.editor-dialog h2 { margin-bottom: var(--s4); }
+.editor-dialog form > .grid { gap: var(--s5); }
+.editor-dialog legend { margin-bottom: var(--s2); padding: 0; }
+#action { min-height: 72px; }
+.preview { position: sticky; top: 0; align-self: start; } /* không align-self thì ô lưới giãn hết cột, không còn chỗ để trượt */
+
+/* Ba đáp án: nút radio ẩn đi, nhãn mặc áo .chip. Chọn cái nào thì cái đó đảo màu */
+label.chip { position: relative; display: inline-flex; align-items: center; }
+label.chip:has(:checked) { background: var(--text); border-color: var(--text); color: var(--bg); }
+label.chip:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+label.chip:has([aria-invalid="true"]) { border-color: var(--attack); }
+
+/* Dòng dấu hiệu: số, vị trí, nút xóa ở hàng trên, câu mô tả ở hàng dưới cho đủ rộng */
+.signal { display: grid; grid-template-columns: auto minmax(0, 200px) 1fr; align-items: center; gap: var(--s2) var(--s3); }
+.signal .btn { justify-self: end; }
+.signal input { grid-column: 2 / -1; }
+
+/* Khối nội dung của bài giảng: loại khối và ba nút ở đầu, một hoặc hai ô nhập bên dưới */
+.block { padding: var(--s3) var(--s4) var(--s4); border: 1px solid var(--line); }
+.block-head { display: flex; align-items: center; }
+.block-head .input { flex: 1; min-width: 0; margin: 0 var(--s2) 0 var(--s3); }
+
+/* Dòng tên chương trong bảng bài giảng */
+.table .chapter-row, .table .chapter-row:hover { background: var(--bg); }
+.chapter-row div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+
+@media (max-width: 768px) {
+  .table .chapter-row th { justify-content: flex-start; }
+  .table .chapter-row th::before { content: none; } /* đây là tên nhóm nên không có nhãn cột */
+  .table tbody + tbody .chapter-row:first-child { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 480px) {
+  .block-head { flex-wrap: wrap; justify-content: flex-end; } /* ba nút xuống hàng dưới, nhường chỗ cho ô chọn loại khối */
+  .block-head .input { flex-basis: calc(100% - 40px); margin-right: 0; }
+}
