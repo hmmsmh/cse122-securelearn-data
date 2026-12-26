@@ -1,3 +1,47 @@
-/* Xem thử một cuộc tấn công · pages/visitor/visitor-attack-preview.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-02).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Xem thử một cuộc tấn công · TASK-02 */
+.preview-simulation {
+  min-height: 180px;
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.preview-controls {
+  margin-top: var(--s4);
+  align-items: center;
+}
+
+.preview-controls .steps {
+  flex-wrap: wrap;
+}
+
+.preview-controls .step-dot {
+  flex: none;
+}
+
+.preview-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.preview-cta p { margin-top: var(--s1); }
+
+@media (max-width: 768px) {
+  .preview-controls { align-items: stretch; }
+  .preview-controls > .btn { flex: 1 1 calc(50% - var(--s2)); }
+  .preview-controls .steps { order: -1; width: 100%; }
+  .preview-controls .step-dot { flex: 1; }
+  .preview-cta { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .preview-simulation { padding: var(--s4); }
+  .preview-controls > .btn { width: 100%; }
+  .preview-cta { padding: var(--s4); }
+  .preview-cta .btn { width: 100%; }
+}

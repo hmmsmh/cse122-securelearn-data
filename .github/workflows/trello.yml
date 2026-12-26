@@ -1,0 +1,36 @@
+# Đưa thẻ Trello đi theo nhánh và PR. Cần hai secret TRELLO_KEY, TRELLO_TOKEN; chưa có thì bỏ qua.
+# Cách thêm: docs/huong-dan.md#trello. Chạy tay để đồng bộ lại: gh workflow run trello.yml
+name: Trello
+
+on:
+  push:
+    branches: ['feature/**']
+  pull_request:
+    types: [opened, reopened, closed]
+    branches: [dev]
+  pull_request_review:
+    types: [submitted]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: trello
+
+jobs:
+  dong-bo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - run: node scripts/trello.mjs
+        env:
+          TRELLO_KEY: ${{ secrets.TRELLO_KEY }}
+          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}

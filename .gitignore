@@ -9,3 +9,9 @@ db.local.json
 .DS_Store
 Thumbs.db
 .env
+test-results/
+playwright-report/
+
+# Mô tả PR và ghi chú phát hành đang soạn, lệnh submit và release dùng xong thì xóa
+PR.md
+RELEASE.md

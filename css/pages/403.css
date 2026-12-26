@@ -1,3 +1,50 @@
 /* Bạn không có quyền vào trang này · 403.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-01).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Khối giữa trang: hình mũi tên bị chặn, tiêu đề, một câu giải thích, hai nút */
+.error-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--s6);
+  padding: var(--s8) var(--s4);
+  text-align: center;
+}
+
+.error-body { display: grid; justify-items: center; gap: var(--s4); max-width: 62ch; }
+.error-body h1 { max-width: 22ch; }
+.error-actions { justify-content: center; }
+
+/* Mũi tên tấn công (đỏ) lao vào bức tường phòng thủ (trắng).
+   Vẽ bằng CSS để đổi được màu theo chế độ sáng/tối mà không cần tệp ảnh. */
+.error-mark { display: flex; align-items: center; gap: var(--s2); }
+
+.mark-arrow { position: relative; width: 108px; height: 6px; background: var(--attack); }
+.mark-arrow::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  border-left: 22px solid var(--attack);
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+}
+
+.mark-wall { flex: none; width: 8px; height: 88px; background: var(--text); }
+
+/* ---- Co giãn riêng của trang ---- */
+@media (max-width: 768px) {
+  .error-page { padding: var(--s7) var(--s4); gap: var(--s5); }
+  .mark-arrow { width: 84px; height: 5px; }
+  .mark-arrow::after { border-left-width: 18px; border-top-width: 14px; border-bottom-width: 14px; }
+  .mark-wall { width: 7px; height: 68px; }
+}
+
+@media (max-width: 480px) {
+  .error-page { padding: var(--s6) var(--s3); }
+  .error-actions { width: 100%; }
+  .error-actions .btn { flex: 1 1 100%; }
+  .mark-arrow { width: 64px; }
+  .mark-wall { height: 56px; }
+}
