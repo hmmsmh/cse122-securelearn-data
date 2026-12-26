@@ -106,7 +106,10 @@ function renderCount() {
   countLine.textContent = `${total.all} tài khoản, ${total.pending} đang chờ duyệt`;
 }
 
+let loadTicket = 0; // lần tải mới nhất; kết quả của lần cũ về sau thì bỏ, không vẽ đè
+
 async function load() {
+  const ticket = ++loadTicket;
   renderState(tableBox, 'loading');
   countLine.textContent = '';
   try {
@@ -120,11 +123,13 @@ async function load() {
         sort: state.sort,
       }),
     ]);
+    if (ticket !== loadTicket) return; // đã có lần tải mới hơn, kết quả này cũ
     total = { all: all.length, pending: all.filter((user) => user.status === 'pending').length };
     rows = shown;
     renderCount();
     renderTable();
   } catch (error) {
+    if (ticket !== loadTicket) return;
     countLine.textContent = '';
     renderState(tableBox, 'error', { text: error.message, onRetry: load });
   }
