@@ -1,3 +1,248 @@
-/* Học an toàn thông tin bằng cách xem tấn công diễn ra từng bước · index.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-02).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Trang chủ SecureLearn · TASK-02 */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--s7);
+  align-items: center;
+  min-height: 620px;
+}
+
+.hero-copy h1 {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 5.25vw, 4.75rem);
+  line-height: 1.02;
+}
+
+.hero-copy > p {
+  max-width: 58ch;
+  margin-top: var(--s5);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  color: var(--body);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+.sql-demo {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+}
+
+.demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-head h2 {
+  font-weight: 400;
+}
+
+.demo-body {
+  display: grid;
+  gap: var(--s5);
+  padding: var(--s6) var(--s5);
+}
+
+.demo-body .field {
+  gap: var(--s2);
+}
+
+.sql-output {
+  display: grid;
+  gap: var(--s2);
+}
+
+.sql-output .label {
+  color: var(--muted);
+}
+
+.sql-output .code {
+  min-height: 96px;
+  color: var(--body);
+}
+
+.sql-conclusion {
+  min-height: 88px;
+}
+
+.sql-conclusion .callout {
+  height: 100%;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+}
+
+.module {
+  display: grid;
+  align-content: start;
+  gap: var(--s3);
+  min-width: 0;
+  padding: var(--s6) var(--s5) var(--s5);
+  border-right: 1px solid var(--line);
+}
+
+.module:first-child {
+  padding-left: 0;
+}
+
+.module:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.module .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--attack);
+}
+
+.module h3 {
+  margin-top: var(--s3);
+  font-size: var(--fs-xl);
+}
+
+.module p {
+  color: var(--body);
+}
+
+.module .muted {
+  margin-top: var(--s2);
+}
+
+.chapter-list {
+  border-top: 1px solid var(--line);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(160px, 220px);
+  gap: var(--s5);
+  align-items: start;
+  padding: var(--s5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter-number {
+  color: var(--muted);
+  font-size: 2rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter h3 {
+  font-size: var(--fs-xl);
+}
+
+.chapter-summary {
+  margin-top: var(--s1);
+  color: var(--body);
+}
+
+.chapter-module {
+  color: var(--text);
+  text-align: right;
+}
+
+.feedback-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.feedback-cta p {
+  margin-top: var(--s1);
+}
+
+@media (max-width: 1024px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: var(--s7);
+  }
+
+  .hero-copy h1 {
+    max-width: 16ch;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    gap: var(--s6);
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+
+  .module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .module,
+  .module:first-child,
+  .module:last-child {
+    padding: var(--s6) 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .module:last-child {
+    border-bottom: 0;
+  }
+
+  .chapter {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: var(--s3) var(--s4);
+  }
+
+  .chapter-module {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .feedback-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-head {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: var(--s4);
+  }
+
+  .demo-body {
+    padding: var(--s5) var(--s4);
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .feedback-cta {
+    padding: var(--s4);
+  }
+
+  .feedback-cta .btn {
+    width: 100%;
+  }
+}

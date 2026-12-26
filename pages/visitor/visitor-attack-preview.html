@@ -24,16 +24,32 @@
         <p>Hai mô phỏng mẫu, xem được ngay không cần đăng nhập.</p>
       </div>
     </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-02, hạn 26/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Xem minh họa một cuộc tấn công phishing / brute-force</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-02-trang-khach</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-02">Mở hướng dẫn của màn hình này</a>
+
+    <section aria-labelledby="scenario-tabs-title">
+      <h2 class="sr-only" id="scenario-tabs-title">Chọn mô phỏng</h2>
+      <div class="tabs" id="scenario-tabs" role="tablist" aria-label="Các mô phỏng mẫu"></div>
+      <div id="scenario-state" aria-live="polite"></div>
+      <div class="preview-simulation" id="simulation" aria-live="polite"></div>
+      <div id="completion-callout"></div>
+      <div class="preview-controls cluster" id="preview-controls" hidden>
+        <button class="btn" type="button" data-prev>Bước trước</button>
+        <div class="steps" id="step-buttons" role="group" aria-label="Các bước mô phỏng"></div>
+        <button class="btn btn-primary" type="button" data-next>Bước tiếp</button>
+        <button class="btn" type="button" data-play>Tự chạy</button>
+      </div>
+    </section>
+
+    <section class="section preview-cta" aria-labelledby="preview-cta-title">
+      <div>
+        <h2 id="preview-cta-title">Muốn tự đổi dữ liệu đầu vào và bật phòng thủ?</h2>
+        <p>Tài khoản sinh viên mở cả 4 mô phỏng, lưu lại từng lượt chạy.</p>
+      </div>
+      <a class="btn btn-primary" href="../../register.html">Đăng ký học</a>
     </section>
   </main>
+  <footer class="footer">
+    <span>SecureLearn, bài tập lớn CSE122 của nhóm ĐáTan</span>
+    <span>Dữ liệu mô phỏng, không dùng để tấn công hệ thống thật</span>
+  </footer>
 </body>
 </html>

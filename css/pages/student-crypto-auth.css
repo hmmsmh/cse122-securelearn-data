@@ -1,3 +1,103 @@
 /* Mã hóa và xác thực · pages/student/student-crypto-auth.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+#lab-notice .callout { margin-bottom: var(--s5); }
+
+/* Tab: bài đã lưu có dấu tích */
+#lab-tabs .tab { display: inline-flex; flex: none; align-items: center; gap: var(--s2); }
+#lab-tabs .icon { width: 16px; height: 16px; color: var(--defense); }
+#lab-tabs .tab:focus-visible { outline-offset: -2px; } /* thanh tab cuộn ngang được nên viền vẽ ra ngoài sẽ bị cắt */
+
+/* Dùng chung cho sáu bài */
+.lab-output { font-size: var(--fs-lg); }
+.lab-question { background: var(--panel); border: 1px solid var(--line); }
+.lab-question summary { padding: var(--s3) var(--s4); color: var(--text); font-weight: 500; }
+.lab-question p { padding: 0 var(--s4) var(--s4); }
+.notes > * + * { margin-top: var(--s3); }
+#labs sup { line-height: 0; } /* số mũ không đẩy dòng cao thêm */
+
+/* Caesar: thanh trượt vuông góc cho hợp với các nút. Chrome và Firefox đặt tên hai bộ phận khác nhau nên phải viết hai lần */
+.range { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 4px; background: var(--line-strong); }
+.range::-moz-range-track { height: 4px; background: var(--line-strong); }
+.range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; appearance: none; background: var(--brand); }
+.range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 0; background: var(--brand); }
+
+/* Bảng chữ: mỗi ô có chữ gốc ở trên, chữ thay thế ở dưới */
+.alphabet { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); margin-top: var(--s1); border-left: 1px solid var(--line); font-family: var(--mono); text-align: center; }
+.alphabet span { display: block; padding: var(--s1) 0; border: solid var(--line); border-width: 1px 1px 0 0; }
+.alphabet span + span { border-bottom-width: 1px; color: var(--defense); }
+.alphabet .is-hit span { background: var(--text); color: var(--bg); font-weight: 700; }
+.alphabet .is-hit span + span { background: var(--defense); }
+
+/* Danh sách khóa mà kẻ nghe lén thử */
+.key-list { margin: var(--s3) 0 var(--s2); font-family: var(--mono); font-size: var(--fs-sm); }
+.key-list li { display: flex; gap: var(--s3); padding: var(--s1) var(--s2); color: var(--muted); overflow-wrap: anywhere; }
+.key-list .is-hit { background: var(--attack-soft); color: var(--attack); }
+.key-list .icon { margin-left: auto; }
+
+/* Mã băm: ký tự giống nhau để mờ, ký tự khác nhau nổi lên. Không dùng màu đỏ vì khác nhau không phải là nguy hiểm */
+.hash-code { color: var(--muted); }
+.hash-code mark { display: inline; background: var(--raised); color: var(--text); font-weight: 700; outline: 0; }
+
+/* Mật khẩu: nút ẩn, hiện nằm trong ô nhập */
+.password-box { position: relative; }
+.password-box .input { padding-right: var(--s7); }
+.password-box .btn { position: absolute; top: 0; right: 0; }
+#password-meter { gap: var(--s2); }
+
+/* Cây mật khẩu: vẽ bằng SVG trong drawTree() */
+.tree { width: 100%; margin-bottom: var(--s3); }
+.tree path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.tree rect { fill: var(--panel); stroke: var(--line-strong); }
+.tree circle { fill: var(--attack); }
+.tree text { fill: var(--muted); font-family: var(--mono); font-size: 16px; text-anchor: middle; }
+.tree .tree-count { fill: var(--text); font-family: var(--font); font-size: 14px; }
+.tree .is-hit path { stroke: var(--attack); stroke-width: 3; }
+.tree .is-hit rect { fill: var(--attack-soft); stroke: var(--attack); }
+.tree .is-hit text { fill: var(--attack); font-weight: 700; }
+
+/* Ma trận xác thực */
+#matrix-table :is(th, td) { padding-inline: var(--s3); }
+#matrix-table thead th { white-space: normal; } /* tên kiểu tấn công dài thì xuống dòng, bảng đỡ phải cuộn ngang */
+#matrix-table input { display: block; width: 24px; height: 24px; margin: 0; accent-color: var(--defense); }
+#matrix-table th .small { font-weight: 400; }
+#matrix-best, #matrix-reason { background: var(--raised); color: var(--text); }
+
+/* Mức chống của một ô. Trong bảng là nút bấm được, ở dòng ghép lại chỉ là chữ */
+.level { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-sm); vertical-align: middle; white-space: nowrap; }
+.level .icon { width: 18px; height: 18px; }
+.level.is-yes { color: var(--defense); }
+.level.is-part { color: var(--wait); }
+.level.is-no { color: var(--attack); }
+button.level { margin-left: calc(-1 * var(--s2)); padding: var(--s1) var(--s2); background: none; border: 1px solid transparent; }
+button.level:hover, button.level[aria-expanded="true"] { border-color: currentColor; }
+
+@media (max-width: 768px) {
+  /* Bảng RSA và bảng thời gian dò ít cột, số ngắn: giữ dạng bảng để so các dòng, không đổi thành thẻ */
+  .short-table .table { display: table; }
+  .short-table .table thead { position: static; display: table-header-group; clip-path: none; }
+  .short-table .table tbody { display: table-row-group; }
+  .short-table .table tr { display: table-row; }
+  .short-table .table :is(th, td) { display: table-cell; width: auto; padding: var(--s3) var(--s2); border-top: 1px solid var(--line); text-align: right; }
+  .short-table .table tr > :first-child { text-align: left; }
+  .short-table .table thead th { white-space: normal; } /* tên cột dài thì xuống dòng, còn số thì không */
+  .short-table .table tbody :is(th, td) { white-space: nowrap; }
+  .short-table .table :is(th, td)::before { content: none; }
+
+  /* Ma trận: mỗi cách xác thực là một thẻ, ô tích đứng cùng dòng với tên */
+  #matrix-table .table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s3); }
+  #matrix-table .table :is(th, td) { grid-column: 1 / -1; padding-inline: 0; }
+  #matrix-table .table td:first-child { grid-column: 1; }
+  #matrix-table .table th { grid-column: 2; text-align: left; }
+  #matrix-table .table :is(th, td:first-child)::before { content: none; }
+  #matrix-table #matrix-best td:first-child { display: none; }
+  #matrix-table #matrix-best th { grid-column: 1; }
+  #matrix-table #matrix-reason td { grid-column: 1 / -1; display: block; text-align: left; }
+  button.level { margin: 0 calc(-1 * var(--s2)) 0 0; }
+}
+
+@media (max-width: 480px) {
+  .alphabet { grid-template-columns: repeat(13, minmax(0, 1fr)); } /* 26 chữ chia hai hàng, đủ rộng để đọc */
+}

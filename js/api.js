@@ -26,11 +26,17 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /* ---------- Nguồn 1: JSON Server ---------- */
 async function request(path, method = 'GET', body) {
-  const response = await fetch(new URL(`/${path}`, location.origin), {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let response;
+  try {
+    response = await fetch(new URL(`/${path}`, location.origin), {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    // fetch chỉ ném lỗi khi không tới được máy chủ, kèm câu tiếng Anh “Failed to fetch”
+    throw new ApiError('Không kết nối được JSON Server. Kiểm tra cửa sổ đang chạy npm start.');
+  }
   if (!response.ok) throw new ApiError(`JSON Server trả về mã ${response.status} cho /${path}`);
   return response.json();
 }

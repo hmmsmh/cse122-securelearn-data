@@ -23,16 +23,68 @@
         <p>Gửi chủ đề bảo mật bạn thấy còn thiếu. Quản trị viên đọc và trả lời từng góp ý.</p>
       </div>
     </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-02, hạn 26/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Đề xuất chủ đề bảo mật cần bổ sung, xem trạng thái góp ý</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-02-trang-khach</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-03">Mở hướng dẫn của màn hình này</a>
+
+    <section class="split feedback-intro" aria-labelledby="feedback-form-title">
+      <form class="card feedback-form" id="feedback-form" novalidate>
+        <h2 id="feedback-form-title">Gửi góp ý</h2>
+        <div class="form-2">
+          <div class="field">
+            <label for="feedback-name">Tên của bạn</label>
+            <input class="input" id="feedback-name" name="name" type="text" maxlength="40" placeholder="Để trống thì hiện là “Khách”" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label class="required" for="feedback-attack-type">Loại tấn công</label>
+            <select class="input" id="feedback-attack-type" name="attackType" aria-describedby="attackType-error">
+              <option value="">Chọn loại tấn công</option>
+              <option>Phishing</option>
+              <option>Brute-force</option>
+              <option>SQL Injection</option>
+              <option>XSS</option>
+              <option>Khác</option>
+            </select>
+            <p class="field-error" id="attackType-error"></p>
+          </div>
+          <div class="field wide">
+            <label class="required" for="feedback-topic">Chủ đề</label>
+            <input class="input" id="feedback-topic" name="topic" type="text" maxlength="80" aria-describedby="topic-error">
+            <p class="field-error" id="topic-error"></p>
+          </div>
+          <div class="field wide">
+            <label class="required" for="feedback-reason">Vì sao cần chủ đề này?</label>
+            <textarea class="input" id="feedback-reason" name="reason" maxlength="300" aria-describedby="reason-error reason-count"></textarea>
+            <div class="field-meta"><p class="hint" id="reason-count">0/300 ký tự, tối thiểu 20</p><p class="field-error" id="reason-error"></p></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Gửi góp ý</button>
+      </form>
+
+      <aside class="after-submit" aria-labelledby="after-submit-title">
+        <h2 id="after-submit-title">Sau khi gửi</h2>
+        <ol class="after-submit-list">
+          <li><span>1</span><p>Góp ý ở trạng thái Đang chờ.</p></li>
+          <li><span>2</span><p>Quản trị viên duyệt hoặc từ chối, kèm lời giải thích.</p></li>
+          <li><span>3</span><p>Chủ đề được duyệt sẽ vào bộ tình huống.</p></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="recent-feedback-title">
+      <div class="section-head feedback-list-head">
+        <h2 id="recent-feedback-title">Góp ý gần đây</h2>
+        <div class="chips" role="group" aria-label="Lọc góp ý">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button class="chip" type="button" data-filter="pending" aria-pressed="false">Đang chờ</button>
+          <button class="chip" type="button" data-filter="approved" aria-pressed="false">Đã duyệt</button>
+          <button class="chip" type="button" data-filter="rejected" aria-pressed="false">Bị từ chối</button>
+        </div>
+      </div>
+      <div id="feedback-list" aria-live="polite"></div>
     </section>
   </main>
+  <footer class="footer">
+    <span>SecureLearn, bài tập lớn CSE122 của nhóm ĐáTan</span>
+    <span>Dữ liệu mô phỏng, không dùng để tấn công hệ thống thật</span>
+  </footer>
 </body>
 </html>

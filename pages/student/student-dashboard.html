@@ -25,16 +25,58 @@
           <p>Làm tiếp chỗ đang dở, xem điểm và đọc bài giảng.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Vũ Gia Huy dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-10, hạn 25/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Xem điểm, mức hoàn thành các module, đọc bài giảng</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-10-tien-do-ma-hoa</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV2-vu-gia-huy.md#man-04">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="page-state"></div>
+      <div id="dashboard" hidden>
+        <section class="card next-step" id="next-step" aria-labelledby="next-title"></section>
+        <div class="split section">
+          <div class="stack dashboard-main">
+            <section aria-labelledby="submissions-title">
+              <div class="section-head">
+                <h2 id="submissions-title">Bài đã nộp</h2>
+                <div class="chips" id="submission-filter">
+                  <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+                  <button class="chip" type="button" data-filter="pending" aria-pressed="false">Đang chờ</button>
+                  <button class="chip" type="button" data-filter="graded" aria-pressed="false">Đã chấm</button>
+                </div>
+              </div>
+              <div id="submission-list"></div>
+            </section>
+            <section aria-labelledby="lessons-title">
+              <div class="section-head">
+                <h2 id="lessons-title">Bài giảng</h2>
+                <div class="chips" id="lesson-filter">
+                  <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+                  <button class="chip" type="button" data-filter="todo" aria-pressed="false">Chưa học</button>
+                  <button class="chip" type="button" data-filter="done" aria-pressed="false">Đã học</button>
+                </div>
+              </div>
+              <div class="stack lesson-list" id="lesson-list"></div>
+            </section>
+          </div>
+          <aside class="card" aria-labelledby="progress-title">
+            <h2 id="progress-title">Tiến độ của bạn</h2>
+            <div class="stack" id="progress-list"></div>
+          </aside>
+        </div>
+      </div>
+      <dialog class="dialog" id="feedback-dialog" aria-labelledby="feedback-title"></dialog>
+      <dialog class="dialog lesson-dialog" id="lesson-dialog" aria-labelledby="lesson-title">
+        <div class="lesson-head">
+          <p class="small muted" id="lesson-place"></p>
+          <button class="btn btn-ghost btn-icon" type="button" id="close-lesson" aria-label="Đóng bài giảng">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#x"></use></svg>
+          </button>
+        </div>
+        <h2 id="lesson-title" tabindex="-1">Bài giảng</h2>
+        <div id="lesson-body"></div>
+        <p class="field-error" id="lesson-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="btn" type="button" id="next-lesson">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-right"></use></svg>Bài tiếp theo
+          </button>
+          <button class="btn btn-primary" type="button" id="mark-learned">Đánh dấu đã học</button>
+        </div>
+      </dialog>
     </main>
   </div>
 </body>
