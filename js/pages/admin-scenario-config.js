@@ -677,7 +677,7 @@ function feedbackItem(row) {
       <p>${escapeHtml(row.reason)}</p>
       <div class="field">
         <label class="small" for="reply-${row.id}">Trả lời góp ý</label>
-        <textarea class="input" id="reply-${row.id}" data-reply="${row.id}">${escapeHtml(row.reply ?? '')}</textarea>
+        <textarea class="input" id="reply-${row.id}" data-reply="${row.id}" aria-describedby="reply-${row.id}-error">${escapeHtml(row.reply ?? '')}</textarea>
         <p class="field-error" id="reply-${row.id}-error"></p>
       </div>
       <div class="cluster feedback-actions">

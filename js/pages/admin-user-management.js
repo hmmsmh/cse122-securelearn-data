@@ -147,15 +147,22 @@ function clearFilters() {
 
 /* ---------- 2. Duyệt, từ chối, vô hiệu hóa, khôi phục ---------- */
 
-/** Chạy một thao tác ghi dữ liệu: khóa nút để bấm hai lần không ghi hai lần, xong thì báo và vẽ lại. */
+/** Chạy một thao tác ghi dữ liệu: khóa nút để bấm hai lần không ghi hai lần, xong thì báo và vẽ lại.
+    Khóa cả cặp nút thao tác của dòng, không chỉ nút vừa bấm: bấm nút đối nghịch trong lúc chờ
+    (Duyệt rồi Từ chối) sẽ ghi hai lệnh chồng nhau trên cùng một tài khoản. */
 async function act(button, task, message) {
-  button.disabled = true;
+  const cell = button.closest('td.actions');
+  const buttons = cell ? [...cell.querySelectorAll('button')] : [button];
+  const wasDisabled = buttons.map((item) => item.disabled);
+  for (const item of buttons) item.disabled = true;
   try {
     await task();
     toast(message);
-    await load();
+    await load(); // vẽ lại bảng nên nút cũ không còn dùng
   } catch (error) {
-    button.disabled = false;
+    buttons.forEach((item, i) => {
+      item.disabled = wasDisabled[i];
+    });
     toast(error.message, 'attack');
   }
 }
