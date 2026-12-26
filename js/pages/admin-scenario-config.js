@@ -633,17 +633,22 @@ async function saveAccess(button) {
     return;
   }
   button.disabled = true;
+  let saved = 0;
   try {
     for (const { row, now } of changes) {
       await api.update('rolePermissions', row.id, now); // chỉ dòng có đổi
+      // Ghi xong dòng nào thì dòng đó thành bản đã lưu; dòng lỗi vẫn ở trạng thái chưa lưu.
+      accessSaved[row.id] = Object.fromEntries(ROLES.map(([role]) => [role, permissionOn(now[role])]));
+      saved += 1;
     }
     accessRows = await api.list('rolePermissions', { sort: 'id' });
     rememberAccess();
     renderAccess();
     toast(`Đã lưu ${changes.length} thay đổi quyền.`);
   } catch (error) {
-    button.disabled = false;
-    toast(error.message, 'attack');
+    // Lỗi giữa đường: đã ghi được mấy dòng thì giữ, các dòng còn lại vẫn tính là chưa lưu.
+    updateDirty();
+    toast(saved ? `Đã lưu ${saved}/${changes.length} thay đổi. ${error.message}` : error.message, 'attack');
   }
   button.disabled = false;
 }
