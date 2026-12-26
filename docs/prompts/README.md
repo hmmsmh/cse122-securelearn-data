@@ -6,6 +6,7 @@ Mở agent trong thư mục dự án, gõ một câu dưới đây. Agent đọc
 | --- | --- |
 | Làm hết việc của mình | `Tôi là Bách. Làm hết việc của tôi.` |
 | Làm một việc | `Làm TASK-04` |
+| Merge việc đã làm xong, PR còn mở | `Nộp TASK-04` |
 | Xem nhóm tới đâu | `Nhóm đang tới đâu?` |
 | Xem một trang | `Chạy web cho tôi xem màn 05` |
 | Sửa một lỗi | `Sửa lỗi: bấm Nộp bài hai lần thì ra hai bài` |
@@ -86,7 +87,7 @@ Kiểm tra từng thứ, có rồi thì bỏ qua.
 Quay ngày 29/12, theo [trang quay video](../video-obs.md).
 
 1. Nhánh `feature/video-<tên>` từ `dev` mới nhất (đã có thì dùng tiếp). Lần đầu đẩy luôn bằng `git push -u origin HEAD`, để lúc quay sinh viên chỉ cần gõ `git push`. `npm start`, mở trang trong trình duyệt, mở ảnh mockup và ba tệp HTML, CSS, JavaScript của màn trong trình soạn mã.
-2. Đưa sinh viên một tờ nhắc vừa một màn hình, gạch đầu dòng theo [bảy mục đề yêu cầu](../video-obs.md#bảy-mục-đề-yêu-cầu): vấn đề và mục tiêu của màn, hai lý do thiết kế, đường đi của dữ liệu kèm tệp và dòng, thay đổi nhỏ gợi ý, câu commit. Không viết lời thoại để đọc.
+2. Đưa sinh viên một tờ nhắc vừa một màn hình, gạch đầu dòng theo [bảy mục đề yêu cầu](../video-obs.md#bảy-mục-đề-yêu-cầu): vấn đề và mục tiêu của màn, hai lý do thiết kế, trang thật khác mockup chỗ nào và vì sao (đặt ảnh trong `docs/screens` cạnh `design/mockups`), đường đi của dữ liệu kèm tệp và dòng, thay đổi nhỏ gợi ý, câu commit. Không viết lời thoại để đọc.
 3. Sinh viên tự sửa và tự commit trong lúc quay. Đó là minh chứng đề đòi nên không làm thay.
 
 ## Quay xong màn xx

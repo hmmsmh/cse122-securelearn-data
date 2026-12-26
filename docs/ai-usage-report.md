@@ -25,8 +25,8 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Trang 404 trên GitHub Pages mất CSS khi địa chỉ sai nằm sâu nhiều cấp | Đường dẫn tương đối tính từ địa chỉ sai | Đặt thẻ `base` khi chạy trên `github.io` |
 | Thông báo nổi mất màu, icon trong nút bị phóng to | Bộ chọn CSS quá rộng, đè lên lớp khác | Thu hẹp bộ chọn `.toast` và `.state > .icon` |
 | JSON Server thỉnh thoảng báo “Failed to fetch” khi ghi liên tiếp | Cờ `--watch` làm máy chủ tự khởi động lại mỗi lần dữ liệu đổi | Bỏ cờ đó trong lệnh `npm start` |
-| Trong Figma, khối đỏ che mất dòng lệnh ở khung 01 (máy tính, điện thoại) và 02 (điện thoại) | Đoạn tô màu bị ngắt làm hai dòng, công cụ nhập hiểu sai vị trí | Sửa CSS và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-02 |
-| Trong Figma, khung 22 lặp một dòng thông báo | Bản vẽ tự thêm dòng đã có sẵn trong dữ liệu mẫu | Sửa bản vẽ và ảnh mockup. Khung trong Figma chưa sửa, thuộc TASK-05 |
+| Trong Figma, khối đỏ che mất dòng lệnh ở khung 01 (máy tính, điện thoại) và 02 (điện thoại) | Đoạn tô màu bị ngắt làm hai dòng, công cụ nhập hiểu sai vị trí | Sửa CSS và ảnh mockup. Khung trong Figma chưa sửa, ảnh trong `design/mockups` là bản đúng |
+| Trong Figma, khung 22 lặp một dòng thông báo | Bản vẽ tự thêm dòng đã có sẵn trong dữ liệu mẫu | Sửa bản vẽ và ảnh mockup. Khung trong Figma chưa sửa, ảnh trong `design/mockups` là bản đúng |
 | Khung mô phỏng tràn ngang ở 360px | Cột đặt cứng 400px | Bố cục riêng cho màn hẹp |
 
 **Quy trình làm việc với agent.** Thành viên gõ một câu, ví dụ `Làm TASK-04`. Agent đọc đặc tả, viết mã, viết bài thử, chạy bằng trình duyệt thật, commit, mở PR và merge khi mục “Kiểm tra” xanh. Sau đó người phụ trách trả lời câu hỏi về đoạn mã đó và tự gõ một thay đổi nhỏ (`Hỏi tôi TASK-04`). Quy tắc agent phải theo nằm trong [AGENTS.md](../AGENTS.md). Agent không được viết thay hai cột “Tự sửa phần nào” và “Điều học được”.

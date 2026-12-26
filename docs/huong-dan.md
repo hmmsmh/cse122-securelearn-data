@@ -6,6 +6,7 @@ Mở agent AI trong thư mục dự án và gõ một câu. Agent tự tạo nh�
 | --- | --- |
 | Làm hết việc của mình | `Tôi là Bách. Làm hết việc của tôi.` |
 | Làm một việc | `Làm TASK-04` |
+| Merge việc đã làm xong, PR còn mở | `Nộp TASK-04` |
 | Kiểm tra mình đã hiểu, điền nốt khai báo AI | `Hỏi tôi TASK-04` |
 | Nhận xét PR của bạn cùng nhóm | `Tôi là Bách. Duyệt PR giúp tôi.` |
 | Xem nhóm tới đâu | `Nhóm đang tới đâu?` |
@@ -84,7 +85,7 @@ Việc nào không ghi giờ thì hạn là 22:00. Ba việc của ngày 28 nố
 
 ## Việc agent không làm thay được
 
-- Đăng nhập GitHub lần đầu, nhận lời mời vào Trello và Figma.
+- Đăng nhập GitHub lần đầu, nhận lời mời vào Trello.
 - Trả lời câu hỏi trong `Hỏi tôi TASK-xx`. Hai cột “Tự sửa phần nào” và “Điều học được” trong [khai báo AI](ai-usage-report.md) chỉ ghi lời của bạn.
 - Quay video có mặt và giọng của mình, tự commit một thay đổi nhỏ trong lúc quay.
 - Bảo vệ trước giảng viên, nộp link lên LMS, đánh giá chéo.

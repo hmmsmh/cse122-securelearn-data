@@ -3,6 +3,7 @@
    trang thiếu khung chung, và db.json hỏng. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
+import { missingParts, tasks } from './github.mjs';
 
 const files = new Set(
   readdirSync('.', { recursive: true, withFileTypes: true })
@@ -31,6 +32,10 @@ for (const [entity, rows] of Object.entries(db)) {
   const ids = rows.map((row) => row.id);
   if (new Set(ids).size !== ids.length) problems.push(`db.json: ${entity} có id trùng nhau`);
 }
+
+// PR trên GitHub từ nhánh của một TASK phải có đủ màn, bài thử riêng, khai báo AI. Trên máy thì npm run submit hỏi việc này.
+const task = tasks.find((row) => row.branch === process.env.GITHUB_HEAD_REF);
+if (task) problems.push(...missingParts(task).map((part) => `${task.id} còn thiếu ${part}`));
 
 if (problems.length) {
   console.error(`${problems.length} lỗi:\n- ${problems.join('\n- ')}`);

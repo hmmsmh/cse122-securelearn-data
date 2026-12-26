@@ -76,7 +76,7 @@ for (const screen of screens) {
         await expect(guest).toHaveURL(/login\.html\?next=/);
         if (need === 'any') return;
         const other = await open(screen.path, need === 'student' ? 'teacher' : 'student');
-        await expect(other).toHaveURL(new RegExp(`403\\.html\\?can=${need}`));
+        await expect(other, 'Sai vai trò thì trang 403 phải nói trang này dành cho ai. guard() trong js/main.js xét data-role trước, data-feature sau').toHaveURL(new RegExp(`403\\.html\\?can=${need}`));
         await settle(other);
       });
     }

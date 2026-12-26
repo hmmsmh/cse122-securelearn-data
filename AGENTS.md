@@ -17,7 +17,8 @@ Tạo nhánh, viết mã, thử, commit, đẩy lên, mở PR, chờ kiểm tra,
 | Sinh viên gõ | Bạn làm |
 | --- | --- |
 | `Làm TASK-04` | Mục [Làm một việc](#làm-một-việc) ngay dưới đây |
-| `Tôi là Bách. Làm hết việc của tôi.` | `npm run progress`, rồi làm lần lượt từng việc chưa xong của người đó theo hạn, mỗi việc trọn một vòng. Việc nào phải chờ người khác thì để lại, nói rõ đang chờ ai |
+| `Nộp TASK-04` | Việc đã làm xong trên nhánh mà chưa merge, kể cả khi PR đã mở sẵn: rà lại bước 4 đến 8, rồi `npm run submit` |
+| `Tôi là Bách. Làm hết việc của tôi.` | `npm run progress`, rồi làm các việc của người đó theo hạn. “chờ merge”: làm như `Nộp TASK-xx`. “còn thiếu”: bổ sung trên nhánh `fix/bo-sung-task-xx`. Chưa làm: trọn một vòng. Phải chờ người khác thì để lại, nói rõ đang chờ ai |
 | `Nhóm đang tới đâu?` | `npm run progress`, rồi nói gọn: xong gì, trễ gì, mỗi người gõ câu nào tiếp theo |
 | `Chạy web cho tôi xem màn 05` | `npm start` chạy nền, mở đúng trang đó trong trình duyệt, nói tài khoản để đăng nhập |
 | `Cài máy`, `Sửa lỗi: …`, `Duyệt PR giúp tôi`, `Hỏi tôi TASK-04`, `Luyện bảo vệ màn 05`, `Chuẩn bị quay màn 05`, `Quay xong màn 05: <link>`, `Cập nhật trang demo`, `Phát hành v1.0` | Mục cùng tên trong [docs/prompts/README.md](docs/prompts/README.md) |
@@ -42,7 +43,7 @@ Cần biết đang giúp ai mà câu lệnh không nói thì chạy `gh api user
 6. **Nhìn bằng mắt.** `npm run shots -- -g "05 "` chụp màn 05 vào `docs/screens`. Mở ảnh, đặt cạnh mockup, sửa chỗ lệch. Commit ảnh cuối cùng.
 7. **Khai báo.** Trong `docs/ai-usage-report.md`, dòng của việc này, điền đúng sự thật: công cụ, prompt chính, phần AI sinh, lỗi gặp phải, cách kiểm chứng. Để trống hai cột "Tự sửa phần nào" và "Điều học được", đó là lời của sinh viên. Commit bằng `docs:`.
 8. **Viết `PR.md`** ở thư mục gốc, 3 đến 6 gạch đầu dòng: đổi gì, vì sao chọn cách đó, điều gì chưa kiểm chứng. Nhánh không phải của một TASK thì thêm dòng đầu `# <tên PR>`. Tệp này không commit.
-9. **Chạy `npm run submit`.** Lệnh này gộp `dev` mới nhất, kiểm tra lại, đẩy nhánh, mở PR kèm ảnh, chờ mục "Kiểm tra" xanh, merge vào `dev`, xóa nhánh. Bị dừng ở đâu thì sửa theo lời nhắc rồi chạy lại. Chờ vài phút là bình thường.
+9. **Chạy `npm run submit`.** Lệnh này gộp `dev` mới nhất, kiểm tra lại, đẩy nhánh, mở PR kèm ảnh, chờ mục "Kiểm tra" xanh, merge vào `dev`, xóa nhánh. Bị dừng ở đâu thì sửa theo lời nhắc rồi chạy lại. Chờ vài phút là bình thường. Không mở PR hay merge bằng cách khác, và không chờ ai duyệt: nhận xét đến sau khi merge vẫn được.
 10. **Báo sinh viên** trong vài dòng: link PR, màn nào đã chạy, điều gì chưa kiểm chứng. Nhắc gõ `Hỏi tôi TASK-xx`.
 
 **Chỉ dừng lại hỏi khi:** cần sinh viên đăng nhập; trong thư mục có thay đổi chưa commit mà bạn không biết của ai; xung đột Git mà không rõ phải giữ bên nào; một lỗi sửa ba lần chưa được. Đặc tả có chỗ chưa rõ thì chọn cách đơn giản nhất khớp với mockup, ghi lại trong `PR.md`.
@@ -80,7 +81,7 @@ Sửa những tệp ghi trong đặc tả. Việc cần đụng tới tệp củ
 | `js/pages/<trang>.js` | Lấy dữ liệu, vẽ, bắt sự kiện. |
 
 - Khi bắt đầu dựng một trang, xóa cả khối `<section class="todo">`. Bài thử chung chỉ chạy cho trang không còn khối này.
-- `data-role` trên `<body>` quyết định ai được vào. `data-feature` nối với bảng `rolePermissions`. Không xóa hai thuộc tính này.
+- `data-role` trên `<body>` quyết định ai được vào, luôn xét trước. `data-feature` nối với bảng `rolePermissions`, để quản trị viên tắt một tính năng của đúng vai trò đó. Không xóa hai thuộc tính này.
 - Đầu trang và thanh bên do `js/main.js` vẽ. Không viết tay lại trong HTML.
 - Mỗi trang có đúng một `h1`. Dưới đó là `h2` rồi `h3`, không nhảy cấp.
 

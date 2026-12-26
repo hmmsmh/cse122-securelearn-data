@@ -6,7 +6,7 @@
      npm run submit -- --open-only    mở PR rồi dừng, để người khác xem trước khi merge */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
-import { declaration, github, people, REPO, screens, tasks, waitForChecks } from './github.mjs';
+import { github, missingParts, people, REPO, screens, tasks, waitForChecks } from './github.mjs';
 
 const TYPES = /^(feat|fix|style|refactor|docs)(\([^)]+\))?: \S/;
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -63,15 +63,8 @@ if (badNames.length) stop(`câu commit phải mở đầu bằng feat: fix: styl
 const changed = lines(git('diff', '--name-only', 'origin/dev...HEAD'));
 
 /* ---------- 2. Đủ phần của việc ---------- */
-if (task) {
-  const own = screens.filter((screen) => task.screens.includes(screen.no));
-  const stubs = own.filter((screen) => readFileSync(screen.path, 'utf8').includes('class="todo"'));
-  if (stubs.length) stop(`${task.id} còn màn chưa dựng: ${stubs.map((s) => `${s.no} ${s.name}`).join(', ')}`);
-  const untested = own.filter((screen) => !existsSync(`tests/${screen.slug}.spec.mjs`));
-  if (untested.length) stop(`chưa có bài thử riêng: ${untested.map((s) => `tests/${s.slug}.spec.mjs`).join(', ')}. Cách viết: đầu tệp tests/helpers.mjs`);
-  const cells = declaration(task.id);
-  if ([1, 2, 3, 5, 6].some((i) => !cells[i])) stop(`dòng ${task.id} trong docs/ai-usage-report.md còn trống: công cụ, prompt chính, phần AI sinh, lỗi gặp phải, cách kiểm chứng.`);
-}
+const missing = task ? missingParts(task) : [];
+if (missing.length) stop(`${task.id} còn thiếu:\n${missing.join('\n')}\nCách viết bài thử: đầu tệp tests/helpers.mjs`);
 
 let [pull] = github(`pulls?state=open&base=dev&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
 const draft = existsSync('PR.md') ? readFileSync('PR.md', 'utf8') : '';
