@@ -37,6 +37,8 @@ const feedbackBox = document.querySelector('#feedback-list');
 
 const state = { tab: '', sampleSearch: '', sampleType: '', sampleStatus: '', feedbackFilter: 'all' };
 const loaded = { samples: false, program: false, access: false, feedback: false };
+/** Đang ghi bảng quyền: khóa ô quyền, Hoàn tác và cả việc đổi tab cho tới khi lượt lưu xong. */
+let savingAccess = false;
 
 /* ==========================================================================
    1. Bốn tab: mở tab, đổi tab, nhớ tab trên địa chỉ
@@ -66,9 +68,16 @@ function drawTabs() {
 }
 
 /** Đổi tab. Quyền đang sửa dở thì hỏi lại trước, vì đổi tab mà không lưu là mất công gõ.
-    Lúc mở trang không có ?tab= thì giữ nguyên địa chỉ, chỉ ghi ?tab= khi người dùng tự đổi tab. */
+    Lúc mở trang không có ?tab= thì giữ nguyên địa chỉ, chỉ ghi ?tab= khi người dùng tự đổi tab.
+    Trả về true khi tab thật sự được chuyển: người dùng Hủy hộp thoại xác nhận thì không chuyển,
+    nên chỗ gọi chỉ đưa con trỏ tới tab đích khi tab đó đã thành tab đang chọn. */
 async function openTab(name, { ask = true, remember = true } = {}) {
-  if (!TABS.includes(name)) return;
+  if (!TABS.includes(name)) return false;
+  // Đang ghi bảng quyền thì không rời tab: đổi tab lúc này dễ bỏ dở lượt lưu và bỏ mất ô vừa sửa.
+  if (savingAccess && name !== state.tab) {
+    toast('Đang lưu quyền, đợi xong rồi đổi tab.', 'wait');
+    return false;
+  }
   if (ask && name !== state.tab && dirtyChanges().length) {
     const yes = await confirmBox({
       title: 'Còn thay đổi chưa lưu',
@@ -76,13 +85,14 @@ async function openTab(name, { ask = true, remember = true } = {}) {
       confirmLabel: 'Bỏ thay đổi',
       danger: true,
     });
-    if (!yes) return;
+    if (!yes) return false;
     restoreAccess(); // trả các ô về bản đã lưu trước khi rời tab
   }
   state.tab = name;
   drawTabs();
   if (remember) rememberTab(name);
   await ensureLoaded(name);
+  return true;
 }
 
 /** Mỗi tab chỉ tải dữ liệu lần đầu mở. Lỗi thì lần mở sau thử lại. */
@@ -106,7 +116,10 @@ function setupTabs() {
     event.preventDefault();
     const now = TABS.indexOf(state.tab);
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? TABS.length - 1 : (now + step + TABS.length) % TABS.length;
-    openTab(TABS[next]).then(() => document.querySelector(`#tab-${TABS[next]}`).focus());
+    // Chỉ đưa con trỏ tới tab đích khi tab đó đã thật sự được chọn: Hủy hộp thoại thì con trỏ ở lại.
+    openTab(TABS[next]).then((moved) => {
+      if (moved) document.querySelector(`#tab-${TABS[next]}`).focus();
+    });
   });
 }
 
@@ -251,6 +264,14 @@ async function handleSampleAction(button) {
   }
 }
 
+/** Câu báo sau khi bật "Cho khách xem". Trang khách chỉ hiện tình huống đã published, nên bật cờ
+    trên bản nháp hay tình huống đang bị vô hiệu hóa không có nghĩa là khách đã thấy được. */
+function visitorNotice(row) {
+  if (row.status === 'published') return 'Khách đã xem được tình huống này.';
+  if (row.status === 'disabled') return 'Đã bật cho khách xem. Tình huống đang bị vô hiệu hóa nên khách chưa thấy, khôi phục mới hiện.';
+  return 'Đã bật cho khách xem. Tình huống còn là bản nháp nên khách chưa thấy, mở tình huống mới hiện.';
+}
+
 async function handleSampleChange(input) {
   const id = Number(input.dataset.visitor);
   const on = input.checked;
@@ -260,7 +281,7 @@ async function handleSampleChange(input) {
     await api.update('attackScenarios', id, { isPublicSample: on });
     const row = sampleRows.find((item) => item.id === id);
     if (row) row.isPublicSample = on;
-    toast(on ? 'Khách đã xem được tình huống này.' : 'Đã ẩn tình huống khỏi trang Mô phỏng mẫu.');
+    toast(on ? visitorNotice(row ?? {}) : 'Đã ẩn tình huống khỏi trang Mô phỏng mẫu.');
   } catch (error) {
     toast(error.message, 'attack');
     renderSamples();
@@ -626,13 +647,25 @@ function restoreAccess() {
   updateDirty();
 }
 
+/** Khóa các ô quyền và nút Hoàn tác trong lúc ghi; trả về hàm mở khóa theo trạng thái cũ. */
+function lockAccessEditing() {
+  const fields = [undoAccessButton, ...accessBox.querySelectorAll('input[data-role]')];
+  const wasDisabled = fields.map((field) => field.disabled);
+  for (const field of fields) field.disabled = true;
+  return () => fields.forEach((field, i) => {
+    field.disabled = wasDisabled[i];
+  });
+}
+
 async function saveAccess(button) {
   const changes = dirtyChanges();
   if (!changes.length) {
     toast('Chưa có thay đổi nào để lưu.', 'wait');
     return;
   }
+  savingAccess = true;
   button.disabled = true;
+  const unlock = lockAccessEditing(); // ghi xong mới cho sửa tiếp: ô đổi giữa lượt lưu sẽ mất dấu
   let saved = 0;
   try {
     for (const { row, now } of changes) {
@@ -650,6 +683,8 @@ async function saveAccess(button) {
     updateDirty();
     toast(saved ? `Đã lưu ${saved}/${changes.length} thay đổi. ${error.message}` : error.message, 'attack');
   }
+  unlock();
+  savingAccess = false;
   button.disabled = false;
 }
 

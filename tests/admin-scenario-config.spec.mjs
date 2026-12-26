@@ -310,3 +310,79 @@ for (const tab of ['samples', 'program', 'access', 'feedback']) {
     });
   }
 }
+
+/* ---------- 8. Bật "Cho khách xem": câu báo phải đúng trạng thái ---------- */
+
+test('bật Cho khách xem: tình huống đã mở mới báo khách xem được, bản nháp và bị vô hiệu hóa thì nói rõ còn chờ', async ({ open }) => {
+  const admin = await open(`${CONFIG}?tab=samples`, 'admin');
+  const toasts = admin.locator('.toasts');
+  // Chọn dòng theo mã trong dữ liệu, không theo tiêu đề: 1 đang mở, 5 là bản nháp, 6 đang bị vô hiệu hóa.
+  // Bấm cả nhãn .switch chứ không bấm ô: ô bị tấm trượt phủ lên, bấm nhãn cũng là thao tác thật của người dùng.
+  const sampleRow = (id) => admin.locator('.sample-table tr').filter({ has: admin.locator(`input[data-visitor="${id}"]`) });
+  const toggle = (id) => sampleRow(id).locator(`label.switch`);
+  const isOn = (id) => sampleRow(id).locator(`input[data-visitor="${id}"]`).isChecked();
+
+  await toggle(1).click();
+  await expect(toasts).toContainText('Khách đã xem được tình huống này.');
+  await expect(toasts).not.toContainText('bản nháp');
+  expect(await isOn(1)).toBe(true);
+
+  await toggle(5).click();
+  await expect(toasts).toContainText('Tình huống còn là bản nháp nên khách chưa thấy');
+
+  await admin.locator('#sample-status').selectOption('disabled');
+  await toggle(6).click();
+  await expect(toasts).toContainText('đang bị vô hiệu hóa nên khách chưa thấy');
+  expect((await rows(admin, 'attackScenarios')).find((row) => row.id === 6).isPublicSample).toBe(true);
+});
+
+/* ---------- 9. Đang lưu quyền: khóa ô, Hoàn tác và đổi tab ---------- */
+
+test('đang lưu quyền: ô quyền và Hoàn tác bị khóa, đổi tab bị chặn tới khi ghi xong', async ({ open }) => {
+  const admin = await open(`${CONFIG}?tab=access`, 'admin');
+  const feedbackRow = admin.locator('.access-table tr', { hasText: 'Góp ý chủ đề' });
+  const visitor = feedbackRow.locator('input[data-role="visitor"]');
+  await visitor.uncheck();
+
+  // Làm chậm lượt ghi để bắt được trạng thái đang lưu.
+  await admin.evaluate(async () => {
+    const { api } = await import(new URL('js/api.js', document.querySelector('.logo').href).href);
+    const real = api.update.bind(api);
+    api.update = async (...args) => {
+      await new Promise((done) => setTimeout(done, 600));
+      return real(...args);
+    };
+  });
+
+  await admin.locator('#save-access').click();
+  await expect(admin.locator('#undo-access')).toBeDisabled();
+  await expect(visitor).toBeDisabled();
+
+  await admin.getByRole('tab', { name: 'Tình huống mẫu' }).click();
+  await expect(admin.locator('.toasts')).toContainText('Đang lưu quyền, đợi xong rồi đổi tab.');
+  await expect(admin.locator('#panel-access')).toBeVisible();
+
+  await expect(admin.locator('.toasts')).toContainText('Đã lưu 1 thay đổi quyền.');
+  await expect(admin.locator('#access-dirty')).toHaveText('Không có thay đổi nào chưa lưu');
+  await expect(visitor).toBeEnabled();
+  await expect(admin.locator('#undo-access')).toBeEnabled();
+  expect((await rows(admin, 'rolePermissions')).find((row) => row.feature === 'topic-feedback').visitor).toBe(false);
+});
+
+/* ---------- 10. Hủy đổi tab bằng bàn phím: con trỏ ở lại tab đang mở ---------- */
+
+test('Hủy đổi tab bằng phím mũi tên khi còn thay đổi chưa lưu: con trỏ ở lại tab đang mở', async ({ open }) => {
+  const admin = await open(`${CONFIG}?tab=access`, 'admin');
+  await admin.locator('.access-table tr', { hasText: 'Góp ý chủ đề' }).locator('input[data-role="visitor"]').uncheck();
+  await admin.locator('#tab-access').focus();
+  await admin.keyboard.press('ArrowRight');
+
+  const dialog = admin.locator('dialog[open]');
+  await expect(dialog).toContainText('Còn thay đổi chưa lưu');
+  await dialog.getByRole('button', { name: 'Hủy' }).click();
+
+  await expect(admin.locator('#tab-access')).toHaveAttribute('aria-selected', 'true');
+  await expect(admin.locator('#panel-access')).toBeVisible();
+  await expect(admin.locator('#tab-samples')).toHaveAttribute('aria-selected', 'false');
+  await expect(admin.locator('#tab-access')).toBeFocused(); // không nhảy sang tab đích khi đã hủy
+});
