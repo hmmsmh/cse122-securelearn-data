@@ -1,3 +1,31 @@
 /* Tình huống mô phỏng · pages/teacher/teacher-attack-scenario-build.html
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-11).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Danh sách bên trái: mỗi tình huống là một nút, tình huống đang sửa có vạch đỏ */
+.pick { display: grid; gap: var(--s1); width: 100%; padding: var(--s3) var(--s4); background: none; border: 1px solid var(--line); text-align: left; }
+.pick-list li + li .pick { border-top: 0; }
+.pick:hover { background: var(--panel); }
+.pick[aria-current="true"] { background: var(--raised); box-shadow: inset 3px 0 0 var(--brand); }
+.pick-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s2); }
+
+#editor:focus { outline: 0; } /* con trỏ chỉ ghé qua để trình đọc màn hình đọc tên khung */
+.form-actions { padding-top: var(--s4); border-top: 1px solid var(--line); }
+#status-button { margin-left: auto; } /* tách khỏi nút Lưu để khỏi bấm nhầm */
+#missing:empty { display: none; }
+#missing ul { margin: var(--s1) 0 0 var(--s4); color: var(--text); list-style: square; }
+
+/* Thẻ bước: số, tên, ba nút, mũi tên. Mỗi lúc chỉ một thẻ mở */
+.steps-head { margin: var(--s4) 0 0; }
+.step-card { border: 1px solid var(--line); }
+.step-head { position: relative; display: flex; align-items: center; gap: var(--s3); padding: var(--s1) var(--s4); }
+.step-toggle { flex: 1; min-width: 0; padding: var(--s2) 0; background: none; border: 0; text-align: left; }
+.step-toggle::after { content: ""; position: absolute; inset: 0; } /* phủ kín đầu thẻ, bấm chỗ nào cũng mở */
+.step-moves { position: relative; display: flex; } /* nằm trên lớp phủ nên vẫn bấm riêng được */
+.step-moves .icon { width: 18px; height: 18px; }
+.step-body { padding: var(--s4); border-top: 1px solid var(--line); }
+.input.step-data { min-height: 72px; font-family: var(--mono); font-size: var(--fs-sm); }
+
+/* Hộp xem thử: rộng hơn hộp thoại thường để đủ chỗ cho sơ đồ */
+.preview-dialog { width: min(960px, calc(100vw - 32px)); }
+.preview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
