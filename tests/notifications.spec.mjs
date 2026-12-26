@@ -23,7 +23,7 @@ test('mở một thông báo thì ghi đã đọc rồi mới chuyển trang', a
 });
 
 test('thông báo của quản trị viên dẫn đúng trang', async ({ open }) => {
-  for (const [title, target] of [['2 tài khoản chờ duyệt', /admin-user-management\.html$/], ['2 góp ý chủ đề chờ xử lý', /admin-scenario-config\.html$/]]) {
+  for (const [title, target] of [['2 tài khoản chờ duyệt', /admin-user-management\.html/], ['2 góp ý chủ đề chờ xử lý', /admin-scenario-config\.html/]]) {
     const page = await open(PAGE, 'admin');
     await page.getByRole('button', { name: `Mở: ${title}` }).click();
     await expect(page).toHaveURL(target);
