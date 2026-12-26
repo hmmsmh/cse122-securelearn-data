@@ -51,7 +51,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASK-04 |  |  |  |  |  |  |  |
+| TASK-04 | Codex/Gemini | Chia bước triển khai Màn 05, `attack-sim`, `awareness` và Màn 06 theo `AGENTS.md` | Code giao diện, module và bài test cho mô phỏng tấn công và nhận thức bảo mật |  | Lỗi màu chữ trong khung thư ở dark/light mode, ghim `body` bị kéo dãn trong grid, `?state=loading` không giữ trạng thái chờ | `npm run check`, `npm test`, `node --check`, `git diff --check` và test tay trên trình duyệt |  |
 | TASK-02 |  |  |  |  |  |  |  |
 | TASK-09 |  |  |  |  |  |  |  |
 | TASK-03 |  |  |  |  |  |  |  |

@@ -1,3 +1,62 @@
-/* Khung vẽ mô phỏng tấn công, dùng chung cho 3 trang:
-   visitor-attack-preview, student-attack-sim, teacher-attack-scenario-build.
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-04). */
+/* Khung vẽ mô phỏng tấn công, dùng chung cho 3 trang. */
+
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s4); }
+.sim-head h2 { font-size: var(--fs-xl); }
+.sim-head .icon { width: 20px; height: 20px; }
+.sim-diagram { position: relative; min-height: 260px; padding: var(--s6); border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.sim-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sim-connector.is-future { color: var(--line-strong); }
+.sim-connector.is-passed { color: var(--attack-line); }
+.sim-connector.is-current { color: var(--attack); }
+.sim-arrow { fill: currentColor; }
+.sim-connection { stroke: currentColor; stroke-width: 3; }
+.sim-connector.is-future .sim-connection { stroke-dasharray: 8 7; }
+.sim-connector.is-current .sim-connection { stroke-width: 4; }
+.sim-barrier-clearance { stroke: var(--panel); stroke-width: 12; }
+.sim-barrier { stroke: var(--text); stroke-width: 4; }
+.sim-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--node-count, 4), minmax(0, 1fr)); align-items: center; gap: var(--s7); min-height: 208px; }
+.sim-node { display: grid; justify-items: center; align-content: center; gap: var(--s3); min-height: 144px; padding: var(--s4); border: 1px solid var(--line-strong); background: var(--field); color: var(--body); text-align: center; }
+.sim-node .icon { width: 36px; height: 36px; }
+.sim-node span { overflow-wrap: anywhere; }
+.sim-machine { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.sim-machine .label { color: var(--muted); }
+.sim-result { display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); padding: var(--s4); border: 1px solid; }
+.sim-result .icon { width: 28px; height: 28px; flex: none; }
+.sim-result strong { display: block; }
+.sim-result p { margin-top: var(--s1); color: var(--text); }
+.lanes { margin-top: var(--s4); }
+[data-sim-diagram] ~ .lanes .lane-attack mark {
+  padding-inline: var(--s1);
+  background: var(--panel);
+  color: var(--attack);
+  border-bottom: 1px solid var(--attack-line);
+  overflow-wrap: anywhere;
+}
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s4); }
+.sim-controls .steps { flex: 1 1 auto; flex-wrap: wrap; }
+.sim-controls .step-dot { flex: none; }
+
+html[data-motion="reduce"] .sim-connection { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-connection { transition: none; }
+}
+
+@media (max-width: 768px) {
+  .sim-diagram { min-height: 520px; padding: var(--s4); }
+  .sim-nodes { grid-template-columns: minmax(0, 1fr); min-height: 488px; }
+  .sim-node { min-height: 88px; grid-template-columns: 36px minmax(0, 1fr); justify-items: start; text-align: left; }
+  .sim-controls .steps { width: 100%; order: -1; justify-content: space-between; }
+  .sim-controls .step-dot { flex: 1 1 36px; }
+}
+
+@media (max-width: 480px) {
+  .sim-head { align-items: flex-start; }
+  .sim-head h2 { max-width: 14ch; }
+  .sim-diagram { min-height: 500px; padding: var(--s3); }
+  .sim-nodes { min-height: 468px; }
+  .sim-controls > .btn { flex: 1 1 calc(50% - var(--s2)); }
+  .sim-controls > .btn-primary { order: 2; }
+  .sim-controls > .btn:not(.btn-primary) { order: 1; }
+  .sim-controls > [data-sim-play] { order: 3; flex-basis: 100%; }
+}
