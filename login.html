@@ -23,22 +23,40 @@
         <p>Dùng email và mật khẩu của bạn để vào học.</p>
       </div>
     </div>
-    <!-- Lối vào nhanh để cả nhóm xem trang của mình khi form đăng nhập chưa xong. Khi dựng màn 17 vẫn giữ hàng nút này bên dưới form. -->
-    <div class="cluster">
-      <button class="btn" type="button" data-demo="student">Vào với vai trò Sinh viên</button>
-      <button class="btn" type="button" data-demo="teacher">Vào với vai trò Giảng viên</button>
-      <button class="btn" type="button" data-demo="admin">Vào với vai trò Quản trị viên</button>
+    <div class="narrow login-card">
+      <div id="login-state" aria-live="polite"></div>
+      <form class="stack login-form" id="login-form" novalidate>
+        <div class="field">
+          <label class="required" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label class="required" for="password">Mật khẩu</label>
+          <div class="password-field">
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password" aria-describedby="password-error">
+            <button class="password-toggle" type="button" id="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+          </div>
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <div class="login-actions">
+          <button class="btn btn-primary" type="submit" id="login-submit">Đăng nhập</button>
+          <a href="forgot-password.html">Quên mật khẩu?</a>
+        </div>
+      </form>
+
+      <section class="demo-login" aria-labelledby="demo-title">
+        <h2 id="demo-title">Vào nhanh để xem thử</h2>
+        <p>Tài khoản mẫu, không cần nhập mật khẩu.</p>
+        <div class="stack">
+          <button class="btn" type="button" data-demo="student">Sinh viên Nguyễn An</button>
+          <button class="btn" type="button" data-demo="teacher">Giảng viên Nguyễn Thu Hà</button>
+          <button class="btn" type="button" data-demo="admin">Quản trị viên Lê Minh Quân</button>
+        </div>
+      </section>
+
+      <p class="login-register">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
     </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo section" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-09, hạn 27/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Đăng nhập, khóa tạm sau 5 lần sai</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-09-dang-nhap-dang-ky</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-17">Mở hướng dẫn của màn hình này</a>
-    </section>
   </main>
 </body>
 </html>
