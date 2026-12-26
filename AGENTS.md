@@ -81,7 +81,7 @@ Sửa những tệp ghi trong đặc tả. Việc cần đụng tới tệp củ
 | `js/pages/<trang>.js` | Lấy dữ liệu, vẽ, bắt sự kiện. |
 
 - Khi bắt đầu dựng một trang, xóa cả khối `<section class="todo">`. Bài thử chung chỉ chạy cho trang không còn khối này.
-- `data-role` trên `<body>` quyết định ai được vào. `data-feature` nối với bảng `rolePermissions`. Không xóa hai thuộc tính này.
+- `data-role` trên `<body>` quyết định ai được vào, luôn xét trước. `data-feature` nối với bảng `rolePermissions`, để quản trị viên tắt một tính năng của đúng vai trò đó. Không xóa hai thuộc tính này.
 - Đầu trang và thanh bên do `js/main.js` vẽ. Không viết tay lại trong HTML.
 - Mỗi trang có đúng một `h1`. Dưới đó là `h2` rồi `h3`, không nhảy cấp.
 

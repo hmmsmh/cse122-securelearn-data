@@ -352,7 +352,7 @@ Duyệt tài khoản, bảng điều khiển quản trị, cấu hình và phân
 - Tên chương 3 đến 60 ký tự, tóm tắt tối đa 160. Đổi thứ tự thì cập nhật order của hai chương.
 - Đổi tab khi quyền chưa lưu thì hỏi lại.
 - `?tab=samples`, program, access, feedback mở đúng tab.
-- Nối bảng quyền vào guard() trong js/main.js: trang có data-feature thì tra rolePermissions theo vai trò (chưa đăng nhập là visitor). Được phép thì vào. Không được phép: chưa đăng nhập thì sang login.html?next=…, đã đăng nhập thì sang 403.html?feature=grading. Trang không có data-feature giữ luật data-role như cũ. Trong lúc chờ đọc quyền, đặt hidden cho `<main>` để nội dung không loé lên.
+- Nối bảng quyền vào guard() trong js/main.js. Xét data-role trước như cũ: sai vai trò thì về 403.html?can=…, bật quyền lên cũng không vào được. Đúng vai trò mà trang có data-feature thì tra tiếp rolePermissions (chưa đăng nhập là visitor). Quyền đang tắt: chưa đăng nhập thì sang login.html?next=…, đã đăng nhập thì sang 403.html?feature=grading. Trong lúc chờ đọc quyền, đặt hidden cho `<main>` để nội dung không loé lên.
 
 **Trạng thái phải có**
 
