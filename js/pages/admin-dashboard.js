@@ -42,10 +42,13 @@ const CONTENT_ROWS = [
 
 let pendingUsers = []; // tài khoản đang chờ, để nút trong khối tìm lại theo id
 let pendingFeedbacks = [];
+let loadTicket = 0; // lần tải mới nhất; kết quả của lần cũ về sau thì bỏ, không vẽ đè
+let rejectTicket = 0; // lần mở hộp thoại từ chối gần nhất; lượt gửi cũ không được đóng hộp thoại mới
 
 /* ---------- 1. Tải ---------- */
 
 async function load() {
+  const ticket = ++loadTicket;
   renderState(pageState, 'loading');
   dashboard.hidden = true;
   try {
@@ -58,6 +61,7 @@ async function load() {
       api.list('lessons', {}),
       api.list('cryptoLabs', {}),
     ]);
+    if (ticket !== loadTicket) return; // đã có lần tải mới hơn, kết quả này cũ
     pageState.innerHTML = '';
     dashboard.hidden = false;
     pendingUsers = users.filter((user) => user.status === 'pending');
@@ -67,6 +71,7 @@ async function load() {
     renderContentChart({ attackScenarios: scenarios, awarenessQuestions: questions, lessons, cryptoLabs: labs });
     renderNewUsers(users);
   } catch (error) {
+    if (ticket !== loadTicket) return;
     dashboard.hidden = true;
     renderState(pageState, 'error', { text: error.message, onRetry: load });
   }
@@ -138,6 +143,8 @@ async function approve(button, user) {
 /* ---------- 3. Từ chối: hỏi lý do, giống màn 15 ---------- */
 
 function openRejectDialog(user) {
+  rejectTicket += 1;
+  const ticket = rejectTicket; // lượt mở này; lượt gửi cũ về sau không được đóng hộp thoại mới
   rejectDialog.innerHTML = `
     <form novalidate>
       <h2 id="reject-title">Từ chối ${escapeHtml(user.name)}?</h2>
@@ -163,11 +170,15 @@ function openRejectDialog(user) {
     const submit = form.querySelector('[type=submit]');
     submit.disabled = true;
     try {
-      await rejectUser(user, values.reason);
+      await rejectUser(user, values.reason); // vẫn ghi đúng tài khoản người dùng đã xác nhận
+      // Hộp thoại đã được mở lại cho người khác trong lúc chờ thì lượt gửi này là cũ:
+      // không đóng hộp thoại mới, không báo, không tải lại đè lên lượt mới.
+      if (ticket !== rejectTicket) return;
       rejectDialog.close();
       toast(`Đã từ chối ${user.name}.`);
       await load();
     } catch (error) {
+      if (ticket !== rejectTicket) return;
       submit.disabled = false;
       setFieldError(form, 'reason', error.message);
     }
