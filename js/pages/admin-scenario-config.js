@@ -470,21 +470,51 @@ async function chapterAction(button) {
   return moveChapter(button, chapter, action === 'up' ? -1 : 1);
 }
 
-/** Đổi chỗ hai chương: cập nhật order của đúng hai dòng, không ghi lại cả danh sách. */
+/** Đổi chỗ hai chương: cập nhật order của đúng hai dòng, không ghi lại cả danh sách.
+    Trong lúc ghi thì khóa cả cột thao tác chương, vì bấm hai lần liền sẽ ghi chồng order.
+    PATCH thứ hai lỗi thì ghi trả PATCH thứ nhất về order cũ; không báo thành công nếu hoàn lại cũng lỗi. */
+let movingChapter = false;
+
 async function moveChapter(button, chapter, step) {
+  if (movingChapter) return; // một lượt đổi thứ tự tại một thời điểm
   const sorted = [...chapters].sort((a, b) => a.order - b.order);
   const index = sorted.indexOf(chapter);
   const other = sorted[index + step];
   if (!other) return;
-  button.disabled = true;
+
+  movingChapter = true;
+  const buttons = [...chapterList.querySelectorAll('[data-chapter-action]')];
+  const wasDisabled = buttons.map((item) => item.disabled);
+  for (const item of buttons) item.disabled = true;
+  const unlock = () => {
+    buttons.forEach((item, i) => {
+      item.disabled = wasDisabled[i];
+    });
+    movingChapter = false;
+  };
+
   try {
     await api.update('chapters', chapter.id, { order: other.order });
-    await api.update('chapters', other.id, { order: chapter.order });
+    try {
+      await api.update('chapters', other.id, { order: chapter.order });
+    } catch (secondError) {
+      // Lượt ghi thứ nhất đã vào dữ liệu, phải trả lại để hai chương không trùng order.
+      try {
+        await api.update('chapters', chapter.id, { order: chapter.order });
+        toast(`Chưa đổi được thứ tự: ${secondError.message} Đã trả lại thứ tự cũ.`, 'attack');
+      } catch {
+        toast(`Chưa đổi được thứ tự và cũng chưa trả lại được: ${secondError.message} Mở lại trang để xem dữ liệu thật.`, 'attack');
+      }
+      unlock();
+      await loadProgram();
+      return;
+    }
     toast('Đã đổi thứ tự chương.');
     await loadProgram();
+    unlock();
   } catch (error) {
-    button.disabled = false;
     toast(error.message, 'attack');
+    unlock();
   }
 }
 
