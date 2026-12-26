@@ -23,7 +23,7 @@ function currentQuestion() {
 
 function renderProgress() {
   const question = currentQuestion();
-  progressBox.innerHTML = `<div class="awareness-progress-head"><strong>Tình huống ${index + 1} trong ${questions.length}</strong><span class="awareness-progress-dots" aria-label="Tiến độ ${index + 1} trên ${questions.length}">${questions.map((_, questionIndex) => `<span class="${questionIndex < index ? 'is-done' : questionIndex === index ? 'is-current' : ''}"></span>`).join('')}</span></div><p class="muted">${escapeHtml(question.scenario)}</p>`;
+  progressBox.innerHTML = `<div class="awareness-progress-head"><strong>Tình huống ${index + 1} trong ${questions.length}</strong><span class="awareness-progress-dots" role="img" aria-label="Tiến độ ${index + 1} trên ${questions.length}">${questions.map((_, questionIndex) => `<span class="${questionIndex < index ? 'is-done' : questionIndex === index ? 'is-current' : ''}"></span>`).join('')}</span></div><p class="muted">${escapeHtml(question.scenario)}</p>`;
 }
 
 function renderAnswers() {
