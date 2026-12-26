@@ -67,11 +67,11 @@ function declaration(id, read) {
   return (row ?? '').split('|').slice(1, 9).map((cell) => cell.trim());
 }
 
-/** Mục "Kiểm tra" của PR đang mở tới đâu. Xanh thì merge được ngay, không phải chờ ai duyệt. */
-function checkNote(sha) {
-  const run = github(`commits/${sha}/check-runs?check_name=kiem-tra`).check_runs[0];
+/** Mục "Kiểm tra" của PR đang mở tới đâu, và câu cần gõ. Xanh cũng không bấm merge trên web: lượt đó có thể chạy với dev cũ. */
+function checkNote({ id, pull }) {
+  const run = github(`commits/${pull.sha}/check-runs?check_name=kiem-tra`).check_runs[0];
   if (run?.status !== 'completed') return '“Kiểm tra” đang chạy';
-  return run.conclusion === 'success' ? '“Kiểm tra” xanh, merge được ngay' : '“Kiểm tra” đỏ, cần sửa';
+  return `“Kiểm tra” ${run.conclusion === 'success' ? 'xanh' : 'đỏ'}, gõ “Nộp ${id}” để ${run.conclusion === 'success' ? 'merge' : 'sửa rồi merge'}`;
 }
 
 /** Những phần một việc còn thiếu. Mảng rỗng là đủ. */
@@ -103,7 +103,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         late && 'TRỄ HẠN',
         waiting.length && `phải chờ ${waiting.join(', ')}`,
         task.pull && task.pull.url,
-        task.status === 'chờ merge' && checkNote(task.pull.sha),
+        task.status === 'chờ merge' && checkNote(task),
         task.status === 'xong' && missingParts(task, readDev).map((part) => `còn thiếu ${part}`).join(' · '),
         task.pull && !task.reviewed && `${task.reviewer} chưa nhận xét PR`,
         task.status === 'xong' && !(edited && learned) && 'còn hai cột tự khai',
