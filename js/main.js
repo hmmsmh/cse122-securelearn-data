@@ -11,7 +11,7 @@
    ========================================================================== */
 import { api } from './api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
-import { escapeHtml, icon, url } from './modules/ui.js';
+import { escapeHtml, icon, renderState, url } from './modules/ui.js';
 
 const NAV = {
   visitor: [
@@ -85,27 +85,69 @@ async function featureAllowed() {
   return permissionOn(row[user?.role ?? 'visitor']);
 }
 
+/** Khóa <main> trong lúc chờ quyền: ẩn hẳn nội dung, và chặn luôn thao tác.
+    `inert` cần thiết cả khi nội dung vẫn hiện (?state=loading): khung chờ chỉ để nhìn,
+    không được để ai bấm được nút hay gõ được vào ô trong lúc chưa biết có quyền hay không. */
+function lockMain() {
+  if (!main) return;
+  main.inert = true;
+  // Trang ?state=loading vẫn phải thấy khung chờ, nên chỉ ẩn khi không phải chế độ trình diễn.
+  if (new URLSearchParams(location.search).get('state') !== 'loading') {
+    main.hidden = true;
+    main.setAttribute('aria-hidden', 'true');
+  }
+}
+
+/** Mở lại <main> sau khi đã biết kết quả. */
+function unlockMain() {
+  if (!main) return;
+  main.inert = false;
+  main.hidden = false;
+  main.removeAttribute('aria-hidden');
+}
+
+/** Không đọc được bảng quyền: đóng cổng, không đoán là có quyền.
+    Vẽ thông báo lỗi ngay trên trang (không phải trang 403, vì người dùng có thể vẫn có quyền,
+    chỉ là chưa đọc được dữ liệu) và cho thử lại. Nội dung thật vẫn bị khóa: các khối có sẵn
+    trong <main> bị ẩn hết, chỉ còn khối lỗi. */
+function showGuardError() {
+  if (!main) return;
+  main.inert = true;
+  main.hidden = false; // khối lỗi phải đọc được, nhưng nội dung thật thì ẩn ở dưới
+  main.removeAttribute('aria-hidden');
+  if (main.querySelector('#guard-error')) return;
+  for (const child of [...main.children]) child.hidden = true;
+  const box = document.createElement('div');
+  box.id = 'guard-error';
+  renderState(box, 'error', {
+    title: 'Chưa kiểm tra được quyền vào trang',
+    text: 'Không đọc được bảng quyền của hệ thống. Thử lại sau một lát.',
+    onRetry: () => location.reload(),
+  });
+  main.prepend(box);
+}
+
 async function guardWithFeature() {
   // Xét data-role trước: sai vai trò thì về 403?can=… ngay, không cần đọc bảng quyền.
   // Quyền tính năng không thay cho data-role: trang "chỉ giảng viên" vẫn phải là giảng viên.
   if (!guardByRole()) return false;
 
-  // Đúng vai trò rồi mới xét quyền tính năng. Bước này phải chờ dữ liệu nên ẩn <main> để nội dung
-  // không loé lên trước khi biết người dùng có quyền hay không.
-  // Trang đang ở ?state=loading thì phải cho khung chờ hiện ra, nếu ẩn <main> thì người xem không thấy gì.
-  const showWhileChecking = new URLSearchParams(location.search).get('state') === 'loading';
-  if (main && !showWhileChecking) main.hidden = true;
+  // Đúng vai trò rồi mới xét quyền tính năng. Bước này phải chờ dữ liệu nên khóa <main>.
+  lockMain();
+  let allowed;
   try {
-    if (!(await featureAllowed())) {
-      // Vào được trang nhưng thiếu quyền tính năng: khách được mời đăng nhập, người đã đăng nhập thấy 403.
-      if (!user) location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
-      else location.replace(url(`403.html?feature=${encodeURIComponent(feature)}`));
-      return false;
-    }
+    allowed = await featureAllowed();
   } catch {
-    // Không đọc được bảng quyền thì rơi về luật data-role, không khóa cả hệ thống vì một lần lỗi mạng.
+    showGuardError(); // đọc lỗi: fail-closed, không rơi về luật data-role như trước
+    return false;
   }
-  if (main) main.hidden = false;
+  if (!allowed) {
+    // Vào được trang nhưng thiếu quyền tính năng: khách được mời đăng nhập, người đã đăng nhập thấy 403.
+    if (!user) location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
+    else location.replace(url(`403.html?feature=${encodeURIComponent(feature)}`));
+    return false;
+  }
+  unlockMain();
   return true;
 }
 
