@@ -14,6 +14,7 @@ const courseCount = document.querySelector('#course-count');
 const MODULES = [
   {
     key: 'attack',
+    page: 'pages/student/student-attack-sim.html',
     icon: 'network',
     title: 'Mô phỏng tấn công',
     description: 'SQL injection, phishing, brute-force, XSS. Đi tới, lùi lại, đổi dữ liệu đầu vào.',
@@ -21,6 +22,7 @@ const MODULES = [
   },
   {
     key: 'awareness',
+    page: 'pages/student/student-security-awareness.html',
     icon: 'shield-alert',
     title: 'Nhận thức bảo mật',
     description: 'Đọc email, tin nhắn, mã QR như nhận thật rồi tự đánh giá mức nguy hiểm.',
@@ -28,6 +30,7 @@ const MODULES = [
   },
   {
     key: 'crypto',
+    page: 'pages/student/student-crypto-auth.html',
     icon: 'key-round',
     title: 'Mã hóa và xác thực',
     description: 'Tự mã hóa, băm, ký, đo mật khẩu và so sánh các cách xác thực.',
@@ -35,11 +38,14 @@ const MODULES = [
   },
 ];
 
-const DEFAULT_COUNTS = { attack: 0, awareness: 0, crypto: 0 };
+/* Điều kiện luôn đúng: dấu nháy đóng chuỗi, rồi OR với hai vế giống nhau (\1 là lặp lại đúng vế trước).
+   So chữ:  ' OR 'a'='a    dấu nháy cuối của câu lệnh đóng luôn vế sau
+   So số:   ' OR 1=1 --    phải có -- hoặc # để biến dấu nháy cuối thành chú thích */
+const SAME_TEXT = /'\s*or\s+'([^']*)'\s*=\s*'\1('\s*(--|#).*)?$/i;
+const SAME_NUMBER = /'\s*or\s+(\d+)\s*=\s*\1\s*(--|#).*$/i;
 
 export function isAlwaysTrue(text) {
-  const value = String(text ?? '').trim().replace(/\s+/g, ' ');
-  return value === "' OR '1'='1" || value === "' OR 1=1 --";
+  return SAME_TEXT.test(text) || SAME_NUMBER.test(text);
 }
 
 function renderSqlCallout(defended, alwaysTrue) {
@@ -64,9 +70,9 @@ function renderSqlCallout(defended, alwaysTrue) {
     </div>`;
   }
 
-  return `<div class="callout tone-defense">
+  return `<div class="callout">
     ${icon('lock')}
-    <div><strong>Truy vấn chạy đúng ý định</strong><p>Giá trị tên đăng nhập được đưa vào đúng vị trí trong câu truy vấn minh họa.</p></div>
+    <div><strong>Máy chủ kiểm tra mật khẩu như bình thường</strong><p>Giá trị tên đăng nhập được đưa vào đúng vị trí trong câu truy vấn minh họa.</p></div>
   </div>`;
 }
 
@@ -85,20 +91,21 @@ export function updateSqlDemo() {
   sqlConclusion.innerHTML = renderSqlCallout(defended, alwaysTrue);
 }
 
-function renderModules(counts = DEFAULT_COUNTS) {
+/** counts bỏ trống khi chưa đọc được dữ liệu: không ghi số 0, vì 0 nghĩa là không có bài nào. */
+function renderModules(counts) {
   moduleList.innerHTML = MODULES.map((module) => `
     <article class="module">
       ${icon(module.icon)}
       <h3>${escapeHtml(module.title)}</h3>
       <p>${escapeHtml(module.description)}</p>
-      <p class="muted">${escapeHtml(module.countLabel(counts[module.key] ?? 0))}</p>
+      <p class="muted">${escapeHtml(counts ? module.countLabel(counts[module.key]) : 'Chưa có số lượng')}</p>
     </article>
   `).join('');
 }
 
 function renderChapters(course, chapters, lessonCount) {
-  courseTitle.textContent = course?.title || 'Khóa An toàn thông tin';
-  courseCount.textContent = `${chapters.length} chương, ${lessonCount} bài giảng`;
+  courseTitle.textContent = `Khóa ${course.title}`;
+  courseCount.textContent = `${chapters.length} chương${lessonCount === null ? '' : `, ${lessonCount} bài giảng`}`;
 
   if (!chapters.length) {
     renderState(chapterList, 'empty', {
@@ -108,22 +115,18 @@ function renderChapters(course, chapters, lessonCount) {
     return;
   }
 
-  const moduleLabels = {
-    attack: 'Mô phỏng tấn công',
-    awareness: 'Nhận thức bảo mật',
-    crypto: 'Mã hóa và xác thực',
-  };
-
-  chapterList.innerHTML = chapters.map((chapter, index) => `
+  chapterList.innerHTML = chapters.map((chapter, index) => {
+    const practice = MODULES.find((module) => module.key === chapter.module);
+    return `
     <article class="chapter">
       <p class="chapter-number" aria-label="Chương ${index + 1}">${index + 1}</p>
       <div>
         <h3>${escapeHtml(chapter.title)}</h3>
         <p class="chapter-summary">${escapeHtml(chapter.summary)}</p>
       </div>
-      <p class="chapter-module">${escapeHtml(moduleLabels[chapter.module] ?? 'Khóa học')}</p>
-    </article>
-  `).join('');
+      <p class="chapter-module"><a href="${practice.page}">${escapeHtml(practice.title)}</a></p>
+    </article>`;
+  }).join('');
 }
 
 async function loadModules() {
@@ -144,7 +147,7 @@ async function loadModules() {
     return lessons.length;
   } catch {
     renderModules();
-    return 0;
+    return null;
   }
 }
 
