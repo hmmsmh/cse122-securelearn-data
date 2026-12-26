@@ -26,16 +26,28 @@
           <p>Chọn dữ liệu đầu vào, đi từng bước và bật phòng thủ để xem cuộc tấn công dừng ở đâu.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-04, hạn 25/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Xem mô phỏng từng bước, chọn dữ liệu đầu vào</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-04-mo-phong-nhan-thuc</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-05">Mở hướng dẫn của màn hình này</a>
+      <section aria-labelledby="scenario-title">
+        <h2 class="visually-hidden" id="scenario-title">Chọn tình huống</h2>
+        <div class="scenario-cards" id="scenario-cards" role="tablist" aria-label="Các tình huống tấn công"></div>
+        <div id="scenario-notice" aria-live="polite"></div>
       </section>
+
+      <div class="attack-layout">
+        <section class="attack-workspace" aria-labelledby="simulation-title">
+          <h2 class="visually-hidden" id="simulation-title">Mô phỏng từng bước</h2>
+          <div id="simulation-state" aria-live="polite"></div>
+          <div id="simulation" tabindex="0" aria-live="polite"></div>
+          <button class="btn btn-primary save-run" id="save-run" type="button" hidden>Lưu lượt chạy</button>
+        </section>
+
+        <aside class="attack-sidebar" aria-label="Tùy chọn mô phỏng">
+          <section class="card input-panel" id="input-panel" aria-live="polite"></section>
+          <section class="card run-panel" aria-labelledby="runs-title">
+            <h2 id="runs-title">Lượt chạy của tôi</h2>
+            <div id="run-list" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
     </main>
   </div>
 </body>

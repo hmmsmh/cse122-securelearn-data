@@ -1,5 +1,5 @@
 /* Màn 24 · Không tìm thấy trang */
-import { expect, test } from './helpers.mjs';
+import { expect, settle, test } from './helpers.mjs';
 
 test('mọi lối đi gợi ý đều mở được', async ({ open }) => {
   const page = await open('404.html', 'student');
@@ -17,4 +17,25 @@ test('địa chỉ sai trả về trang này, hiện đúng địa chỉ vừa g
   await expect(page.locator('#error-address')).toContainText('trang-khong-co.html');
   expect(problems.every((problem) => problem.includes('404'))).toBe(true);
   problems.length = 0; // chính địa chỉ sai trả mã 404, đúng như mong đợi
+});
+
+test('địa chỉ dài 200 ký tự không làm tràn ngang ở 360px, cắt còn 60 ký tự', async ({ open, problems }) => {
+  const page = await open('404.html');
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(`${'a'.repeat(196)}.html`); // máy chủ thử trả 404.html, như GitHub Pages
+  await settle(page);
+
+  const shown = await page.locator('#error-address').textContent();
+  expect(shown.length).toBeLessThanOrEqual(60);
+  expect(shown.endsWith('…')).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  problems.length = 0; // địa chỉ sai trả mã 404, đúng như mong đợi
+});
+
+test('liên kết “Bỏ qua điều hướng” đưa con trỏ tới nội dung', async ({ open }) => {
+  const page = await open('404.html');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
 });

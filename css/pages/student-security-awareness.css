@@ -1,3 +1,47 @@
-/* Nhận thức bảo mật · pages/student/student-security-awareness.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-04).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Phần riêng của màn nhận thức bảo mật. */
+
+.awareness-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--s6); align-items: start; }
+.awareness-main, .awareness-aside { min-width: 0; }
+.awareness-progress-head { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s2); }
+.awareness-progress-head strong { white-space: nowrap; }
+.awareness-progress-dots { display: flex; gap: var(--s2); flex: 1; }
+.awareness-progress-dots span { display: block; height: 8px; flex: 1; background: var(--raised); }
+.awareness-progress-dots .is-done { background: var(--defense); }
+.awareness-progress-dots .is-current { background: var(--text); }
+.awareness-main > #awareness-message { margin-top: var(--s5); }
+.awareness-aside > h2 { margin-bottom: var(--s4); }
+.awareness-chapter { padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); color: var(--text); }
+.awareness-main .awareness-message { margin: 0; }
+.awareness-answer { margin-top: var(--s5); }
+.awareness-choices { display: grid; gap: var(--s3); }
+.awareness-choices legend { margin-bottom: var(--s3); font-size: var(--fs-xl); font-weight: 600; }
+.awareness-choice { align-items: center; }
+.awareness-choice > span { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: center; }
+.awareness-choice .icon { grid-row: span 2; width: 28px; height: 28px; }
+.awareness-choice small { grid-column: 2; color: var(--muted); }
+.awareness-submit { margin-top: var(--s4); width: 100%; }
+.awareness-feedback, .awareness-signals, .awareness-action { margin-top: var(--s5); }
+.awareness-signals h2 { margin-bottom: var(--s3); }
+.awareness-signals-list { display: grid; gap: var(--s3); counter-reset: signal; }
+.awareness-signals-list li { display: flex; align-items: flex-start; gap: var(--s3); }
+.awareness-signals-list .awareness-marker { display: grid; place-items: center; width: 28px; height: 28px; flex: none; background: var(--brand); color: var(--on-brand); font-weight: 600; }
+.awareness-action .callout { margin-top: var(--s4); }
+.awareness-next { width: 100%; margin-top: var(--s4); }
+
+@media (max-width: 1024px) {
+  .awareness-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); }
+}
+
+@media (max-width: 768px) {
+  .awareness-layout { grid-template-columns: 1fr; }
+  .awareness-aside { display: contents; }
+  .awareness-feedback { order: 3; }
+  .awareness-signals { order: 4; }
+  .awareness-action { order: 5; }
+}
+
+@media (max-width: 480px) {
+  .awareness-progress-head { display: grid; gap: var(--s2); }
+  .awareness-progress-dots { width: 100%; }
+  .awareness-content { padding: var(--s4); }
+}

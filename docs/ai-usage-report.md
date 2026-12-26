@@ -51,9 +51,9 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASK-04 |  |  |  |  |  |  |  |
+| TASK-04 | Codex/Gemini | Chia bước triển khai Màn 05, `attack-sim`, `awareness` và Màn 06 theo `AGENTS.md` | Code giao diện, module và bài test cho mô phỏng tấn công và nhận thức bảo mật |  | Lỗi màu chữ trong khung thư ở dark/light mode, ghim `body` bị kéo dãn trong grid, `?state=loading` không giữ trạng thái chờ | `npm run check`, `npm test`, `node --check`, `git diff --check` và test tay trên trình duyệt |  |
 | TASK-02 |  |  |  |  |  |  |  |
-| TASK-09 |  |  |  |  |  |  |  |
+| TASK-09 | Codex / ChatGPT Work | Triển khai Màn 17, 18, 08 | HTML, CSS, JavaScript, bài thử Playwright và dòng báo cáo cho đăng nhập, đăng ký, phòng thủ và ôn tập |  | Bug quiz đổi câu mỗi giây do `setInterval` gọi lại hàm render, tab `?tab=quiz` trống ban đầu, biến điểm dùng chung chỉ số câu | `npm run check`, `node --check`, `git diff --check`, test tay và Playwright |  |
 | TASK-03 |  |  |  |  |  |  |  |
 
 ### Vũ Gia Huy
@@ -71,7 +71,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TASK-01 | OpenCode (AI điều phối + worker lập trình) | Prompt dựng màn 23, 24, 21 trong `SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` của repo | HTML/CSS/JS của 403, 404, Cài đặt; phần giảm chuyển động trong `js/theme.js` và đồng bộ nút sáng/tối trong `js/main.js`; kiểm thử trên Edge và mở PR | Chốt phạm vi và cách làm việc (mở Edge local qua OpenCode extension, cho phép tự commit, push, mở PR và điền khai báo này); chưa tự sửa Figma, đã gửi yêu cầu quyền sửa tới chủ file | Server cổng 3000 đang phục vụ một bản cũ khác nên kết quả test đầu lệch với file trên đĩa; `settings.html` bị `npm run check` chặn vì inline style | Chạy `npm run check` báo Ổn; trên Edge: sinh viên vào trang Admin về 403 đúng hai tên vai trò, payload `?can=<img onerror>` không chèn được thẻ nào, 404 ở 360px không tràn, Cài đặt giữ lựa chọn sau tải lại và khóa nút đặt lại khi nguồn là JSON Server | `textContent` và đối chiếu `?can=` với ROLE_LABEL giúp trang 403 không dính XSS; sự kiện `theme:change` giữ nút đầu trang và màn Cài đặt khớp nhau |  |
-| TASK-13 |  |  |  |  |  |  |  |
+| TASK-13 | OpenCode (AI điều phối + worker lập trình) | Đặc tả TASK-13 gồm màn 15, 14, 16 trong `docs/prompts/SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` | Ba màn quản trị (danh sách người dùng kèm duyệt/từ chối, bảng điều khiển với biểu đồ dùng chung, cấu hình tình huống/chương trình/quyền/góp ý); `js/modules/account-review.js` và `js/modules/charts.js`; nối bảng quyền vào guard trong `js/main.js` và `?feature=` ở trang 403; bài thử tự động cho 3 màn và ảnh chụp vào `docs/screens` |  | `renderBars` ném lỗi vì biến `unit` ngoài phạm vi (test bắt được, đã vá + thêm test hồi quy); bảng quyền báo “Có 7 thay đổi chưa lưu” ngay khi tải vì ô Quản trị viên bị khóa thiếu mã hàng; guard ẩn `<main>` làm đỏ bài thử `?state=loading` của màn 07; một bài thông báo chập chờn khi chạy song song | `npm run check` báo Ổn; `npx playwright test --project=local` đạt 166 bài ở lượt chốt, và chạy lại độc lập từng bộ màn 15/16/shared cũng xanh; mở 3 màn trên Edge bằng vai Quản trị viên để xem số liệu và bố cục |  |
 | TASK-14 |  |  |  |  |  |  |  |
 | TASK-08 |  |  |  |  |  |  |  |
 

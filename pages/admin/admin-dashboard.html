@@ -25,16 +25,46 @@
           <p>Việc đang chờ duyệt, tình trạng tài khoản và tình huống.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-13, hạn 26/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Theo dõi tài khoản, tình huống, việc chờ duyệt</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-13-quan-tri</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-14">Mở hướng dẫn của màn hình này</a>
-      </section>
+
+      <!-- Trạng thái của cả trang: tải, lỗi. Bình thường khối này rỗng -->
+      <div id="page-state"></div>
+
+      <div id="dashboard" hidden>
+        <!-- Việc chờ duyệt: tài khoản duyệt tại chỗ, góp ý mở sang màn 16 -->
+        <section class="section" aria-labelledby="queue-title">
+          <div class="section-head">
+            <h2 id="queue-title">
+              Đang chờ bạn duyệt
+              <span class="queue-count" id="queue-count" aria-live="polite"></span>
+            </h2>
+          </div>
+          <div id="queue"></div>
+        </section>
+
+        <!-- Hai biểu đồ: nội dung do renderBars trong js/modules/charts.js vẽ -->
+        <div class="grid grid-2 section">
+          <section class="card" aria-labelledby="chart-users-title">
+            <h2 id="chart-users-title">Tài khoản theo trạng thái</h2>
+            <div id="chart-users"></div>
+          </section>
+          <section class="card" aria-labelledby="chart-content-title">
+            <h2 id="chart-content-title">Nội dung đang mở</h2>
+            <div id="chart-content"></div>
+          </section>
+        </div>
+
+        <!-- Bốn tài khoản đăng ký gần nhất, mới nhất ở trên -->
+        <section class="section" aria-labelledby="new-users-title">
+          <div class="section-head">
+            <h2 id="new-users-title">Tài khoản mới</h2>
+            <a href="admin-user-management.html">Mở quản lý người dùng</a>
+          </div>
+          <div id="new-users"></div>
+        </section>
+      </div>
+
+      <!-- Hộp thoại từ chối: cần lý do tối thiểu 10 ký tự, giống màn 15 -->
+      <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title"></dialog>
     </main>
   </div>
 </body>

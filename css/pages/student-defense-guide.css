@@ -1,3 +1,30 @@
-/* Phòng thủ và ôn tập · pages/student/student-defense-guide.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-09).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Phòng thủ và ôn tập · pages/student/student-defense-guide.html */
+
+.guide-tabs { margin-bottom: var(--s6); }
+.guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s6); align-items: start; }
+.guide-main { min-width: 0; }
+.guide-progress { margin: var(--s4) 0; }
+.guide-progress > span { background: var(--defense); }
+.checklist { border-top: 1px solid var(--line); }
+.check-row { display: flex; align-items: flex-start; gap: var(--s3); min-height: 64px; padding: var(--s4) 0; border-bottom: 1px solid var(--line); color: var(--body); }
+.check-row input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--defense); }
+.check-row:has(input:checked) { color: var(--text); }
+.incident ol { display: grid; gap: var(--s5); margin-top: var(--s4); }
+.incident li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s3); }
+.incident li > span { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line-strong); font-family: var(--mono); }
+.incident li p { margin-top: var(--s1); color: var(--muted); }
+.flashcard { margin: var(--s6) auto; min-height: 280px; }
+.flashcard-face { display: grid; justify-items: center; align-content: center; gap: var(--s4); width: 100%; min-height: 280px; padding: var(--s6); background: var(--panel); border: 1px solid var(--line-strong); color: var(--text); text-align: center; }
+.flashcard-face strong { font-size: var(--fs-2xl); }
+.flash-definition { max-width: 52ch; color: var(--body); }
+.flash-actions { display: flex; justify-content: center; gap: var(--s3); }
+.flashcard-complete { display: grid; justify-items: center; gap: var(--s4); padding: var(--s6); border: 1px solid var(--defense-line); background: var(--defense-soft); text-align: center; }
+.quiz-invite { display: grid; gap: var(--s3); }
+.quiz-head { display: flex; justify-content: space-between; gap: var(--s4); }
+.quiz-definition { margin: var(--s6) 0; font-size: var(--fs-xl); color: var(--text); }
+.quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.quiz-options .btn { min-height: 56px; }
+
+@media (max-width: 1024px) { .guide-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s5); } }
+@media (max-width: 768px) { .guide-grid { grid-template-columns: 1fr; } .incident { margin-top: var(--s5); } }
+@media (max-width: 480px) { .flash-actions, .quiz-head { align-items: stretch; flex-direction: column; } .flash-actions .btn { width: 100%; } .quiz-options { grid-template-columns: 1fr; } }

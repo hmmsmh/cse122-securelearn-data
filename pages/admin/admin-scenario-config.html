@@ -25,15 +25,79 @@
           <p>Tình huống mẫu, chương trình học, quyền truy cập và góp ý của khách.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-13, hạn 26/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Cấu hình bộ tình huống mẫu, chương trình học, quyền truy cập, duyệt góp ý</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-13-quan-tri</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-16">Mở hướng dẫn của màn hình này</a>
+
+      <!-- Bốn tab. Link mang ?tab=… để tải lại vẫn mở đúng tab, bấm vào thì JS đổi tại chỗ. -->
+      <div class="tabs" role="tablist" aria-label="Cấu hình tình huống">
+        <button class="tab" type="button" role="tab" id="tab-samples" aria-controls="panel-samples" aria-selected="true" tabindex="0">Tình huống mẫu</button>
+        <button class="tab" type="button" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="false" tabindex="-1">Chương trình học</button>
+        <button class="tab" type="button" role="tab" id="tab-access" aria-controls="panel-access" aria-selected="false" tabindex="-1">Quyền truy cập</button>
+        <button class="tab" type="button" role="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">Góp ý của khách</button>
+      </div>
+
+      <!-- Tab 1: tình huống mẫu -->
+      <section class="tabpanel" role="tabpanel" id="panel-samples" aria-labelledby="tab-samples" tabindex="0">
+        <div class="toolbar" role="search" aria-label="Tìm và lọc tình huống">
+          <div class="field grow">
+            <label for="sample-search">Tìm tình huống</label>
+            <input class="input" type="search" id="sample-search" name="search" placeholder="Tên hoặc loại tấn công" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sample-type">Loại tấn công</label>
+            <select class="input" id="sample-type">
+              <option value="">Tất cả</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sample-status">Trạng thái</label>
+            <select class="input" id="sample-status">
+              <option value="">Tất cả</option>
+              <option value="published">Đang mở</option>
+              <option value="draft">Bản nháp</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sample-list"></div>
+
+        <p class="hint section-note">Bật “Cho khách xem” thì tình huống hiện ở trang Mô phỏng mẫu. Bản nháp hoặc chưa đủ 3 bước thì chưa mở được.</p>
+      </section>
+
+      <!-- Tab 2: chương trình học -->
+      <section class="tabpanel" role="tabpanel" id="panel-program" aria-labelledby="tab-program" tabindex="0" hidden>
+        <div id="course-box"></div>
+        <div class="section-head">
+          <h2>Các chương</h2>
+          <button class="btn btn-primary" type="button" id="add-chapter">Thêm chương</button>
+        </div>
+        <div id="chapter-list"></div>
+      </section>
+
+      <!-- Tab 3: quyền truy cập -->
+      <section class="tabpanel" role="tabpanel" id="panel-access" aria-labelledby="tab-access" tabindex="0" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Ai được dùng tính năng nào</h2>
+            <p class="hint">Đổi xong nhớ bấm Lưu quyền. Quyền của Quản trị viên luôn bật.</p>
+          </div>
+        </div>
+        <div id="access-list"></div>
+        <div class="cluster access-actions">
+          <button class="btn btn-primary" type="button" id="save-access">Lưu quyền</button>
+          <button class="btn" type="button" id="undo-access">Hoàn tác</button>
+          <p class="hint" id="access-dirty" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Tab 4: góp ý của khách -->
+      <section class="tabpanel" role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" tabindex="0" hidden>
+        <div class="chips" role="group" id="feedback-filters" aria-label="Lọc góp ý theo trạng thái">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button class="chip" type="button" data-filter="pending" aria-pressed="false">Đang chờ</button>
+          <button class="chip" type="button" data-filter="approved" aria-pressed="false">Đã duyệt</button>
+          <button class="chip" type="button" data-filter="rejected" aria-pressed="false">Bị từ chối</button>
+        </div>
+        <div id="feedback-list"></div>
       </section>
     </main>
   </div>
