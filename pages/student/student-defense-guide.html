@@ -25,16 +25,35 @@
           <p>Checklist cho từng loại tấn công, các bước xử lý sự cố và thẻ ghi nhớ.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-09, hạn 27/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Checklist phòng thủ, quy trình ứng phó sự cố, flashcard + đố nhanh</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-09-dang-nhap-dang-ky</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-08">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="guide-state" aria-live="polite"></div>
+      <div class="guide" id="guide" hidden>
+        <div class="tabs guide-tabs" role="tablist" aria-label="Nội dung ôn tập">
+          <button class="tab" type="button" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="true" tabindex="0">Checklist</button>
+          <button class="tab" type="button" role="tab" id="tab-flash" aria-controls="panel-flash" aria-selected="false" tabindex="-1">Thẻ ghi nhớ</button>
+          <button class="tab" type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">Đố nhanh</button>
+        </div>
+        <section id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+          <div class="guide-grid">
+            <div class="guide-main">
+              <div class="section-head"><h2 id="checklist-title">Checklist phòng thủ</h2><span id="checklist-count" class="muted"></span></div>
+              <div class="chips" id="checklist-groups"></div>
+              <div class="progress guide-progress"><span id="checklist-progress"></span></div>
+              <div class="checklist" id="checklist-items"></div>
+              <p class="hint">Dấu tích lưu trên trình duyệt này.</p>
+            </div>
+            <aside class="incident" aria-labelledby="incident-title"><h2 id="incident-title">Khi sự cố xảy ra</h2><ol id="incident-steps"></ol></aside>
+          </div>
+        </section>
+        <section id="panel-flash" role="tabpanel" aria-labelledby="tab-flash" hidden>
+          <div class="guide-grid flash-grid">
+            <div class="guide-main"><div class="section-head"><h2>Thẻ ghi nhớ</h2><span id="flash-count" class="muted"></span></div><div class="chips" id="flash-groups"></div><article class="flashcard" id="flashcard"></article><div class="flash-actions" id="flash-actions"><button class="btn" type="button" id="flash-flip">Lật thẻ</button><button class="btn" type="button" id="flash-forget">Chưa nhớ</button><button class="btn btn-safe" type="button" id="flash-remember">Đã nhớ</button></div></div>
+            <aside class="quiz-invite card" aria-labelledby="quiz-invite-title"><h2 id="quiz-invite-title">Đố nhanh</h2><p>Ôn lại các thuật ngữ trong 60 giây.</p><button class="btn btn-primary" type="button" data-open-quiz>Chơi đố nhanh</button><p class="hint" id="quiz-record"></p></aside>
+          </div>
+        </section>
+        <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+          <div class="quiz card" id="quiz-box"></div>
+        </section>
+      </div>
     </main>
   </div>
 </body>
