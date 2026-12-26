@@ -53,7 +53,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TASK-04 | Codex/Gemini | Chia bước triển khai Màn 05, `attack-sim`, `awareness` và Màn 06 theo `AGENTS.md` | Code giao diện, module và bài test cho mô phỏng tấn công và nhận thức bảo mật |  | Lỗi màu chữ trong khung thư ở dark/light mode, ghim `body` bị kéo dãn trong grid, `?state=loading` không giữ trạng thái chờ | `npm run check`, `npm test`, `node --check`, `git diff --check` và test tay trên trình duyệt |  |
 | TASK-02 |  |  |  |  |  |  |  |
-| TASK-09 |  |  |  |  |  |  |  |
+| TASK-09 | Codex / ChatGPT Work | Triển khai Màn 17, 18, 08 | HTML, CSS, JavaScript, bài thử Playwright và dòng báo cáo cho đăng nhập, đăng ký, phòng thủ và ôn tập |  | Bug quiz đổi câu mỗi giây do `setInterval` gọi lại hàm render, tab `?tab=quiz` trống ban đầu, biến điểm dùng chung chỉ số câu | `npm run check`, `node --check`, `git diff --check`, test tay và Playwright |  |
 | TASK-03 |  |  |  |  |  |  |  |
 
 ### Vũ Gia Huy
