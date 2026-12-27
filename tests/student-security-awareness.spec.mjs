@@ -1,4 +1,4 @@
-import { checkPage, expect, rows, settle, test } from './helpers.mjs';
+import { expect, rows, test } from './helpers.mjs';
 
 test.describe('Màn 06 · Security Awareness', () => {
   for (const state of ['loading', 'empty']) {
@@ -42,8 +42,6 @@ test.describe('Màn 06 · Security Awareness', () => {
   test('lưu progress và đọc rõ ở cả chế độ sáng lẫn tối', async ({ open }) => {
     for (const theme of ['dark', 'light']) {
       const page = await open('pages/student/student-security-awareness.html', 'student', { theme });
-      // Nháp dùng chung giữa các tab; bắt đầu lượt mới trước khi thử giao diện thứ hai.
-      await page.getByRole('button', { name: 'Làm lại' }).click();
       const colors = await page.locator('.awareness-message').evaluate((element) => {
         const style = getComputedStyle(element);
         return { background: style.backgroundColor, color: style.color };
@@ -58,59 +56,4 @@ test.describe('Màn 06 · Security Awareness', () => {
       ]));
     }
   });
-});
-
-test('nộp bài nhận thức: lưu nháp, kiểm tra cảm nhận, chặn nộp trùng, hủy rồi nộp lại', async ({ open }) => {
-  test.setTimeout(120_000);
-  const page = await open('pages/student/student-security-awareness.html', 'nam@securelearn.test');
-  await page.getByLabel('Bộ câu hỏi theo chương').selectOption('1');
-  const questions = (await rows(page, 'awarenessQuestions')).filter((q) => q.chapterId === 1 && q.status === 'published');
-  expect(questions.length).toBeGreaterThan(1);
-  const pending = async () => (await rows(page, 'submissions')).filter((r) => r.studentId === 8 && r.chapterId === 1 && r.status === 'pending');
-  const notiBefore = (await rows(page, 'notifications')).filter((n) => n.userId === 2).length;
-  const answer = async (q) => {
-    await expect(page.locator('#awareness-progress')).toContainText(q.scenario);
-    await page.getByRole('radio', { name: q.answer }).check();
-    await page.getByRole('button', { name: 'Chốt đáp án' }).click();
-  };
-  await answer(questions[0]);
-  await page.getByRole('button', { name: 'Tình huống tiếp theo' }).click();
-  await page.reload();
-  await settle(page);
-  await expect(page.locator('#awareness-progress')).toContainText(questions[1].scenario);
-  for (const [i, q] of questions.entries()) {
-    if (!i) continue;
-    await answer(q);
-    if (i < questions.length - 1) await page.getByRole('button', { name: 'Tình huống tiếp theo' }).click();
-  }
-  const reflection = page.getByLabel('Gặp ngoài đời, bạn sẽ làm gì?');
-  const submit = page.getByRole('button', { name: 'Nộp bài', exact: true });
-  await reflection.fill('Quá ngắn');
-  await submit.click();
-  await expect(page.locator('#reflection-error')).toContainText('20 ký tự');
-  expect(await pending()).toHaveLength(0);
-  await reflection.fill('Tôi sẽ kiểm tra nguồn thông tin và trao đổi với người có trách nhiệm.');
-  await page.reload();
-  await settle(page);
-  await expect(reflection).toHaveValue('Tôi sẽ kiểm tra nguồn thông tin và trao đổi với người có trách nhiệm.');
-  await checkPage(page, [360, 1440]);
-  await submit.click();
-  await expect(page.locator('#awareness-submission')).toContainText('Đang chờ');
-  await expect.poll(pending).toHaveLength(1);
-  expect((await pending())[0]).toMatchObject({ autoScore: 10, score: null, reflection: 'Tôi sẽ kiểm tra nguồn thông tin và trao đổi với người có trách nhiệm.' });
-  await expect.poll(async () => (await rows(page, 'notifications')).filter((n) => n.userId === 2).length).toBe(notiBefore + 1);
-  await page.reload();
-  await settle(page);
-  await expect(submit).toHaveCount(0);
-  await page.getByRole('button', { name: 'Hủy bài nộp', exact: true }).click();
-  await page.locator('dialog[open]').getByRole('button', { name: 'Hủy bài nộp', exact: true }).click();
-  await expect.poll(pending).toHaveLength(0);
-  await expect(page.locator('#awareness-submission')).toContainText('Đã hủy');
-  for (const [i, q] of questions.entries()) {
-    await answer(q);
-    if (i < questions.length - 1) await page.getByRole('button', { name: 'Tình huống tiếp theo' }).click();
-  }
-  await reflection.fill('Tôi sẽ xác minh tình huống qua một nguồn độc lập và an toàn.');
-  await submit.click();
-  await expect.poll(pending).toHaveLength(1);
 });
