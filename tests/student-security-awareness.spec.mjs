@@ -1,12 +1,27 @@
 import { expect, rows, test } from './helpers.mjs';
 
 test.describe('Màn 06 · Security Awareness', () => {
-  for (const state of ['loading', 'empty', 'error']) {
+  for (const state of ['loading', 'empty']) {
     test(`hiển thị trạng thái ${state}`, async ({ open }) => {
       const page = await open(`pages/student/student-security-awareness.html?state=${state}`, 'student');
       await expect(page.locator(`main .state-${state}`)).toBeVisible();
     });
   }
+
+  /* Trang có data-feature="awareness" nên trước khi vẽ nội dung, main.js đọc bảng rolePermissions.
+     ?state=error làm chính lần đọc đó lỗi, guard đóng cổng (fail-closed): chỉ khối #guard-error
+     được hiện, nội dung thật của trang bị ẩn. Đó mới là trạng thái nghiệp vụ đúng ở địa chỉ này. */
+  test('?state=error: báo lỗi quyền và ẩn nội dung bài học', async ({ open }) => {
+    const page = await open('pages/student/student-security-awareness.html?state=error', 'student');
+    const guardError = page.locator('#guard-error');
+    await expect(guardError).toBeVisible();
+    await expect(guardError).toContainText('Chưa kiểm tra được quyền vào trang');
+    await expect(guardError).toContainText('Không đọc được bảng quyền');
+    await expect(page.locator('.page-head')).toBeHidden();
+    await expect(page.locator('.awareness-layout')).toBeHidden();
+    await expect(page.locator('#awareness-message')).toBeHidden();
+    await expect(page.locator('main')).toHaveAttribute('inert', '');
+  });
 
   test('xem trước liên kết bằng button và chấm điểm qua gradeAnswers', async ({ open }) => {
     const page = await open('pages/student/student-security-awareness.html', 'student');
