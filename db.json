@@ -467,13 +467,13 @@
     {
       "id": 1,
       "type": "SQL Injection",
-      "title": "Chiếm quyền form đăng nhập",
+      "title": "Chiếm quyền form đăng nhập bằng SQL Injection",
       "chapterId": 3,
       "level": "Cơ bản",
       "status": "published",
       "isPublicSample": false,
       "createdBy": 2,
-      "summary": "Một dấu nháy đơn biến ô tên đăng nhập thành câu lệnh.",
+      "summary": "Một chuỗi nhập không an toàn có thể biến dữ liệu thành một phần của câu lệnh SQL. Thực tế hay gặp: lỗi tương tự thường nằm trong ô tìm kiếm, bộ lọc hoặc báo cáo nội bộ, không chỉ ở form đăng nhập.",
       "nodes": [
         {
           "id": "attacker",
@@ -496,94 +496,94 @@
           "icon": "database"
         }
       ],
-      "inputLabel": "Nhập gì vào ô tên đăng nhập?",
+      "inputLabel": "Chuỗi này sẽ được máy chủ xử lý thế nào?",
       "inputs": [
         {
           "id": "a",
           "label": "Tên đăng nhập bình thường",
           "value": "an.nguyen",
           "risky": false,
-          "note": "Truy vấn chạy đúng ý định của lập trình viên."
+          "note": "Dữ liệu bình thường được kiểm tra và truyền như một giá trị."
         },
         {
           "id": "b",
           "label": "Điều kiện luôn đúng",
           "value": "' OR '1'='1",
           "risky": true,
-          "note": "Dấu nháy đóng chuỗi sớm, phần sau thành điều kiện."
+          "note": "Dấu nháy và toán tử có thể làm thay đổi điều kiện nếu máy chủ ghép chuỗi."
         },
         {
           "id": "c",
           "label": "Cắt đuôi câu lệnh",
           "value": "' OR 1=1 -- ",
           "risky": true,
-          "note": "Hai dấu gạch biến phần còn lại thành chú thích."
+          "note": "Chuỗi có phần chú thích có thể làm câu truy vấn mất phần kiểm tra còn lại nếu ghép trực tiếp."
         }
       ],
       "control": {
         "label": "Prepared Statement",
         "stopsAt": 3,
-        "hint": "Bật để xem cuộc tấn công dừng ở bước nào.",
-        "blockedData": "SELECT * FROM users WHERE password = ? AND username = ?\n[ '…', \"{input}\" ]"
+        "hint": "Tách câu lệnh khỏi dữ liệu để dấu nháy không thể đổi cấu trúc truy vấn.",
+        "blockedData": "Safe: SELECT * FROM users WHERE username = ? AND password = ? | params: [\"{input}\", \"…\"]"
       },
       "outcomes": {
-        "success": "Đăng nhập được mà không cần mật khẩu.",
-        "blocked": "Cơ sở dữ liệu tìm đúng một người có tên là chuỗi vừa nhập. Không có ai, đăng nhập thất bại.",
-        "safe": "Truy vấn chạy đúng ý định, máy chủ kiểm tra mật khẩu như bình thường."
+        "success": "Truy vấn bị thay đổi, trả về tài khoản trái phép và máy chủ cấp phiên đăng nhập.",
+        "blocked": "Dữ liệu được truyền qua tham số riêng nên chỉ được xem là giá trị. Đăng nhập thất bại như bình thường.",
+        "safe": "Dữ liệu hợp lệ đi qua truy vấn tham số hóa và máy chủ kiểm tra mật khẩu đúng quy trình."
       },
       "steps": [
         {
-          "title": "Nhập dữ liệu vào ô tên đăng nhập",
+          "title": "Nhập chuỗi vào ô tên đăng nhập",
           "from": "attacker",
           "to": "form",
-          "data": "username = {input}",
-          "attack": "Kẻ tấn công nhập {input} trong ô username.",
-          "defense": "Máy chủ kiểm tra định dạng: tên đăng nhập chỉ gồm chữ, số và dấu chấm. Kiểm tra ở trình duyệt không đủ vì kẻ tấn công bỏ qua được."
+          "data": "username = {input} | client-check: bypassable",
+          "attack": "Kẻ tấn công thử dấu nháy và toán tử để xem dữ liệu có thể làm thay đổi câu lệnh đăng nhập hay không.",
+          "defense": "Kiểm tra ở máy chủ và từ chối dữ liệu sai định dạng. Kiểm tra ở trình duyệt chỉ là lớp hỗ trợ vì có thể bị bỏ qua."
         },
         {
-          "title": "Gửi yêu cầu lên máy chủ",
+          "title": "Gửi yêu cầu đăng nhập",
           "from": "form",
           "to": "server",
-          "data": "POST /login  username={input}",
-          "attack": "Trình duyệt gửi nguyên chuỗi đó. HTTPS không giúp được ở đây, vì dữ liệu độc nằm trong một yêu cầu hợp lệ.",
-          "defense": "Giới hạn độ dài và ghi nhật ký yêu cầu có ký tự bất thường để phát hiện sớm."
+          "data": "POST /login | username={input} | response: 200/401",
+          "attack": "Kẻ tấn công gửi chuỗi trong một yêu cầu hợp lệ. HTTPS bảo vệ đường truyền nhưng không sửa lỗi xử lý dữ liệu ở máy chủ.",
+          "defense": "Giới hạn tốc độ, ghi log và cảnh báo yêu cầu bất thường. Biện pháp này giảm rủi ro nhưng chưa thay thế việc sửa truy vấn."
         },
         {
-          "title": "Máy chủ ghép chuỗi vào câu truy vấn",
+          "title": "Máy chủ tạo câu truy vấn",
           "from": "server",
           "to": "db",
-          "data": "SELECT * FROM users WHERE password = '…' AND username = '{input}'",
-          "attack": "Truy vấn ghép chuỗi bị sai và trả về đúng tài khoản. AND được tính trước OR nên cả điều kiện trở thành luôn đúng.",
-          "defense": "Dùng Prepared Statement / tham số hóa. Dữ liệu đi riêng với câu lệnh, dấu nháy chỉ còn là một ký tự."
+          "data": "Unsafe: SELECT * FROM users WHERE user='{input}' | Safe: WHERE user=? [params]",
+          "attack": "Kẻ tấn công lợi dụng việc ghép chuỗi để biến phần nhập thành một phần của điều kiện SQL.",
+          "defense": "Dùng Prepared Statement hoặc truy vấn tham số hóa. Dữ liệu đi riêng với câu lệnh và không thể đổi cấu trúc truy vấn."
         },
         {
-          "title": "Cơ sở dữ liệu trả về tài khoản",
+          "title": "Cơ sở dữ liệu trả kết quả",
           "from": "db",
           "to": "server",
-          "data": "id=1, role=admin",
-          "attack": "Điều kiện luôn đúng nên trả về dòng đầu tiên, thường là tài khoản quản trị.",
-          "defense": "Tài khoản kết nối cơ sở dữ liệu chỉ có quyền tối thiểu. Mật khẩu lưu dạng băm có muối."
+          "data": "Unsafe: rows=1 role=admin | Safe: rows=0",
+          "attack": "Kẻ tấn công chờ máy chủ trả về dòng đầu tiên hoặc nhiều dòng hơn dự kiến.",
+          "defense": "Tài khoản kết nối cơ sở dữ liệu chỉ có quyền tối thiểu để giới hạn thiệt hại nếu một truy vấn vẫn bị lỗi."
         },
         {
-          "title": "Cấp phiên đăng nhập",
+          "title": "Máy chủ cấp phiên",
           "from": "server",
           "to": "attacker",
-          "data": "Set-Cookie: session=…",
-          "attack": "Hệ thống cấp phiên đăng nhập cho kẻ tấn công.",
-          "defense": "Bật xác thực hai lớp cho tài khoản quản trị và cảnh báo khi đăng nhập từ thiết bị lạ."
+          "data": "Set-Cookie: session=… | MFA: required/none",
+          "attack": "Kẻ tấn công dùng kết quả truy vấn để nhận phiên đăng nhập như một tài khoản khác.",
+          "defense": "Xác thực hai lớp, kiểm tra thiết bị lạ và chỉ cấp phiên sau khi xác thực đầy đủ."
         }
       ]
     },
     {
       "id": 2,
       "type": "Phishing",
-      "title": "Email giả mạo ngân hàng",
+      "title": "Nhận diện email giả mạo ngân hàng",
       "chapterId": 3,
       "level": "Cơ bản",
       "status": "published",
       "isPublicSample": true,
       "createdBy": 2,
-      "summary": "Kẻ tấn công không phá khóa, họ mượn tay bạn mở cửa.",
+      "summary": "Kẻ tấn công mượn cảm giác khẩn cấp và một tên miền gần giống để người nhận tự đưa thông tin. Thực tế hay gặp: phishing thường kết hợp email, tin nhắn và cuộc gọi để tạo cảm giác yêu cầu đến từ nhiều nguồn.",
       "nodes": [
         {
           "id": "attacker",
@@ -606,7 +606,7 @@
           "icon": "landmark"
         }
       ],
-      "inputLabel": "Bạn phản ứng thế nào khi nhận thư?",
+      "inputLabel": "Bạn sẽ xử lý email và liên kết này thế nào?",
       "inputs": [
         {
           "id": "a",
@@ -614,74 +614,74 @@
           "value": "Xem địa chỉ thật",
           "risky": false,
           "stopsAt": 2,
-          "note": "Cuộc tấn công dừng ngay ở hộp thư."
+          "note": "Không bấm liên kết, tự mở ứng dụng ngân hàng và báo cáo thư."
         },
         {
           "id": "b",
           "label": "Bấm liên kết và nhập mật khẩu",
           "value": "Nhập mật khẩu",
           "risky": true,
-          "note": "Phản xạ mà nội dung thư cố tạo ra."
+          "note": "Bấm liên kết rồi nhập mật khẩu và OTP theo hướng dẫn trong thư."
         },
         {
           "id": "c",
           "label": "Bấm liên kết, nhập mật khẩu cũ để thử",
           "value": "Nhập mật khẩu cũ",
           "risky": true,
-          "note": "Mật khẩu cũ vẫn dùng được ở nơi khác."
+          "note": "Dùng lại mật khẩu cũ để thử vì nghĩ tài khoản chính đã có bảo vệ khác."
         }
       ],
       "control": {
         "label": "Khóa bảo mật FIDO2",
         "stopsAt": 3,
-        "hint": "Khóa chỉ hoạt động trên đúng tên miền đã đăng ký.",
-        "blockedData": "Khóa bảo mật: chỉ trả lời saomai.example\nĐang ở saomai-xacminh.example → từ chối"
+        "hint": "Khóa chỉ ký cho đúng tên miền đã đăng ký, kể cả khi trang giả có giao diện giống hệt.",
+        "blockedData": "FIDO2: origin=saomai-xacminh.example | registered=saomai.example | result: denied"
       },
       "outcomes": {
-        "success": "Kẻ tấn công có mật khẩu và OTP còn hiệu lực.",
-        "blocked": "Trang giả không lấy được gì dùng được: khóa bảo mật từ chối ký cho tên miền lạ.",
-        "safe": "Bạn nhận ra tên miền lạ và báo cáo thư."
+        "success": "Người dùng nhập thông tin vào trang giả, kẻ tấn công dùng được mật khẩu và OTP để đăng nhập.",
+        "blocked": "Mật khẩu có thể đã bị lộ nhưng FIDO2 từ chối ký cho tên miền giả. Tài khoản chưa bị đăng nhập.",
+        "safe": "Người dùng kiểm tra tên miền, không nhập dữ liệu và báo cáo thư qua kênh chính thức."
       },
       "steps": [
         {
           "title": "Gửi email mạo danh",
           "from": "attacker",
           "to": "mailbox",
-          "data": "Từ: hotro@saomai-xacminh.example",
-          "attack": "Kẻ tấn công đăng ký tên miền gần giống ngân hàng rồi gửi thư: “Tài khoản sẽ bị khóa sau 24 giờ”.",
-          "defense": "SPF, DKIM, DMARC chặn thư mạo danh đúng tên miền ngân hàng. Tên miền gần giống thì người đọc phải tự nhận ra: đọc kỹ phần sau dấu @."
+          "data": "From: \"Sao Mai\" <support@saomai-xacminh.example> | SPF: fail | DMARC: none",
+          "attack": "Kẻ tấn công tạo tên miền gần giống và thêm lời dọa khóa tài khoản để người nhận hành động vội vàng.",
+          "defense": "Bộ lọc thư và DMARC có thể chặn thư giả mạo. Người nhận vẫn cần đọc kỹ phần sau dấu @."
         },
         {
-          "title": "Người nhận bấm liên kết",
+          "title": "Dụ người nhận bấm liên kết",
           "from": "mailbox",
           "to": "fake",
-          "data": "Hiện: saomai.example → Thật: saomai-xacminh.example",
-          "attack": "Chữ hiển thị là địa chỉ thật, liên kết lại dẫn tới trang giả. Lời thúc giục khiến nạn nhân không kịp nghĩ.",
-          "defense": "Rê chuột, hoặc nhấn giữ trên điện thoại, để xem địa chỉ thật. Tự mở ứng dụng ngân hàng thay vì bấm liên kết."
+          "data": "Visible: saomai.example | Actual: saomai-xacminh.example",
+          "attack": "Kẻ tấn công dùng chữ hiển thị giống địa chỉ thật nhưng dẫn tới tên miền giả.",
+          "defense": "Rê chuột hoặc nhấn giữ để xem URL. Tự mở ứng dụng ngân hàng thay vì bấm liên kết trong thư."
         },
         {
-          "title": "Trang giả ghi lại mật khẩu",
+          "title": "Trang giả ghi lại thông tin",
           "from": "fake",
           "to": "attacker",
-          "data": "tên đăng nhập, mật khẩu, OTP",
-          "attack": "Trang giả giống hệt trang thật và chuyển mọi thứ nạn nhân gõ về cho kẻ tấn công.",
-          "defense": "Trình quản lý mật khẩu không tự điền ở tên miền lạ: đó là tín hiệu dừng lại. Khóa FIDO2 không ký cho trang giả."
+          "data": "POST /login | user=… | password=… | otp=…",
+          "attack": "Trang giả sao chép giao diện thật rồi chuyển tên đăng nhập, mật khẩu và OTP cho kẻ tấn công.",
+          "defense": "Trình quản lý mật khẩu không tự điền ở tên miền lạ. FIDO2 không ký cho trang chưa đăng ký."
         },
         {
-          "title": "Đăng nhập trang thật",
+          "title": "Kẻ tấn công thử đăng nhập",
           "from": "attacker",
           "to": "bank",
-          "data": "POST /login (thiết bị lạ)",
-          "attack": "Kẻ tấn công đăng nhập ngay khi OTP còn hiệu lực.",
-          "defense": "Ngân hàng yêu cầu xác nhận trong ứng dụng khi thấy thiết bị mới và giới hạn giao dịch đầu tiên."
+          "data": "POST /login | device=new | response: 200/OTP_REQUIRED",
+          "attack": "Kẻ tấn công dùng thông tin vừa lấy được ngay khi OTP còn hiệu lực.",
+          "defense": "Xác thực hai lớp, cảnh báo thiết bị mới và yêu cầu xác nhận trong ứng dụng ngân hàng."
         },
         {
           "title": "Phát hiện và xử lý",
           "from": "bank",
           "to": "mailbox",
-          "data": "Cảnh báo: đăng nhập từ thiết bị mới",
-          "attack": "Nếu nạn nhân im lặng, kẻ tấn công có thời gian đổi mật khẩu và chuyển tiền.",
-          "defense": "Gọi tổng đài in sau thẻ để khóa tài khoản, đổi mật khẩu, báo cáo thư lừa đảo."
+          "data": "alert: new-device | session: revoke/active | report: yes/no",
+          "attack": "Nếu người dùng im lặng, kẻ tấn công có thêm thời gian đổi thông tin khôi phục hoặc thực hiện giao dịch.",
+          "defense": "Khóa tài khoản, thu hồi phiên, đổi mật khẩu từ kênh chính thức và báo cáo thư lừa đảo."
         }
       ]
     },
@@ -694,7 +694,7 @@
       "status": "published",
       "isPublicSample": true,
       "createdBy": 2,
-      "summary": "Máy tính thử hàng nghìn mật khẩu trong lúc bạn uống một ngụm nước.",
+      "summary": "Công cụ tự động thử mật khẩu phổ biến nhanh hơn nhiều so với con người. Thực tế hay gặp: credential stuffing dùng lại các cặp email và mật khẩu đã lộ từ dịch vụ khác.",
       "nodes": [
         {
           "id": "attacker",
@@ -717,7 +717,7 @@
           "icon": "user"
         }
       ],
-      "inputLabel": "Mật khẩu của nạn nhân là gì?",
+      "inputLabel": "Mật khẩu và phản hồi đăng nhập sẽ bị khai thác thế nào?",
       "inputs": [
         {
           "id": "a",
@@ -725,74 +725,74 @@
           "value": "meo-xanh-an-pho-2-bat",
           "risky": false,
           "stopsAt": 3,
-          "note": "Không có trong danh sách. Dò hết cần thời gian phi thực tế."
+          "note": "Cụm từ dài không có trong danh sách làm chi phí dò tăng rất cao."
         },
         {
           "id": "b",
           "label": "Mật khẩu phổ biến",
           "value": "123456",
           "risky": true,
-          "note": "Đứng đầu mọi danh sách dò."
+          "note": "Mật khẩu phổ biến thường đứng đầu danh sách thử tự động."
         },
         {
           "id": "c",
           "label": "Tên và năm sinh",
           "value": "An2008",
           "risky": true,
-          "note": "Công cụ ghép sẵn tên với năm sinh."
+          "note": "Tên và năm sinh có thể được tạo thành nhiều biến thể từ thông tin công khai."
         }
       ],
       "control": {
         "label": "Xác thực hai lớp",
         "stopsAt": 4,
-        "hint": "Biết mật khẩu vẫn chưa vào được.",
-        "blockedData": "Đăng nhập với {input} → đúng mật khẩu\nMã xác thực thứ hai: chưa có"
+        "hint": "Biết mật khẩu vẫn chưa đủ để tạo phiên đăng nhập.",
+        "blockedData": "POST /login -> 200 password-ok | OTP_REQUIRED -> code: missing | session: denied"
       },
       "outcomes": {
-        "success": "Tài khoản bị chiếm chỉ vì mật khẩu dễ đoán.",
-        "blocked": "Kẻ tấn công có mật khẩu nhưng thiếu yếu tố thứ hai.",
-        "safe": "Danh sách dò cạn mà không tìm ra mật khẩu."
+        "success": "Mật khẩu dễ đoán bị tìm thấy, đăng nhập thành công và không có yếu tố thứ hai để chặn lại.",
+        "blocked": "Kẻ tấn công biết mật khẩu nhưng thiếu mã xác thực thứ hai nên chưa tạo được phiên.",
+        "safe": "Danh sách thử cạn hoặc bị giới hạn mà không tìm ra mật khẩu. Tài khoản vẫn an toàn."
       },
       "steps": [
         {
           "title": "Chuẩn bị danh sách mật khẩu",
           "from": "attacker",
           "to": "tool",
-          "data": "123456, matkhau, An2008, …",
-          "attack": "Kẻ tấn công nạp danh sách mật khẩu hay gặp và các mẫu tên + năm sinh lấy từ mạng xã hội.",
-          "defense": "Chặn mật khẩu phổ biến ngay lúc đăng ký. Khuyến khích cụm từ dài từ 12 ký tự."
+          "data": "wordlist: 123456, matkhau, An2008 | source: common+public-info",
+          "attack": "Kẻ tấn công ghép danh sách phổ biến với tên, năm sinh và thông tin công khai của sinh viên.",
+          "defense": "Chặn mật khẩu phổ biến ngay lúc đăng ký và khuyến khích cụm từ dài, riêng cho từng dịch vụ."
         },
         {
-          "title": "Thử liên tục",
+          "title": "Gửi thử liên tục",
           "from": "tool",
           "to": "server",
-          "data": "POST /login × 1.000 lần mỗi phút",
-          "attack": "Công cụ gửi từng mật khẩu một, không cần ai ngồi gõ.",
-          "defense": "Giới hạn tốc độ: sai 5 lần thì khóa tạm, thời gian chờ tăng dần."
+          "data": "POST /login -> 401 (x12) ... -> 429 Too Many Requests",
+          "attack": "Công cụ gửi hàng loạt yêu cầu mà không cần ai ngồi nhập từng mật khẩu.",
+          "defense": "Giới hạn tốc độ, khóa tạm thời và tăng thời gian chờ sau nhiều lần sai."
         },
         {
-          "title": "Đọc phản hồi của trang",
+          "title": "Đọc phản hồi đăng nhập",
           "from": "server",
           "to": "tool",
-          "data": "Sai… Sai… Sai… Đúng",
-          "attack": "Mỗi phản hồi cho công cụ biết mật khẩu vừa thử đúng hay sai, đôi khi lộ cả tên đăng nhập có tồn tại hay không.",
-          "defense": "Chỉ báo chung “Sai tên đăng nhập hoặc mật khẩu”, không nói sai phần nào."
+          "data": "401: invalid-password | 401: unknown-user | safe: same-message",
+          "attack": "Kẻ tấn công so sánh phản hồi để biết mật khẩu sai, đúng hoặc tài khoản có tồn tại.",
+          "defense": "Dùng một thông báo lỗi chung, không nói sai phần nào và giới hạn số lần thử."
         },
         {
-          "title": "Chiếm tài khoản",
+          "title": "Thử đăng nhập bằng mật khẩu tìm được",
           "from": "tool",
           "to": "account",
-          "data": "Đăng nhập với {input}",
-          "attack": "Tìm được {input}, kẻ tấn công đăng nhập như chủ tài khoản.",
-          "defense": "Xác thực hai lớp: cần thêm thứ bạn có, không chỉ điều bạn biết."
+          "data": "POST /login | response: 200 | next: OTP_REQUIRED",
+          "attack": "Khi có mật khẩu đúng, kẻ tấn công thử tạo phiên trên tài khoản mục tiêu.",
+          "defense": "Xác thực hai lớp và cảnh báo thiết bị mới yêu cầu thêm thứ người dùng sở hữu."
         },
         {
-          "title": "Thử tiếp ở nơi khác",
+          "title": "Thử lại ở dịch vụ khác",
           "from": "account",
           "to": "attacker",
-          "data": "email, mạng xã hội, ví điện tử",
-          "attack": "Mật khẩu dùng lại ở nhiều nơi nên mất một là mất nhiều.",
-          "defense": "Mỗi dịch vụ một mật khẩu, lưu bằng trình quản lý mật khẩu. Đổi ngay khi có cảnh báo."
+          "data": "reuse-check: email / social / wallet | session: blocked/active",
+          "attack": "Kẻ tấn công dùng lại cùng mật khẩu trên email, mạng xã hội hoặc ví điện tử.",
+          "defense": "Mỗi dịch vụ dùng mật khẩu riêng, lưu bằng trình quản lý mật khẩu và thu hồi phiên khi có cảnh báo."
         }
       ]
     },
@@ -805,7 +805,7 @@
       "status": "published",
       "isPublicSample": false,
       "createdBy": 3,
-      "summary": "Một bình luận khiến trình duyệt của người khác làm việc cho kẻ tấn công.",
+      "summary": "Nội dung do người dùng nhập phải được xem là dữ liệu trước khi hiển thị lại trong trang. Thực tế hay gặp: XSS xuất hiện ở bình luận, tên hiển thị, thông báo lỗi, ô tìm kiếm và hồ sơ cá nhân.",
       "nodes": [
         {
           "id": "attacker",
@@ -828,81 +828,81 @@
           "icon": "key-round"
         }
       ],
-      "inputLabel": "Bình luận được đăng có nội dung gì?",
+      "inputLabel": "Bình luận này sẽ được trình duyệt hiểu như chữ hay mã?",
       "inputs": [
         {
           "id": "a",
           "label": "Bình luận bình thường",
           "value": "Bài giảng dễ hiểu quá!",
           "risky": false,
-          "note": "Chỉ có chữ, trang hiển thị như mọi bình luận khác."
+          "note": "Chữ bình thường được hiển thị như nội dung văn bản."
         },
         {
           "id": "b",
           "label": "Chèn thẻ script",
           "value": "<script>layPhien()</script>",
           "risky": true,
-          "note": "Trình duyệt coi đây là mã của chính trang web."
+          "note": "Thẻ script có thể bị trình duyệt xử lý nếu đầu ra được chèn không an toàn."
         },
         {
           "id": "c",
           "label": "Ảnh lỗi kèm sự kiện",
           "value": "<img src=x onerror=layPhien()>",
           "risky": true,
-          "note": "Không có thẻ script vẫn chạy được, nên chỉ lọc chữ “script” là không đủ."
+          "note": "Chỉ lọc chữ script là chưa đủ vì HTML có thể dùng nhiều dạng sự kiện khác."
         }
       ],
       "control": {
         "label": "Mã hóa đầu ra (escape)",
         "stopsAt": 2,
-        "hint": "Dấu < được đổi thành &lt; trước khi hiển thị.",
-        "blockedData": "<p>{escaped}</p>"
+        "hint": "Biến ký tự HTML thành chữ trước khi đưa vào trang để trình duyệt không thực thi nội dung.",
+        "blockedData": "innerHTML: blocked | textContent: \"{input}\" | script: not executed"
       },
       "outcomes": {
-        "success": "Kẻ tấn công vào diễn đàn với danh nghĩa nạn nhân.",
-        "blocked": "Trình duyệt hiển thị đoạn mã như chữ bình thường, không chạy.",
-        "safe": "Bình luận hiển thị bình thường."
+        "success": "Nội dung được chèn bằng innerHTML, trình duyệt xử lý như mã và phiên của người khác bị lạm dụng.",
+        "blocked": "Nội dung vẫn được lưu nhưng hiển thị bằng chữ nhờ mã hóa đầu ra. Trình duyệt không chạy mã.",
+        "safe": "Bình luận chỉ chứa văn bản hợp lệ và được hiển thị bình thường."
       },
       "steps": [
         {
-          "title": "Đăng bình luận",
+          "title": "Đăng bình luận có nội dung bất thường",
           "from": "attacker",
           "to": "server",
-          "data": "POST /binh-luan  noidung={input}",
-          "attack": "Kẻ tấn công gửi bình luận {input}. Máy chủ lưu nguyên văn.",
-          "defense": "Kiểm tra dữ liệu đầu vào và giới hạn định dạng được phép."
+          "data": "POST /binh-luan | noidung={input} | stored: raw",
+          "attack": "Kẻ tấn công gửi bình luận {input}. Nội dung có thể bị trình duyệt hiểu là HTML hoặc mã sự kiện.",
+          "defense": "Kiểm tra định dạng ở máy chủ, giới hạn nội dung và chỉ cho phép các thẻ thực sự cần thiết."
         },
         {
-          "title": "Người khác mở trang",
+          "title": "Máy chủ đưa bình luận vào trang",
           "from": "server",
           "to": "browser",
-          "data": "<p>{input}</p>",
-          "attack": "Máy chủ chèn nguyên văn bình luận vào HTML. Với trình duyệt, đó là một phần của trang.",
-          "defense": "Mã hóa đầu ra: < thành &lt;. Trong JavaScript, dùng textContent thay cho innerHTML."
+          "data": "innerHTML -> thực thi HTML | textContent -> in nguyên chữ",
+          "attack": "Máy chủ chèn nguyên văn bình luận vào HTML nên trình duyệt có thể phân tích nó như một phần của trang.",
+          "defense": "Mã hóa đầu ra theo ngữ cảnh và dùng textContent khi chỉ cần hiển thị chữ."
         },
         {
-          "title": "Trình duyệt chạy mã",
+          "title": "Trình duyệt xử lý nội dung",
           "from": "browser",
           "to": "session",
-          "data": "document.cookie",
-          "attack": "Đoạn mã chạy với quyền của trang và đọc phiên đăng nhập của bạn học.",
-          "defense": "Cookie phiên đặt cờ HttpOnly để JavaScript không đọc được. Content-Security-Policy chặn mã lạ."
+          "data": "HTML: parsed | event-handler: run/blocked | origin: forum.example",
+          "attack": "Nội dung nguy hiểm chạy với quyền của trang diễn đàn mà người học đang mở.",
+          "defense": "Output encoding, sanitizer phù hợp và Content Security Policy làm giảm khả năng mã lạ được chạy."
         },
         {
-          "title": "Gửi phiên ra ngoài",
+          "title": "Kiểm tra quyền đọc phiên",
           "from": "session",
           "to": "attacker",
-          "data": "GET ke-tan-cong.example/?c=…",
-          "attack": "Mã phiên được gửi về máy chủ của kẻ tấn công.",
-          "defense": "Content-Security-Policy giới hạn nơi trang được phép gửi dữ liệu tới."
+          "data": "document.cookie | HttpOnly: yes/no | CSP: report/block",
+          "attack": "Kẻ tấn công cố dùng quyền của trang để đọc hoặc gửi dữ liệu phiên.",
+          "defense": "Đặt HttpOnly, Secure, SameSite cho cookie và giới hạn script hoặc nơi gửi dữ liệu bằng CSP."
         },
         {
-          "title": "Dùng phiên lấy được",
+          "title": "Thu hồi và xử lý phiên",
           "from": "attacker",
           "to": "server",
-          "data": "Cookie: session=…",
-          "attack": "Kẻ tấn công vào diễn đàn với danh nghĩa nạn nhân, không cần mật khẩu.",
-          "defense": "Hủy toàn bộ phiên, gỡ bình luận, sửa chỗ hiển thị, báo cho người bị ảnh hưởng."
+          "data": "Cookie: session=… | revoke: yes/no | user-notice: sent",
+          "attack": "Nếu phiên đã bị lộ, kẻ tấn công thử dùng nó để vào diễn đàn như nạn nhân.",
+          "defense": "Thu hồi toàn bộ phiên, sửa chỗ hiển thị, gỡ nội dung nguy hiểm và thông báo cho người bị ảnh hưởng."
         }
       ]
     },
@@ -1550,181 +1550,177 @@
       "level": "Cơ bản",
       "status": "published",
       "createdBy": 2,
-      "subject": "Quét mã QR để điểm danh hội thảo",
+      "subject": "[Khẩn] Xác nhận học phí trước 17:00 hôm nay",
       "attachment": "",
-      "linkText": "Điểm danh tại đây",
-      "linkUrl": "https://diem-danh-la.example/hoi-thao",
+      "linkText": "Xác nhận học phí",
+      "linkUrl": "https://truong-xac-minh.example/xac-nhan-hoc-phi",
       "id": 16,
       "chapterId": 4,
       "channel": "qr",
-      "scenario": "Mã QR điểm danh giả ở cửa hội thảo",
-      "sender": "Bàn đón tiếp hội thảo",
-      "senderAddress": "hotro@diem-danh-la.example",
+      "scenario": "Email giả học phí yêu cầu đăng nhập để tránh mất quyền thi",
+      "sender": "Phòng Tài chính sinh viên",
+      "senderAddress": "hoc-phi@truong-xac-minh.example",
       "body": [
-        "Tờ giấy đặt bên ngoài phòng họp mời quét mã QR để điểm danh.",
-        "Trang mở ra yêu cầu tải ảnh giấy tờ tùy thân và cấp quyền truy cập danh bạ."
+        "Bạn còn thiếu học phí học kỳ này. Nếu không xác nhận trong hôm nay, tài khoản sinh viên có thể bị khóa trước kỳ thi.",
+        "Vui lòng đăng nhập qua liên kết bên dưới để kiểm tra và hoàn tất hồ sơ."
       ],
       "answer": "Nguy hiểm",
-      "explanation": "Điểm danh không cần ảnh giấy tờ hay quyền đọc danh bạ. Tờ giấy không có xác nhận của ban tổ chức và dẫn tới trang thu thập dữ liệu cá nhân.",
+      "explanation": "Dấu hiệu lộ — Tên miền chưa được trường xác nhận, tiêu đề gây hoảng và email yêu cầu đăng nhập qua liên kết. Rủi ro thực tế — Bạn có thể mất tài khoản sinh viên hoặc lộ thông tin thanh toán. Nên làm gì ngay — Không bấm link, tự mở cổng sinh viên từ địa chỉ đã biết hoặc gọi phòng đào tạo để xác minh.",
       "signals": [
         {
           "at": "sender",
-          "text": "Người đăng mã QR không được ban tổ chức xác nhận."
-        },
-        {
-          "at": "body",
-          "text": "Trang yêu cầu ảnh giấy tờ và quyền truy cập danh bạ không cần thiết."
-        },
-        {
-          "at": "link",
-          "text": "Liên kết điểm danh ở tên miền lạ, không có trong thư mời."
-        }
-      ],
-      "action": "Không cấp quyền hay tải giấy tờ lên; hỏi trực tiếp ban tổ chức về cách điểm danh."
-    },
-    {
-      "level": "Cơ bản",
-      "status": "published",
-      "createdBy": 2,
-      "subject": "Cập nhật ứng dụng giao hàng",
-      "attachment": "",
-      "linkText": "Tải phiên bản",
-      "linkUrl": "http://app-update.example/qtv",
-      "id": 17,
-      "chapterId": 4,
-      "channel": "message",
-      "scenario": "Tin nhắn cập nhật ứng dụng giao hàng giả",
-      "sender": "Giao hàng ABC",
-      "senderAddress": "updates@giao-hang-ao.example",
-      "body": [
-        "Cập nhật phiên bản ứng dụng giao hàng mới",
-        "Nhấn vào liên kết để tải phiên bản mới"
-      ],
-      "answer": "Nguy hiểm",
-      "explanation": "Tin nhắn yêu cầu tải ứng dụng từ ngoài cửa hàng, có thể chứa mã độc hoặc đánh cắp thông tin",
-      "signals": [
-        {
-          "at": "body",
-          "text": "Yêu cầu tải ứng dụng từ nguồn không rõ"
-        },
-        {
-          "at": "sender",
-          "text": "Địa chỉ người gửi không khớp tên miền của ứng dụng."
-        },
-        {
-          "at": "link",
-          "text": "Liên kết tải tệp cài đặt ngoài cửa hàng ứng dụng."
-        }
-      ],
-      "action": "Tự mở cửa hàng ứng dụng trên thiết bị để kiểm tra bản cập nhật; không cài từ liên kết trong tin nhắn."
-    },
-    {
-      "level": "Cơ bản",
-      "status": "published",
-      "createdBy": 2,
-      "subject": "Xác thực tài khoản",
-      "attachment": "",
-      "linkText": "",
-      "linkUrl": "",
-      "id": 18,
-      "chapterId": 4,
-      "channel": "phone",
-      "scenario": "Cuộc gọi hẹn lại qua số hỗ trợ đã lưu",
-      "sender": "Bộ phận hỗ trợ Linh Vân",
-      "senderAddress": "000-000-0018",
-      "body": [
-        "Bạn đã yêu cầu hỗ trợ hôm qua. Chúng tôi gọi để hẹn giờ gặp trực tiếp.",
-        "Không cần cung cấp mật khẩu, mã OTP hoặc bấm liên kết; bạn có thể gọi lại số đã lưu."
-      ],
-      "answer": "An toàn",
-      "explanation": "Cuộc gọi chỉ hẹn lịch cho yêu cầu do chính người học khởi tạo, không đòi bí mật hay thao tác gấp. Vẫn cần xác minh bằng số hỗ trợ đã lưu trước đó.",
-      "signals": [
-        {
-          "at": "sender",
-          "text": "Người gọi nhắc đúng yêu cầu hỗ trợ đã được người học tạo trước đó."
-        },
-        {
-          "at": "body",
-          "text": "Không yêu cầu mật khẩu, mã OTP hay mở liên kết."
+          "text": "Tên miền truong-xac-minh.example chưa được xác nhận là tên miền của trường."
         },
         {
           "at": "subject",
-          "text": "Chỉ hẹn lịch gặp, không gây áp lực xử lý ngay."
+          "text": "Tiêu đề dọa khóa tài khoản trước một thời hạn rất ngắn."
+        },
+        {
+          "at": "link",
+          "text": "Email yêu cầu đăng nhập qua liên kết thay vì tự mở cổng sinh viên."
         }
       ],
-      "action": "Gọi lại số hỗ trợ đã lưu độc lập để xác nhận lịch hẹn; không cung cấp thông tin đăng nhập."
+      "action": "Tự mở cổng sinh viên để kiểm tra. Không bấm liên kết trong thư, không nhập mật khẩu và gọi phòng chức năng bằng số trên website trường nếu còn nghi ngờ."
     },
     {
-      "level": "Trung bình",
+      "level": "Cơ bản",
       "status": "published",
       "createdBy": 2,
-      "subject": "Thông tin buổi giới thiệu học bổng",
+      "subject": "",
       "attachment": "",
-      "linkText": "Nộp hồ sơ",
-      "linkUrl": "http://scholarship-form.example/nts",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 17,
+      "chapterId": 4,
+      "channel": "message",
+      "scenario": "Bạn bè có thể đã bị chiếm tài khoản và nhắn mượn tiền gấp",
+      "sender": "Minh (bạn cùng lớp)",
+      "senderAddress": "Tin nhắn nhóm lớp",
+      "body": [
+        "Mình đang kẹt, chuyển giúp 300.000 vào tài khoản này ngay được không?",
+        "Đừng gọi nhé, mình đang bận. Chuyển xong gửi ảnh giao dịch cho mình."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Dấu hiệu lộ — Người gửi giục chuyển tiền, yêu cầu không gọi và đưa tài khoản nhận không quen. Rủi ro thực tế — Tài khoản bạn bè có thể đã bị chiếm, bạn mất tiền và cuộc trò chuyện tiếp tục bị dùng để lừa người khác. Nên làm gì ngay — Không chuyển tiền, gọi số đã lưu hoặc gặp trực tiếp để xác minh rồi báo cho bạn và nền tảng.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Tài khoản quen thuộc vẫn có thể đã bị người khác chiếm quyền."
+        },
+        {
+          "at": "body",
+          "text": "Yêu cầu tiền gấp và cố ngăn người nhận xác minh qua cuộc gọi."
+        }
+      ],
+      "action": "Không chuyển kể cả một khoản nhỏ. Gọi bạn qua số đã lưu, hỏi lại bằng kênh khác và báo cáo tài khoản nếu bị chiếm."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Tài liệu điểm danh cần cài ứng dụng mới",
+      "attachment": "diem-danh.apk / diem-danh.exe",
+      "linkText": "Tải ứng dụng",
+      "linkUrl": "https://tai-file-lop.example/diem-danh.apk",
+      "id": 18,
+      "chapterId": 4,
+      "channel": "phone",
+      "scenario": "Tin nhắn gửi link rút gọn để tải file APK hoặc EXE",
+      "sender": "Số lạ tự xưng nhóm hỗ trợ lớp",
+      "senderAddress": "000-000-0018",
+      "body": [
+        "Tải nhanh ứng dụng điểm danh trước 20:00 để không bị ghi vắng.",
+        "Link rút gọn bên dưới sẽ tải file cài đặt cho điện thoại hoặc máy tính của bạn."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Dấu hiệu lộ — Link rút gọn che giấu nơi tải, file APK hoặc EXE đến từ số lạ và nội dung tạo áp lực thời gian. Rủi ro thực tế — File có thể cài mã độc, lấy cookie phiên hoặc chiếm quyền trên thiết bị. Nên làm gì ngay — Không tải hay mở file, hỏi lớp qua kênh chính thức và chỉ tải phần mềm từ cửa hàng hoặc website chính thức.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Số gửi không thuộc kênh liên lạc chính thức của lớp hoặc nhà trường."
+        },
+        {
+          "at": "body",
+          "text": "Tin nhắn đe dọa bị ghi vắng để thúc giục cài phần mềm."
+        },
+        {
+          "at": "attachment",
+          "text": "APK và EXE là file thực thi, không phải tài liệu thông thường."
+        },
+        {
+          "at": "link",
+          "text": "Link rút gọn không cho biết nơi tải thật."
+        }
+      ],
+      "action": "Không tải hoặc mở file. Hỏi giảng viên qua kênh đã biết và tìm ứng dụng trên cửa hàng chính thức nếu thật sự cần."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
       "id": 19,
       "chapterId": 4,
       "channel": "web",
-      "scenario": "Biểu mẫu đăng ký nghe tư vấn học bổng chưa rõ nguồn",
-      "sender": "Nhóm tư vấn học bổng Mây Xanh",
-      "senderAddress": "form@scholarship-x.example",
+      "scenario": "Mã QR thanh toán bị dán đè ở quán ăn",
+      "sender": "Quầy thu ngân",
+      "senderAddress": "Mã QR in trên giấy dán",
       "body": [
-        "Mời đăng ký nghe giới thiệu học bổng vào tuần tới.",
-        "Biểu mẫu chỉ hỏi tên và email liên hệ, không yêu cầu mật khẩu hay thanh toán."
+        "Bạn thấy mép giấy của một lớp mã QR khác nằm bên dưới mã đang được dán trên bàn.",
+        "Sau khi quét, tên người nhận là một cá nhân, không phải tên quán."
       ],
       "answer": "Nghi ngờ",
-      "explanation": "Biểu mẫu không đòi bí mật hay tiền nhưng tên miền chưa được đơn vị tổ chức xác nhận. Chưa đủ căn cứ để coi là an toàn; cần kiểm tra trước khi gửi dữ liệu.",
+      "explanation": "Dấu hiệu lộ — Mã QR bị dán chồng và tên người nhận không khớp với tên quán. Rủi ro thực tế — Tiền có thể chuyển thẳng cho tài khoản kẻ lừa đảo và giao dịch do bạn tự xác nhận khó được hoàn lại. Nên làm gì ngay — Hỏi thu ngân, đọc lại tên người nhận và dùng mã khác hoặc phương thức thanh toán khác.",
       "signals": [
         {
-          "at": "body",
-          "text": "Biểu mẫu chỉ xin thông tin liên hệ, chưa có yêu cầu bất thường."
-        },
-        {
           "at": "sender",
-          "text": "Chưa xác minh được nhóm tư vấn có liên hệ với đơn vị tổ chức."
+          "text": "Mã QR có dấu hiệu bị dán đè lên mã cũ."
         },
         {
-          "at": "link",
-          "text": "Tên miền biểu mẫu chưa có trong thông báo chính thức."
+          "at": "body",
+          "text": "Tên người nhận là cá nhân và không khớp tên quán."
         }
       ],
-      "action": "Hỏi đơn vị tổ chức qua kênh đã biết trước khi điền tên và email; tuyệt đối không cung cấp mật khẩu hoặc trả phí."
+      "action": "Không bấm chuyển tiền ngay. Hỏi thu ngân và kiểm tra tên người nhận trên màn hình trước khi xác nhận."
     },
     {
       "level": "Trung bình",
       "status": "published",
       "createdBy": 2,
-      "subject": "Tạo khóa đăng nhập trên thiết bị",
+      "subject": "Mạng miễn phí cho khách hàng",
       "attachment": "",
-      "linkText": "Xem hướng dẫn trên trang đã lưu",
-      "linkUrl": "https://tai-khoan-may-xanh.example/huong-dan",
+      "linkText": "Xem hướng dẫn kết nối",
+      "linkUrl": "https://ca-phe-cong-cong.example/huong-dan",
       "id": 20,
       "chapterId": 4,
       "channel": "app",
-      "scenario": "Tự tạo passkey trong ứng dụng đã xác minh",
-      "sender": "Ứng dụng Mây Xanh",
-      "senderAddress": "hotro@tai-khoan-may-xanh.example",
+    "scenario": "Dùng Wi-Fi công cộng để xem lịch học không cần đăng nhập",
+      "sender": "Thông báo Wi-Fi tại quán",
+      "senderAddress": "wifi@ca-phe-cong-cong.example",
       "body": [
-        "Bạn tự mở ứng dụng đã cài để tạo khóa đăng nhập mới trên thiết bị.",
-        "Ứng dụng yêu cầu xác nhận bằng sinh trắc học tại máy; không gửi mật khẩu hay mã OTP cho ai."
+      "Bạn hỏi nhân viên đúng tên mạng CaPhe_Free rồi kết nối bằng dữ liệu di động dự phòng.",
+      "Bạn chỉ xem lịch học công khai, không đăng nhập và không gửi thông tin cá nhân."
       ],
-      "answer": "An toàn",
-      "explanation": "Người học chủ động mở ứng dụng đã xác minh và xác nhận passkey ngay trên thiết bị, không nhập bí mật vào trang bên ngoài hay chia sẻ mã xác thực.",
+    "answer": "An toàn",
+    "explanation": "Dấu hiệu lộ — Không có yêu cầu đăng nhập, thanh toán hoặc gửi dữ liệu cá nhân, và người dùng đã xác nhận tên mạng với nhân viên. Rủi ro thực tế — Wi-Fi công cộng vẫn có thể theo dõi thông tin kết nối, nên không phù hợp cho tài khoản quan trọng. Nên làm gì ngay — Chỉ xem nội dung công khai, dùng dữ liệu di động khi cần đăng nhập và tắt tự động kết nối.",
       "signals": [
         {
           "at": "sender",
-          "text": "Ứng dụng được mở chủ động từ thiết bị của người học."
+        "text": "Tên mạng được xác nhận trực tiếp với nhân viên tại quán."
         },
         {
           "at": "body",
-          "text": "Sinh trắc học xác nhận tại máy, không cần đưa mật khẩu hay mã OTP."
+        "text": "Bạn chỉ xem nội dung công khai và không gửi thông tin đăng nhập hoặc dữ liệu cá nhân."
         },
         {
           "at": "link",
-          "text": "Trang hướng dẫn thuộc tên miền đã lưu trước đó, không phải liên kết gửi bất ngờ."
+          "text": "Chỉ dùng hướng dẫn từ website chính thức của quán sau khi đã xác minh mạng."
         }
       ],
-      "action": "Tạo khóa ngay trong ứng dụng bạn tự mở. Nếu lời mời tạo khóa đến từ liên kết lạ thì bỏ qua."
+    "action": "Chỉ xem nội dung công khai. Khi cần đăng nhập, chuyển sang dữ liệu di động, tắt tự động kết nối và quên mạng sau khi sử dụng."
     }
   ],
   "cryptoLabs": [
