@@ -9,11 +9,16 @@ test('bảng đổi thành thẻ có tên cột ở 360px', async ({ open }) => 
     rowDisplay: getComputedStyle(element.querySelector('tbody tr')).display,
     headPosition: getComputedStyle(element.querySelector('thead')).position,
     labels: [...element.querySelectorAll('tbody td, tbody th')].every((cell) => cell.dataset.label),
+    visibleLabels: [...element.querySelectorAll('tbody td, tbody th')].every((cell) => {
+      const content = getComputedStyle(cell, '::before').content;
+      return content !== 'none' && content !== '""' && content.trim() !== '';
+    }),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   }));
   expect(result.rowDisplay).toBe('block');
   expect(result.headPosition).toBe('absolute');
   expect(result.labels).toBe(true);
+  expect(result.visibleLabels).toBe(true);
   expect(result.overflow).toBeLessThanOrEqual(0);
 });
 
@@ -31,11 +36,13 @@ test('menu điện thoại mở, đóng bằng Esc và trả con trỏ về nút
 
 test('màn hình ngang 740x360 vẫn chừa khoảng cho đầu trang', async ({ open }) => {
   const page = await open('pages/student/student-dashboard.html', 'student', { width: 740 });
+  await page.setViewportSize({ width: 740, height: 360 });
   const result = await page.evaluate(() => {
     const topbar = document.querySelector('.topbar').getBoundingClientRect();
     const main = document.querySelector('main').getBoundingClientRect();
-    return { topbarBottom: topbar.bottom, mainTop: main.top, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    return { topbarBottom: topbar.bottom, mainTop: main.top, topbarHeight: topbar.height, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
   expect(result.mainTop).toBeGreaterThanOrEqual(result.topbarBottom);
+  expect(result.topbarHeight).toBeLessThan(120);
   expect(result.overflow).toBeLessThanOrEqual(0);
 });
