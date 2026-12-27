@@ -13,7 +13,8 @@ test.describe('Màn 06 · Security Awareness', () => {
      được hiện, nội dung thật của trang bị ẩn. Đó mới là trạng thái nghiệp vụ đúng ở địa chỉ này. */
   test('?state=error: báo lỗi quyền và ẩn nội dung bài học', async ({ open }) => {
     const page = await open('pages/student/student-security-awareness.html?state=error', 'student');
-    const guardError = page.locator('#guard-error');
+    await expect(page.locator('main .state-error:visible')).toHaveCount(1);
+    const guardError = page.locator('#guard-error .state-error');
     await expect(guardError).toBeVisible();
     await expect(guardError).toContainText('Chưa kiểm tra được quyền vào trang');
     await expect(guardError).toContainText('Không đọc được bảng quyền');

@@ -270,18 +270,15 @@ test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nú
 
   await box.locator('[data-course="close"]').click();
   await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
-  await settle(admin);
-
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
+  // Sự kiện close của dialog chạy bất đồng bộ. Chờ giao diện xác nhận đã lưu rồi mới đọc kho.
   await expect(box.locator('.badge')).toHaveText('Đã đóng');
+  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
   await expect(box.locator('[data-course="open"]')).toBeVisible(); // cùng một chỗ, giờ là nút mở lại
   await expect(box.locator('[data-course="close"]')).toHaveCount(0);
 
   await box.locator('[data-course="open"]').click();
-  await settle(admin);
-
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
   await expect(box.locator('.badge')).toHaveText('Đang mở');
+  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
   await expect(box.locator('[data-course="close"]')).toBeVisible();
 });
 
