@@ -1,62 +1,155 @@
-/* Khung vẽ mô phỏng tấn công, dùng chung cho 3 trang. */
+/* Khung mô phỏng tấn công. Token riêng giúp hai chế độ sáng/tối cùng một bố cục. */
 
-.sim-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s4); }
-.sim-head h2 { font-size: var(--fs-xl); }
-.sim-head .icon { width: 20px; height: 20px; }
-.sim-diagram { position: relative; min-height: 260px; padding: var(--s6); border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
-.sim-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.sim-connector.is-future { color: var(--line-strong); }
-.sim-connector.is-passed { color: var(--attack-line); }
-.sim-connector.is-current { color: var(--attack); }
-.sim-arrow { fill: currentColor; }
-.sim-connection { stroke: currentColor; stroke-width: 3; }
-.sim-connector.is-future .sim-connection { stroke-dasharray: 8 7; }
-.sim-connector.is-current .sim-connection { stroke-width: 4; }
-.sim-barrier-clearance { stroke: var(--panel); stroke-width: 12; }
-.sim-barrier { stroke: var(--text); stroke-width: 4; }
-.sim-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--node-count, 4), minmax(0, 1fr)); align-items: center; gap: var(--s7); min-height: 208px; }
-.sim-node { display: grid; justify-items: center; align-content: center; gap: var(--s3); min-height: 144px; padding: var(--s4); border: 1px solid var(--line-strong); background: var(--field); color: var(--body); text-align: center; }
-.sim-node .icon { width: 36px; height: 36px; }
-.sim-node span { overflow-wrap: anywhere; }
-.sim-machine { display: grid; gap: var(--s2); margin-top: var(--s4); }
-.sim-machine .label { color: var(--muted); }
-.sim-result { display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); padding: var(--s4); border: 1px solid; }
-.sim-result .icon { width: 28px; height: 28px; flex: none; }
-.sim-result strong { display: block; }
-.sim-result p { margin-top: var(--s1); color: var(--text); }
-.lanes { margin-top: var(--s4); }
-[data-sim-diagram] ~ .lanes .lane-attack mark {
-  padding-inline: var(--s1);
-  background: var(--panel);
-  color: var(--attack);
-  border-bottom: 1px solid var(--attack-line);
-  overflow-wrap: anywhere;
+body[data-feature="attack-sim"] {
+  --sim-surface: #141417;
+  --sim-surface-muted: #0d0d10;
+  --sim-node-bg: #18181b;
+  --sim-border: #27272a;
+  --sim-text: #f4f4f5;
+  --sim-text-muted: #a1a1aa;
+  --sim-readable-muted: #a1a1aa;
+  --sim-attack: #f87171;
+  --sim-readable-attack: #f87171;
+  --sim-attack-bg: rgb(239 68 68 / 14%);
+  --sim-attack-border: rgb(248 113 113 / 55%);
+  --sim-defense: #4ade80;
+  --sim-readable-defense: #4ade80;
+  --sim-defense-bg: rgb(34 197 94 / 14%);
+  --sim-defense-border: rgb(74 222 128 / 55%);
+  --sim-shadow: 0 4px 18px rgb(0 0 0 / 45%);
+  --sim-radius-card: 14px;
+  --sim-radius-inner: 12px;
+  --sim-radius-control: 8px;
+  --sim-radius-pill: 999px;
 }
-.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s4); }
-.sim-controls .steps { flex: 1 1 auto; flex-wrap: wrap; }
+
+:root[data-theme="light"] body[data-feature="attack-sim"] {
+  --sim-surface: #fff;
+  --sim-surface-muted: #f8fafc;
+  --sim-node-bg: #fff;
+  --sim-border: #e2e8f0;
+  --sim-text: #0f172a;
+  --sim-text-muted: #64748b;
+  --sim-readable-muted: #475569;
+  --sim-attack: #dc2626;
+  --sim-readable-attack: #991b1b;
+  --sim-attack-bg: #fef2f2;
+  --sim-attack-border: #fca5a5;
+  --sim-defense: #16a34a;
+  --sim-readable-defense: #166534;
+  --sim-defense-bg: #f0fdf4;
+  --sim-defense-border: #86efac;
+  --sim-shadow: 0 2px 10px rgb(15 23 42 / 6%);
+}
+
+.sim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); margin-bottom: var(--s3); }
+.sim-head h2 { min-width: 0; color: var(--sim-text); font-size: var(--fs-xl); }
+.sim-head .icon { width: 20px; height: 20px; }
+.sim-stepper { display: grid; grid-template-columns: repeat(var(--step-count, 5), minmax(0, 1fr)); gap: var(--s2); width: min(240px, 100%); }
+.sim-stepper span { height: 6px; border-radius: var(--sim-radius-pill); background: var(--sim-border); transition: background-color 0.25s ease; }
+.sim-stepper span.is-done, .sim-stepper span.is-current { background: var(--sim-attack); }
+
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.sim-controls .btn, .sim-controls .step-dot { border-radius: var(--sim-radius-control); }
+.sim-controls .steps { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: center; gap: var(--s2); min-width: 180px; }
 .sim-controls .step-dot { flex: none; }
 
-html[data-motion="reduce"] .sim-connection { transition: none; }
+.sim-diagram { position: relative; min-height: 300px; padding: var(--s6); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-card); background: var(--sim-surface-muted); box-shadow: var(--sim-shadow); overflow: hidden; }
+.sim-connections { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sim-connector.is-future { color: var(--sim-text-muted); }
+.sim-connector.is-passed { color: var(--sim-attack-border); }
+.sim-connector.is-current { color: var(--sim-attack); }
+.sim-connector.is-current.is-blocked { color: var(--sim-defense); }
+.sim-arrow { fill: currentColor; }
+.sim-connection { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.sim-connector.is-future .sim-connection { stroke-dasharray: 8 7; }
+.sim-connector.is-current .sim-connection { stroke-width: 4; }
+.sim-packet { fill: var(--sim-attack); stroke: var(--sim-surface); stroke-width: 2; }
+.sim-packet.is-blocked { fill: var(--sim-defense); }
+.sim-barrier-clearance { stroke: var(--sim-surface-muted); stroke-width: 12; }
+.sim-barrier { stroke: var(--sim-defense); stroke-linecap: round; stroke-width: 4; }
+.sim-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--node-count, 4), minmax(0, 1fr)); align-items: center; gap: var(--s6); min-height: 240px; }
+.sim-node { display: grid; justify-items: center; align-content: center; gap: var(--s3); min-width: 0; min-height: 126px; padding: var(--s5) var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); background: var(--sim-node-bg); color: var(--sim-text-muted); text-align: center; transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+.sim-node.is-past { border-color: var(--sim-attack-border); color: var(--sim-text); }
+.sim-node.is-active { border-color: var(--sim-attack); background: var(--sim-attack-bg); color: var(--sim-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sim-attack) 18%, transparent); }
+.sim-node.is-active.is-blocked { border-color: var(--sim-defense); background: var(--sim-defense-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sim-defense) 18%, transparent); }
+.sim-node .icon { width: 36px; height: 36px; color: currentColor; }
+.sim-node span { overflow-wrap: anywhere; }
+.sim-shield { position: absolute; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--sim-defense-border); border-radius: var(--sim-radius-pill); background: var(--sim-defense-bg); color: var(--sim-defense); opacity: 0; transform: scale(0.7); pointer-events: none; }
+.sim-shield.is-visible { opacity: 1; transform: scale(1); transition: opacity 0.2s ease, transform 0.2s ease; }
+.sim-shield .icon { width: 18px; height: 18px; }
 
+.sim-machine { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.sim-machine .label { color: var(--sim-readable-muted); }
+.sim-machine .code, .lanes .lane { border-radius: var(--sim-radius-inner); box-shadow: var(--sim-shadow); }
+.sim-terminal { position: relative; overflow: hidden; background: var(--sim-surface); border-color: var(--sim-border); color: var(--sim-text); border-radius: var(--sim-radius-control) !important; }
+.sim-terminal::after { content: '|'; display: inline-block; margin-left: var(--s1); color: var(--sim-attack); animation: none; }
+.sim-terminal-badge { display: inline-block; margin-left: var(--s2); padding: 2px 6px; border: 1px solid var(--sim-defense-border); border-radius: var(--sim-radius-pill); color: var(--sim-defense); background: var(--sim-defense-bg); font-family: var(--mono); font-size: var(--fs-sm); }
+.sim-result { display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); padding: var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); color: var(--sim-text); background: var(--sim-surface); }
+.sim-result .icon { width: 28px; height: 28px; flex: none; }
+.sim-result strong { display: block; color: var(--sim-text); }
+.sim-result p { margin-top: var(--s1); color: var(--sim-text-muted); }
+.sim-result.tone-attack { border-color: var(--sim-attack-border); background: var(--sim-attack-bg); }
+.sim-result.tone-defense { border-color: var(--sim-defense-border); background: var(--sim-defense-bg); }
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s4); }
+.lanes .lane { min-width: 0; border: 1px solid; }
+.lanes .lane-attack { border-color: var(--sim-attack-border); background: var(--sim-attack-bg); color: var(--sim-text); }
+.lanes .lane-defense { border-color: var(--sim-defense-border); background: var(--sim-defense-bg); color: var(--sim-text); }
+.lanes .lane-title { color: var(--sim-text); }
+.lanes .lane-attack .lane-title { color: var(--sim-readable-attack); }
+.lanes .lane-defense .lane-title { color: var(--sim-readable-defense); }
+.lanes .lane p { color: var(--sim-text); }
+[data-sim-diagram] ~ .lanes .lane-attack mark { padding-inline: var(--s1); background: var(--sim-surface); color: var(--sim-attack); border-bottom: 1px solid var(--sim-attack-border); overflow-wrap: anywhere; }
+
+html[data-motion="reduce"] .sim-connection { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .sim-connection { transition: none; }
+  .sim-connection, .sim-node, .sim-stepper span, .sim-shield { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sim-marching-ants { to { stroke-dashoffset: -24; } }
+  @keyframes sim-node-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sim-attack) 8%, transparent); }
+    50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--sim-attack) 22%, transparent); }
+  }
+  @keyframes sim-node-pulse-defense {
+    0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sim-defense) 8%, transparent); }
+    50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--sim-defense) 22%, transparent); }
+  }
+  @keyframes sim-terminal-typing { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes sim-cursor-blink { 50% { opacity: 0; } }
+  @keyframes sim-flash-hit { 0%, 100% { background-color: var(--sim-surface); } 35% { background-color: var(--sim-attack-bg); } }
+  @keyframes sim-badge-in { from { opacity: 0; transform: translateX(-8px) scale(0.9); } to { opacity: 1; transform: translateX(0) scale(1); } }
+  @keyframes sim-packet-blocked { 0% { opacity: 1; transform: scale(1); } 65% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0.35; transform: scale(0.85); } }
+  .sim-connector.is-future .sim-connection { animation: sim-marching-ants 1.15s linear infinite; }
+  .sim-node.is-active { animation: sim-node-pulse 1.8s ease-in-out infinite; }
+  .sim-node.is-active.is-blocked { animation-name: sim-node-pulse-defense; }
+  .sim-terminal.is-typing { animation: sim-terminal-typing 0.45s steps(12, end); }
+  .sim-terminal::after { animation: sim-cursor-blink 0.9s steps(1) infinite; }
+  .sim-terminal.is-hit { animation: sim-flash-hit 0.65s ease-out; }
+  .sim-terminal-badge { animation: sim-badge-in 0.25s ease-out; }
+  .sim-shield.is-visible { transition: opacity 0.2s ease, transform 0.2s ease; }
+  .sim-packet.is-blocked { animation: sim-packet-blocked 0.7s ease-out forwards; }
 }
 
 @media (max-width: 768px) {
-  .sim-diagram { min-height: 520px; padding: var(--s4); }
-  .sim-nodes { grid-template-columns: minmax(0, 1fr); min-height: 488px; }
-  .sim-node { min-height: 88px; grid-template-columns: 36px minmax(0, 1fr); justify-items: start; text-align: left; }
-  .sim-controls .steps { width: 100%; order: -1; justify-content: space-between; }
-  .sim-controls .step-dot { flex: 1 1 36px; }
-}
-
-@media (max-width: 480px) {
   .sim-head { align-items: flex-start; }
-  .sim-head h2 { max-width: 14ch; }
-  .sim-diagram { min-height: 500px; padding: var(--s3); }
-  .sim-nodes { min-height: 468px; }
-  .sim-controls > .btn { flex: 1 1 calc(50% - var(--s2)); }
-  .sim-controls > .btn-primary { order: 2; }
-  .sim-controls > .btn:not(.btn-primary) { order: 1; }
-  .sim-controls > [data-sim-play] { order: 3; flex-basis: 100%; }
+  .sim-head h2 { max-width: 24ch; }
+  .sim-stepper { width: 100%; }
+  .sim-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-controls .steps { grid-column: 1 / -1; grid-row: 1; min-width: 0; justify-content: space-between; }
+  .sim-controls .step-dot { flex: 1 1 36px; }
+  .sim-controls > .btn { min-width: 0; }
+  .sim-controls > [data-sim-prev] { grid-column: 1; grid-row: 2; }
+  .sim-controls > [data-sim-next] { grid-column: 2; grid-row: 2; }
+  .sim-controls > [data-sim-play] { grid-column: 1; grid-row: 3; }
+  .sim-controls > [data-sim-reset] { grid-column: 2; grid-row: 3; }
+  .sim-diagram { min-height: 560px; padding: var(--s5) var(--s4); }
+  .sim-nodes { grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-height: 528px; }
+  .sim-node { min-height: 104px; grid-template-columns: 36px minmax(0, 1fr); justify-items: start; text-align: left; }
+}
+@media (max-width: 480px) {
+  .sim-head h2 { max-width: 18ch; }
+  .sim-diagram { min-height: 540px; padding: var(--s4) var(--s3); }
+  .sim-nodes { gap: var(--s4); min-height: 508px; }
+  .sim-controls .btn { padding-inline: var(--s2); }
 }
