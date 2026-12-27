@@ -81,6 +81,14 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 - AI đọc log Playwright, đổi nhãn nhóm radio sang tiêu đề liên kết bằng aria-labelledby để tránh tràn ngang trên WebKit, kiểm tra cảnh báo quyền và nội dung bị ẩn khi API lỗi, dùng phím điều hướng của Safari và chờ dữ liệu quản trị cập nhật.
 - Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
 
+### Rà soát TASK-01, TASK-13, TASK-14 (27/12/2026)
+
+- Công cụ và yêu cầu: ChatGPT (phân công ba lượt rà soát độc lập); đối chiếu các yêu cầu còn thiếu với mã trên nhánh dev, sửa và commit các lỗi xác minh được.
+- TASK-01: sửa đường dẫn đổi tài khoản trên 403, xử lý khi không lưu được giao diện và bổ sung ảnh chụp thật của màn 21, 23, 24 (máy tính và điện thoại).
+- TASK-13: giữ kiểm tra quyền ngay cả khi nội dung demo giả lập rỗng, cho nút Thử lại hoạt động khi đọc quyền thất bại, thêm liên kết từ bảng điều khiển đến danh sách tài khoản chờ duyệt; cập nhật hai ảnh màn 14.
+- TASK-14: nhận diện bài hủy chưa nộp lại theo từng chương và đặt lại lớp khi xóa bộ lọc phân tích. AI viết và chạy các bài thử hồi quy; không sửa dữ liệu câu hỏi.
+- Kiểm chứng: npm run check đạt 24 trang và 14 thực thể; 80 bài thử liên quan và toàn bộ 355 bài Playwright đều đạt trên Chromium 158 (4 worker); chụp và xem ảnh desktop/mobile bằng dự án shots. Chưa kiểm chứng lại trên Firefox/Safari hay trang demo đã phát hành. Không xác nhận thay sinh viên việc tự sửa Figma, quay video, tự làm lại hoặc duyệt PR.
+
 ## 3. Mô phỏng và thật
 
 | Tính năng | Mô phỏng hay thật | Ghi chú |
