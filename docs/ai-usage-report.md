@@ -78,11 +78,14 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
-- Khi đồng bộ PR #19 với PR #25, Codex giữ cách dàn tiêu đề và chờ dữ liệu của dev. Bài thử phân biệt lỗi quyền đang hiện với lỗi bài học đang ẩn, kiểm tra nút Thử lại nhận được tiêu điểm và nút Đóng khóa hiện lại khi mở khóa học.
-
 - Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
 - AI đọc log Playwright, đổi nhãn nhóm radio sang tiêu đề liên kết bằng aria-labelledby để tránh tràn ngang trên WebKit, kiểm tra cảnh báo quyền và nội dung bị ẩn khi API lỗi, dùng phím điều hướng của Safari và chờ dữ liệu quản trị cập nhật.
 - Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
+
+### Kiểm thử PR #19 (27/12/2026)
+
+- Khi đồng bộ PR #19 với PR #25, Codex giữ cách dàn tiêu đề và chờ dữ liệu của dev. Bài thử phân biệt lỗi quyền đang hiện với lỗi bài học đang ẩn, kiểm tra nút Thử lại nhận được tiêu điểm và nút Đóng khóa hiện lại khi mở khóa học.
+- Đã chạy 13 bài thử cho màn 06, quyền vào khóa học và trang 404. Cập nhật ảnh màn 06 ở hai kích thước.
 
 ### Rà soát TASK-01, TASK-13, TASK-14 (27/12/2026)
 
