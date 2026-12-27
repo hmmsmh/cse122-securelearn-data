@@ -92,7 +92,8 @@ async function register(event) {
       return;
     }
     const user = await api.create('users', { name: checked.values.name.trim(), email, role: 'student', className: checked.values.className, status: 'pending', ...(await hashPassword(checked.values.password)) });
-    await api.create('notifications', { userId: 1, title: 'Có tài khoản mới chờ duyệt', body: `${user.name} vừa đăng ký tài khoản sinh viên.`, link: 'pages/admin/admin-user-management.html', read: false });
+    // Tài khoản đã lưu. Báo cho quản trị viên mà hỏng thì bỏ qua: báo lỗi ở đây, gửi lại sẽ bị chặn vì trùng email.
+    await api.create('notifications', { userId: 1, title: 'Có tài khoản mới chờ duyệt', body: `${user.name} vừa đăng ký tài khoản sinh viên.`, link: 'pages/admin/admin-user-management.html', read: false }).catch(() => {});
     form.replaceWith(document.createRange().createContextualFragment(`<div class="register-done"><div class="callout tone-wait">${icon('clock')}<div><strong>Đã gửi đăng ký</strong><p>Tài khoản đang chờ quản trị viên duyệt. Bạn sẽ đăng nhập được sau khi được duyệt.</p></div></div><a class="btn btn-primary" href="login.html">Về đăng nhập</a></div>`));
   } catch (error) {
     showState(error.message || 'Không thể gửi đăng ký lúc này.');
