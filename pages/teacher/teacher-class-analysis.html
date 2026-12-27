@@ -25,15 +25,57 @@
           <p>Chương nào lớp làm tốt, dấu hiệu lừa đảo nào hay bị bỏ sót.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-14, hạn 27/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Xem báo cáo năng lực bảo mật theo chương / tình huống</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-14-xem-lop-nhan-thuc</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-13">Mở hướng dẫn của màn hình này</a>
+      <div id="page-state" aria-live="polite"></div>
+      <section id="analysis" hidden aria-label="Báo cáo năng lực bảo mật">
+        <div class="analysis-filters">
+          <div class="field"><label for="filter-class">Lớp</label><select class="input" id="filter-class"></select></div>
+          <div class="field"><label for="filter-chapter">Chương</label><select class="input" id="filter-chapter"></select></div>
+          <div class="field"><label for="filter-time">Thời gian</label>
+            <select class="input" id="filter-time">
+              <option value="">Từ đầu khóa</option>
+              <option value="7">7 ngày</option>
+              <option value="3">3 ngày</option>
+            </select>
+          </div>
+        </div>
+        <p class="analysis-count"><strong id="report-count">0</strong> bài nộp chưa hủy trong bộ lọc</p>
+        <div class="analysis-charts">
+          <section class="card" aria-labelledby="average-title">
+            <h2 id="average-title">Điểm trung bình theo chương</h2>
+            <div id="chart-average"></div>
+          </section>
+          <section class="card" aria-labelledby="signals-title">
+            <h2 id="signals-title">Dấu hiệu hay bị bỏ sót</h2>
+            <div id="chart-signals"></div>
+          </section>
+        </div>
+        <section class="section" id="hard-list" aria-labelledby="hard-title">
+          <div class="section-head">
+            <h2 id="hard-title">Tình huống sai nhiều nhất</h2>
+            <p class="small muted" id="hard-count"></p>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Bảng tình huống sai nhiều nhất, cuộn ngang">
+            <table class="table">
+              <thead><tr>
+                <th scope="col">Tình huống</th><th scope="col">Đáp án đúng</th>
+                <th scope="col">Số bài sai</th><th scope="col">Câu hỏi</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="section" id="score-grid" aria-labelledby="grid-title">
+          <div class="section-head">
+            <h2 id="grid-title">Từng sinh viên</h2>
+            <p id="grid-legend" class="small">Dưới 5: nền đỏ · Từ 8: nền xanh · *: điểm tự động chưa chấm</p>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Bảng điểm từng sinh viên, cuộn ngang">
+            <table class="table">
+              <thead><tr><th scope="col">Sinh viên</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
       </section>
     </main>
   </div>

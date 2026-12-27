@@ -49,7 +49,7 @@ test('hai biểu đồ ghi đúng số tài khoản và số nội dung đang m�
   expect(await value('chart-users', 'Bị từ chối')).toBe('1');
 
   expect(await value('chart-content', 'Mô phỏng')).toBe('4/6');
-  expect(await value('chart-content', 'Câu hỏi nhận thức')).toBe('13/15');
+  expect(await value('chart-content', 'Câu hỏi nhận thức')).toBe('18/20');
   expect(await value('chart-content', 'Bài giảng')).toBe('9/11');
   expect(await value('chart-content', 'Phòng thí nghiệm')).toBe('6/7');
 

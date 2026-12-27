@@ -6,11 +6,6 @@ const tabs = document.querySelector('#scenario-tabs');
 const stateBox = document.querySelector('#scenario-state');
 const simulationBox = document.querySelector('#simulation');
 const completionBox = document.querySelector('#completion-callout');
-const controls = document.querySelector('#preview-controls');
-const stepButtons = document.querySelector('#step-buttons');
-const prevButton = document.querySelector('[data-prev]');
-const nextButton = document.querySelector('[data-next]');
-const playButton = document.querySelector('[data-play]');
 
 let scenarios = [];
 let activeIndex = 0;
@@ -48,17 +43,7 @@ function renderTabs() {
   });
 }
 
-function renderStepButtons(state) {
-  stepButtons.innerHTML = Array.from({ length: state.total }, (_, index) => `
-    <button class="step-dot" type="button" aria-label="Bước ${index + 1}" aria-current="${index === state.index ? 'step' : 'false'}">${index + 1}</button>
-  `).join('');
-  stepButtons.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => simulation.goTo(index)));
-}
-
 function handleSimulationChange(state) {
-  renderStepButtons(state);
-  prevButton.disabled = state.index === 0;
-  nextButton.disabled = state.index === state.total - 1;
   completionBox.innerHTML = state.index === state.total - 1
     ? `<div class="callout tone-attack">${icon('triangle-alert')}<div><strong>Cuộc tấn công đã đi hết 5 bước</strong><p>Đăng ký để tự đổi dữ liệu đầu vào và bật phòng thủ.</p></div></div>`
     : '';
@@ -75,8 +60,6 @@ function startSimulation(index) {
   simulationBox.setAttribute('aria-labelledby', `scenario-tab-${scenario.id}`);
   completionBox.innerHTML = '';
   simulation = createSimulation(simulationBox, scenario, { inputId: 'b', defense: false, onChange: handleSimulationChange });
-  controls.hidden = false;
-  handleSimulationChange(simulation.state());
 }
 
 function selectScenario(index) {
@@ -85,7 +68,6 @@ function selectScenario(index) {
 
 async function loadScenarios() {
   renderState(stateBox, 'loading');
-  controls.hidden = true;
   try {
     scenarios = await api.list('attackScenarios', { where: { status: 'published', isPublicSample: true }, sort: 'id' });
     if (!scenarios.length) {
@@ -106,7 +88,4 @@ async function loadScenarios() {
   }
 }
 
-prevButton.addEventListener('click', () => simulation?.prev());
-nextButton.addEventListener('click', () => simulation?.next());
-playButton.addEventListener('click', () => simulation?.play());
 loadScenarios();
