@@ -96,6 +96,13 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 - TASK-14: nhận diện bài hủy chưa nộp lại theo từng chương và đặt lại lớp khi xóa bộ lọc phân tích. AI viết và chạy các bài thử hồi quy; không sửa dữ liệu câu hỏi.
 - Kiểm chứng: npm run check đạt 24 trang và 14 thực thể; 80 bài thử liên quan và toàn bộ 355 bài Playwright đều đạt trên Chromium 158 (4 worker); chụp và xem ảnh desktop/mobile bằng dự án shots. Chưa kiểm chứng lại trên Firefox/Safari hay trang demo đã phát hành. Không xác nhận thay sinh viên việc tự sửa Figma, quay video, tự làm lại hoặc duyệt PR.
 
+### Bổ sung chức năng nộp bài nhận thức khi kiểm thử TASK-07 (27/12/2026)
+
+- Công cụ: ChatGPT / Codex. Yêu cầu: kiểm thử tiếp TASK-08, khắc phục luồng nhận thức bị lỗi với sự cho phép của Hải Anh.
+- Báo cáo GitHub Actions [lượt kiểm thử TASK-07](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52093042459) cho thấy luồng 1 và 2 đều dừng ở ô cảm nhận chưa được dựng. Chạy lại ba bài trên bản dev mới bằng Chromium 158: hai bài lỗi đúng vị trí, một bài đạt.
+- Bổ sung lưu nháp theo người dùng/chương, kiểm tra ô cảm nhận, tạo bài nộp và thông báo giảng viên, hủy bài chưa chấm, hiển thị trạng thái/điểm. Giữ nguyên cơ chế tiến độ từng câu. Bổ sung kiểm thử hồi quy nộp, khôi phục nháp và hủy/nộp lại; sửa tràn địa chỉ người gửi ở 360px.
+- Dùng lại ba tệp kiểm thử đầu-cuối và hàm hỗ trợ đã có trên nhánh TASK-07 của Huy để kiểm tra bản sửa; không thay đổi nhánh của Huy. Sau sửa, Chromium 158.0.8127.0 đạt 362/362 (4 worker, 3,4 phút), cả ba luồng đầu-cuối đều đạt. Chưa điền thay phần tự khai, OBS hay kết quả đa trình duyệt chưa có.
+
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
 Đối chiếu ngày 27/12/2026. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.
