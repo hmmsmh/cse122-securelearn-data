@@ -17,9 +17,9 @@ body[data-feature="attack-sim"] {
   --sim-defense-bg: rgb(34 197 94 / 14%);
   --sim-defense-border: rgb(74 222 128 / 55%);
   --sim-shadow: 0 4px 18px rgb(0 0 0 / 45%);
-  --sim-radius-card: 14px;
-  --sim-radius-inner: 12px;
-  --sim-radius-control: 8px;
+  --sim-radius-card: 0;
+  --sim-radius-inner: 0;
+  --sim-radius-control: 0;
   --sim-radius-pill: 999px;
 }
 
