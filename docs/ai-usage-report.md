@@ -85,6 +85,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 
 - Công cụ và yêu cầu: ChatGPT (phân công ba lượt rà soát độc lập); đối chiếu các yêu cầu còn thiếu với mã trên nhánh dev, sửa và commit các lỗi xác minh được.
 - TASK-01: sửa đường dẫn đổi tài khoản trên 403, xử lý khi không lưu được giao diện và bổ sung ảnh chụp thật của màn 21, 23, 24 (máy tính và điện thoại).
+- Codex đã đối chiếu log GitHub Actions của PR #25 và sửa bài thử đăng xuất để mở menu khi thanh bên bị thu gọn. Cả 12 lượt thử của màn 23 đều đạt trên Chromium 158 với cửa sổ máy tính và cấu hình mô phỏng Pixel 7.
 - TASK-13: giữ kiểm tra quyền ngay cả khi nội dung demo giả lập rỗng, cho nút Thử lại hoạt động khi đọc quyền thất bại, thêm liên kết từ bảng điều khiển đến danh sách tài khoản chờ duyệt; cập nhật hai ảnh màn 14.
 - TASK-14: nhận diện bài hủy chưa nộp lại theo từng chương và đặt lại lớp khi xóa bộ lọc phân tích. AI viết và chạy các bài thử hồi quy; không sửa dữ liệu câu hỏi.
 - Kiểm chứng: npm run check đạt 24 trang và 14 thực thể; 80 bài thử liên quan và toàn bộ 355 bài Playwright đều đạt trên Chromium 158 (4 worker); chụp và xem ảnh desktop/mobile bằng dự án shots. Chưa kiểm chứng lại trên Firefox/Safari hay trang demo đã phát hành. Không xác nhận thay sinh viên việc tự sửa Figma, quay video, tự làm lại hoặc duyệt PR.

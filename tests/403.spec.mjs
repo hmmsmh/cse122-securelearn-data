@@ -39,6 +39,11 @@ test('Đổi tài khoản xoá phiên rồi về trang đăng nhập', async ({ 
 
 test('đăng xuất ở thanh bên vẫn về trang chủ', async ({ open }) => {
   const page = await open('pages/student/student-dashboard.html', 'student');
+  const menu = page.getByRole('button', { name: 'Mở menu' });
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(page.getByRole('button', { name: 'Đóng menu' })).toHaveAttribute('aria-expanded', 'true');
+  }
   await page.locator('[data-sign-out]').click();
   await expect(page).toHaveURL(/index\.html$/);
   expect(await page.evaluate(() => sessionStorage.getItem('securelearn.session'))).toBe(null);
