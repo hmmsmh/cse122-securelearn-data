@@ -1724,7 +1724,7 @@
           "text": "Trang hướng dẫn thuộc tên miền đã lưu trước đó, không phải liên kết gửi bất ngờ."
         }
       ],
-      "action": "Chấp nhận cập nhật, là tính năng bảo trì chính quy"
+      "action": "Tạo khóa ngay trong ứng dụng bạn tự mở. Nếu lời mời tạo khóa đến từ liên kết lạ thì bỏ qua."
     }
   ],
   "cryptoLabs": [
