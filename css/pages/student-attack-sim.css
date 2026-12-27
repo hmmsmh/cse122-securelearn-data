@@ -1,3 +1,57 @@
-/* Mô phỏng tấn công · pages/student/student-attack-sim.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-04).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Phần riêng của màn sinh viên. Lớp mô phỏng dùng chung nằm ở attack-sim.css. */
+
+.scenario-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); }
+.scenario-card { display: grid; align-content: start; gap: var(--s2); min-height: 132px; padding: var(--s5); background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; color: var(--body); text-align: left; }
+.scenario-card:last-child { border-right: 0; }
+.scenario-card:hover { background: var(--panel); color: var(--text); }
+.scenario-card[aria-selected="true"] { background: var(--raised); border-bottom-color: var(--brand); color: var(--text); }
+.scenario-card strong { font-size: var(--fs-lg); }
+.scenario-card span { color: var(--muted); }
+.scenario-card small { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s1); color: var(--body); }
+.scenario-card small .icon { width: 16px; height: 16px; }
+#scenario-notice { margin-top: var(--s3); }
+
+.attack-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; margin-top: var(--s6); }
+.attack-workspace { min-width: 0; }
+.attack-workspace > #simulation { min-width: 0; }
+.save-run { margin-top: var(--s4); }
+.attack-sidebar { display: grid; gap: var(--s5); }
+.input-panel, .run-panel { padding: var(--s5); }
+.input-panel h2, .run-panel h2 { margin-bottom: var(--s4); }
+.input-choices { display: grid; gap: var(--s3); }
+.choice span { min-width: 0; }
+.choice code { display: block; margin-top: var(--s1); overflow-wrap: anywhere; color: var(--text); }
+.choice small { display: block; margin-top: var(--s2); color: var(--muted); }
+.control-option { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.control-option .hint { margin-top: var(--s2); }
+.run-list { display: grid; }
+.run-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.run-list li:first-child { border-top: 0; padding-top: 0; }
+.run-list li > div { min-width: 0; }
+.run-list strong, .run-list small { display: block; }
+.run-list strong { overflow-wrap: anywhere; }
+.run-list small { margin-top: var(--s1); color: var(--muted); }
+.run-list .badge { flex: none; }
+
+@media (max-width: 1024px) {
+  .attack-layout { grid-template-columns: 1fr; }
+  .attack-sidebar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .scenario-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scenario-card:nth-child(2) { border-right: 0; }
+  .scenario-card:nth-child(-n + 2) { border-bottom-color: var(--line); }
+  .scenario-card[aria-selected="true"] { border-bottom-color: var(--brand); }
+  .attack-layout { margin-top: var(--s5); }
+  .attack-sidebar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .scenario-card { min-height: 124px; padding: var(--s4); }
+  .scenario-card strong { font-size: var(--fs-md); }
+  .scenario-card span { line-height: 1.4; }
+  .input-panel, .run-panel { padding: var(--s4); }
+  .run-list li { display: grid; }
+  .run-list .badge { justify-self: start; }
+}

@@ -1,3 +1,38 @@
 /* Quản lý người dùng · pages/admin/admin-user-management.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Dòng đếm nằm sát bảng để đọc như chú thích của bảng, không phải một mục riêng */
+.user-count { margin-bottom: var(--s3); color: var(--muted); }
+
+/* Ô Họ tên: tên đậm ở trên, email mờ ở dưới, cùng một div nên dưới 768px vẫn gọn trong thẻ */
+.user-name { display: grid; gap: 2px; min-width: 0; }
+.user-name strong { color: var(--text); font-weight: 600; }
+.user-name span { overflow-wrap: anywhere; }
+
+/* Nút Thao tác nhiều cái thì xuống dòng chứ không đẩy bảng rộng ra */
+#user-table .actions { flex-wrap: wrap; }
+#user-table .actions p { margin: 0; }
+#user-table .table-wrap { margin-bottom: var(--s5); }
+
+/* Mật khẩu tạm: chữ máy đọc được thì dùng chữ mono, đóng khung để dễ chép */
+.temp-password { margin: var(--s3) 0; padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); background: var(--field); }
+.temp-password code { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; }
+
+/* Hộp thoại thêm và sửa: hai cột trên máy tính, một cột khi hẹp */
+.dialog .form-2 { margin-top: var(--s4); }
+
+/* ---------- Co giãn: đặt ở cuối tệp ---------- */
+
+@media (max-width: 768px) {
+  /* Bảng đã thành thẻ theo css/responsive.css; ở đây chỉ canh chữ trong thẻ */
+  #user-table .user-name { justify-items: end; text-align: right; }
+  #user-table .actions { justify-content: flex-end; }
+  .dialog .form-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  /* Nút chính chiếm cả hàng để ngón tay dễ bấm, không bị ép hẹp */
+  .page-head .btn-primary { width: 100%; }
+  #user-table .actions .btn { flex: 1 1 auto; }
+}

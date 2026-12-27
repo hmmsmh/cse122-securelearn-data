@@ -23,16 +23,49 @@
         <p>Dành cho sinh viên. Quản trị viên duyệt trước lần đăng nhập đầu tiên.</p>
       </div>
     </div>
-    <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-    <section class="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-      <dl>
-        <dt>Công việc</dt><dd>TASK-09, hạn 27/12/2026</dd>
-        <dt>Nhiệm vụ</dt><dd>Đăng ký tài khoản sinh viên, đo độ mạnh mật khẩu, chờ duyệt</dd>
-        <dt>Nhánh</dt><dd><code>feature/task-09-dang-nhap-dang-ky</code></dd>
-      </dl>
-      <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-18">Mở hướng dẫn của màn hình này</a>
-    </section>
+    <div class="narrow register-card">
+      <div id="register-state" aria-live="polite"></div>
+      <form class="stack register-form" id="register-form" novalidate>
+        <div class="field">
+          <label class="required" for="name">Họ và tên</label>
+          <input class="input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label class="required" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label class="required" for="className">Lớp</label>
+          <select class="input" id="className" name="className" aria-describedby="className-error">
+            <option value="">Chọn lớp</option>
+          </select>
+          <p class="field-error" id="className-error"></p>
+        </div>
+        <div class="field">
+          <label class="required" for="password">Mật khẩu</label>
+          <div class="password-field">
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-error">
+            <button class="password-toggle" type="button" id="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+          </div>
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <div id="password-strength" aria-live="polite"></div>
+        <div class="field">
+          <label class="required" for="confirm">Nhập lại mật khẩu</label>
+          <div class="password-field">
+            <input class="input" type="password" id="confirm" name="confirm" autocomplete="new-password" aria-describedby="confirm-error">
+            <button class="password-toggle" type="button" data-toggle-for="confirm" aria-label="Hiện mật khẩu nhập lại" aria-pressed="false">Hiện</button>
+          </div>
+          <p class="field-error" id="confirm-error"></p>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-error"><span>Tôi chỉ dùng kiến thức trong khóa để phòng thủ.</span></label>
+        <p class="field-error" id="consent-error"></p>
+        <button class="btn btn-primary" id="register-submit" type="submit">Gửi đăng ký</button>
+      </form>
+      <p class="register-login">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </div>
   </main>
 </body>
 </html>

@@ -18,12 +18,17 @@ if (ahead) {
   const merged = commits.filter((item) => item.parents.length > 1 && item.commit.message.startsWith('Merge pull request')).map((item) => `- ${item.commit.message.split('\n').filter(Boolean).slice(1).join(' ') || item.sha.slice(0, 7)}`);
   const body = `Đưa bản mới nhất của \`dev\` lên \`main\`, trang demo cập nhật theo.\n\n${merged.join('\n')}\n\n**Không xóa nhánh \`dev\` sau khi merge.**`;
   const [open] = github(`pulls?state=open&base=main&head=${REPO.split('/')[0]}:dev`);
-  const pull = open ?? github('pulls', 'POST', { title, head: 'dev', base: 'main', body });
+  // Lần trước dừng vì chưa xanh thì PR vẫn còn mở: dùng tiếp, viết lại phần mô tả cho đủ những gì mới vào dev
+  const pull = open ? github(`pulls/${open.number}`, 'PATCH', { title, body }) : github('pulls', 'POST', { title, head: 'dev', base: 'main', body });
   console.log(`${pull.html_url}\nChờ các kiểm tra, khoảng 5 đến 10 phút`);
   const sha = pull.head.sha;
   const bad = (await waitForChecks(sha, ['kiem-tra', 'Chrome trên Linux', 'Edge trên Windows', 'Firefox trên Linux', 'Nhân Safari trên macOS', 'Điện thoại giả lập'])).filter((item) => item.conclusion !== 'success');
   if (bad.length) stop(`chưa xanh:\n${bad.map((item) => `${item.name}: ${item.conclusion ?? 'chưa có kết quả'} ${item.html_url ?? ''}`).join('\n')}`);
-  github(`pulls/${pull.number}/merge`, 'PUT', { merge_method: 'merge', sha });
+  try {
+    github(`pulls/${pull.number}/merge`, 'PUT', { merge_method: 'merge', sha });
+  } catch (error) {
+    stop(`GitHub chưa cho merge: ${error.stdout || error.message}\nThường là dev vừa có thay đổi mới, chạy lại đúng lệnh này.`);
+  }
   console.log('Đã merge vào main.');
 } else console.log('main đã có mọi thứ của dev.');
 

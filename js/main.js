@@ -6,11 +6,12 @@
      data-role="public" ai cũng xem được      data-role="any"     cần đăng nhập, vai trò nào cũng được
      data-role="student" | "teacher" | "admin" chỉ vai trò đó
    Một số trang có thêm data-feature="...", trùng cột feature trong bảng rolePermissions của db.json.
-   Hiện guard() mới xét data-role. Khi dựng màn 16 (TASK-13) thì nối thêm phần tra bảng rolePermissions.
+   Trang có data-feature thì xét data-role trước (đồng bộ), đúng vai trò rồi mới xét quyền tính năng
+   (bất đồng bộ, tra bảng rolePermissions); trang không có data-feature giữ luật data-role như trước.
    ========================================================================== */
 import { api } from './api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
-import { escapeHtml, icon, url } from './modules/ui.js';
+import { escapeHtml, icon, renderState, url } from './modules/ui.js';
 
 const NAV = {
   visitor: [
@@ -47,18 +48,106 @@ const PERSONAL = [
 const need = document.body.dataset.role ?? 'public';
 const user = currentUser();
 
-/* ---------- 1. Phân quyền ---------- */
-function guard() {
+/* ---------- 1. Phân quyền ----------
+   Hai nhánh:
+   - Trang KHÔNG có data-feature: xét data-role ngay, đồng bộ như trước. Không chờ mạng.
+   - Trang CÓ data-feature: vẫn xét data-role trước (sai vai trò thì về 403?can=…), đúng vai trò
+     rồi mới đọc bảng rolePermissions nên bước sau là bất đồng bộ. Trong lúc chờ thì <main> bị ẩn
+     để nội dung không loé lên trước khi biết người dùng có quyền hay không. Ngoại lệ duy nhất là
+     ?state=loading: lúc đó phải thấy khung chờ của trang, nên <main> giữ nguyên. */
+const feature = document.body.dataset.feature ?? '';
+const main = document.querySelector('#main');
+const here = () => location.href.replace(url(''), '');
+
+/** Luật cũ theo data-role. Đồng bộ: quyết định ngay, không cần dữ liệu. */
+function guardByRole() {
   if (need === 'public') return true;
   if (!user) {
-    const here = location.href.replace(url(''), '');
-    location.replace(url(`login.html?next=${encodeURIComponent(here)}`));
+    location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
     return false;
   }
   if (need !== 'any' && user.role !== need) {
     location.replace(url(`403.html?can=${need}`));
     return false;
   }
+  return true;
+}
+
+/** Giá trị quyền có thể là true/false, 0/1 hoặc "1"/"true"; đưa hết về true/false.
+    Còn lại, kể cả undefined, là không có quyền. */
+const permissionOn = (value) => value === true || value === 1 || value === '1' || value === 'true';
+
+/** Tra bảng quyền xem vai trò hiện tại (chưa đăng nhập là visitor) có tính năng của trang không.
+    Bảng chưa có dòng cho tính năng này thì coi như không chặn, để thêm tính năng mới không khóa oan cả hệ thống. */
+async function featureAllowed() {
+  const [row] = await api.list('rolePermissions', { where: { feature } });
+  if (!row) return true;
+  return permissionOn(row[user?.role ?? 'visitor']);
+}
+
+/** Khóa <main> trong lúc chờ quyền: ẩn hẳn nội dung, và chặn luôn thao tác.
+    `inert` cần thiết cả khi nội dung vẫn hiện (?state=loading): khung chờ chỉ để nhìn,
+    không được để ai bấm được nút hay gõ được vào ô trong lúc chưa biết có quyền hay không. */
+function lockMain() {
+  if (!main) return;
+  main.inert = true;
+  // Trang ?state=loading vẫn phải thấy khung chờ, nên chỉ ẩn khi không phải chế độ trình diễn.
+  if (new URLSearchParams(location.search).get('state') !== 'loading') {
+    main.hidden = true;
+    main.setAttribute('aria-hidden', 'true');
+  }
+}
+
+/** Mở lại <main> sau khi đã biết kết quả. */
+function unlockMain() {
+  if (!main) return;
+  main.inert = false;
+  main.hidden = false;
+  main.removeAttribute('aria-hidden');
+}
+
+/** Không đọc được bảng quyền: đóng cổng, không đoán là có quyền.
+    Vẽ thông báo lỗi ngay trên trang (không phải trang 403, vì người dùng có thể vẫn có quyền,
+    chỉ là chưa đọc được dữ liệu) và cho thử lại. Nội dung thật vẫn bị khóa: các khối có sẵn
+    trong <main> bị ẩn hết, chỉ còn khối lỗi. */
+function showGuardError() {
+  if (!main) return;
+  main.inert = true;
+  main.hidden = false; // khối lỗi phải đọc được, nhưng nội dung thật thì ẩn ở dưới
+  main.removeAttribute('aria-hidden');
+  if (main.querySelector('#guard-error')) return;
+  for (const child of [...main.children]) child.hidden = true;
+  const box = document.createElement('div');
+  box.id = 'guard-error';
+  renderState(box, 'error', {
+    title: 'Chưa kiểm tra được quyền vào trang',
+    text: 'Không đọc được bảng quyền của hệ thống. Thử lại sau một lát.',
+    onRetry: () => location.reload(),
+  });
+  main.prepend(box);
+}
+
+async function guardWithFeature() {
+  // Xét data-role trước: sai vai trò thì về 403?can=… ngay, không cần đọc bảng quyền.
+  // Quyền tính năng không thay cho data-role: trang "chỉ giảng viên" vẫn phải là giảng viên.
+  if (!guardByRole()) return false;
+
+  // Đúng vai trò rồi mới xét quyền tính năng. Bước này phải chờ dữ liệu nên khóa <main>.
+  lockMain();
+  let allowed;
+  try {
+    allowed = await featureAllowed();
+  } catch {
+    showGuardError(); // đọc lỗi: fail-closed, không rơi về luật data-role như trước
+    return false;
+  }
+  if (!allowed) {
+    // Vào được trang nhưng thiếu quyền tính năng: khách được mời đăng nhập, người đã đăng nhập thấy 403.
+    if (!user) location.replace(url(`login.html?next=${encodeURIComponent(here())}`));
+    else location.replace(url(`403.html?feature=${encodeURIComponent(feature)}`));
+    return false;
+  }
+  unlockMain();
   return true;
 }
 
@@ -181,7 +270,9 @@ async function showUnread() {
   }
 }
 
-if (guard()) {
+const ok = feature ? await guardWithFeature() : guardByRole();
+
+if (ok) {
   renderTopbar();
   renderSidebar();
   setupMenu();

@@ -33,6 +33,38 @@ test('nút sáng tối trên đầu trang và ô chọn luôn khớp nhau', asyn
   expect((await look(page)).theme).toBe('light');
 });
 
+test('chọn Theo máy thì đổi theo khi hệ điều hành đổi', async ({ open }) => {
+  const page = await open('settings.html', 'student');
+  await page.evaluate(() => localStorage.setItem('securelearn.theme', 'system')); // khóa chỉ đọc được lúc mở trang
+  await page.goto('settings.html');
+  await settle(page);
+  await expect(page.locator('[name=theme][value=system]')).toBeChecked();
+
+  // js/main.js nghe sự kiện change của matchMedia, nên đổi cài đặt hệ điều hành là trang đổi theo ngay.
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(() => look(page).then((state) => state.theme)).toBe('light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(() => look(page).then((state) => state.theme)).toBe('dark');
+});
+
+test('giảm chuyển động ghi data-motion, sang trang khác vẫn giữ, tắt thì bỏ hẳn', async ({ open }) => {
+  const page = await open('settings.html', 'student');
+  await page.locator('#motion').evaluate((el) => el.click());
+  expect(await look(page)).toMatchObject({ motion: 'reduce' });
+
+  await page.goto('404.html');
+  await settle(page);
+  expect((await look(page)).motion).toBe('reduce'); // js/theme.js đặt data-motion trước khi trang vẽ
+  expect(await page.evaluate(() => localStorage.getItem('securelearn.motion'))).toBe('reduce');
+
+  await page.goto('settings.html');
+  await settle(page);
+  await expect(page.locator('#motion')).toBeChecked();
+  await page.locator('#motion').evaluate((el) => el.click());
+  expect((await look(page)).motion).toBeUndefined();
+  expect(await page.evaluate(() => localStorage.getItem('securelearn.motion'))).toBe(null); // tắt thì xóa hẳn khóa
+});
+
 test('đặt lại dữ liệu có hỏi lại, bấm Esc thì chưa mất gì', async ({ open }) => {
   const page = await open('settings.html', 'student');
   const nameOf5 = async () => (await rows(page, 'users')).find((user) => user.id === 5).name;

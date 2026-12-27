@@ -1,3 +1,74 @@
 /* Tổng quan hệ thống · pages/admin/admin-dashboard.html
    Người phụ trách: SV3 – Đinh Hải Anh (TASK-13).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+
+/* Số việc nằm cạnh tiêu đề, nhỏ và nhạt để không tranh chỗ với câu "Đang chờ bạn duyệt" */
+.queue-count { margin-left: var(--s2); color: var(--muted); font-size: var(--fs-md); font-weight: 400; letter-spacing: 0; }
+
+/* Mỗi việc một dòng: icon, chữ co giãn, nút bên phải. Hẹp quá thì nút tự xuống dòng. */
+.queue-item > .icon { color: var(--muted); }
+.queue-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.queue-text strong { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.queue-text span { overflow-wrap: anywhere; }
+.queue-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.queue-list > li:last-child { border-bottom: 1px solid var(--line); }
+
+/* ---------- Biểu đồ thanh ngang do js/modules/charts.js vẽ ----------
+   Chỉ dùng biến màu của style.css: chữ lấy --text/--body, rãnh thanh lấy --raised,
+   ba màu tone lấy --attack/--defense/--wait. Không đặt mã màu ở đây. */
+.bars { display: grid; gap: var(--s4); }
+.bars-title { color: var(--muted); font-size: var(--fs-sm); }
+.bars-list { display: grid; gap: var(--s3); }
+
+/* Nhãn co giãn, rãnh thanh chiếm phần còn lại, số đứng cuối hàng. */
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 40%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--body);
+}
+.bar-label { color: var(--body); overflow-wrap: anywhere; }
+.bar-note { margin-left: var(--s2); color: var(--muted); font-size: var(--fs-sm); }
+.bar-value { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+
+/* Rãnh và thanh luôn dày 12px như đặc tả. Độ dài lấy từ biến --value do charts.js đặt. */
+.bar-track { display: block; height: 12px; background: var(--raised); border: 1px solid var(--line); }
+.bar-fill { display: block; width: var(--value, 0%); height: 100%; background: var(--text); }
+
+/* Màu theo tone: đỏ là nguy hiểm hay bị từ chối, xanh là an toàn, vàng là chờ. */
+.bar-row[data-tone="attack"] .bar-fill { background: var(--attack); }
+.bar-row[data-tone="defense"] .bar-fill { background: var(--defense); }
+.bar-row[data-tone="wait"] .bar-fill { background: var(--wait); }
+
+/* Bảng tài khoản mới: tên đậm để mắt bắt dòng nhanh */
+#new-users .table td .badge { margin-left: auto; }
+
+/* Hộp thoại từ chối: ô lý do cao vừa đủ đọc lại câu vừa viết */
+#reject-dialog .field { margin-top: var(--s4); }
+#reject-dialog .field-error { margin-top: var(--s1); }
+
+/* ---------- Co giãn: đặt ở cuối tệp ---------- */
+
+@media (max-width: 768px) {
+  /* Nút duyệt xuống hàng dưới chữ thay vì ép chữ hẹp lại */
+  .queue-item { flex-wrap: wrap; }
+  .queue-text { flex: 1 1 220px; }
+  .queue-actions { flex: 0 0 auto; }
+  .bar-row { grid-template-columns: minmax(88px, 34%) minmax(0, 1fr) auto; }
+}
+
+@media (max-width: 480px) {
+  /* Điện thoại: nhãn và số chung một hàng, thanh chạy hết bề ngang bên dưới */
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "track track";
+    row-gap: var(--s2);
+  }
+  .bar-label { grid-area: label; }
+  .bar-value { grid-area: value; }
+  .bar-track { grid-area: track; }
+
+  .queue-actions { flex: 1 1 100%; }
+  .queue-actions .btn { flex: 1 1 auto; }
+}

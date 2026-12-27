@@ -1,3 +1,19 @@
-/* Đăng ký tài khoản sinh viên · register.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-09).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Đăng ký tài khoản sinh viên · register.html */
+
+.register-card { display: grid; gap: var(--s5); }
+.register-form { gap: var(--s4); }
+.password-field { position: relative; }
+.password-field .input { padding-right: var(--s7); }
+.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 var(--s3); background: transparent; border: 0; color: var(--muted); }
+.password-toggle:hover { color: var(--text); }
+.strength-content { gap: var(--s2); }
+.strength-content .meter { margin-top: var(--s1); }
+.consent { display: flex; align-items: flex-start; gap: var(--s3); color: var(--body); }
+.consent input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: var(--defense); }
+.register-form > .btn { width: 100%; }
+.register-login { color: var(--muted); text-align: center; }
+.register-done { display: grid; gap: var(--s5); }
+
+@media (max-width: 480px) {
+  .consent { align-items: flex-start; }
+}

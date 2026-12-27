@@ -5,6 +5,7 @@
    Lọc hay đánh dấu đã học chỉ đổi `data` rồi vẽ lại, không tải lại trang. */
 import { api } from '../api.js';
 import { currentUser } from '../modules/auth.js';
+import { requireOpenCourse } from '../modules/course-access.js';
 import { renderLesson } from '../modules/lesson-view.js';
 import { badge, escapeHtml, formatDate, formatNumber, icon, renderState, toast } from '../modules/ui.js';
 
@@ -279,6 +280,8 @@ function render() {
 
 async function load() {
   renderState($('#page-state'), 'loading');
+  // Khóa đã đóng thì không tải, không vẽ bài giảng: chặn trước khi nội dung kịp hiện ra.
+  if (!(await requireOpenCourse(1, { box: $('#page-state'), retry: load }))) return;
   const published = { status: 'published' };
   try {
     // Sáu danh sách không phụ thuộc nhau nên tải cùng lúc

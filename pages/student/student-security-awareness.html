@@ -26,15 +26,20 @@
           <p>Đọc tình huống như khi nhận thật, chọn An toàn, Nghi ngờ hoặc Nguy hiểm, rồi xem vì sao.</p>
         </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Trần Xuân Bách dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-04, hạn 25/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Nhận diện email / liên kết lừa đảo, nộp bài</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-04-mo-phong-nhan-thuc</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV1-tran-xuan-bach.md#man-06">Mở hướng dẫn của màn hình này</a>
+      <section class="awareness-layout" aria-label="Bài nhận thức bảo mật">
+        <div class="awareness-main">
+          <div id="awareness-state" aria-live="polite"></div>
+          <div id="awareness-progress"></div>
+          <article id="awareness-message" aria-live="polite"></article>
+          <div id="awareness-answer"></div>
+        </div>
+        <aside class="awareness-aside" aria-labelledby="question-bank-title">
+          <h2 id="question-bank-title">Bộ câu hỏi</h2>
+          <div class="awareness-chapter">Chương 4: Nhận thức bảo mật</div>
+          <div id="awareness-feedback" aria-live="polite"></div>
+          <div id="awareness-signals"></div>
+          <div id="awareness-action"></div>
+        </aside>
       </section>
     </main>
   </div>

@@ -1,3 +1,19 @@
-/* Đăng nhập · login.html
-   Người phụ trách: SV1 – Trần Xuân Bách (TASK-09).
-   Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
+/* Đăng nhập · login.html */
+
+.login-card { display: grid; gap: var(--s6); }
+.login-form { gap: var(--s4); }
+.password-field { position: relative; }
+.password-field .input { padding-right: var(--s7); }
+.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 var(--s3); background: transparent; border: 0; color: var(--muted); }
+.password-toggle:hover { color: var(--text); }
+.login-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.demo-login { display: grid; gap: var(--s2); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.demo-login .stack { margin-top: var(--s3); }
+.demo-login .btn { width: 100%; }
+.login-register { margin-top: var(--s2); text-align: center; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .login-actions { align-items: stretch; flex-direction: column; }
+  .login-actions .btn { width: 100%; }
+  .login-actions a { text-align: center; }
+}

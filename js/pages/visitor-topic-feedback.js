@@ -75,13 +75,14 @@ async function handleSubmit(event) {
       status: 'pending',
       reply: '',
     });
+    // Góp ý đã lưu. Báo cho quản trị viên mà hỏng thì bỏ qua, nếu báo lỗi ở đây người dùng sẽ gửi lại và bị trùng.
     await api.create('notifications', {
       userId: 1,
       title: 'Góp ý chủ đề mới',
       body: feedback.topic,
       link: 'pages/admin/admin-scenario-config.html',
       read: false,
-    });
+    }).catch(() => {});
     feedbackRows = [feedback, ...feedbackRows];
     form.reset();
     updateReasonCount();
