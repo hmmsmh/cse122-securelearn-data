@@ -272,7 +272,7 @@ test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nú
   await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
   await settle(admin);
 
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
   await expect(box.locator('.badge')).toHaveText('Đã đóng');
   await expect(box.locator('[data-course="open"]')).toBeVisible(); // cùng một chỗ, giờ là nút mở lại
   await expect(box.locator('[data-course="close"]')).toHaveCount(0);
@@ -280,7 +280,7 @@ test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nú
   await box.locator('[data-course="open"]').click();
   await settle(admin);
 
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
   await expect(box.locator('.badge')).toHaveText('Đang mở');
   await expect(box.locator('[data-course="close"]')).toBeVisible();
 });
