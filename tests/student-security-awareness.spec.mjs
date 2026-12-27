@@ -4,7 +4,13 @@ test.describe('Màn 06 · Security Awareness', () => {
   for (const state of ['loading', 'empty', 'error']) {
     test(`hiển thị trạng thái ${state}`, async ({ open }) => {
       const page = await open(`pages/student/student-security-awareness.html?state=${state}`, 'student');
-      await expect(page.locator(`main .state-${state}`)).toBeVisible();
+      // Lỗi API cũng chặn kiểm tra quyền: chỉ lỗi guard được hiển thị, nội dung bài bị khóa.
+      if (state === 'error') {
+        await expect(page.locator('#guard-error .state-error')).toBeVisible();
+        await expect(page.locator('#awareness-state')).toBeHidden();
+      } else {
+        await expect(page.locator(`main .state-${state}`)).toBeVisible();
+      }
     });
   }
 
