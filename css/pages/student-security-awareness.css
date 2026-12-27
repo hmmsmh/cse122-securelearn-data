@@ -12,7 +12,7 @@
 .awareness-aside > h2 { margin-bottom: var(--s4); }
 .awareness-chapter { padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); color: var(--text); }
 .awareness-main .awareness-message { margin: 0; }
-.awareness-answer { margin-top: var(--s5); }
+.awareness-main > #awareness-answer { margin-top: var(--s5); }
 .awareness-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .awareness-choices > h2 { overflow-wrap: anywhere; font-size: var(--fs-xl); }
 .awareness-choice { align-items: center; }
@@ -20,13 +20,21 @@
 .awareness-choice .icon { grid-row: span 2; width: 28px; height: 28px; }
 .awareness-choice small { grid-column: 2; color: var(--muted); }
 .awareness-submit { margin-top: var(--s4); width: 100%; }
-.awareness-feedback, .awareness-signals, .awareness-action { margin-top: var(--s5); }
+#awareness-feedback, #awareness-signals, #awareness-action { margin-top: var(--s5); }
 .awareness-signals h2 { margin-bottom: var(--s3); }
 .awareness-signals-list { display: grid; gap: var(--s3); counter-reset: signal; }
 .awareness-signals-list li { display: flex; align-items: flex-start; gap: var(--s3); }
 .awareness-signals-list .awareness-marker { display: grid; place-items: center; width: 28px; height: 28px; flex: none; background: var(--brand); color: var(--on-brand); font-weight: 600; }
 .awareness-action .callout { margin-top: var(--s4); }
 .awareness-next { width: 100%; margin-top: var(--s4); }
+.awareness-method { margin-top: var(--s5); padding: var(--s4); border: 1px solid var(--line); background: var(--panel); }
+.awareness-method h2 { margin-bottom: var(--s3); font-size: var(--fs-lg); }
+.awareness-method ol { display: grid; gap: var(--s3); counter-reset: method; }
+.awareness-method li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.awareness-method li::before { counter-increment: method; content: counter(method); display: grid; place-items: center; width: 28px; height: 28px; background: var(--brand); color: var(--on-brand); font-weight: 600; }
+.awareness-method strong, .awareness-method span { grid-column: 2; }
+.awareness-method strong { grid-row: 1; }
+.awareness-method span { grid-row: 2; color: var(--muted); }
 
 @media (max-width: 1024px) {
   .awareness-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); }

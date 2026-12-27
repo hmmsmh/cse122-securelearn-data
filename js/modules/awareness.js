@@ -26,7 +26,7 @@ export function renderMessage(container, question, { reveal = false } = {}) {
     .map((signal, index) => signal.at === at ? `<span class="awareness-marker" aria-label="Dấu hiệu ${index + 1}">${index + 1}</span>` : '')
     .join('') : '';
   const bodyMarkers = marker('body');
-  const body = `${question.body.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}${bodyMarkers ? `<span class="awareness-markers">${bodyMarkers}</span>` : ''}`;
+  const body = question.body.map((line, lineIndex) => `<p>${escapeHtml(line)}${lineIndex === question.body.length - 1 && bodyMarkers ? `<span class="awareness-markers">${bodyMarkers}</span>` : ''}</p>`).join('');
   const link = question.linkText ? `<button class="awareness-link" type="button" data-awareness-link>${escapeHtml(question.linkText)}</button>` : '';
   const linkBar = question.linkText ? `<div class="awareness-linkbar">${icon('link')}<span data-awareness-url>Rê chuột hoặc nhấn giữ liên kết để xem địa chỉ thật</span></div>` : '';
   const attachment = question.attachment ? `<p class="awareness-attachment"><strong>Tệp đính kèm</strong> ${escapeHtml(question.attachment)}${marker('attachment')}</p>` : '';

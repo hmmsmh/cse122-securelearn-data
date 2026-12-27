@@ -10,12 +10,17 @@ const answerBox = document.querySelector('#awareness-answer');
 const feedbackBox = document.querySelector('#awareness-feedback');
 const signalsBox = document.querySelector('#awareness-signals');
 const actionBox = document.querySelector('#awareness-action');
+const methodBox = document.querySelector('#awareness-method');
 const user = currentUser();
 
 let questions = [];
 let index = 0;
 let answers = [];
 let submitted = false;
+
+function renderMethod() {
+  methodBox.innerHTML = `<section class="awareness-method" aria-labelledby="awareness-method-title"><h2 id="awareness-method-title">Quy trình xử lý</h2><ol><li><strong>Dừng lại</strong><span>Không bấm, trả lời hoặc tải tệp khi bạn chưa hiểu rõ yêu cầu.</span></li><li><strong>Kiểm tra</strong><span>Đối chiếu người gửi, tên miền, ngữ cảnh và dấu hiệu bất thường.</span></li><li><strong>Báo cáo</strong><span>Dùng kênh chính thức để hỏi lại hoặc báo cáo khi vẫn còn nghi ngờ.</span></li></ol></section>`;
+}
 
 function currentQuestion() {
   return questions[index];
@@ -107,6 +112,7 @@ async function loadQuestions() {
       return;
     }
     stateBox.innerHTML = '';
+    renderMethod();
     renderQuestion();
   } catch (error) {
     renderState(stateBox, 'error', { text: error.message, onRetry: loadQuestions });

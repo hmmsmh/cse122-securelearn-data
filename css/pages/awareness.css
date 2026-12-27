@@ -13,8 +13,10 @@
 .awareness-linkbar { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s5); background: #ececec; color: #121212; }
 .awareness-linkbar .icon { flex: none; }
 .awareness-markers { display: inline-flex; align-items: center; gap: var(--s1); }
-.awareness-marker { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; margin-left: var(--s2); padding: 0; background: var(--brand); color: var(--on-brand) !important; font-size: var(--fs-sm); font-weight: 600; line-height: 1; vertical-align: middle; }
-.awareness-message .awareness-marker + .awareness-marker { margin-left: var(--s1); }
+.awareness-marker { display: inline-flex; place-items: center; justify-content: center; width: 28px; height: 28px; flex: none; margin-left: 6px; padding: 0; background: var(--brand); color: var(--on-brand); font-size: var(--fs-sm); font-weight: 600; line-height: 1; vertical-align: middle; }
+.awareness-markers { display: inline-flex; align-items: center; vertical-align: middle; margin-left: 6px; }
+.awareness-markers .awareness-marker { margin-left: 0; }
+.awareness-markers .awareness-marker + .awareness-marker { margin-left: 6px; }
 .awareness-attachment { padding-top: var(--s3); border-top: 1px solid var(--line); }
 .awareness-description .awareness-content { min-height: 180px; }
 

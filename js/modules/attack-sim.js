@@ -9,6 +9,29 @@ import { escapeHtml, icon } from './ui.js';
 
 const AUTO_PLAY_DELAY = 2500;
 
+const SCENARIO_GUIDANCE = {
+  'SQL Injection': {
+    focus: 'Dữ liệu đầu vào không được trở thành một phần của câu lệnh.',
+    signs: 'Dấu nháy hoặc toán tử trong ô nhập làm thay đổi ý nghĩa truy vấn.',
+    defense: 'Dùng tham số hóa, kiểm tra đầu vào và cấp quyền tối thiểu cho tài khoản cơ sở dữ liệu.',
+  },
+  Phishing: {
+    focus: 'Tên hiển thị của liên kết không chứng minh được nơi liên kết sẽ mở.',
+    signs: 'Thư tạo cảm giác khẩn cấp, tên miền gần giống và yêu cầu nhập thông tin đăng nhập.',
+    defense: 'Tự mở dịch vụ từ ứng dụng hoặc địa chỉ đã biết, sau đó báo cáo thư đáng ngờ.',
+  },
+  'Brute-force': {
+    focus: 'Mật khẩu dễ đoán cho phép công cụ thử tự động với tốc độ cao.',
+    signs: 'Nhiều lần đăng nhập thất bại liên tiếp hoặc cảnh báo đăng nhập từ thiết bị lạ.',
+    defense: 'Dùng mật khẩu dài, giới hạn tốc độ, khóa tạm thời và bật xác thực hai lớp.',
+  },
+  XSS: {
+    focus: 'Nội dung do người dùng nhập phải được xem là dữ liệu trước khi hiển thị.',
+    signs: 'HTML hoặc mã sự kiện xuất hiện trong nội dung được đưa lại vào trang.',
+    defense: 'Mã hóa đầu ra, dùng textContent và thêm chính sách Content Security Policy phù hợp.',
+  },
+};
+
 function motionReduced() {
   return document.documentElement.dataset.motion === 'reduce'
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +53,15 @@ function resultFor(index, total, input, defense, control) {
 
 function outcomeText(result, scenario) {
   return scenario.outcomes?.[result] ?? '';
+}
+
+function guidanceFor(scenario, step) {
+  const guidance = SCENARIO_GUIDANCE[scenario.type] ?? {
+    focus: 'Mỗi bước đều cần xác định dữ liệu nào đang được tin cậy.',
+    signs: 'Tìm điểm mà dữ liệu hoặc quyền truy cập đi qua mà không được kiểm tra.',
+    defense: 'Giảm dữ liệu được tin cậy, giới hạn quyền và ghi nhận hành vi bất thường.',
+  };
+  return { ...guidance, step: step.defense };
 }
 
 function renderData(template, input) {
@@ -257,6 +289,7 @@ export function createSimulation(container, scenario, { inputId, defense = false
     const data = current.result === 'blocked' && scenario.control?.blockedData
       ? scenario.control.blockedData
       : step.data;
+    const guidance = guidanceFor(scenario, step);
     const title = `${index + 1}/${total} ${escapeHtml(step.title)}`;
     const terminalResultClass = current.result === 'success' ? ' is-hit' : current.result === 'blocked' ? ' is-blocked' : '';
     const result = current.result === 'running' ? '' : `
@@ -296,6 +329,14 @@ export function createSimulation(container, scenario, { inputId, defense = false
         <article class="lane lane-attack"><h3 class="lane-title">${icon('bug')}Kẻ tấn công</h3><p>${renderData(step.attack, input)}</p></article>
         <article class="lane lane-defense"><h3 class="lane-title">${icon('shield')}Phòng thủ</h3><p>${renderData(step.defense, input)}</p></article>
       </div>
+      <section class="sim-takeaway" aria-labelledby="sim-takeaway-title">
+        <h3 id="sim-takeaway-title">Sau bước này nên nhớ</h3>
+        <ul>
+          <li><strong>Điểm trọng tâm</strong><span>${escapeHtml(guidance.focus)}</span></li>
+          <li><strong>Dấu hiệu cần nhận ra</strong><span>${escapeHtml(guidance.signs)}</span></li>
+          <li><strong>Phòng thủ nên dùng</strong><span>${escapeHtml(guidance.defense)}</span></li>
+        </ul>
+      </section>
       `;
 
     diagram = container.querySelector('[data-sim-diagram]');
