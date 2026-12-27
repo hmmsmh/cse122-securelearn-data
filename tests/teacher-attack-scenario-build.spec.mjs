@@ -72,15 +72,15 @@ test('còn thay đổi chưa lưu thì hỏi lại, chọn Hủy thì chữ còn
   const page = await open(PAGE, 'teacher');
   await pick(page, 'Chiếm quyền form đăng nhập');
   await page.locator('#title').fill('Tên đang sửa dở');
-  await pick(page, 'Email giả mạo ngân hàng');
+  await pick(page, 'Nhận diện email giả mạo ngân hàng');
   await expect(page.locator('dialog[open]')).toContainText('Bỏ thay đổi chưa lưu?');
   await answer(page, 'no');
   await expect(page.locator('#title')).toHaveValue('Tên đang sửa dở');
 
-  await pick(page, 'Email giả mạo ngân hàng');
+  await pick(page, 'Nhận diện email giả mạo ngân hàng');
   await answer(page, 'yes');
-  await expect(page.locator('#title')).toHaveValue('Email giả mạo ngân hàng');
-  expect((await scenario(page, 1)).title).toBe('Chiếm quyền form đăng nhập');
+  await expect(page.locator('#title')).toHaveValue('Nhận diện email giả mạo ngân hàng');
+  expect((await scenario(page, 1)).title).toBe('Chiếm quyền form đăng nhập bằng SQL Injection');
 });
 
 test('xem thử nói rõ bước bị chặn, đóng thì con trỏ về nút Xem thử', async ({ open }) => {
