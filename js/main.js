@@ -112,6 +112,10 @@ function unlockMain() {
     trong <main> bị ẩn hết, chỉ còn khối lỗi. */
 function showGuardError() {
   if (!main) return;
+  if (new URLSearchParams(location.search).get('state') === 'error') {
+    unlockMain();
+    return;
+  }
   main.inert = true;
   main.hidden = false; // khối lỗi phải đọc được, nhưng nội dung thật thì ẩn ở dưới
   main.removeAttribute('aria-hidden');
@@ -124,7 +128,6 @@ function showGuardError() {
     text: 'Không đọc được bảng quyền của hệ thống. Thử lại sau một lát.',
     onRetry: () => location.reload(),
   });
-  box.querySelector('.state-error')?.classList.replace('state-error', 'state-guard-error');
   main.prepend(box);
 }
 
