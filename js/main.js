@@ -124,6 +124,7 @@ function showGuardError() {
     text: 'Không đọc được bảng quyền của hệ thống. Thử lại sau một lát.',
     onRetry: () => location.reload(),
   });
+  box.querySelector('.state-error')?.classList.replace('state-error', 'state-guard-error');
   main.prepend(box);
 }
 
