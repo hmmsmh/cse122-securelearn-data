@@ -205,7 +205,9 @@ function setupMenu() {
   document.querySelector('.menu-backdrop').addEventListener('click', () => setOpen(false));
   button.addEventListener('click', () => setOpen(document.body.dataset.menu !== 'open'));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key !== 'Escape' || document.body.dataset.menu !== 'open') return;
+    setOpen(false);
+    button.focus();
   });
 }
 
