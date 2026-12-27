@@ -75,6 +75,12 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-14 | OpenCode (AI điều phối, worker triển khai và review; phần lỗi được kiểm tra/sửa trực tiếp) | Đặc tả TASK-14 trong `docs/prompts/SV3-dinh-hai-anh.md`: màn 09, 13 và 5 tình huống mới; đối chiếu `AGENTS.md` và mockup desktop/mobile | HTML/CSS/JS hai màn giảng viên; thêm câu 16–20 vào `db.json`; bài thử số liệu, nhắc sinh viên, lọc báo cáo và ghim dấu hiệu; ảnh chụp hai màn; tình huống mới do AI soạn từ các kiểu lừa đảo phổ biến, không dựa trên chuyện thật do sinh viên cung cấp |  | Worker đầu viết test ghim tình huống sai fixture và JS màn 13 lỗi cú pháp, 10/10 test đỏ; đã thay bằng kiểm thử dựa trên `open()` và sửa màn 13 theo phép tính của dữ liệu thật; test `?state=error` màn 06 khớp hai lỗi trong DOM nên thu hẹp theo lỗi guard đang hiển thị; review phát hiện lớp rỗng ẩn luôn bộ lọc, đã thêm test tái hiện và giữ bộ lọc hiện | `npm run check` báo Ổn; các tệp thử riêng màn 09, màn 13, tình huống mới lần lượt có 10, 11, 3 bài; `npm test -- --workers=2` toàn dự án sau sửa đạt 345/345; chụp ảnh desktop/mobile màn 09, 13 và đối chiếu mockup |  |
 | TASK-08 |  |  |  |  |  |  |  |
 
+### Sửa kiểm thử PR #18 (27/12/2026)
+
+- Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
+- AI đọc log Playwright, đổi nhãn nhóm radio sang tiêu đề liên kết bằng aria-labelledby để tránh tràn ngang trên WebKit, kiểm tra cảnh báo quyền và nội dung bị ẩn khi API lỗi, dùng phím điều hướng của Safari và chờ dữ liệu quản trị cập nhật.
+- Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
+
 ## 3. Mô phỏng và thật
 
 | Tính năng | Mô phỏng hay thật | Ghi chú |

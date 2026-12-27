@@ -22,7 +22,7 @@ test('tắt quyền Chấm bài của Giảng viên: giảng viên về 403 nêu
   await expect(admin.locator('#access-dirty')).toHaveText('Có 1 thay đổi chưa lưu');
   await admin.getByRole('button', { name: 'Lưu quyền' }).click();
   await expect(admin.locator('#access-dirty')).toHaveText('Không có thay đổi nào chưa lưu');
-  expect((await rows(admin, 'rolePermissions')).find((item) => item.feature === 'grading').teacher).toBe(false);
+  await expect.poll(async () => (await rows(admin, 'rolePermissions')).find((item) => item.feature === 'grading').teacher).toBe(false);
 
   const blocked = await open('pages/teacher/teacher-grading.html', 'teacher');
   await expect(blocked).toHaveURL(/403\.html\?feature=grading$/);
@@ -33,7 +33,7 @@ test('tắt quyền Chấm bài của Giảng viên: giảng viên về 403 nêu
   await teacherBox.check();
   await admin.getByRole('button', { name: 'Lưu quyền' }).click();
   await settle(admin);
-  expect((await rows(admin, 'rolePermissions')).find((item) => item.feature === 'grading').teacher).toBe(true);
+  await expect.poll(async () => (await rows(admin, 'rolePermissions')).find((item) => item.feature === 'grading').teacher).toBe(true);
 
   const allowed = await open('pages/teacher/teacher-grading.html', 'teacher');
   await expect(allowed).toHaveURL(/teacher-grading\.html$/);
@@ -67,7 +67,7 @@ test('bật Cho khách xem cho tình huống XSS: trang Mô phỏng mẫu của 
   await toggle.check({ force: true }); // ô thật của .switch bị ẩn khỏi mắt (opacity 0), như ở màn Cài đặt
   await expect(toggle).toBeChecked();
   await expect(row.locator('.switch-text')).toHaveText('Có');
-  expect((await rows(admin, 'attackScenarios')).find((item) => item.id === 4).isPublicSample).toBe(true);
+  await expect.poll(async () => (await rows(admin, 'attackScenarios')).find((item) => item.id === 4).isPublicSample).toBe(true);
 
   await preview.reload();
   await settle(preview);
@@ -116,7 +116,7 @@ test('lưu trữ chương 1: dữ liệu thành archived, trang chủ và bảng
   await row.getByRole('button', { name: new RegExp(`Lưu trữ chương ${chapterOne}`) }).click();
   await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
   await settle(admin);
-  expect((await rows(admin, 'chapters')).find((item) => item.id === 1).status).toBe('archived');
+  await expect.poll(async () => (await rows(admin, 'chapters')).find((item) => item.id === 1).status).toBe('archived');
   await expect(admin.locator('.chapter-row', { hasText: chapterOne }).locator('.badge')).toHaveText('Đã lưu trữ');
 
   const home = await open('index.html');
@@ -272,7 +272,7 @@ test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nú
   await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
   await settle(admin);
 
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
   await expect(box.locator('.badge')).toHaveText('Đã đóng');
   await expect(box.locator('[data-course="open"]')).toBeVisible(); // cùng một chỗ, giờ là nút mở lại
   await expect(box.locator('[data-course="close"]')).toHaveCount(0);
@@ -280,7 +280,7 @@ test('đóng khóa học: dữ liệu thành closed, huy hiệu Đã đóng, nú
   await box.locator('[data-course="open"]').click();
   await settle(admin);
 
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
   await expect(box.locator('.badge')).toHaveText('Đang mở');
   await expect(box.locator('[data-course="close"]')).toBeVisible();
 });
@@ -333,7 +333,7 @@ test('bật Cho khách xem: tình huống đã mở mới báo khách xem đư�
   await admin.locator('#sample-status').selectOption('disabled');
   await toggle(6).click();
   await expect(toasts).toContainText('đang bị vô hiệu hóa nên khách chưa thấy');
-  expect((await rows(admin, 'attackScenarios')).find((row) => row.id === 6).isPublicSample).toBe(true);
+  await expect.poll(async () => (await rows(admin, 'attackScenarios')).find((row) => row.id === 6).isPublicSample).toBe(true);
 });
 
 /* ---------- 9. Đang lưu quyền: khóa ô, Hoàn tác và đổi tab ---------- */
@@ -366,7 +366,7 @@ test('đang lưu quyền: ô quyền và Hoàn tác bị khóa, đổi tab bị 
   await expect(admin.locator('#access-dirty')).toHaveText('Không có thay đổi nào chưa lưu');
   await expect(visitor).toBeEnabled();
   await expect(admin.locator('#undo-access')).toBeEnabled();
-  expect((await rows(admin, 'rolePermissions')).find((row) => row.feature === 'topic-feedback').visitor).toBe(false);
+  await expect.poll(async () => (await rows(admin, 'rolePermissions')).find((row) => row.feature === 'topic-feedback').visitor).toBe(false);
 });
 
 /* ---------- 10. Hủy đổi tab bằng bàn phím: con trỏ ở lại tab đang mở ---------- */

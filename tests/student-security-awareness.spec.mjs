@@ -1,18 +1,22 @@
 import { expect, rows, test } from './helpers.mjs';
 
 test.describe('Màn 06 · Security Awareness', () => {
-  for (const state of ['loading', 'empty', 'error']) {
+  for (const state of ['loading', 'empty']) {
     test(`hiển thị trạng thái ${state}`, async ({ open }) => {
       const page = await open(`pages/student/student-security-awareness.html?state=${state}`, 'student');
-      // Lỗi API cũng chặn kiểm tra quyền: chỉ lỗi guard được hiển thị, nội dung bài bị khóa.
-      if (state === 'error') {
-        await expect(page.locator('#guard-error .state-error')).toBeVisible();
-        await expect(page.locator('#awareness-state')).toBeHidden();
-      } else {
-        await expect(page.locator(`main .state-${state}`)).toBeVisible();
-      }
+      await expect(page.locator(`#awareness-state .state-${state}`)).toBeVisible();
     });
   }
+
+  test('lỗi đọc quyền hiển thị cảnh báo và ẩn bài nhận thức', async ({ open }) => {
+    const page = await open('pages/student/student-security-awareness.html?state=error', 'student');
+    // Lỗi giả lập áp dụng cho cả bảng quyền và dữ liệu câu hỏi.
+    const alert = page.locator('#guard-error .state-error');
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText('Chưa kiểm tra được quyền vào trang');
+    await expect(page.locator('#awareness-state .state-error')).toHaveCount(1);
+    await expect(page.locator('.awareness-layout')).toBeHidden();
+  });
 
   test('xem trước liên kết bằng button và chấm điểm qua gradeAnswers', async ({ open }) => {
     const page = await open('pages/student/student-security-awareness.html', 'student');
