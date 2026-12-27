@@ -112,6 +112,21 @@ export const signIn = (page, email, password) =>
     [email, password],
   );
 
+/** Làm hết bài nhận thức đang mở ở màn 06 rồi nộp. wrong: số câu đầu cố ý trả lời sai. Trả về các câu đã gặp. */
+export async function submitAwareness(page, chapterId, { wrong = 0 } = {}) {
+  const questions = (await rows(page, 'awarenessQuestions')).filter((row) => row.chapterId === chapterId && row.status === 'published');
+  for (const [index, question] of questions.entries()) {
+    await expect(page.locator('#awareness-progress')).toContainText(question.scenario);
+    const choice = index >= wrong ? question.answer : ['An toàn', 'Nghi ngờ', 'Nguy hiểm'].find((value) => value !== question.answer);
+    await page.getByRole('radio', { name: choice }).check();
+    await page.getByRole('button', { name: 'Chốt đáp án' }).click();
+    if (index < questions.length - 1) await page.getByRole('button', { name: 'Tình huống tiếp theo' }).click();
+  }
+  await page.getByLabel('Gặp ngoài đời, bạn sẽ làm gì?').fill('Tôi sẽ tự mở ứng dụng để kiểm tra, không bấm liên kết trong thư.');
+  await page.getByRole('button', { name: 'Nộp bài' }).click();
+  return questions;
+}
+
 /** Không cuộn ngang, đúng một h1, không lỗi tiếp cận. Gọi lại sau khi mở hộp thoại hay đổi tab để xem phần vừa hiện. */
 export async function checkPage(page, widths = [1440, 1024, 768, 360]) {
   await page.evaluate(readFileSync(AXE, 'utf8'));
