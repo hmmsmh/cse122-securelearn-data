@@ -1,6 +1,6 @@
 /* Khung mô phỏng tấn công. Token riêng giúp hai chế độ sáng/tối cùng một bố cục. */
 
-body[data-feature="attack-sim"] {
+body[data-feature="attack-sim"], body[data-feature="attack-preview"] {
   --sim-surface: #141417;
   --sim-surface-muted: #0d0d10;
   --sim-node-bg: #18181b;
@@ -23,7 +23,8 @@ body[data-feature="attack-sim"] {
   --sim-radius-pill: 999px;
 }
 
-:root[data-theme="light"] body[data-feature="attack-sim"] {
+:root[data-theme="light"] body[data-feature="attack-sim"],
+:root[data-theme="light"] body[data-feature="attack-preview"] {
   --sim-surface: #fff;
   --sim-surface-muted: #f8fafc;
   --sim-node-bg: #fff;
@@ -82,7 +83,7 @@ body[data-feature="attack-sim"] {
 .sim-machine { display: grid; gap: var(--s2); margin-top: var(--s4); }
 .sim-machine .label { color: var(--sim-readable-muted); }
 .sim-machine .code, .lanes .lane { border-radius: var(--sim-radius-inner); box-shadow: var(--sim-shadow); }
-.sim-terminal { position: relative; overflow: hidden; background: var(--sim-surface); border-color: var(--sim-border); color: var(--sim-text); border-radius: var(--sim-radius-control) !important; }
+.sim-terminal { position: relative; overflow: hidden; background: var(--sim-surface); border-color: var(--sim-border); color: var(--sim-text); border-radius: var(--sim-radius-control); }
 .sim-terminal::after { content: '|'; display: inline-block; margin-left: var(--s1); color: var(--sim-attack); animation: none; }
 .sim-terminal-badge { display: inline-block; margin-left: var(--s2); padding: 2px 6px; border: 1px solid var(--sim-defense-border); border-radius: var(--sim-radius-pill); color: var(--sim-defense); background: var(--sim-defense-bg); font-family: var(--mono); font-size: var(--fs-sm); }
 .sim-result { display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); padding: var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); color: var(--sim-text); background: var(--sim-surface); }
