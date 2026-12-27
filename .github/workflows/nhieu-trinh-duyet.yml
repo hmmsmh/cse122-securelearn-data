@@ -22,7 +22,7 @@ jobs:
           - { ten: Chrome trên Linux, may: ubuntu-latest, project: chrome }
           - { ten: Edge trên Windows, may: windows-latest, project: edge }
           - { ten: Firefox trên Linux, may: ubuntu-latest, project: firefox, cai: firefox }
-          - { ten: Nhân Safari trên macOS, may: macos-latest, project: safari, cai: webkit }
+          - { ten: Nhân Safari trên macOS, may: macos-26-intel, project: safari, cai: webkit }
           - { ten: Điện thoại giả lập, may: ubuntu-latest, project: phone }
     steps:
       - uses: actions/checkout@v4
