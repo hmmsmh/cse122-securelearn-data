@@ -29,10 +29,22 @@ test('giá trị can lạ thì hiện câu chung, không in giá trị người 
   await expect(page.locator('#error-actions .btn-primary')).toHaveText('Về bảng điều khiển của tôi');
 });
 
-test('Đổi tài khoản xoá phiên rồi về trang chủ', async ({ open }) => {
+test('Đổi tài khoản xoá phiên rồi về trang đăng nhập', async ({ open }) => {
   const page = await open('403.html?can=teacher', 'student');
   await page.getByRole('button', { name: 'Đổi tài khoản' }).click();
-  await expect(page).toHaveURL(/index\.html$/);
+  await expect(page).toHaveURL(/login\.html$/);
   await settle(page);
+  expect(await page.evaluate(() => sessionStorage.getItem('securelearn.session'))).toBe(null);
+});
+
+test('đăng xuất ở thanh bên vẫn về trang chủ', async ({ open }) => {
+  const page = await open('pages/student/student-dashboard.html', 'student');
+  const menu = page.getByRole('button', { name: 'Mở menu' });
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(page.getByRole('button', { name: 'Đóng menu' })).toHaveAttribute('aria-expanded', 'true');
+  }
+  await page.locator('[data-sign-out]').click();
+  await expect(page).toHaveURL(/index\.html$/);
   expect(await page.evaluate(() => sessionStorage.getItem('securelearn.session'))).toBe(null);
 });
