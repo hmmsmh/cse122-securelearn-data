@@ -35,9 +35,9 @@ export function startSession({ id, name, email, role }) {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify({ id, name, email, role }));
 }
 
-export function signOut() {
+export function signOut(destination = 'index.html') {
   sessionStorage.removeItem(SESSION_KEY);
-  location.href = url('index.html');
+  location.href = url(destination === 'login.html' ? 'login.html' : 'index.html');
 }
 
 const BLOCKED = {

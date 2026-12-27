@@ -71,7 +71,7 @@ function renderActions(user) {
     swap.className = 'btn';
     swap.type = 'button';
     swap.textContent = 'Đổi tài khoản';
-    swap.addEventListener('click', signOut); // signOut() xoá phiên rồi về trang chủ
+    swap.addEventListener('click', () => signOut('login.html')); // xoá phiên rồi đến trang đăng nhập
     actionBox.append(swap);
   }
 

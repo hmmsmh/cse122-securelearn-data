@@ -3,7 +3,7 @@
    - 3 bài chờ chấm, 5 sinh viên Active của lớp ATTT-01, trung bình 6,7 trên 5 bài đã chấm, 4 mô phỏng Đang mở.
    - Đã nộp theo chương: Mật mã 1/5, Xác thực 2/5, Tấn công và phòng thủ 1/5, Nhận thức bảo mật 4/5.
    - Ba sinh viên cần hỗ trợ: Lê Gia Khánh (chưa đạt), Đỗ Minh Thư (chưa đạt), Hoàng Nhật Nam (hủy bài mà chưa nộp lại). */
-import { checkPage, expect, rows, settle, test } from './helpers.mjs';
+import { change, checkPage, expect, rows, settle, test } from './helpers.mjs';
 
 const PAGE = 'pages/teacher/teacher-dashboard.html';
 const stats = (page) => page.locator('#stats .stat');
@@ -140,4 +140,20 @@ test('không tràn ngang và không lỗi tiếp cận ở bốn bề rộng', a
 test('dữ liệu có thẻ HTML vẫn chỉ hiện như chữ', async ({ open }) => {
   const page = await open(PAGE, 'teacher', { dirty: true });
   expect(await page.locator('[data-dirt]').count()).toBe(0);
+});
+
+test('hủy bài ở một chương vẫn cần hỗ trợ dù đã làm bài chương khác', async ({ open }) => {
+  const page = await open(PAGE, 'teacher');
+  const row = helpRows(page).filter({ hasText: 'Nguyễn An' });
+  await expect(row).toHaveCount(0);
+  await change(page, (store) => {
+    const original = store.submissions.find((item) => item.studentId === 4 && item.chapterId === 2);
+    store.submissions.push({ ...original, id: 99, chapterId: 3, status: 'cancelled', submittedAt: '2026-12-24T08:00:00+07:00' });
+  });
+  await expect(row).toContainText('Đã hủy bài chương 3, chưa nộp lại');
+  await change(page, (store) => {
+    const cancelled = store.submissions.find((item) => item.id === 99);
+    store.submissions.push({ ...cancelled, id: 100, status: 'pending', submittedAt: '2026-12-24T09:00:00+07:00' });
+  });
+  await expect(row).toHaveCount(0);
 });
