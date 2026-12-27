@@ -74,12 +74,18 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-13 | OpenCode (AI điều phối + worker lập trình) | Đặc tả TASK-13 gồm màn 15, 14, 16 trong `docs/prompts/SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` | Ba màn quản trị (danh sách người dùng kèm duyệt/từ chối, bảng điều khiển với biểu đồ dùng chung, cấu hình tình huống/chương trình/quyền/góp ý); `js/modules/account-review.js` và `js/modules/charts.js`; nối bảng quyền vào guard trong `js/main.js` và `?feature=` ở trang 403; bài thử tự động cho 3 màn và ảnh chụp vào `docs/screens` |  | `renderBars` ném lỗi vì biến `unit` ngoài phạm vi (test bắt được, đã vá + thêm test hồi quy); bảng quyền báo “Có 7 thay đổi chưa lưu” ngay khi tải vì ô Quản trị viên bị khóa thiếu mã hàng; guard ẩn `<main>` làm đỏ bài thử `?state=loading` của màn 07; một bài thông báo chập chờn khi chạy song song | `npm run check` báo Ổn; `npx playwright test --project=local` đạt 166 bài ở lượt chốt, và chạy lại độc lập từng bộ màn 15/16/shared cũng xanh; mở 3 màn trên Edge bằng vai Quản trị viên để xem số liệu và bố cục |  |
 | TASK-14 | OpenCode (AI điều phối, worker triển khai và review; phần lỗi được kiểm tra/sửa trực tiếp) | Đặc tả TASK-14 trong `docs/prompts/SV3-dinh-hai-anh.md`: màn 09, 13 và 5 tình huống mới; đối chiếu `AGENTS.md` và mockup desktop/mobile | HTML/CSS/JS hai màn giảng viên; thêm câu 16–20 vào `db.json`; bài thử số liệu, nhắc sinh viên, lọc báo cáo và ghim dấu hiệu; ảnh chụp hai màn; tình huống mới do AI soạn từ các kiểu lừa đảo phổ biến, không dựa trên chuyện thật do sinh viên cung cấp |  | Worker đầu viết test ghim tình huống sai fixture và JS màn 13 lỗi cú pháp, 10/10 test đỏ; đã thay bằng kiểm thử dựa trên `open()` và sửa màn 13 theo phép tính của dữ liệu thật; test `?state=error` màn 06 khớp hai lỗi trong DOM nên thu hẹp theo lỗi guard đang hiển thị; review phát hiện lớp rỗng ẩn luôn bộ lọc, đã thêm test tái hiện và giữ bộ lọc hiện | `npm run check` báo Ổn; các tệp thử riêng màn 09, màn 13, tình huống mới lần lượt có 10, 11, 3 bài; `npm test -- --workers=2` toàn dự án sau sửa đạt 345/345; chụp ảnh desktop/mobile màn 09, 13 và đối chiếu mockup |  |
 | TASK-08 |  |  |  |  |  |  |  |
+| Sửa CI của PR #18 | OpenCode | Sửa 7 lượt kiểm tra đỏ và kiểm tra lại trên GitHub | Chỉnh bố cục đáp án màn 06 và thứ tự Tab ở trang 404, bổ sung kiểm tra lỗi quyền vào bài thử của PR #19, chờ trạng thái khóa học trước khi đọc dữ liệu |  | Bài thử đếm cả lỗi đã ẩn; WebKit giữ chiều rộng cũ của tiêu đề nhóm và bỏ qua liên kết đầu trang khi nhấn Tab; sự kiện đóng hộp thoại có thể tới sau lúc bài thử đọc kho | Đọc báo cáo Playwright của cả 7 lượt; chạy `npm run check`, `npm test` (303 đạt, 18 bỏ qua); chạy riêng 9 ca trên WebKit và 4 ca trên Firefox, kiểm tra ảnh máy tính và điện thoại |  |
 
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
 - Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
 - AI đọc log Playwright, đổi nhãn nhóm radio sang tiêu đề liên kết bằng aria-labelledby để tránh tràn ngang trên WebKit, kiểm tra cảnh báo quyền và nội dung bị ẩn khi API lỗi, dùng phím điều hướng của Safari và chờ dữ liệu quản trị cập nhật.
 - Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
+
+### Kiểm thử PR #19 (27/12/2026)
+
+- Khi đồng bộ PR #19 với PR #25, Codex giữ cách dàn tiêu đề và chờ dữ liệu của dev. Bài thử phân biệt lỗi quyền đang hiện với lỗi bài học đang ẩn, kiểm tra nút Thử lại nhận được tiêu điểm và nút Đóng khóa hiện lại khi mở khóa học.
+- Đã chạy 13 bài thử cho màn 06, quyền vào khóa học và trang 404. Cập nhật ảnh màn 06 ở hai kích thước.
 
 ### Rà soát TASK-01, TASK-13, TASK-14 (27/12/2026)
 
