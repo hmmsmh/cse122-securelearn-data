@@ -40,7 +40,7 @@ function renderCards() {
   cards.innerHTML = scenarios.map((item) => {
     const count = runCount(item.id);
     const meta = count ? `Đã chạy ${count} lượt` : item.level;
-    return `<button class="scenario-card" type="button" role="tab" data-scenario-id="${item.id}" aria-selected="${item.id === scenario.id}" aria-controls="simulation" tabindex="${item.id === scenario.id ? '0' : '-1'}"><strong>${escapeHtml(item.type)}</strong><span>${escapeHtml(item.title)}</span><small>${icon(count ? 'circle-check' : 'signal')} ${escapeHtml(meta)}</small></button>`;
+    return `<button class="scenario-card" type="button" role="tab" data-scenario-id="${item.id}" aria-selected="${item.id === scenario.id}" aria-controls="simulation" tabindex="${item.id === scenario.id ? '0' : '-1'}"><strong>${escapeHtml(item.type)}</strong><span>${escapeHtml(item.title)}</span><small>${icon(count ? 'circle-check' : 'layers')} ${escapeHtml(meta)}</small></button>`;
   }).join('');
 
   cards.querySelectorAll('[data-scenario-id]').forEach((button) => {
@@ -60,6 +60,8 @@ function renderInputPanel() {
   inputPanel.innerHTML = `<h2>${escapeHtml(scenario.inputLabel)}</h2><fieldset class="input-choices"><legend class="visually-hidden">Dữ liệu đầu vào</legend>${scenario.inputs.map((input) => `<label class="choice"><input type="radio" name="attack-input" value="${escapeHtml(input.id)}" ${input.id === inputId ? 'checked' : ''}><span><strong>${escapeHtml(input.label)}</strong><code>${escapeHtml(input.value)}</code>${input.id === inputId ? `<small>${escapeHtml(input.note)}</small>` : ''}</span></label>`).join('')}</fieldset>${scenario.control ? `<div class="control-option"><label class="switch"><input type="checkbox" id="control-toggle" ${controlOn ? 'checked' : ''}><span class="switch-track" aria-hidden="true"></span><span>Bật ${escapeHtml(scenario.control.label)}</span></label><p class="hint">${escapeHtml(scenario.control.hint)}</p></div>` : ''}`;
   inputPanel.querySelectorAll('[name="attack-input"]').forEach((radio) => radio.addEventListener('change', () => {
     inputId = radio.value;
+    renderInputPanel(); // ghi chú chỉ hiện dưới đầu vào đang chọn
+    inputPanel.querySelector('[name="attack-input"]:checked').focus();
     restartSimulation(latestState?.index ?? 0);
   }));
   inputPanel.querySelector('#control-toggle')?.addEventListener('change', (event) => {

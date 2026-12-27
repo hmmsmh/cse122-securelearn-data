@@ -32,9 +32,10 @@ test('địa chỉ dài 200 ký tự không làm tràn ngang ở 360px, cắt c�
   problems.length = 0; // địa chỉ sai trả mã 404, đúng như mong đợi
 });
 
-test('liên kết “Bỏ qua điều hướng” đưa con trỏ tới nội dung', async ({ open }) => {
+test('liên kết “Bỏ qua điều hướng” đưa con trỏ tới nội dung', async ({ open }, testInfo) => {
   const page = await open('404.html');
-  await page.keyboard.press('Tab');
+  // Safari trên macOS dùng Option + Tab để đi qua cả liên kết.
+  await page.keyboard.press(testInfo.project.name === 'safari' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();

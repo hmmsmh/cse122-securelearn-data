@@ -133,7 +133,18 @@ export function createSimulation(container, scenario, { inputId, defense = false
     }
   }
 
+  /** Vẽ lại thì nút đang có con trỏ bàn phím bị thay bằng nút mới. Trả về hàm đưa con trỏ về đúng nút đó. */
+  function keepFocus() {
+    if (!container.contains(document.activeElement)) return () => {};
+    const { name, value } = [...document.activeElement.attributes].find((item) => item.name.startsWith('data-sim-')) ?? {};
+    return () => {
+      const button = name && container.querySelector(`[${name}="${value}"]:not(:disabled)`);
+      (button || container.querySelector('[data-sim-step][aria-current="step"]')).focus({ preventScroll: true }); // nút cũ bị khóa thì sang ô số bước
+    };
+  }
+
   function draw() {
+    const restoreFocus = keepFocus();
     const current = state();
     const step = current.step;
     const data = current.result === 'blocked' && scenario.control?.blockedData
@@ -178,6 +189,7 @@ export function createSimulation(container, scenario, { inputId, defense = false
     diagram = container.querySelector('[data-sim-diagram]');
     drawConnections(diagram, scenario.nodes, scenario.steps, index, current.result);
     bindControls();
+    restoreFocus();
     onChange(current);
   }
 

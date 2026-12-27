@@ -4,7 +4,7 @@
 
    Hai đường vào: qua nút Đóng khóa của quản trị viên (người học thường gặp), và sửa thẳng
    dữ liệu (đường lách): trang sinh viên tự nó phải chặn, không dựa vào màn quản trị. */
-import { change, expect, rows, test } from './helpers.mjs';
+import { change, expect, rows, settle, test } from './helpers.mjs';
 
 const PAGE = 'pages/student/student-dashboard.html';
 const CONFIG = 'pages/admin/admin-scenario-config.html';
@@ -16,8 +16,9 @@ test('quản trị viên đóng khóa: sinh viên mở bảng điều khiển b�
   const admin = await open(`${CONFIG}?tab=program`, 'admin');
   await admin.locator('#course-box [data-course="close"]').click();
   await admin.locator('dialog[open] .btn-danger').click(); // hộp thoại hỏi lại việc khó quay lại
+  await settle(admin);
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
   await expect(admin.locator('#course-box [data-course="open"]')).toBeVisible(); // đổi sang nút mở lại
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('closed');
 
   const student = await open(PAGE, 'student');
   await expect(student).toHaveURL(/403\.html\?course=1/);
@@ -26,8 +27,9 @@ test('quản trị viên đóng khóa: sinh viên mở bảng điều khiển b�
 
   // Mở lại khóa: sinh viên vào được như trước, nội dung trở về.
   await admin.locator('#course-box [data-course="open"]').click();
+  await settle(admin);
+  await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
   await expect(admin.locator('#course-box [data-course="close"]')).toBeVisible();
-  expect((await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
 
   const back = await open(PAGE, 'student');
   await expect(back).toHaveURL(/student-dashboard\.html/);

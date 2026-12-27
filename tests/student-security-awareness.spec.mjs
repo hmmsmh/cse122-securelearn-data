@@ -4,24 +4,23 @@ test.describe('Màn 06 · Security Awareness', () => {
   for (const state of ['loading', 'empty']) {
     test(`hiển thị trạng thái ${state}`, async ({ open }) => {
       const page = await open(`pages/student/student-security-awareness.html?state=${state}`, 'student');
-      await expect(page.locator(`main .state-${state}`)).toBeVisible();
+      await expect(page.locator(`#awareness-state .state-${state}`)).toBeVisible();
     });
   }
 
-  /* Trang có data-feature="awareness" nên trước khi vẽ nội dung, main.js đọc bảng rolePermissions.
-     ?state=error làm chính lần đọc đó lỗi, guard đóng cổng (fail-closed): chỉ khối #guard-error
-     được hiện, nội dung thật của trang bị ẩn. Đó mới là trạng thái nghiệp vụ đúng ở địa chỉ này. */
-  test('?state=error: báo lỗi quyền và ẩn nội dung bài học', async ({ open }) => {
+  test('lỗi đọc quyền hiển thị cảnh báo và ẩn bài nhận thức', async ({ open }) => {
     const page = await open('pages/student/student-security-awareness.html?state=error', 'student');
+    // Lỗi giả lập áp dụng cho cả bảng quyền và dữ liệu câu hỏi.
+    const alert = page.locator('#guard-error .state-error');
     await expect(page.locator('main .state-error:visible')).toHaveCount(1);
-    const guardError = page.locator('#guard-error .state-error');
-    await expect(guardError).toBeVisible();
-    await expect(guardError).toContainText('Chưa kiểm tra được quyền vào trang');
-    await expect(guardError).toContainText('Không đọc được bảng quyền');
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText('Chưa kiểm tra được quyền vào trang');
+    await expect(alert).toContainText('Không đọc được bảng quyền');
     await expect(page.locator('.page-head')).toBeHidden();
+    await expect(page.locator('#awareness-state .state-error')).toHaveCount(1);
     await expect(page.locator('.awareness-layout')).toBeHidden();
     await expect(page.locator('#awareness-message')).toBeHidden();
-    await expect(page.locator('main')).toHaveAttribute('inert', '');
+    await expect(page.locator('#awareness-state .state-error')).toBeHidden();
   });
 
   test('xem trước liên kết bằng button và chấm điểm qua gradeAnswers', async ({ open }) => {

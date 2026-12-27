@@ -13,7 +13,7 @@
   <script type="module" src="../../js/main.js"></script>
   <script type="module" src="../../js/pages/teacher-dashboard.js"></script>
 </head>
-<body data-role="teacher">
+<body data-role="teacher" data-feature="grading">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
   <div class="app">
@@ -24,17 +24,39 @@
           <h1>Lớp của bạn</h1>
           <p>Bài chờ chấm, mức hoàn thành từng chương và sinh viên cần hỗ trợ.</p>
         </div>
+        <div class="field class-picker">
+          <label for="class-filter">Lớp</label>
+          <select class="input" id="class-filter"></select>
+        </div>
       </div>
-      <!-- KHỐI TẠM: xóa cả khối này khi bắt đầu dựng màn hình -->
-      <section class="todo" aria-labelledby="todo-title">
-        <h2 id="todo-title">Màn hình đang chờ Đinh Hải Anh dựng</h2>
-        <dl>
-          <dt>Công việc</dt><dd>TASK-14, hạn 27/12/2026</dd>
-          <dt>Nhiệm vụ</dt><dd>Tổng quan lớp, chương, mức hoàn thành bài nhận thức</dd>
-          <dt>Nhánh</dt><dd><code>feature/task-14-xem-lop-nhan-thuc</code></dd>
-        </dl>
-        <a class="btn" href="https://github.com/hmmsmh/cse122-securelearn-data/blob/dev/docs/prompts/SV3-dinh-hai-anh.md#man-09">Mở hướng dẫn của màn hình này</a>
-      </section>
+      <div id="page-state" aria-live="polite"></div>
+
+      <div id="dashboard" hidden>
+        <div class="grid grid-4" id="stats"></div>
+
+        <section class="section" aria-labelledby="pending-title">
+          <div class="section-head">
+            <h2 id="pending-title">Chờ bạn chấm</h2>
+            <a class="btn btn-primary" id="grade-first" href="teacher-grading.html">Chấm bài đầu tiên</a>
+          </div>
+          <div class="split">
+            <div id="pending-list"></div>
+            <div class="card chapter-card">
+              <h3>Đã nộp theo chương</h3>
+              <p class="small muted" id="chapter-note"></p>
+              <div id="chapter-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="help-title">
+          <div class="section-head">
+            <h2 id="help-title">Sinh viên cần hỗ trợ</h2>
+            <a class="link-more" href="teacher-class-analysis.html">Xem phân tích lớp</a>
+          </div>
+          <div id="help-list"></div>
+        </section>
+      </div>
     </main>
   </div>
 </body>
