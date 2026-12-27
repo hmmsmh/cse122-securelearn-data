@@ -13,8 +13,8 @@
 .awareness-chapter { padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); color: var(--text); }
 .awareness-main .awareness-message { margin: 0; }
 .awareness-answer { margin-top: var(--s5); }
-.awareness-choices { min-width: 0; display: grid; gap: var(--s3); }
-.awareness-choices legend { max-width: 100%; white-space: normal; overflow-wrap: anywhere; margin-bottom: var(--s3); font-size: var(--fs-xl); font-weight: 600; }
+.awareness-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.awareness-choices > h2 { overflow-wrap: anywhere; font-size: var(--fs-xl); }
 .awareness-choice { align-items: center; }
 .awareness-choice > span { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: center; }
 .awareness-choice .icon { grid-row: span 2; width: 28px; height: 28px; }
