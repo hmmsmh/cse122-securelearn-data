@@ -169,7 +169,8 @@ test('lớp chưa có bài: vẫn chọn được lớp khác mà không cần t
   await page.locator('#filter-class').selectOption('ATTT-02');
   await expect(page.locator('#page-state .state-empty')).toBeVisible();
   await expect(page.locator('#filter-class')).toBeVisible();
-  await page.locator('#filter-class').selectOption('ATTT-01');
+  await page.getByRole('button', { name: 'Xóa bộ lọc' }).click();
+  await expect(page.locator('#filter-class')).toHaveValue('ATTT-01');
   await expect(page.locator('#report-count')).toHaveText('8');
   await expect(page.locator('#page-state .state-empty')).toHaveCount(0);
 });

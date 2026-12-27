@@ -84,3 +84,22 @@ test('đặt lại dữ liệu có hỏi lại, bấm Esc thì chưa mất gì',
   await settle(page);
   expect(await nameOf5()).not.toBe('Tên thử');
 });
+
+test('không lưu được giao diện thì giữ nguyên và báo lỗi', async ({ open }) => {
+  const page = await open('settings.html', 'student');
+  await page.evaluate(() => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === 'securelearn.theme') throw new DOMException('denied', 'QuotaExceededError');
+      return set.call(this, key, value);
+    };
+  });
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('.toasts')).toContainText('Trình duyệt không cho lưu lựa chọn giao diện.');
+  await expect(page.locator('[name=theme][value=dark]')).toBeChecked();
+  expect((await look(page)).theme).toBe('dark');
+  await page.locator('[name=theme][value=light]').evaluate((el) => el.click());
+  await expect(page.locator('#theme-note')).toContainText('Trình duyệt không cho lưu');
+  await expect(page.locator('[name=theme][value=dark]')).toBeChecked();
+  expect((await look(page)).theme).toBe('dark');
+});

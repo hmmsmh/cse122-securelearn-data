@@ -21,6 +21,9 @@ test.describe('Màn 06 · Security Awareness', () => {
     await expect(page.locator('.awareness-layout')).toBeHidden();
     await expect(page.locator('#awareness-message')).toBeHidden();
     await expect(page.locator('#awareness-state .state-error')).toBeHidden();
+    const retry = alert.getByRole('button', { name: 'Thử lại' });
+    await retry.focus();
+    await expect(retry).toBeFocused();
   });
 
   test('xem trước liên kết bằng button và chấm điểm qua gradeAnswers', async ({ open }) => {

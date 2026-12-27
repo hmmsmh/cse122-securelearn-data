@@ -235,9 +235,11 @@ function needsHelp(student) {
     };
   }
 
-  const stillOpen = mine.some((row) => row.status !== 'cancelled');
-  if (!stillOpen) {
-    const cancelled = mine[0];
+  // Bài ở chương khác không thay thế được bài đã hủy của chương này.
+  const cancelled = mine.find((row, index) =>
+    row.status === 'cancelled' && !mine.slice(0, index).some((newer) =>
+      newer.chapterId === row.chapterId && newer.status !== 'cancelled'));
+  if (cancelled) {
     const chapter = chapterOf(cancelled);
     return { reason: `Đã hủy bài chương ${chapter?.order ?? '?'}, chưa nộp lại`, chapter, score: null, action: 'remind-submit' };
   }

@@ -11,7 +11,7 @@
    ========================================================================== */
 import { api } from './api.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
-import { escapeHtml, icon, renderState, url } from './modules/ui.js';
+import { escapeHtml, icon, renderState, toast, url } from './modules/ui.js';
 
 const NAV = {
   visitor: [
@@ -80,7 +80,8 @@ const permissionOn = (value) => value === true || value === 1 || value === '1' |
 /** Tra bảng quyền xem vai trò hiện tại (chưa đăng nhập là visitor) có tính năng của trang không.
     Bảng chưa có dòng cho tính năng này thì coi như không chặn, để thêm tính năng mới không khóa oan cả hệ thống. */
 async function featureAllowed() {
-  const [row] = await api.list('rolePermissions', { where: { feature } });
+  // Trạng thái rỗng của nội dung demo không được thay đổi quyền truy cập.
+  const [row] = await api.list('rolePermissions', { where: { feature } }, { ignoreEmptyState: true });
   if (!row) return true;
   return permissionOn(row[user?.role ?? 'visitor']);
 }
@@ -125,6 +126,8 @@ function showGuardError() {
     onRetry: () => location.reload(),
   });
   main.prepend(box);
+  // Nội dung thật đã ẩn; nút Thử lại cần nhận được bàn phím và chuột.
+  main.inert = false;
 }
 
 async function guardWithFeature() {
@@ -231,7 +234,13 @@ function setTheme(saved) {
 }
 
 function applySystemTheme() {
-  if (localStorage.getItem(THEME_KEY) === 'system') {
+  let saved;
+  try {
+    saved = localStorage.getItem(THEME_KEY);
+  } catch {
+    return;
+  }
+  if (saved === 'system') {
     document.documentElement.dataset.theme = resolveTheme('system');
     document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: 'system' } }));
   }
@@ -251,8 +260,7 @@ function setupTheme() {
       // Nút chỉ gạt giữa hai chế độ có hình. Muốn "Theo máy" thì vào màn Cài đặt.
       setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
     } catch {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      draw();
+      toast('Trình duyệt không cho lưu lựa chọn giao diện.', 'attack');
     }
   });
 

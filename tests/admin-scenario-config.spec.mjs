@@ -4,7 +4,7 @@
 
    Dữ liệu: mỗi bài một kho riêng nạp từ db.json. Tab mở trong cùng bài thì chung kho,
    nên đi được luồng "quản trị viên đổi → vai trò khác mở trang". */
-import { change, expect, rows, settle, test } from './helpers.mjs';
+import { change, db, expect, rows, settle, test } from './helpers.mjs';
 
 const CONFIG = 'pages/admin/admin-scenario-config.html';
 
@@ -50,6 +50,8 @@ test('tắt quyền Góp ý chủ đề của Khách: khách mở trang góp ý 
   const guest = await open('pages/visitor/visitor-topic-feedback.html');
   await expect(guest).toHaveURL(/login\.html\?next=/);
   expect(decodeURIComponent(guest.url())).toContain('visitor-topic-feedback.html');
+  const simulated = await open('pages/visitor/visitor-topic-feedback.html?state=empty');
+  await expect(simulated).toHaveURL(/login\.html\?next=/);
 });
 
 /* ---------- 3. Bật Cho khách xem cho tình huống XSS ---------- */
@@ -385,4 +387,20 @@ test('Hủy đổi tab bằng phím mũi tên khi còn thay đổi chưa lưu: c
   await expect(admin.locator('#panel-access')).toBeVisible();
   await expect(admin.locator('#tab-samples')).toHaveAttribute('aria-selected', 'false');
   await expect(admin.locator('#tab-access')).toBeFocused(); // không nhảy sang tab đích khi đã hủy
+});
+
+test('lỗi đọc quyền: ẩn nội dung và cho thử lại', async ({ page }) => {
+  await page.addInitScript((fixture) => {
+    if (sessionStorage.getItem('test.badPermissions')) return;
+    sessionStorage.setItem('test.badPermissions', '1');
+    localStorage.setItem('securelearn.db.v1', JSON.stringify({ ...fixture, rolePermissions: {} }));
+  }, db);
+  await page.goto('pages/visitor/visitor-topic-feedback.html');
+  const retry = page.locator('#guard-error').getByRole('button', { name: 'Thử lại' });
+  await expect(retry).toBeVisible();
+  await expect(page.locator('#feedback-form')).toBeHidden();
+  await page.evaluate((fixture) => localStorage.setItem('securelearn.db.v1', JSON.stringify(fixture)), db);
+  await retry.click();
+  await expect(page.locator('#guard-error')).toHaveCount(0);
+  await expect(page.locator('#feedback-form')).toBeVisible();
 });
