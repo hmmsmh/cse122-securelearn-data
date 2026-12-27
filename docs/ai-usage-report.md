@@ -75,6 +75,12 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-14 |  |  |  |  |  |  |  |
 | TASK-08 |  |  |  |  |  |  |  |
 
+### Sửa kiểm thử PR #18 (27/12/2026)
+
+- Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
+- AI đọc log Playwright, sửa cách xuống dòng của legend, giới hạn bộ chọn trong vùng trạng thái bài nhận thức, dùng phím điều hướng của Safari và chờ dữ liệu khóa học cập nhật.
+- Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
+
 ## 3. Mô phỏng và thật
 
 | Tính năng | Mô phỏng hay thật | Ghi chú |
