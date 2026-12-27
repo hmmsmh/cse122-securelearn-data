@@ -4,15 +4,15 @@ Web hỗ trợ dạy và học An toàn thông tin: xem tấn công diễn ra t�
 
 Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuân Bách, Vũ Gia Huy, Đinh Hải Anh.
 
-**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) · [Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan) · [Hướng dẫn cho nhóm](docs/huong-dan.md) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
+**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) · [Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan) · [Wiki](https://github.com/hmmsmh/cse122-securelearn-data/wiki) · [Hướng dẫn cho nhóm](docs/huong-dan.md) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
 
-![Bản thiết kế màn Attack Simulation: cuộc tấn công SQL injection ở bước 3, hai làn tấn công và phòng thủ](design/mockups/desktop/05-student-attack-sim.png)
+![Ảnh chụp giao diện thật của màn Attack Simulation](docs/screens/05-student-attack-sim.jpg)
 
-*Bản thiết kế màn Attack Simulation. Tiến độ dựng từng màn xem ở [chuỗi nghiệm thu](docs/screen-list.md#chuỗi-nghiệm-thu).*
+*Ảnh chụp màn Attack Simulation trên máy tính. Xem thêm [ảnh điện thoại](docs/screens/05-student-attack-sim-mobile.jpg) và [chuỗi nghiệm thu](docs/screen-list.md#chuỗi-nghiệm-thu).*
 
 ## Chạy trên máy
 
-Cần Node.js 20 trở lên và Git.
+Cần Node.js 20 trở lên và Git. Các lệnh dưới đây chạy bản phát triển mới nhất trên nhánh `dev`; bản đang công bố nằm trên `main`.
 
 ```bash
 git clone https://github.com/hmmsmh/cse122-securelearn-data.git
@@ -34,7 +34,7 @@ npm install
 npm start
 ```
 
-Mở <http://localhost:3000>. Các dòng `npm warn` và “vulnerabilities” lúc cài là bình thường. Đây là JSON Server, dữ liệu nằm ở `db.local.json` và trở về như cũ mỗi lần chạy lại.
+Mở <http://localhost:3000>. Dừng máy chủ bằng Ctrl+C. JSON Server sử dụng `db.local.json`, được sao chép lại từ `db.json` mỗi lần chạy `npm start`. Nếu npm báo cảnh báo hoặc lỗ hổng phụ thuộc, đọc nội dung cảnh báo và kiểm tra trước khi cập nhật; không coi cảnh báo bảo mật là vô hại.
 
 Cách khác: mở thư mục bằng VS Code, bấm **Go Live** của tiện ích Live Server. Khi đó dữ liệu nằm trong LocalStorage của trình duyệt, giống trang demo.
 
@@ -50,18 +50,22 @@ Mật khẩu chung: `SecureLearn@2026`
 | Giảng viên | `gv@securelearn.test` |
 | Quản trị viên | `admin@securelearn.test` |
 
-Khách không cần đăng nhập. Trang đăng nhập có nút vào nhanh cho cả ba vai trò.
+Khách không cần đăng nhập. Trang đăng nhập có nút vào nhanh cho cả ba vai trò. Đây là tài khoản và dữ liệu mẫu, không dùng mật khẩu thật hoặc thông tin cá nhân.
+
+## Phạm vi mô phỏng
+
+SecureLearn là sản phẩm học tập frontend, không phải hệ thống bảo mật dùng trong thực tế. Đăng nhập, phân quyền và dữ liệu được mô phỏng bằng JavaScript và JSON Server hoặc LocalStorage; không có máy chủ xác thực hay cơ sở dữ liệu sản xuất. Các tình huống tấn công chỉ minh họa, không tấn công hệ thống thật. Các phép SHA-256 và ECDSA dùng Web Crypto; Caesar và RSA số nhỏ dùng để học. Xem [khai báo sử dụng AI và giới hạn](docs/ai-usage-report.md#3-mô-phỏng-và-thật).
 
 ## Thử nhanh các trạng thái
 
-Thêm vào cuối địa chỉ của trang bất kỳ:
+Thêm tham số vào địa chỉ của các màn có trạng thái tương ứng (xem [bảng bao phủ trạng thái](docs/screen-list.md#bao-phủ-trạng-thái)):
 
 | Tham số | Thấy gì |
 | --- | --- |
 | `?state=loading` | Đang tải, dữ liệu về sau 5 giây |
 | `?state=empty` | Danh sách rỗng |
 | `?state=error` | Lỗi, có nút Thử lại |
-| `?reset=1` | Đưa dữ liệu LocalStorage về ban đầu |
+| `?reset=1` | Đưa dữ liệu LocalStorage demo về ban đầu; với JSON Server, khởi động lại `npm start` |
 
 ## Cấu trúc
 
@@ -83,7 +87,20 @@ Thêm vào cuối địa chỉ của trang bất kỳ:
 └── docs/                         hướng dẫn, đề cương, kiểm kê, phân công, đặc tả, kiểm thử, khai báo AI
 ```
 
+## Kiểm thử
+
+Cài Chrome hoặc Edge trước khi chạy các bài thử giao diện. Nếu không cài một trong hai trình duyệt ở vị trí mặc định, có thể đặt biến môi trường `CHROME_PATH` tới tệp trình duyệt, hoặc cài Chromium cho Playwright bằng `npx playwright install chromium`.
+
+```bash
+npm run check
+npm test
+```
+
+Xem [quy trình kiểm thử](docs/test-report.md) và [kết quả GitHub Actions](https://github.com/hmmsmh/cse122-securelearn-data/actions).
+
 ## Làm việc trong nhóm
+
+Để dùng các lệnh tiến độ, nộp và phát hành, cần cài GitHub CLI (`gh`) và đăng nhập tài khoản thành viên có quyền ghi phù hợp. Các lệnh này có thể thay đổi repo từ xa, không chạy chỉ để thử.
 
 Mỗi việc là một câu gõ cho agent AI đang mở trong thư mục này, ví dụ `Làm TASK-04`. Agent theo [AGENTS.md](AGENTS.md) mà tạo nhánh, viết mã, thử, mở PR và merge. Các câu khác và lịch nằm trong [hướng dẫn](docs/huong-dan.md).
 
@@ -100,3 +117,7 @@ Mỗi việc là một câu gõ cho agent AI đang mở trong thư mục này, v
 | `npm run progress` | Bảng tiến độ 13 việc, lấy từ GitHub |
 | `npm run submit` | Kiểm tra lại, đẩy nhánh, mở PR, chờ xanh rồi merge vào `dev` |
 | `npm run release` | Đưa `dev` lên `main`, cập nhật trang demo. Thêm `-- v1.0` để phát hành |
+
+## Phát hành v1.0
+
+Thực hiện sau khi TASK-03 và TASK-07 hoàn thành. Xem [quy trình phát hành](docs/prompts/README.md#phát-hành-v10); theo dõi [Releases](https://github.com/hmmsmh/cse122-securelearn-data/releases). Chỉ phát hành sau khi kiểm tra đủ điều kiện và xác nhận các kiểm tra tự động xanh.
