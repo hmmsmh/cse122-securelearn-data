@@ -4,7 +4,7 @@ test.describe('Màn 06 · Security Awareness', () => {
   for (const state of ['loading', 'empty', 'error']) {
     test(`hiển thị trạng thái ${state}`, async ({ open }) => {
       const page = await open(`pages/student/student-security-awareness.html?state=${state}`, 'student');
-      await expect(page.locator(`main .state-${state}`).first()).toBeVisible();
+      await expect(page.locator(`main .state-${state}`)).toBeVisible();
     });
   }
 
