@@ -10,7 +10,7 @@ test('lọc theo chương, tìm không dấu, xóa bộ lọc', async ({ open })
   const page = await open(PAGE, 'teacher');
   const list = page.locator('#question-list tbody tr');
   await page.locator('#filter-chapter').selectOption('4');
-  await expect(list).toHaveCount(8);
+  await expect(list).toHaveCount(13);
   await page.locator('#filter-chapter').selectOption('');
   await page.locator('#search').fill('ngan hang');
   await expect(list).toHaveCount(1);
@@ -87,14 +87,14 @@ test('thêm câu hỏi ở chương 1 rồi mở cho lớp', async ({ open }) =>
   await expect.poll(async () => (await question(page, made.id)).status).toBe('published');
 });
 
-test('vô hiệu hóa câu 4 thì chương 4 còn 5 câu, bài đã nộp giữ nguyên', async ({ open }) => {
+test('vô hiệu hóa câu 4 thì chương 4 còn 10 câu, bài đã nộp giữ nguyên', async ({ open }) => {
   const page = await open(PAGE, 'teacher');
   const submissions = await rows(page, 'submissions');
   await button(page, 'status', 4).click();
   await expect(page.locator('dialog[open]')).toContainText('Bài đã nộp vẫn giữ nguyên');
   await page.locator('dialog[open] [value=yes]').click();
   await expect(button(page, 'status', 4)).toHaveText('Khôi phục');
-  expect((await rows(page, 'awarenessQuestions')).filter((row) => row.chapterId === 4 && row.status === 'published')).toHaveLength(5);
+  expect((await rows(page, 'awarenessQuestions')).filter((row) => row.chapterId === 4 && row.status === 'published')).toHaveLength(10);
   expect(await rows(page, 'submissions')).toEqual(submissions);
 });
 

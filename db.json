@@ -1545,6 +1545,186 @@
       "explanation": "Câu hỏi đã vô hiệu hóa vì hệ thống trong tình huống không còn dùng.",
       "signals": [],
       "action": "Hỏi bộ phận CNTT."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Quét mã QR để điểm danh hội thảo",
+      "attachment": "",
+      "linkText": "Điểm danh tại đây",
+      "linkUrl": "https://diem-danh-la.example/hoi-thao",
+      "id": 16,
+      "chapterId": 4,
+      "channel": "qr",
+      "scenario": "Mã QR điểm danh giả ở cửa hội thảo",
+      "sender": "Bàn đón tiếp hội thảo",
+      "senderAddress": "hotro@diem-danh-la.example",
+      "body": [
+        "Tờ giấy đặt bên ngoài phòng họp mời quét mã QR để điểm danh.",
+        "Trang mở ra yêu cầu tải ảnh giấy tờ tùy thân và cấp quyền truy cập danh bạ."
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Điểm danh không cần ảnh giấy tờ hay quyền đọc danh bạ. Tờ giấy không có xác nhận của ban tổ chức và dẫn tới trang thu thập dữ liệu cá nhân.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Người đăng mã QR không được ban tổ chức xác nhận."
+        },
+        {
+          "at": "body",
+          "text": "Trang yêu cầu ảnh giấy tờ và quyền truy cập danh bạ không cần thiết."
+        },
+        {
+          "at": "link",
+          "text": "Liên kết điểm danh ở tên miền lạ, không có trong thư mời."
+        }
+      ],
+      "action": "Không cấp quyền hay tải giấy tờ lên; hỏi trực tiếp ban tổ chức về cách điểm danh."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Cập nhật ứng dụng giao hàng",
+      "attachment": "",
+      "linkText": "Tải phiên bản",
+      "linkUrl": "http://app-update.example/qtv",
+      "id": 17,
+      "chapterId": 4,
+      "channel": "message",
+      "scenario": "Tin nhắn cập nhật ứng dụng giao hàng giả",
+      "sender": "Giao hàng ABC",
+      "senderAddress": "updates@giao-hang-ao.example",
+      "body": [
+        "Cập nhật phiên bản ứng dụng giao hàng mới",
+        "Nhấn vào liên kết để tải phiên bản mới"
+      ],
+      "answer": "Nguy hiểm",
+      "explanation": "Tin nhắn yêu cầu tải ứng dụng từ ngoài cửa hàng, có thể chứa mã độc hoặc đánh cắp thông tin",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Yêu cầu tải ứng dụng từ nguồn không rõ"
+        },
+        {
+          "at": "sender",
+          "text": "Địa chỉ người gửi không khớp tên miền của ứng dụng."
+        },
+        {
+          "at": "link",
+          "text": "Liên kết tải tệp cài đặt ngoài cửa hàng ứng dụng."
+        }
+      ],
+      "action": "Tự mở cửa hàng ứng dụng trên thiết bị để kiểm tra bản cập nhật; không cài từ liên kết trong tin nhắn."
+    },
+    {
+      "level": "Cơ bản",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Xác thực tài khoản",
+      "attachment": "",
+      "linkText": "",
+      "linkUrl": "",
+      "id": 18,
+      "chapterId": 4,
+      "channel": "phone",
+      "scenario": "Cuộc gọi hẹn lại qua số hỗ trợ đã lưu",
+      "sender": "Bộ phận hỗ trợ Linh Vân",
+      "senderAddress": "000-000-0018",
+      "body": [
+        "Bạn đã yêu cầu hỗ trợ hôm qua. Chúng tôi gọi để hẹn giờ gặp trực tiếp.",
+        "Không cần cung cấp mật khẩu, mã OTP hoặc bấm liên kết; bạn có thể gọi lại số đã lưu."
+      ],
+      "answer": "An toàn",
+      "explanation": "Cuộc gọi chỉ hẹn lịch cho yêu cầu do chính người học khởi tạo, không đòi bí mật hay thao tác gấp. Vẫn cần xác minh bằng số hỗ trợ đã lưu trước đó.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Người gọi nhắc đúng yêu cầu hỗ trợ đã được người học tạo trước đó."
+        },
+        {
+          "at": "body",
+          "text": "Không yêu cầu mật khẩu, mã OTP hay mở liên kết."
+        },
+        {
+          "at": "subject",
+          "text": "Chỉ hẹn lịch gặp, không gây áp lực xử lý ngay."
+        }
+      ],
+      "action": "Gọi lại số hỗ trợ đã lưu độc lập để xác nhận lịch hẹn; không cung cấp thông tin đăng nhập."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Thông tin buổi giới thiệu học bổng",
+      "attachment": "",
+      "linkText": "Nộp hồ sơ",
+      "linkUrl": "http://scholarship-form.example/nts",
+      "id": 19,
+      "chapterId": 4,
+      "channel": "web",
+      "scenario": "Biểu mẫu đăng ký nghe tư vấn học bổng chưa rõ nguồn",
+      "sender": "Nhóm tư vấn học bổng Mây Xanh",
+      "senderAddress": "form@scholarship-x.example",
+      "body": [
+        "Mời đăng ký nghe giới thiệu học bổng vào tuần tới.",
+        "Biểu mẫu chỉ hỏi tên và email liên hệ, không yêu cầu mật khẩu hay thanh toán."
+      ],
+      "answer": "Nghi ngờ",
+      "explanation": "Biểu mẫu không đòi bí mật hay tiền nhưng tên miền chưa được đơn vị tổ chức xác nhận. Chưa đủ căn cứ để coi là an toàn; cần kiểm tra trước khi gửi dữ liệu.",
+      "signals": [
+        {
+          "at": "body",
+          "text": "Biểu mẫu chỉ xin thông tin liên hệ, chưa có yêu cầu bất thường."
+        },
+        {
+          "at": "sender",
+          "text": "Chưa xác minh được nhóm tư vấn có liên hệ với đơn vị tổ chức."
+        },
+        {
+          "at": "link",
+          "text": "Tên miền biểu mẫu chưa có trong thông báo chính thức."
+        }
+      ],
+      "action": "Hỏi đơn vị tổ chức qua kênh đã biết trước khi điền tên và email; tuyệt đối không cung cấp mật khẩu hoặc trả phí."
+    },
+    {
+      "level": "Trung bình",
+      "status": "published",
+      "createdBy": 2,
+      "subject": "Tạo khóa đăng nhập trên thiết bị",
+      "attachment": "",
+      "linkText": "Xem hướng dẫn trên trang đã lưu",
+      "linkUrl": "https://tai-khoan-may-xanh.example/huong-dan",
+      "id": 20,
+      "chapterId": 4,
+      "channel": "app",
+      "scenario": "Tự tạo passkey trong ứng dụng đã xác minh",
+      "sender": "Ứng dụng Mây Xanh",
+      "senderAddress": "hotro@tai-khoan-may-xanh.example",
+      "body": [
+        "Bạn tự mở ứng dụng đã cài để tạo khóa đăng nhập mới trên thiết bị.",
+        "Ứng dụng yêu cầu xác nhận bằng sinh trắc học tại máy; không gửi mật khẩu hay mã OTP cho ai."
+      ],
+      "answer": "An toàn",
+      "explanation": "Người học chủ động mở ứng dụng đã xác minh và xác nhận passkey ngay trên thiết bị, không nhập bí mật vào trang bên ngoài hay chia sẻ mã xác thực.",
+      "signals": [
+        {
+          "at": "sender",
+          "text": "Ứng dụng được mở chủ động từ thiết bị của người học."
+        },
+        {
+          "at": "body",
+          "text": "Sinh trắc học xác nhận tại máy, không cần đưa mật khẩu hay mã OTP."
+        },
+        {
+          "at": "link",
+          "text": "Trang hướng dẫn thuộc tên miền đã lưu trước đó, không phải liên kết gửi bất ngờ."
+        }
+      ],
+      "action": "Chấp nhận cập nhật, là tính năng bảo trì chính quy"
     }
   ],
   "cryptoLabs": [
