@@ -27,9 +27,15 @@ test('menu điện thoại mở, đóng bằng Esc và trả con trỏ về nút
   const menu = page.getByRole('button', { name: 'Mở menu' });
   await menu.click();
   await expect(page.locator('body')).toHaveAttribute('data-menu', 'open');
+  const sidebar = page.locator('.sidebar');
+  await expect(sidebar).toBeVisible();
+  const signOut = sidebar.getByRole('button', { name: 'Đăng xuất' });
+  await signOut.focus();
+  await expect(signOut).toBeFocused();
   const controls = await page.locator('.sidebar a, .sidebar button').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
   expect(controls.every((height) => height >= 44)).toBe(true);
   await page.keyboard.press('Escape');
+  await expect(sidebar).toBeHidden();
   await expect(page.locator('body')).not.toHaveAttribute('data-menu', 'open');
   await expect(page.getByRole('button', { name: 'Mở menu' })).toBeFocused();
 });
