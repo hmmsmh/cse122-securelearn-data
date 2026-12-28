@@ -19,6 +19,9 @@ function itemHtml(item) {
   const dot = item.read
     ? '<span class="noti-dot"></span>'
     : '<span class="noti-dot is-unread"><span class="visually-hidden">Chưa đọc</span></span>';
+  const unreadButton = item.read
+    ? `<button class="btn btn-sm" type="button" data-unread="${item.id}" aria-label="Đánh dấu chưa đọc: ${escapeHtml(item.title)}">Chưa đọc</button>`
+    : '';
   return `
     <li class="noti">
       ${dot}
@@ -27,6 +30,7 @@ function itemHtml(item) {
         <p>${escapeHtml(item.body)}</p>
         <p class="small muted">${formatDate(item.createdAt)}</p>
       </div>
+      ${unreadButton}
       <button class="btn btn-sm" type="button" data-open="${item.id}" aria-label="Mở: ${escapeHtml(item.title)}">Mở</button>
     </li>`;
 }
