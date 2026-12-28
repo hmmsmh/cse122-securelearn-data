@@ -1,13 +1,13 @@
 # Báo cáo kiểm thử
 
-Điền ở [TASK-07](prompts/SV2-vu-gia-huy.md#task-07), đêm 27–28/12/2026 (giờ Việt Nam), từ kết quả chạy thật của [Nhiều trình duyệt](https://github.com/hmmsmh/cse122-securelearn-data/actions/workflows/nhieu-trinh-duyet.yml). **Ô trống nghĩa là chưa thử.** Đúng thì ghi ✓, sai thì ghi mã lỗi ở [bảng Lỗi](#lỗi).
+Điền ở [TASK-07](prompts/SV2-vu-gia-huy.md#task-07), tối 28/12/2026 (giờ Việt Nam), từ kết quả chạy thật của [Nhiều trình duyệt](https://github.com/hmmsmh/cse122-securelearn-data/actions/workflows/nhieu-trinh-duyet.yml). **Ô trống nghĩa là chưa thử.** Đúng thì ghi ✓, sai thì ghi mã lỗi ở [bảng Lỗi](#lỗi).
 
 ## Môi trường
 
 | Mục | Ghi vào đây |
 | --- | --- |
-| Ngày, lần chạy trên GitHub Actions | 27–28/12/2026 — [Run 26](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52140861906), agent chạy tự động |
-| Mã commit của bản được thử | [da9e9f2403080d4e364bdcf5da37a19d985e81b0](https://github.com/hmmsmh/cse122-securelearn-data/commit/da9e9f2403080d4e364bdcf5da37a19d985e81b0), PR nháp #29 |
+| Ngày, lần chạy trên GitHub Actions | 28/12/2026, [lần chạy 52303480620](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52303480620), agent chạy tự động |
+| Mã commit của bản được thử | [3031507](https://github.com/hmmsmh/cse122-securelearn-data/commit/303150771bda8a517be476e978369230ff00368a) |
 | Chrome trên Linux, phiên bản | chromium 159.0.8154.58; 362 đạt, 0 bỏ qua, 0 lỗi |
 | Edge trên Windows, phiên bản | chromium 159.0.4402.55; 362 đạt, 0 bỏ qua, 0 lỗi |
 | Firefox trên Linux, phiên bản | firefox 155.0; 362 đạt, 0 bỏ qua, 0 lỗi |
@@ -63,7 +63,7 @@ Mỗi luồng là một bài thử `tests/luong-….spec.mjs`, mỗi vai trò m�
 
 ### Màn không nằm trong luồng nào
 
-Thử theo mục “Phải thử được” của màn đó.
+Thử bằng bài thử của màn đó. Riêng màn 03 chưa có tệp bài thử riêng: dấu ✓ dựa trên `tests/loi-trang-khach.spec.mjs` và bài thử chung, chưa phủ hết mục “Phải thử được”.
 
 | Màn | Đặc tả | Chrome | Edge | Firefox | Safari | Điện thoại |
 | --- | --- | :-: | :-: | :-: | :-: | :-: |
@@ -112,5 +112,10 @@ Tràn ngang, lỗi tiếp cận ở 360, 768, 1024, 1440px, nền tối và sán
 
 | Mã | Màn | Trình duyệt | Làm gì thì thấy | Mong thấy | Thấy | Người sửa | Chặn nộp bài? | Đã sửa (PR, ngày) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| L07-01 | 06 | 5 môi trường | Luồng 1 bước 7, luồng 2 bước 3: làm hết bài rồi nộp | Có ô phản ánh và tạo bài nộp chờ chấm | Không có chức năng nộp bài (run 52093042459) | Agent theo yêu cầu Hải Anh | Có | [PR #29](https://github.com/hmmsmh/cse122-securelearn-data/pull/29), ngày 27/12/2026; kiểm thử lại đạt, chưa merge |
-| L07-02 | 06 | Chromium (360px) | Mở tình huống có địa chỉ người gửi dài | Không cuộn ngang | Tràn ngang 5px trong lần chạy cục bộ | Agent theo yêu cầu Hải Anh | Không | PR #29, 27/12/2026; kiểm thử lại đạt |
+| L07-01 | 06 | 5 môi trường | Luồng 1 bước 7, luồng 2 bước 3: làm hết bài rồi nộp | Có ô phản ánh và tạo bài nộp chờ chấm | Không có chức năng nộp bài (run 52093042459) | Agent theo yêu cầu Hải Anh | Có | [PR #29](https://github.com/hmmsmh/cse122-securelearn-data/pull/29), ngày 27/12/2026; [PR #31](https://github.com/hmmsmh/cse122-securelearn-data/pull/31) hoàn tác, đưa lại cùng TASK-07 ngày 28/12/2026; kiểm thử lại đạt |
+| L07-02 | 06 | Chromium (360px) | Mở tình huống có địa chỉ người gửi dài | Không cuộn ngang | Tràn ngang 5px trong lần chạy cục bộ | Agent theo yêu cầu Hải Anh | Không | Cùng PR với L07-01; kiểm thử lại đạt |
+| L07-03 | 06 | Mọi trình duyệt | Chốt một đáp án ở bài nhận thức chương 4 | Tiến độ bài giảng giữ nguyên | Bài giảng mã 4 bị tính là đã học, vì `saveProgress()` ghi mã chương vào chỗ mã bài giảng; mỗi câu thêm một dòng | Trần Xuân Bách | Không | Chưa sửa |
+| L07-04 | 17 | Mọi trình duyệt | Nhập sai mật khẩu 6 lần liền | Khóa 30 giây từ lần thứ 5 | Vẫn thử tiếp được | Trần Xuân Bách | Không | Chưa sửa |
+| L07-05 | 08 | Mọi trình duyệt | Đố nhanh, chọn sai | Tô đáp án đúng rồi mới sang câu sau | Sang câu sau luôn | Trần Xuân Bách | Không | Chưa sửa |
+
+L07-03 đến L07-05 tìm thấy khi duyệt [PR #17](https://github.com/hmmsmh/cse122-securelearn-data/pull/17) và [PR #20](https://github.com/hmmsmh/cse122-securelearn-data/pull/20) trên Chromium. Chưa có bài thử tự động bắt ba lỗi này nên các bảng trên vẫn là ✓.
