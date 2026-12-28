@@ -12,10 +12,18 @@ test.describe('Màn 06 · Security Awareness', () => {
     const page = await open('pages/student/student-security-awareness.html?state=error', 'student');
     // Lỗi giả lập áp dụng cho cả bảng quyền và dữ liệu câu hỏi.
     const alert = page.locator('#guard-error .state-error');
+    await expect(page.locator('main .state-error:visible')).toHaveCount(1);
     await expect(alert).toBeVisible();
     await expect(alert).toContainText('Chưa kiểm tra được quyền vào trang');
+    await expect(alert).toContainText('Không đọc được bảng quyền');
+    await expect(page.locator('.page-head')).toBeHidden();
     await expect(page.locator('#awareness-state .state-error')).toHaveCount(1);
     await expect(page.locator('.awareness-layout')).toBeHidden();
+    await expect(page.locator('#awareness-message')).toBeHidden();
+    await expect(page.locator('#awareness-state .state-error')).toBeHidden();
+    const retry = alert.getByRole('button', { name: 'Thử lại' });
+    await retry.focus();
+    await expect(retry).toBeFocused();
   });
 
   test('xem trước liên kết bằng button và chấm điểm qua gradeAnswers', async ({ open }) => {

@@ -163,6 +163,8 @@ function showEmpty(chapters) {
   button.type = 'button';
   button.textContent = 'Xóa bộ lọc';
   button.addEventListener('click', () => {
+    const classes = classNames();
+    classFilter.value = classes.includes('ATTT-01') ? 'ATTT-01' : classes[0] ?? '';
     chapterFilter.value = '';
     timeFilter.value = '';
     render();

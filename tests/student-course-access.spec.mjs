@@ -29,6 +29,7 @@ test('quản trị viên đóng khóa: sinh viên mở bảng điều khiển b�
   await admin.locator('#course-box [data-course="open"]').click();
   await settle(admin);
   await expect.poll(async () => (await rows(admin, 'courses')).find((item) => item.id === 1).status).toBe('open');
+  await expect(admin.locator('#course-box [data-course="close"]')).toBeVisible();
 
   const back = await open(PAGE, 'student');
   await expect(back).toHaveURL(/student-dashboard\.html/);

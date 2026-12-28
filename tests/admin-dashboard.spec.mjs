@@ -124,3 +124,11 @@ for (const theme of ['dark', 'light']) {
     }
   });
 }
+
+test('từ bảng điều khiển mở danh sách chỉ gồm tài khoản chờ duyệt', async ({ open }) => {
+  const page = await open('pages/admin/admin-dashboard.html', 'admin');
+  await page.getByRole('link', { name: 'Xem tài khoản chờ duyệt' }).click();
+  await expect(page).toHaveURL(/admin-user-management\.html\?status=pending$/);
+  await expect(page.locator('#filter-status')).toHaveValue('pending');
+  await expect(page.locator('#user-table tbody tr')).toHaveCount(2);
+});

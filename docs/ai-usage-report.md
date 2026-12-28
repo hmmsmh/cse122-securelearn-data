@@ -54,7 +54,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-04 | Codex/Gemini | Chia bước triển khai Màn 05, `attack-sim`, `awareness` và Màn 06 theo `AGENTS.md` | Code giao diện, module và bài test cho mô phỏng tấn công và nhận thức bảo mật |  | Lỗi màu chữ trong khung thư ở dark/light mode, ghim `body` bị kéo dãn trong grid, `?state=loading` không giữ trạng thái chờ | `npm run check`, `npm test`, `node --check`, `git diff --check` và test tay trên trình duyệt |  |
 | TASK-02 |  |  |  |  |  |  |  |
 | TASK-09 | Codex / ChatGPT Work | Triển khai Màn 17, 18, 08 | HTML, CSS, JavaScript, bài thử Playwright và dòng báo cáo cho đăng nhập, đăng ký, phòng thủ và ôn tập |  | Bug quiz đổi câu mỗi giây do `setInterval` gọi lại hàm render, tab `?tab=quiz` trống ban đầu, biến điểm dùng chung chỉ số câu | `npm run check`, `node --check`, `git diff --check`, test tay và Playwright |  |
-| TASK-03 |  |  |  |  |  |  |  |
+| TASK-03 | Codex / ChatGPT Work | Rà đủ 24 màn ở 360, 768, 1024 và 1440 px theo đặc tả TASK-03, hoàn tất PR #22 | Viết bài thử bảng dạng thẻ, menu điện thoại và bố cục ngang. Rà cả màn 09 và 13 sau khi đồng bộ dev. |  | Chỉ đọc data-label chưa chứng minh nhãn cột hiển thị. Bài thử cũ để tiêu điểm ở nút mở nên bỏ sót lỗi Esc. Đã kiểm tra nội dung ::before, đưa tiêu điểm vào menu trước khi nhấn Esc và đo chiều cao thanh đầu trang ở 740 × 360. Phần xử lý Esc nằm ở PR #25. | npm run check, chạy bài thử responsive và 403 trên Chromium ở cấu hình máy tính và Pixel 7, xem ảnh của 24 màn ở bốn chiều rộng cùng menu và hộp thoại. |  |
 
 ### Vũ Gia Huy
 
@@ -73,13 +73,40 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-01 | OpenCode (AI điều phối + worker lập trình) | Prompt dựng màn 23, 24, 21 trong `SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` của repo | HTML/CSS/JS của 403, 404, Cài đặt; phần giảm chuyển động trong `js/theme.js` và đồng bộ nút sáng/tối trong `js/main.js`; kiểm thử trên Edge và mở PR | Chốt phạm vi và cách làm việc (mở Edge local qua OpenCode extension, cho phép tự commit, push, mở PR và điền khai báo này); chưa tự sửa Figma, đã gửi yêu cầu quyền sửa tới chủ file | Server cổng 3000 đang phục vụ một bản cũ khác nên kết quả test đầu lệch với file trên đĩa; `settings.html` bị `npm run check` chặn vì inline style | Chạy `npm run check` báo Ổn; trên Edge: sinh viên vào trang Admin về 403 đúng hai tên vai trò, payload `?can=<img onerror>` không chèn được thẻ nào, 404 ở 360px không tràn, Cài đặt giữ lựa chọn sau tải lại và khóa nút đặt lại khi nguồn là JSON Server | `textContent` và đối chiếu `?can=` với ROLE_LABEL giúp trang 403 không dính XSS; sự kiện `theme:change` giữ nút đầu trang và màn Cài đặt khớp nhau |  |
 | TASK-13 | OpenCode (AI điều phối + worker lập trình) | Đặc tả TASK-13 gồm màn 15, 14, 16 trong `docs/prompts/SV3-dinh-hai-anh.md`, đọc thêm `AGENTS.md` | Ba màn quản trị (danh sách người dùng kèm duyệt/từ chối, bảng điều khiển với biểu đồ dùng chung, cấu hình tình huống/chương trình/quyền/góp ý); `js/modules/account-review.js` và `js/modules/charts.js`; nối bảng quyền vào guard trong `js/main.js` và `?feature=` ở trang 403; bài thử tự động cho 3 màn và ảnh chụp vào `docs/screens` |  | `renderBars` ném lỗi vì biến `unit` ngoài phạm vi (test bắt được, đã vá + thêm test hồi quy); bảng quyền báo “Có 7 thay đổi chưa lưu” ngay khi tải vì ô Quản trị viên bị khóa thiếu mã hàng; guard ẩn `<main>` làm đỏ bài thử `?state=loading` của màn 07; một bài thông báo chập chờn khi chạy song song | `npm run check` báo Ổn; `npx playwright test --project=local` đạt 166 bài ở lượt chốt, và chạy lại độc lập từng bộ màn 15/16/shared cũng xanh; mở 3 màn trên Edge bằng vai Quản trị viên để xem số liệu và bố cục |  |
 | TASK-14 | OpenCode (AI điều phối, worker triển khai và review; phần lỗi được kiểm tra/sửa trực tiếp) | Đặc tả TASK-14 trong `docs/prompts/SV3-dinh-hai-anh.md`: màn 09, 13 và 5 tình huống mới; đối chiếu `AGENTS.md` và mockup desktop/mobile | HTML/CSS/JS hai màn giảng viên; thêm câu 16–20 vào `db.json`; bài thử số liệu, nhắc sinh viên, lọc báo cáo và ghim dấu hiệu; ảnh chụp hai màn; tình huống mới do AI soạn từ các kiểu lừa đảo phổ biến, không dựa trên chuyện thật do sinh viên cung cấp |  | Worker đầu viết test ghim tình huống sai fixture và JS màn 13 lỗi cú pháp, 10/10 test đỏ; đã thay bằng kiểm thử dựa trên `open()` và sửa màn 13 theo phép tính của dữ liệu thật; test `?state=error` màn 06 khớp hai lỗi trong DOM nên thu hẹp theo lỗi guard đang hiển thị; review phát hiện lớp rỗng ẩn luôn bộ lọc, đã thêm test tái hiện và giữ bộ lọc hiện | `npm run check` báo Ổn; các tệp thử riêng màn 09, màn 13, tình huống mới lần lượt có 10, 11, 3 bài; `npm test -- --workers=2` toàn dự án sau sửa đạt 345/345; chụp ảnh desktop/mobile màn 09, 13 và đối chiếu mockup |  |
-| TASK-08 |  |  |  |  |  |  |  |
+| TASK-08 | ChatGPT / Codex | Thực hiện TASK-08 theo đặc tả SV3, đối chiếu PR và README trên dev | Cập nhật README bằng ảnh thật, 24 liên kết PR trong chuỗi nghiệm thu, danh sách khai báo còn thiếu |  | GitHub CLI chưa đăng nhập; Chromium cục bộ thiếu tệp thực thi nên Playwright không mở trình duyệt được; TASK-07 chưa merge | Tải mới repo, chuyển dev, npm install, npm start trả về trang chủ và API courses; npm run check đạt 24 trang và 14 thực thể; đối chiếu lịch sử merge PR với GitHub và kiểm tra 289 đường dẫn tệp Markdown nội bộ; 36/37 URL ngoài trả HTTP 200, URL tạo Actions Secret trả 404 khi chưa đăng nhập. Chưa xác nhận đầy đủ nội dung ngoài, chạy đủ Playwright hoặc phát hành v1.0 |  |
+| Sửa CI của PR #18 | OpenCode | Sửa 7 lượt kiểm tra đỏ và kiểm tra lại trên GitHub | Chỉnh bố cục đáp án màn 06 và thứ tự Tab ở trang 404, bổ sung kiểm tra lỗi quyền vào bài thử của PR #19, chờ trạng thái khóa học trước khi đọc dữ liệu |  | Bài thử đếm cả lỗi đã ẩn; WebKit giữ chiều rộng cũ của tiêu đề nhóm và bỏ qua liên kết đầu trang khi nhấn Tab; sự kiện đóng hộp thoại có thể tới sau lúc bài thử đọc kho | Đọc báo cáo Playwright của cả 7 lượt; chạy `npm run check`, `npm test` (303 đạt, 18 bỏ qua); chạy riêng 9 ca trên WebKit và 4 ca trên Firefox, kiểm tra ảnh máy tính và điện thoại |  |
 
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
 - Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
 - AI đọc log Playwright, đổi nhãn nhóm radio sang tiêu đề liên kết bằng aria-labelledby để tránh tràn ngang trên WebKit, kiểm tra cảnh báo quyền và nội dung bị ẩn khi API lỗi, dùng phím điều hướng của Safari và chờ dữ liệu quản trị cập nhật.
 - Kiểm chứng bằng các job GitHub Actions trên commit sửa. Cần đối chiếu cả hai giao diện ở 360 px và kết quả chạy lại trên từng trình duyệt.
+
+### Kiểm thử PR #19 (27/12/2026)
+
+- Khi đồng bộ PR #19 với PR #25, Codex giữ cách dàn tiêu đề và chờ dữ liệu của dev. Bài thử phân biệt lỗi quyền đang hiện với lỗi bài học đang ẩn, kiểm tra nút Thử lại nhận được tiêu điểm và nút Đóng khóa hiện lại khi mở khóa học.
+- Đã chạy 13 bài thử cho màn 06, quyền vào khóa học và trang 404. Cập nhật ảnh màn 06 ở hai kích thước.
+
+### Rà soát TASK-01, TASK-13, TASK-14 (27/12/2026)
+
+- Công cụ và yêu cầu: ChatGPT (phân công ba lượt rà soát độc lập); đối chiếu các yêu cầu còn thiếu với mã trên nhánh dev, sửa và commit các lỗi xác minh được.
+- TASK-01: sửa đường dẫn đổi tài khoản trên 403, xử lý khi không lưu được giao diện và bổ sung ảnh chụp thật của màn 21, 23, 24 (máy tính và điện thoại).
+- Codex đã đối chiếu log GitHub Actions của PR #25 và sửa bài thử đăng xuất để mở menu khi thanh bên bị thu gọn. Cả 12 lượt thử của màn 23 đều đạt trên Chromium 158 với cửa sổ máy tính và cấu hình mô phỏng Pixel 7.
+- TASK-13: giữ kiểm tra quyền ngay cả khi nội dung demo giả lập rỗng, cho nút Thử lại hoạt động khi đọc quyền thất bại, thêm liên kết từ bảng điều khiển đến danh sách tài khoản chờ duyệt; cập nhật hai ảnh màn 14.
+- TASK-14: nhận diện bài hủy chưa nộp lại theo từng chương và đặt lại lớp khi xóa bộ lọc phân tích. AI viết và chạy các bài thử hồi quy; không sửa dữ liệu câu hỏi.
+- Kiểm chứng: npm run check đạt 24 trang và 14 thực thể; 80 bài thử liên quan và toàn bộ 355 bài Playwright đều đạt trên Chromium 158 (4 worker); chụp và xem ảnh desktop/mobile bằng dự án shots. Chưa kiểm chứng lại trên Firefox/Safari hay trang demo đã phát hành. Không xác nhận thay sinh viên việc tự sửa Figma, quay video, tự làm lại hoặc duyệt PR.
+
+## 2a. Các khai báo còn thiếu trước nghiệm thu
+
+Đối chiếu ngày 27/12/2026. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.
+
+| Thành viên | Dòng còn thiếu thông tin về AI hoặc kiểm chứng | Dòng cần tự khai Tự sửa phần nào / Điều học được |
+| --- | --- | --- |
+| Trần Xuân Bách | TASK-02 | TASK-02, TASK-03, TASK-04, TASK-09 |
+| Vũ Gia Huy | TASK-07 | TASK-05, TASK-07, TASK-10, TASK-11, TASK-12 |
+| Đinh Hải Anh | TASK-08: bổ sung kết quả kiểm thử, PR và phát hành khi thực sự hoàn tất | TASK-13, TASK-14, TASK-08; TASK-01 kiểm tra lại điều học được |
+
+Dòng bổ sung “Sửa CI của PR #18” của Hải Anh cũng còn hai ô tự khai. Các cột Commit, Video và Làm lại được của chuỗi nghiệm thu được giữ nguyên để điền theo minh chứng thật sau buổi quay.
 
 ## 3. Mô phỏng và thật
 

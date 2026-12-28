@@ -136,10 +136,10 @@ export const api = {
    * Lấy danh sách.
    * api.list('users', { where: { role: 'student', status: ['active', 'pending'] }, search: 'an', searchIn: ['name', 'email'], sort: '-createdAt' })
    */
-  async list(entity, query) {
+  async list(entity, query, { ignoreEmptyState = false } = {}) {
     await wait(demoState === 'loading' ? 5000 : 250);
     if (demoState === 'error') throw new ApiError('Lỗi giả lập: không kết nối được máy chủ dữ liệu.');
-    if (demoState === 'empty') return [];
+    if (demoState === 'empty' && !ignoreEmptyState) return [];
     return applyQuery(await (await sourceReady).all(entity), query);
   },
 
