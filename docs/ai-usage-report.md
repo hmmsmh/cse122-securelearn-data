@@ -64,7 +64,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | TASK-10 | Claude Code | “Bạn hoàn thành phần việc của tôi (Huy) trong hôm nay”, làm theo mô tả TASK-10 trong [tệp việc của Huy](prompts/SV2-vu-gia-huy.md#task-10) | Toàn bộ mã: HTML, CSS, JavaScript của màn 04 và 07; hai module `lesson-view.js`, `password-strength.js`; bài thử `student-dashboard.spec.mjs`, `student-crypto-auth.spec.mjs` |  | Thông báo lỗi bị hộp thoại bài giảng che mất, chuyển vào trong hộp. Trên điện thoại, số mũ 10<sup>21</sup> bị tách khỏi số 10 vì ô bảng xếp theo hàng ngang, nên bảng ít cột giữ nguyên dạng bảng | AI chạy Chromium tự động trên JSON Server và LocalStorage: mọi mục Tự thử, 360 đến 1440px, tối và sáng, `?state=`, `?lab=`, bàn phím, ghi lỗi, dữ liệu chứa thẻ HTML, axe-core. So mã băm “abc” với giá trị chuẩn, tính tay RSA chữ H (8 → 17 → 8). Cố ý cài 4 lỗi vào hai màn, bài thử bắt đủ sau khi viết lại một bài |  |
 | TASK-11 | Claude Code | “Bạn hoàn thành phần việc của tôi (Huy) trong hôm nay”, làm theo mô tả TASK-11 trong [tệp việc của Huy](prompts/SV2-vu-gia-huy.md#task-11) | Toàn bộ mã: HTML, CSS, JavaScript của màn 10 và 11; bài thử `teacher-attack-scenario-build.spec.mjs`, `teacher-exercise-build.spec.mjs` |  | Đổi chỗ các bước mô phỏng thì số “Dừng ở bước” đứng yên, phòng thủ chặn nhầm bước. Sửa để số đi theo đúng bước đó. Khung xem trước trôi mất khi cuộn form, vì ô lưới giãn hết cột. Sửa bằng `align-self: start` | AI chạy Chromium tự động trên JSON Server và LocalStorage: mọi mục Tự thử, 320 đến 1440px, tối và sáng, `?state=`, `?question=`, bàn phím, lưu lỗi, dán thẻ script, axe-core. Mở rồi lưu lại 10 bài giảng, nội dung không đổi. Cố ý cài 3 lỗi vào hai màn, bài thử bắt đủ sau khi viết thêm một đoạn. Chưa thử cùng mô phỏng và hộp thư của TASK-04, hiện là bản tạm |  |
 | TASK-12 | Claude Code | “Bạn hoàn thành phần việc của tôi (Huy) trong hôm nay”, làm theo mô tả TASK-12 trong [tệp việc của Huy](prompts/SV2-vu-gia-huy.md#task-12) | Toàn bộ mã: HTML, CSS, JavaScript của màn 12, 19 và 20; hai chỗ sửa nhỏ trong `api.js` và `validate.js`; bài thử `teacher-grading.spec.mjs`, `forgot-password.spec.mjs`, `profile.spec.mjs` |  | Bấm đúp nút “Lưu và chấm bài tiếp” thì lần bấm thứ hai rơi vào biểu mẫu của bài kế tiếp và hiện ba lỗi. Sửa bằng cách bỏ qua lần bấm lặp (`event.detail > 1`). Màn 12 ở 1100px bị tràn ngang 5px, màn 20 ở 820px bị cắt chữ trong ô Vai trò và Lớp, nên màn hẹp xếp thành một cột | AI chạy Chromium tự động trên JSON Server và LocalStorage: mọi mục Tự thử, 340 đến 1440px, tối và sáng, `?state=`, `?submission=`, bàn phím, lưu lỗi, bấm đúp, tên chứa thẻ HTML, axe-core. Tua giả đồng hồ để thử mã hết hạn sau 2 phút. Cố ý cài 3 lỗi vào ba màn, bài thử bắt đủ. Mật khẩu mới thử bằng hàm `signIn()`, vì biểu mẫu đăng nhập của TASK-09 chưa có |  |
-| TASK-07 |  |  |  |  |  |  |  |
+| TASK-07 | Claude Code | “Làm phần việc hôm nay của tôi”, làm theo mô tả TASK-07 trong [tệp việc của Huy](prompts/SV2-vu-gia-huy.md#task-07) | Ba bài thử luồng `tests/luong-*.spec.mjs`, hàm `submitAwareness` trong `tests/helpers.mjs`, `docs/test-report.md`. Phần nộp bài màn 06 lấy lại từ PR #29 của Hải Anh |  | Luồng 1 và 2 dừng ở màn 06 vì chưa có nút “Nộp bài”. Luồng 1 dùng sai bộ chọn vì khung mô phỏng đổi `id` khi chạy | AI chạy 362 bài trên máy và trên năm môi trường của GitHub Actions ([lần chạy 52303480620](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52303480620)): 1.786 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi. Điện thoại là giả lập. Chưa thử điện thoại thật và trình đọc màn hình |  |
 
 ### Đinh Hải Anh
 
@@ -96,14 +96,21 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 - TASK-14: nhận diện bài hủy chưa nộp lại theo từng chương và đặt lại lớp khi xóa bộ lọc phân tích. AI viết và chạy các bài thử hồi quy; không sửa dữ liệu câu hỏi.
 - Kiểm chứng: npm run check đạt 24 trang và 14 thực thể; 80 bài thử liên quan và toàn bộ 355 bài Playwright đều đạt trên Chromium 158 (4 worker); chụp và xem ảnh desktop/mobile bằng dự án shots. Chưa kiểm chứng lại trên Firefox/Safari hay trang demo đã phát hành. Không xác nhận thay sinh viên việc tự sửa Figma, quay video, tự làm lại hoặc duyệt PR.
 
+### Bổ sung chức năng nộp bài nhận thức khi kiểm thử TASK-07 (27/12/2026)
+
+- Công cụ: ChatGPT / Codex. Yêu cầu: kiểm thử tiếp TASK-08, khắc phục luồng nhận thức bị lỗi với sự cho phép của Hải Anh.
+- Báo cáo GitHub Actions [lượt kiểm thử TASK-07](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52093042459) cho thấy luồng 1 và 2 đều dừng ở ô cảm nhận chưa được dựng. Chạy lại ba bài trên bản dev mới bằng Chromium 158: hai bài lỗi đúng vị trí, một bài đạt.
+- Bổ sung lưu nháp theo người dùng/chương, kiểm tra ô cảm nhận, tạo bài nộp và thông báo giảng viên, hủy bài chưa chấm, hiển thị trạng thái/điểm. Giữ nguyên cơ chế tiến độ từng câu. Bổ sung kiểm thử hồi quy nộp, khôi phục nháp và hủy/nộp lại; sửa tràn địa chỉ người gửi ở 360px.
+- Dùng lại ba tệp kiểm thử đầu-cuối và hàm hỗ trợ đã có trên nhánh TASK-07 của Huy để kiểm tra bản sửa; không thay đổi nhánh của Huy. Sau sửa, Chromium 158.0.8127.0 đạt 362/362 (4 worker, 3,4 phút), cả ba luồng đầu-cuối đều đạt. Chưa điền thay phần tự khai, OBS hay kết quả đa trình duyệt chưa có.
+
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
-Đối chiếu ngày 27/12/2026. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.
+Đối chiếu ngày 28/12/2026 cho phần của Huy, 27/12/2026 cho hai người còn lại. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.
 
 | Thành viên | Dòng còn thiếu thông tin về AI hoặc kiểm chứng | Dòng cần tự khai Tự sửa phần nào / Điều học được |
 | --- | --- | --- |
 | Trần Xuân Bách | TASK-02 | TASK-02, TASK-03, TASK-04, TASK-09 |
-| Vũ Gia Huy | TASK-07 | TASK-05, TASK-07, TASK-10, TASK-11, TASK-12 |
+| Vũ Gia Huy | Đủ | TASK-05, TASK-07, TASK-10, TASK-11, TASK-12 |
 | Đinh Hải Anh | TASK-08: bổ sung kết quả kiểm thử, PR và phát hành khi thực sự hoàn tất | TASK-13, TASK-14, TASK-08; TASK-01 kiểm tra lại điều học được |
 
 Dòng bổ sung “Sửa CI của PR #18” của Hải Anh cũng còn hai ô tự khai. Các cột Commit, Video và Làm lại được của chuỗi nghiệm thu được giữ nguyên để điền theo minh chứng thật sau buổi quay.

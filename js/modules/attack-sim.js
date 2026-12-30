@@ -37,15 +37,49 @@ function renderData(template, input) {
   return replaceData(template, input, escaped);
 }
 
-function drawConnections(diagram, nodes, steps, index, result) {
+function clearMotionAnimations(animations) {
+  animations.forEach((animation) => animation.cancel());
+  animations.clear();
+}
+
+function drawConnections(diagram, nodes, steps, index, result, defense, animations) {
+  clearMotionAnimations(animations);
   const svg = diagram.querySelector('.sim-connections');
   const diagramRect = svg.getBoundingClientRect();
   const horizontal = !window.matchMedia('(max-width: 768px)').matches;
   svg.setAttribute('viewBox', `0 0 ${diagramRect.width} ${diagramRect.height}`);
   svg.replaceChildren();
 
-  const stepOrder = steps.map((_, stepIndex) => stepIndex).filter((stepIndex) => stepIndex !== index);
-  stepOrder.push(index);
+  const currentStep = steps[index];
+  const activeIds = new Set([currentStep.from, currentStep.to]);
+  const pastIds = new Set(steps.slice(0, index).flatMap((step) => [step.from, step.to]));
+  diagram.querySelectorAll('.sim-node').forEach((node) => {
+    const active = activeIds.has(node.dataset.node);
+    node.classList.toggle('is-active', active);
+    node.classList.toggle('is-past', !active && pastIds.has(node.dataset.node));
+    node.classList.toggle('is-blocked', active && result === 'blocked');
+  });
+
+  const nodeOrder = new Map(nodes.map((node, nodeIndex) => [node.id, nodeIndex]));
+  const reverseSteps = steps.filter((step) => nodeOrder.get(step.from) > nodeOrder.get(step.to));
+  const overlapsForwardStep = (stepIndex) => {
+    const step = steps[stepIndex];
+    const fromIndex = nodeOrder.get(step.from);
+    const toIndex = nodeOrder.get(step.to);
+    if (fromIndex == null || toIndex == null || fromIndex <= toIndex) return false;
+    const start = Math.min(fromIndex, toIndex);
+    const end = Math.max(fromIndex, toIndex);
+    return steps.some((candidate, candidateIndex) => {
+      if (candidateIndex === stepIndex) return false;
+      const candidateFrom = nodeOrder.get(candidate.from);
+      const candidateTo = nodeOrder.get(candidate.to);
+      if (candidateFrom == null || candidateTo == null || candidateFrom >= candidateTo) return false;
+      return Math.max(start, candidateFrom) < Math.min(end, candidateTo);
+    });
+  };
+  const visibleStep = (stepIndex) => !overlapsForwardStep(stepIndex);
+  const stepOrder = steps.map((_, stepIndex) => stepIndex).filter((stepIndex) => visibleStep(stepIndex) && stepIndex !== index);
+  if (visibleStep(index)) stepOrder.push(index);
   stepOrder.forEach((stepIndex) => {
     const step = steps[stepIndex];
     const from = nodes.find((node) => node.id === step.from);
@@ -56,70 +90,141 @@ function drawConnections(diagram, nodes, steps, index, result) {
     const toRect = diagram.querySelector(`[data-node="${CSS.escape(to.id)}"]`).getBoundingClientRect();
     const fromCenter = horizontal ? fromRect.left + fromRect.width / 2 : fromRect.top + fromRect.height / 2;
     const toCenter = horizontal ? toRect.left + toRect.width / 2 : toRect.top + toRect.height / 2;
-    const reverse = fromCenter > toCenter;
-    const x1 = (horizontal ? (reverse ? fromRect.left : fromRect.right) : fromRect.left + fromRect.width / 2) - diagramRect.left;
-    const y1 = (horizontal ? fromRect.top + fromRect.height / 2 : (reverse ? fromRect.top : fromRect.bottom)) - diagramRect.top;
-    const x2 = (horizontal ? (reverse ? toRect.right : toRect.left) : toRect.left + toRect.width / 2) - diagramRect.left;
-    const y2 = (horizontal ? toRect.top + toRect.height / 2 : (reverse ? toRect.bottom : toRect.top)) - diagramRect.top;
-    const length = Math.hypot(x2 - x1, y2 - y1);
+    const reverse = horizontal
+      ? fromCenter > toCenter
+      : fromRect.top > toRect.top;
+    const reverseLane = reverseSteps.indexOf(step);
+    const fromLeft = fromRect.left - diagramRect.left;
+    const fromRight = fromRect.right - diagramRect.left;
+    const fromTop = fromRect.top - diagramRect.top;
+    const fromBottom = fromRect.bottom - diagramRect.top;
+    const toLeft = toRect.left - diagramRect.left;
+    const toRight = toRect.right - diagramRect.left;
+    const toTop = toRect.top - diagramRect.top;
+    const toBottom = toRect.bottom - diagramRect.top;
+    let points;
+    if (horizontal && reverse) {
+      const lane = Math.max(14, Math.min(fromTop, toTop) - 24 - reverseLane * 22);
+      points = [[fromLeft, (fromTop + fromBottom) / 2], [fromLeft, lane], [toRight, lane], [toRight, (toTop + toBottom) / 2]];
+    } else if (!horizontal && reverse) {
+      const lane = Math.min(diagramRect.width - 14, Math.max(fromRight, toRight) + 24 + reverseLane * 22);
+      points = [[(fromLeft + fromRight) / 2, fromTop], [lane, fromTop], [lane, toBottom], [(toLeft + toRight) / 2, toBottom]];
+    } else if (horizontal) {
+      points = [[fromRight, (fromTop + fromBottom) / 2], [toLeft, (toTop + toBottom) / 2]];
+    } else {
+      points = [[(fromLeft + fromRight) / 2, fromBottom], [(toLeft + toRight) / 2, toTop]];
+    }
+    const [startPoint, endPoint] = [points[0], points.at(-1)];
+    const directionX = endPoint[0] - points.at(-2)[0];
+    const directionY = endPoint[1] - points.at(-2)[1];
+    const segmentLength = Math.hypot(directionX, directionY);
+    const unitX = directionX / segmentLength;
+    const unitY = directionY / segmentLength;
+    const pathData = points.map(([x, y], pointIndex) => `${pointIndex ? 'L' : 'M'} ${x} ${y}`).join(' ');
+    const length = points.slice(1).reduce((sum, point, pointIndex) => sum + Math.hypot(point[0] - points[pointIndex][0], point[1] - points[pointIndex][1]), 0);
     if (length === 0) return;
-    const directionX = (x2 - x1) / length;
-    const directionY = (y2 - y1) / length;
     const status = stepIndex < index ? 'passed' : stepIndex === index ? 'current' : 'future';
     const blocked = result === 'blocked' && stepIndex === index;
-    const tipOffset = blocked ? 24 : 6;
-    const tipX = x2 - directionX * tipOffset;
-    const tipY = y2 - directionY * tipOffset;
-    const baseX = tipX - directionX * 10;
-    const baseY = tipY - directionY * 10;
+    const tipOffset = blocked ? 24 : 10;
+    const tipX = endPoint[0] - unitX * tipOffset;
+    const tipY = endPoint[1] - unitY * tipOffset;
+    const baseX = tipX - unitX * 10;
+    const baseY = tipY - unitY * 10;
     const connector = document.createElementNS(svg.namespaceURI, 'g');
-    connector.setAttribute('class', `sim-connector is-${status}`);
+    connector.setAttribute('class', `sim-connector is-${status}${blocked ? ' is-blocked' : ''}`);
 
-    const line = document.createElementNS(svg.namespaceURI, 'line');
-    line.setAttribute('x1', x1 + directionX * 6);
-    line.setAttribute('y1', y1 + directionY * 6);
-    line.setAttribute('x2', baseX + directionX);
-    line.setAttribute('y2', baseY + directionY);
+    const line = document.createElementNS(svg.namespaceURI, 'path');
+    line.setAttribute('d', pathData);
     line.setAttribute('class', 'sim-connection');
 
     const arrow = document.createElementNS(svg.namespaceURI, 'polygon');
     arrow.setAttribute('class', 'sim-arrow');
     arrow.setAttribute('points', `
       ${tipX},${tipY}
-      ${baseX - directionY * 5},${baseY + directionX * 5}
-      ${baseX + directionY * 5},${baseY - directionX * 5}
+      ${baseX - unitY * 5},${baseY + unitX * 5}
+      ${baseX + unitY * 5},${baseY - unitX * 5}
     `);
     connector.append(line, arrow);
+
+    if (status === 'current') {
+      const packet = document.createElementNS(svg.namespaceURI, 'circle');
+      const firstSegment = points[1] ?? endPoint;
+      const firstLength = Math.hypot(firstSegment[0] - startPoint[0], firstSegment[1] - startPoint[1]);
+      const packetStart = [
+        startPoint[0] + ((firstSegment[0] - startPoint[0]) / firstLength) * 10,
+        startPoint[1] + ((firstSegment[1] - startPoint[1]) / firstLength) * 10,
+      ];
+      const packetEnd = blocked
+        ? [tipX, tipY]
+        : [endPoint[0] - unitX * 10, endPoint[1] - unitY * 10];
+      const flowPoints = [packetStart, ...points.slice(1, -1), packetEnd];
+      packet.setAttribute('class', `sim-packet${blocked ? ' is-blocked' : ''}`);
+      packet.setAttribute('r', '6');
+      packet.setAttribute('cx', packetStart[0]);
+      packet.setAttribute('cy', packetStart[1]);
+      connector.append(packet);
+      if (!motionReduced()) {
+        const flowLength = flowPoints.slice(1).reduce((sum, point, pointIndex) => sum + Math.hypot(point[0] - flowPoints[pointIndex][0], point[1] - flowPoints[pointIndex][1]), 0);
+        let travelled = 0;
+        const keyframes = flowPoints.map((point, pointIndex) => {
+          if (pointIndex > 0) travelled += Math.hypot(point[0] - flowPoints[pointIndex - 1][0], point[1] - flowPoints[pointIndex - 1][1]);
+          return { cx: point[0], cy: point[1], offset: travelled / flowLength };
+        });
+        const animation = packet.animate(keyframes, { duration: 700, easing: 'linear', fill: 'forwards' });
+        animations.add(animation);
+      } else {
+        packet.setAttribute('cx', packetEnd[0]);
+        packet.setAttribute('cy', packetEnd[1]);
+      }
+    }
 
     if (blocked) {
       const clearance = document.createElementNS(svg.namespaceURI, 'line');
       clearance.setAttribute('x1', tipX);
       clearance.setAttribute('y1', tipY);
-      clearance.setAttribute('x2', x2);
-      clearance.setAttribute('y2', y2);
+      clearance.setAttribute('x2', endPoint[0]);
+      clearance.setAttribute('y2', endPoint[1]);
       clearance.setAttribute('class', 'sim-barrier-clearance');
 
       const barrier = document.createElementNS(svg.namespaceURI, 'line');
-      const barrierX = x2 - directionX * 14;
-      const barrierY = y2 - directionY * 14;
-      barrier.setAttribute('x1', barrierX - directionY * 14);
-      barrier.setAttribute('y1', barrierY + directionX * 14);
-      barrier.setAttribute('x2', barrierX + directionY * 14);
-      barrier.setAttribute('y2', barrierY - directionX * 14);
+      const barrierX = endPoint[0] - unitX * 14;
+      const barrierY = endPoint[1] - unitY * 14;
+      barrier.setAttribute('x1', barrierX - unitY * 14);
+      barrier.setAttribute('y1', barrierY + unitX * 14);
+      barrier.setAttribute('x2', barrierX + unitY * 14);
+      barrier.setAttribute('y2', barrierY - unitX * 14);
       barrier.setAttribute('class', 'sim-barrier');
       connector.prepend(clearance);
       connector.append(barrier);
     }
     svg.append(connector);
   });
+
+  diagram.querySelector('.sim-shield')?.remove();
+  if (defense) {
+    const target = nodes.find((node) => node.id === currentStep.to);
+    const targetElement = diagram.querySelector(`[data-node="${CSS.escape(target.id)}"]`);
+    if (targetElement) {
+      const targetRect = targetElement.getBoundingClientRect();
+      const shield = document.createElement('span');
+      shield.className = `sim-shield is-visible${result === 'blocked' ? ' is-blocked' : ''}`;
+      shield.setAttribute('aria-hidden', 'true');
+      shield.innerHTML = icon('shield-check');
+      shield.style.left = `${(horizontal ? targetRect.left - diagramRect.left - 14 : targetRect.left - diagramRect.left + targetRect.width / 2 - 14)}px`;
+      shield.style.top = `${(horizontal ? targetRect.top - diagramRect.top + targetRect.height / 2 - 14 : targetRect.top - diagramRect.top - 14)}px`;
+      diagram.append(shield);
+    }
+  }
 }
 
 export function createSimulation(container, scenario, { inputId, defense = false, onChange = () => {} } = {}) {
+  container.__attackSimCleanup?.();
   const input = scenario.inputs.find((item) => item.id === inputId) ?? scenario.inputs[0];
   const total = scenario.steps.length;
   let index = 0;
   let timer = null;
   let diagram = null;
+  const animations = new Set();
 
   function state() {
     const result = resultFor(index, total, input, defense, scenario.control);
@@ -131,6 +236,7 @@ export function createSimulation(container, scenario, { inputId, defense = false
       window.clearInterval(timer);
       timer = null;
     }
+    clearMotionAnimations(animations);
   }
 
   /** Vẽ lại thì nút đang có con trỏ bàn phím bị thay bằng nút mới. Trả về hàm đưa con trỏ về đúng nút đó. */
@@ -144,6 +250,7 @@ export function createSimulation(container, scenario, { inputId, defense = false
   }
 
   function draw() {
+    clearMotionAnimations(animations);
     const restoreFocus = keepFocus();
     const current = state();
     const step = current.step;
@@ -151,6 +258,7 @@ export function createSimulation(container, scenario, { inputId, defense = false
       ? scenario.control.blockedData
       : step.data;
     const title = `${index + 1}/${total} ${escapeHtml(step.title)}`;
+    const terminalResultClass = current.result === 'success' ? ' is-hit' : current.result === 'blocked' ? ' is-blocked' : '';
     const result = current.result === 'running' ? '' : `
       <div class="sim-result tone-${current.result === 'success' ? 'attack' : current.result === 'blocked' || current.result === 'safe' ? 'defense' : 'wait'}">
         ${icon(current.result === 'blocked' || current.result === 'safe' ? 'shield-check' : 'bug')}
@@ -160,6 +268,17 @@ export function createSimulation(container, scenario, { inputId, defense = false
     container.innerHTML = `
       <div class="sim-head" aria-live="polite">
         <h2>${title}</h2>
+        <div class="sim-stepper" style="--step-count: ${total}" role="progressbar" aria-label="Tiến độ mô phỏng" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${index + 1}">
+          ${scenario.steps.map((_, stepIndex) => `<span class="${stepIndex <= index ? stepIndex === index ? 'is-current' : 'is-done' : ''}"></span>`).join('')}
+        </div>
+      </div>
+      <div class="sim-controls">
+        <button class="btn" type="button" data-sim-prev>${icon('arrow-left')}Bước trước</button>
+        <div class="steps" role="group" aria-label="Các bước mô phỏng">
+          ${scenario.steps.map((_, stepIndex) => `<button class="step-dot${stepIndex < index ? ' is-done' : ''}" type="button" data-sim-step="${stepIndex}" aria-label="Bước ${stepIndex + 1}" aria-current="${stepIndex === index ? 'step' : 'false'}"${current.result === 'blocked' && stepIndex > index ? ' disabled' : ''}>${stepIndex + 1}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary" type="button" data-sim-next${current.result !== 'running' || index >= total - 1 ? ' disabled' : ''}>${icon('arrow-right')}Bước tiếp</button>
+        <button class="btn" type="button" data-sim-play>${icon('play')}Tự chạy</button>
         <button class="btn btn-ghost" type="button" data-sim-reset>${icon('rotate-ccw')}Từ đầu</button>
       </div>
       <div class="sim-diagram" data-sim-diagram style="--node-count: ${scenario.nodes.length}">
@@ -170,24 +289,17 @@ export function createSimulation(container, scenario, { inputId, defense = false
       </div>
       <div class="sim-machine">
         <p class="label">Máy đang thấy</p>
-        <div class="code">${renderData(data, input)}</div>
+        <div class="code sim-terminal is-typing${terminalResultClass}">${renderData(data, input)}${current.result === 'blocked' ? '<span class="sim-terminal-badge">[BLOCKED]</span>' : ''}</div>
       </div>
       ${result}
       <div class="lanes">
         <article class="lane lane-attack"><h3 class="lane-title">${icon('bug')}Kẻ tấn công</h3><p>${renderData(step.attack, input)}</p></article>
         <article class="lane lane-defense"><h3 class="lane-title">${icon('shield')}Phòng thủ</h3><p>${renderData(step.defense, input)}</p></article>
       </div>
-      <div class="sim-controls">
-        <button class="btn" type="button" data-sim-prev>${icon('arrow-left')}Bước trước</button>
-        <div class="steps" role="group" aria-label="Các bước mô phỏng">
-          ${scenario.steps.map((_, stepIndex) => `<button class="step-dot${stepIndex < index ? ' is-done' : ''}" type="button" data-sim-step="${stepIndex}" aria-label="Bước ${stepIndex + 1}" aria-current="${stepIndex === index ? 'step' : 'false'}"${current.result === 'blocked' && stepIndex > index ? ' disabled' : ''}>${stepIndex + 1}</button>`).join('')}
-        </div>
-        <button class="btn btn-primary" type="button" data-sim-next${current.result !== 'running' || index >= total - 1 ? ' disabled' : ''}>${icon('arrow-right')}Bước tiếp</button>
-        <button class="btn" type="button" data-sim-play>${icon('play')}Tự chạy</button>
-      </div>`;
+      `;
 
     diagram = container.querySelector('[data-sim-diagram]');
-    drawConnections(diagram, scenario.nodes, scenario.steps, index, current.result);
+    drawConnections(diagram, scenario.nodes, scenario.steps, index, current.result, defense, animations);
     bindControls();
     restoreFocus();
     onChange(current);
@@ -242,7 +354,14 @@ export function createSimulation(container, scenario, { inputId, defense = false
   }
 
   draw();
-  window.addEventListener('resize', () => diagram && drawConnections(diagram, scenario.nodes, scenario.steps, index, state().result), { passive: true });
+  const resizeHandler = () => diagram && drawConnections(diagram, scenario.nodes, scenario.steps, index, state().result, defense, animations);
+  window.addEventListener('resize', resizeHandler, { passive: true });
+  const destroy = () => {
+    stop();
+    window.removeEventListener('resize', resizeHandler);
+    if (container.__attackSimCleanup === destroy) delete container.__attackSimCleanup;
+  };
+  container.__attackSimCleanup = destroy;
 
-  return { next, prev, goTo, play, stop, state };
+  return { next, prev, goTo, play, stop, state, destroy };
 }
