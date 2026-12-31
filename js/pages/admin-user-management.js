@@ -60,7 +60,7 @@ function rowHtml(user) {
       <td data-label="Vai trò">${escapeHtml(ROLE_LABEL[user.role] ?? user.role)}</td>
       <td data-label="Lớp">${escapeHtml(user.className || '–')}</td>
       <td data-label="Trạng thái">${badge(user.status)}</td>
-      <td class="actions" data-label="Thao tác">${actions}</td>
+      <td data-label="Thao tác"><div class="actions">${actions}</div></td>
     </tr>`;
 }
 
@@ -151,7 +151,7 @@ function clearFilters() {
     Khóa cả cặp nút thao tác của dòng, không chỉ nút vừa bấm: bấm nút đối nghịch trong lúc chờ
     (Duyệt rồi Từ chối) sẽ ghi hai lệnh chồng nhau trên cùng một tài khoản. */
 async function act(button, task, message) {
-  const cell = button.closest('td.actions');
+  const cell = button.closest('.actions');
   const buttons = cell ? [...cell.querySelectorAll('button')] : [button];
   const wasDisabled = buttons.map((item) => item.disabled);
   for (const item of buttons) item.disabled = true;

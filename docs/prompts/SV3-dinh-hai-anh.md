@@ -74,7 +74,7 @@ Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr
 
 **Giao diện**
 
-1. Khối giữa trang theo ảnh 23: hình một mũi tên đỏ bị vạch trắng chặn lại (vẽ bằng CSS, cùng ý với logo), h1, một câu nói rõ trang dành cho ai và bạn đang là ai, hai nút.
+1. Khung `.auth`, bên phải là hình vạch đỏ bị bức tường trắng chặn lại. Bên trái: số 403 lớn, h1, một câu nói rõ trang dành cho ai và bạn đang là ai, hai nút.
 2. Nút chính “Về bảng điều khiển của tôi”, nút phụ “Đổi tài khoản”. Chưa đăng nhập thì nút chính là “Đăng nhập”.
 
 **Dữ liệu**
@@ -118,7 +118,7 @@ Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr
 
 **Giao diện**
 
-1. Cùng bố cục với 403 theo ảnh 24: hình mũi tên đi lệch khỏi đường, h1, câu có kèm địa chỉ vừa gõ bằng chữ mono, nút chính “Về trang chủ”, nút phụ “Quay lại trang trước”.
+1. Cùng bố cục với 403: số 404 lớn, h1, câu có kèm địa chỉ vừa gõ bằng chữ mono, nút chính “Về trang chủ”, nút phụ “Quay lại trang trước”.
 
 **Dữ liệu**
 
@@ -295,7 +295,7 @@ Duyệt tài khoản, bảng điều khiển quản trị, cấu hình và phân
 
 **Tương tác**
 
-- renderBars(container, rows, { caption, unit, max }) trong js/modules/charts.js: mỗi hàng gồm nhãn, thanh ngang dày 12px, số ghi ở cuối. Độ dài thanh là phần trăm của max, đặt qua biến --value. Màu theo tone, không có tone thì màu trung tính. row.note hiện cạnh nhãn.
+- renderBars(container, rows, { caption, unit, max }) trong js/modules/charts.js: mỗi hàng gồm nhãn, số ở cuối hàng và một thanh ngang mảnh bên dưới (kiểu dáng ở mục 10 của css/style.css). Độ dài thanh là phần trăm của max, đặt qua biến --value. Màu theo tone, không có tone thì màu trung tính. row.note hiện cạnh nhãn.
 - Biểu đồ là `<figure>` có `<figcaption>`; dữ liệu nằm trong một danh sách hoặc bảng thật để trình đọc màn hình đọc được. Giá trị 0 vẫn hiện số 0.
 - Duyệt xong thì dòng đó biến mất, số việc và biểu đồ vẽ lại.
 - “Xem góp ý” dẫn tới admin-scenario-config.html?tab=feedback.

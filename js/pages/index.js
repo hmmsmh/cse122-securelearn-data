@@ -1,5 +1,6 @@
 import { api } from '../api.js';
 import { currentUser, HOME } from '../modules/auth.js';
+import { startDataStream } from '../modules/data-stream.js';
 import { escapeHtml, icon, renderState } from '../modules/ui.js';
 
 const usernameInput = document.querySelector('#username-input');
@@ -91,6 +92,11 @@ export function updateSqlDemo() {
   sqlConclusion.innerHTML = renderSqlCallout(defended, alwaysTrue);
 }
 
+/** Số liệu ở phần mở đầu, viết đủ hai chữ số cho thẳng hàng. Chưa đọc được dữ liệu thì HTML để sẵn dấu gạch. */
+function renderStat(name, count) {
+  document.querySelector(`[data-stat="${name}"]`).textContent = String(count).padStart(2, '0');
+}
+
 /** counts bỏ trống khi chưa đọc được dữ liệu: không ghi số 0, vì 0 nghĩa là không có bài nào. */
 function renderModules(counts) {
   moduleList.innerHTML = MODULES.map((module) => `
@@ -106,6 +112,7 @@ function renderModules(counts) {
 function renderChapters(course, chapters, lessonCount) {
   courseTitle.textContent = `Khóa ${course.title}`;
   courseCount.textContent = `${chapters.length} chương${lessonCount === null ? '' : `, ${lessonCount} bài giảng`}`;
+  renderStat('chapters', chapters.length);
 
   if (!chapters.length) {
     renderState(chapterList, 'empty', {
@@ -119,7 +126,7 @@ function renderChapters(course, chapters, lessonCount) {
     const practice = MODULES.find((module) => module.key === chapter.module);
     return `
     <article class="chapter">
-      <p class="chapter-number" aria-label="Chương ${index + 1}">${index + 1}</p>
+      <p class="chapter-number"><span class="visually-hidden">Chương </span>${String(index + 1).padStart(2, '0')}</p>
       <div>
         <h3>${escapeHtml(chapter.title)}</h3>
         <p class="chapter-summary">${escapeHtml(chapter.summary)}</p>
@@ -143,6 +150,8 @@ async function loadModules() {
       awareness: awarenessQuestions.length,
       crypto: cryptoLabs.length,
     });
+    renderStat('attack', attackScenarios.length);
+    renderStat('awareness', awarenessQuestions.length);
 
     return lessons.length;
   } catch {
@@ -176,15 +185,35 @@ function setupHeroActions() {
   studyLink.textContent = 'Vào học';
 }
 
-function setupStaticIcons() {
-  document.querySelector('[data-play-icon]').innerHTML = icon('play');
-  document.querySelector('[data-feedback-icon]').innerHTML = icon('message-square');
+/** Đầu trang nằm đè lên hình mở đầu nên lúc đầu trong suốt. Cuộn xuống thì cho nó nền, để chữ không lẫn vào nội dung. */
+function updateTopbar() {
+  document.querySelector('.topbar').classList.toggle('is-solid', window.scrollY > 24);
+}
+
+/** Nền chuyển động: ai cũng dừng được bằng nút. Người đã chọn giảm chuyển động (trong máy hoặc ở màn Cài đặt) thì mở trang là hình đứng yên. */
+async function setupHeroArt() {
+  const button = document.querySelector('#hero-pause');
+  const wantsLess = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce';
+  let isPlaying = !wantsLess;
+  const setPlaying = await startDataStream(document.querySelector('#hero-art'), { playing: isPlaying });
+
+  const drawButton = () => {
+    button.innerHTML = `${icon(isPlaying ? 'pause' : 'play')}<span>${isPlaying ? 'Dừng nền' : 'Chạy nền'}</span>`;
+  };
+  drawButton();
+  button.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    setPlaying(isPlaying);
+    drawButton();
+  });
 }
 
 usernameInput.addEventListener('input', updateSqlDemo);
 defenseToggle.addEventListener('change', updateSqlDemo);
-setupStaticIcons();
+window.addEventListener('scroll', updateTopbar, { passive: true });
+updateTopbar();
 setupHeroActions();
+setupHeroArt();
 updateSqlDemo();
 renderModules();
 loadHome();

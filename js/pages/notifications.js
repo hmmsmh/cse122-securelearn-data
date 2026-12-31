@@ -19,6 +19,9 @@ function itemHtml(item) {
   const dot = item.read
     ? '<span class="noti-dot"></span>'
     : '<span class="noti-dot is-unread"><span class="visually-hidden">Chưa đọc</span></span>';
+  const unreadButton = item.read
+    ? `<button class="btn btn-sm" type="button" data-unread="${item.id}" aria-label="Đánh dấu chưa đọc: ${escapeHtml(item.title)}">Chưa đọc</button>`
+    : '';
   return `
     <li class="noti">
       ${dot}
@@ -27,7 +30,10 @@ function itemHtml(item) {
         <p>${escapeHtml(item.body)}</p>
         <p class="small muted">${formatDate(item.createdAt)}</p>
       </div>
-      <button class="btn btn-sm" type="button" data-open="${item.id}" aria-label="Mở: ${escapeHtml(item.title)}">Mở</button>
+      <div class="cluster">
+        ${unreadButton}
+        <button class="btn btn-sm" type="button" data-open="${item.id}" aria-label="Mở: ${escapeHtml(item.title)}">Mở</button>
+      </div>
     </li>`;
 }
 
@@ -79,11 +85,22 @@ async function load() {
   }
 }
 
-/* ---------- 3. Đánh dấu đã đọc ---------- */
+/* ---------- 3. Đánh dấu đã đọc / chưa đọc ---------- */
 async function markRead(items) {
   await Promise.all(items.map((item) => api.update('notifications', item.id, { read: true })));
   items.forEach((item) => (item.read = true));
   render();
+}
+
+async function markUnread(item) {
+  try {
+    await api.update('notifications', item.id, { read: false });
+    item.read = false;
+    render();
+    toast('Đã đánh dấu thông báo là chưa đọc.');
+  } catch (error) {
+    toast(error.message, 'attack');
+  }
 }
 
 /** Chỉ mở trang nằm trong SecureLearn. "https://trang-la.example" hay "//trang-la.example" đều bị từ chối (chống open redirect). */
@@ -122,9 +139,19 @@ filters.addEventListener('click', (event) => {
   render();
 });
 
-list.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-open]');
-  if (button) openNotification(button);
+list.addEventListener('click', async (event) => {
+  const openButton = event.target.closest('[data-open]');
+  if (openButton) {
+    openNotification(openButton);
+    return;
+  }
+  const unreadButton = event.target.closest('[data-unread]');
+  if (!unreadButton) return;
+  const item = notifications.find((row) => row.id === Number(unreadButton.dataset.unread));
+  if (!item) return;
+  unreadButton.disabled = true;
+  await markUnread(item);
+  unreadButton.disabled = false;
 });
 
 readAllButton.addEventListener('click', readAll);

@@ -56,3 +56,26 @@ test('liên kết dẫn ra ngoài dự án thì không mở', async ({ open }) =
     await expect(page).toHaveURL(/notifications\.html$/);
   }
 });
+
+test('đánh dấu chưa đọc lại: lưu được, số đếm tăng, ghi lỗi thì giữ nguyên', async ({ open }) => {
+  const page = await open(PAGE, 'student');
+  const unread = async () => (await rows(page, 'notifications')).filter((item) => item.userId === 4 && !item.read).length;
+  const button = page.locator('[data-unread]');
+  await expect(button).toHaveCount(2); // chỉ thông báo đã đọc mới có nút này
+
+  await button.first().click();
+  await expect(page.locator('.toast')).toHaveText('Đã đánh dấu thông báo là chưa đọc.');
+  await expect(button).toHaveCount(1);
+  await expect(page.locator('.bell-count')).toHaveText('2');
+  await expect(page.locator('[data-count=unread]')).toHaveText('2');
+  expect(await unread()).toBe(2);
+  await page.reload();
+  await settle(page);
+  await expect(page.locator('.noti-dot.is-unread')).toHaveCount(2);
+
+  await page.evaluate(() => (Storage.prototype.setItem = () => { throw new Error('Không ghi được'); }));
+  await button.click();
+  await expect(page.locator('.toast.is-attack, .toast').last()).toContainText('hông');
+  await expect(button).toBeEnabled();
+  await expect(page.locator('.noti-dot.is-unread')).toHaveCount(2);
+});

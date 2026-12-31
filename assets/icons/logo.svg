@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="SecureLearn">
-  <!-- Mũi tên tấn công (đỏ) dừng lại trước bức tường phòng thủ (trắng) -->
-  <rect width="32" height="32" fill="#080808"/>
-  <path d="M5 16h12M12 10.5l5.5 5.5-5.5 5.5" fill="none" stroke="#ff4d4b" stroke-width="3"/>
-  <path d="M24 6v20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 56 56" role="img" aria-label="SecureLearn">
+  <!-- Bốn mũi tên tấn công chĩa vào lõi dữ liệu. Bản dùng trong trang nằm ở sprite.svg#logo, tự đổi màu theo nền sáng tối -->
+  <rect x="-5" y="-5" width="56" height="56" fill="#080808"/>
+  <g fill="none" stroke="#fff" stroke-width="3"><path d="M23 0V16.5M14 7.5l9 9 9-9"/><path d="M23 0V16.5M14 7.5l9 9 9-9" transform="rotate(90 23 23)"/><path d="M23 0V16.5M14 7.5l9 9 9-9" transform="rotate(180 23 23)"/><path d="M23 0V16.5M14 7.5l9 9 9-9" transform="rotate(270 23 23)"/></g>
+  <path d="M20.5 20.5h5v5h-5z" fill="#ff3b38"/>
 </svg>

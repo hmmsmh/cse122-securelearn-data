@@ -18,6 +18,20 @@
 
 Mỗi bài thử mở trình duyệt thật, dữ liệu nạp mới từ `db.json`. “Nhân Safari” là WebKit, bộ máy bên trong Safari, không phải chính ứng dụng Safari. Điện thoại giả lập là Chrome với kích thước, cảm ứng của Pixel 7.
 
+### Chạy lại sau khi đổi giao diện (31/12/2026)
+
+Cả 24 màn đổi kiểu dáng nên chạy lại toàn bộ, kể cả ba luồng: [lần chạy 52911791523](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52911791523), commit [49d98c1](https://github.com/hmmsmh/cse122-securelearn-data/commit/49d98c156ca1217f31f11de7ad85c2a58b42268d).
+
+| Môi trường | Đạt | Bỏ qua | Lỗi |
+| --- | :-: | :-: | :-: |
+| Chrome trên Linux, chromium 159.0.8154.58 | 369 | 0 | 0 |
+| Edge trên Windows, chromium 159.0.4402.55 | 369 | 0 | 0 |
+| Firefox trên Linux, firefox 155.0 | 369 | 0 | 0 |
+| Nhân Safari trên macOS, webkit 26.6 | 345 | 24 | 0 |
+| Pixel 7 giả lập, chromium 159.0.8154.58 | 369 | 0 | 0 |
+
+24 bài bỏ qua vẫn là bài đi bằng phím Tab trên WebKit. Sau lần chạy này chỉ thêm tài liệu, ảnh chụp và một dòng CSS giới hạn bề rộng dòng dẫn ở trang tài khoản trên điện thoại.
+
 ## Ba luồng đầu-cuối
 
 Mỗi luồng là một bài thử `tests/luong-….spec.mjs`, mỗi vai trò một tab, các tab chung dữ liệu.

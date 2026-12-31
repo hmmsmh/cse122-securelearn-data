@@ -1,49 +1,54 @@
-/* Phần riêng của màn nhận thức bảo mật. */
+/* Phần riêng của màn nhận thức bảo mật. Khung thư giả lập nằm ở awareness.css. */
 
-.awareness-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--s6); align-items: start; }
-.awareness-main, .awareness-aside { min-width: 0; }
-.awareness-progress-head { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s2); }
+/* Ô chọn chương nằm bên phải tiêu đề, tiêu đề co lại chừa chỗ cho nó */
+.page-head > :first-child { flex: 1 1 320px; }
+.awareness-chapter { flex: 0 1 340px; }
+
+/* Đọc thư bên trái, trả lời ngay bên phải. Trả lời xong thì phần giải thích thế chỗ câu hỏi */
+.awareness-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--s6); align-items: start; }
+.awareness-layout > div { min-width: 0; }
+
+#awareness-progress { padding-bottom: var(--s4); scroll-margin-top: calc(var(--topbar) + var(--s4)); outline: none; }
+.awareness-progress-head { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s1); }
 .awareness-progress-head strong { white-space: nowrap; }
-.awareness-progress-dots { display: flex; gap: var(--s2); flex: 1; }
-.awareness-progress-dots span { display: block; height: 8px; flex: 1; background: var(--raised); }
-.awareness-progress-dots .is-done { background: var(--defense); }
+.awareness-progress-dots { display: flex; flex: 1; gap: var(--s1); }
+.awareness-progress-dots span { flex: 1; height: 4px; background: var(--line); }
+.awareness-progress-dots .is-correct { background: var(--defense); }
+.awareness-progress-dots .is-wrong { background: var(--signal); }
 .awareness-progress-dots .is-current { background: var(--text); }
-.awareness-main > #awareness-message { margin-top: var(--s5); }
-.awareness-aside > h2 { margin-bottom: var(--s4); }
-.awareness-chapter { padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); color: var(--text); }
-.awareness-main .awareness-message { margin: 0; }
-.awareness-sender > div { min-width: 0; overflow-wrap: anywhere; }
-#awareness-submission:not(:empty), #awareness-submit-form { margin-top: var(--s4); }
-.awareness-answer { margin-top: var(--s5); }
-.awareness-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-.awareness-choices > h2 { overflow-wrap: anywhere; font-size: var(--fs-xl); }
+
+.awareness-choices { display: grid; gap: var(--s3); }
+.awareness-choices > h2 { margin-bottom: var(--s1); }
 .awareness-choice { align-items: center; }
-.awareness-choice > span { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: center; }
-.awareness-choice .icon { grid-row: span 2; width: 28px; height: 28px; }
+.awareness-choice input { margin-top: 0; }
+.awareness-choice > span { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s4); align-items: center; }
+.awareness-choice .icon { grid-row: span 2; width: 26px; height: 26px; }
 .awareness-choice small { grid-column: 2; color: var(--muted); }
-.awareness-submit { margin-top: var(--s4); width: 100%; }
-.awareness-feedback, .awareness-signals, .awareness-action { margin-top: var(--s5); }
-.awareness-signals h2 { margin-bottom: var(--s3); }
-.awareness-signals-list { display: grid; gap: var(--s3); counter-reset: signal; }
+.awareness-submit { margin-top: var(--s5); }
+
+#awareness-signals:not(:empty), #awareness-action:not(:empty) { margin-top: var(--s5); }
+#awareness-signals h2 { font-size: var(--fs-lg); }
+.awareness-signals-list { display: grid; gap: var(--s3); margin-top: var(--s3); }
 .awareness-signals-list li { display: flex; align-items: flex-start; gap: var(--s3); }
-.awareness-signals-list .awareness-marker { display: grid; place-items: center; width: 28px; height: 28px; flex: none; background: var(--brand); color: var(--on-brand); font-weight: 600; }
-.awareness-action .callout { margin-top: var(--s4); }
-.awareness-next { width: 100%; margin-top: var(--s4); }
+#awareness-action .btn { margin-top: var(--s5); }
+
+#awareness-summary:not(:empty) { margin-top: var(--s7); }
+#awareness-summary h2 { margin-bottom: var(--s4); }
+#awareness-summary .icon { flex: none; }
+#awareness-summary .is-correct .icon { color: var(--defense); }
+#awareness-summary .is-wrong .icon { color: var(--attack); }
+
+/* Lần nộp gần nhất: một hàng gồm kết quả, trạng thái và nút */
+#awareness-submission:not(:empty) { margin-top: var(--s6); }
+.awareness-last { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); }
+.awareness-last .grow { flex: 1 1 320px; }
+.awareness-last h2 { font-size: var(--fs-lg); }
 
 @media (max-width: 1024px) {
-  .awareness-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); }
+  .awareness-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: var(--s5); }
 }
 
 @media (max-width: 768px) {
-  .awareness-layout { grid-template-columns: 1fr; }
-  .awareness-aside { display: contents; }
-  .awareness-feedback { order: 3; }
-  .awareness-signals { order: 4; }
-  .awareness-action { order: 5; }
-}
-
-@media (max-width: 480px) {
-  .awareness-progress-head { display: grid; gap: var(--s2); }
-  .awareness-progress-dots { width: 100%; }
-  .awareness-content { padding: var(--s4); }
+  .awareness-chapter { flex-basis: 100%; }
+  .awareness-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
 }

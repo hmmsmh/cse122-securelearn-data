@@ -1,19 +1,15 @@
 /* Đăng ký tài khoản sinh viên · register.html */
 
 .register-card { display: grid; gap: var(--s5); }
-.register-form { gap: var(--s4); }
+.register-form { gap: 20px; }
 .password-field { position: relative; }
-.password-field .input { padding-right: var(--s7); }
-.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 var(--s3); background: transparent; border: 0; color: var(--muted); }
+.password-field .input { padding-right: 64px; }
+.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 14px; background: transparent; border: 0; color: var(--muted); }
 .password-toggle:hover { color: var(--text); }
 .strength-content { gap: var(--s2); }
 .strength-content .meter { margin-top: var(--s1); }
 .consent { display: flex; align-items: flex-start; gap: var(--s3); color: var(--body); }
 .consent input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: var(--defense); }
-.register-form > .btn { width: 100%; }
-.register-login { color: var(--muted); text-align: center; }
+.register-form > .btn { justify-self: start; }
+.register-login { color: var(--muted); }
 .register-done { display: grid; gap: var(--s5); }
-
-@media (max-width: 480px) {
-  .consent { align-items: flex-start; }
-}

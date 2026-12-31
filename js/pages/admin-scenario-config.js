@@ -177,7 +177,7 @@ function sampleRow(row) {
         </label>
       </td>
       <td data-label="Trạng thái">${badge(row.status)}</td>
-      <td class="actions" data-label="Thao tác">${sampleActions(row)}</td>
+      <td data-label="Thao tác"><div class="actions">${sampleActions(row)}</div></td>
     </tr>`;
 }
 

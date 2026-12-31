@@ -24,27 +24,20 @@
 <body data-role="public">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="auth" tabindex="-1">
     <div class="error-page">
-      <!-- Mũi tên đi lệch khỏi đường: địa chỉ gõ sai nên không tới được chỗ cần tới -->
-      <div class="error-mark" aria-hidden="true">
-        <span class="mark-line"></span>
-        <span class="mark-dashes"></span>
-        <span class="mark-arrow"></span>
+      <p class="eyebrow">Lỗi địa chỉ</p>
+      <p class="error-code">404</p>
+      <h1>Không tìm thấy trang này</h1>
+      <p>
+        Địa chỉ <code class="error-address" id="error-address">–</code> có thể gõ sai hoặc trang đã đổi tên.
+      </p>
+      <div class="cluster error-actions">
+        <a class="btn btn-primary btn-go" href="index.html">Về trang chủ</a>
+        <button class="btn" type="button" id="go-back" hidden>Quay lại trang trước</button>
       </div>
-
-      <div class="error-body">
-        <h1>Không tìm thấy trang này</h1>
-        <p>
-          Địa chỉ <code class="error-address" id="error-address">–</code> có thể gõ sai hoặc trang đã đổi tên.
-        </p>
-        <div class="cluster error-actions">
-          <a class="btn btn-primary" href="index.html">Về trang chủ</a>
-          <button class="btn" type="button" id="go-back" hidden>Quay lại trang trước</button>
-        </div>
-        <!-- Ba lối đi tiếp khi địa chỉ gõ sai. Chữ và địa chỉ do js/pages/404.js điền bằng url(). -->
-        <nav class="error-suggest" id="error-suggest" aria-label="Trang bạn có thể cần"></nav>
-      </div>
+      <!-- Ba lối đi tiếp khi địa chỉ gõ sai. Chữ và địa chỉ do js/pages/404.js điền bằng url(). -->
+      <nav class="error-suggest" id="error-suggest" aria-label="Trang bạn có thể cần"></nav>
     </div>
   </main>
 </body>

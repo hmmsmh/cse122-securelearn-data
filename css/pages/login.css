@@ -1,19 +1,25 @@
 /* Đăng nhập · login.html */
 
-.login-card { display: grid; gap: var(--s6); }
-.login-form { gap: var(--s4); }
+.login-card { display: grid; gap: var(--s5); }
+
+/* Vào nhanh: ba vai trò trên một hàng, kẹp giữa hai vạch ngang */
+.demo-login { padding-block: var(--s5); border-block: 1px solid var(--line); }
+.demo-login h2 { font-size: var(--fs-lg); }
+.demo-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); }
+.demo-roles .btn { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; background: var(--bg); }
+.demo-roles .btn:hover { background: var(--raised); }
+.demo-roles span { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+
+.login-form { gap: 20px; }
 .password-field { position: relative; }
-.password-field .input { padding-right: var(--s7); }
-.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 var(--s3); background: transparent; border: 0; color: var(--muted); }
+.password-field .input { padding-right: 64px; }
+.password-toggle { position: absolute; top: 0; right: 0; height: 100%; padding: 0 14px; background: transparent; border: 0; color: var(--muted); }
 .password-toggle:hover { color: var(--text); }
-.login-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
-.demo-login { display: grid; gap: var(--s2); padding-top: var(--s5); border-top: 1px solid var(--line); }
-.demo-login .stack { margin-top: var(--s3); }
-.demo-login .btn { width: 100%; }
-.login-register { margin-top: var(--s2); text-align: center; color: var(--muted); }
+.login-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); margin-top: var(--s1); }
+.login-register { color: var(--muted); }
 
 @media (max-width: 480px) {
-  .login-actions { align-items: stretch; flex-direction: column; }
-  .login-actions .btn { width: 100%; }
-  .login-actions a { text-align: center; }
+  .demo-roles { gap: var(--s2); }
+  .demo-roles .btn { padding: 10px; font-size: var(--fs-sm); white-space: normal; text-align: left; }
+  .demo-roles span { font-size: var(--fs-xs); }
 }

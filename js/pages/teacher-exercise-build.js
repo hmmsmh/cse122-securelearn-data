@@ -5,15 +5,13 @@
    Lúc soạn, xem trước, hỏi khi đóng và lưu đều gọi cùng một hàm đọc form: readQuestion() hoặc readLesson(). */
 import { api } from '../api.js';
 import { currentUser } from '../modules/auth.js';
-import { CHOICES, renderMessage } from '../modules/awareness.js';
+import { CHANNELS, CHOICES, renderMessage } from '../modules/awareness.js';
 import { renderLesson } from '../modules/lesson-view.js';
 import { badge, confirmBox, escapeHtml, icon, renderState, toast } from '../modules/ui.js';
 import { checkForm, inRange, maxLength, minLength, required, setFieldError } from '../modules/validate.js';
 
 const $ = (selector) => document.querySelector(selector);
 const user = currentUser();
-
-const CHANNELS = { email: 'Email', message: 'Tin nhắn', qr: 'Mã QR', app: 'Ứng dụng', web: 'Trang web', phone: 'Cuộc gọi', usb: 'USB' };
 
 let chapters = []; // mọi chương, cả chương đã lưu trữ
 let questions = []; // các câu hỏi đang hiện trong bảng, đã qua bộ lọc

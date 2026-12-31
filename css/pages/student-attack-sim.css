@@ -1,61 +1,47 @@
-/* Phần riêng của màn sinh viên. Lớp mô phỏng dùng chung nằm ở attack-sim.css. */
+/* Phần riêng của màn sinh viên. Khung mô phỏng dùng chung nằm ở attack-sim.css. */
 
-.scenario-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-card); overflow: hidden; }
-.scenario-card { display: grid; align-content: start; gap: var(--s2); min-width: 0; min-height: 132px; padding: var(--s5); background: var(--sim-surface); border: 0; border-right: 1px solid var(--sim-border); border-bottom: 3px solid transparent; color: var(--sim-text-muted); text-align: left; }
-.scenario-card:last-child { border-right: 0; }
-.scenario-card:hover { background: var(--sim-surface-muted); color: var(--sim-text); }
-.scenario-card[aria-selected="true"] { background: var(--sim-surface-muted); border-bottom-color: var(--sim-attack); color: var(--sim-text); }
-.scenario-card strong { color: var(--sim-text); font-size: var(--fs-lg); }
-.scenario-card span { color: var(--sim-text-muted); }
-.scenario-card small { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s1); color: var(--sim-text-muted); }
-.scenario-card small .icon { width: 16px; height: 16px; }
-#scenario-notice { margin-top: var(--s3); }
+/* Bốn tình huống xếp liền nhau, tình huống đang mở có vạch đỏ dưới chân như tab */
+.scenario-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--panel); border: 1px solid var(--line); }
+.scenario-card { display: grid; align-content: start; gap: var(--s1); min-width: 0; padding: 18px var(--s5); background: none; border: 0; border-left: 1px solid var(--line); color: var(--muted); text-align: left; transition: background-color 0.17s; }
+.scenario-card:first-child { border-left: 0; }
+.scenario-card:hover { background: var(--raised); }
+.scenario-card[aria-selected="true"] { background: var(--raised); box-shadow: inset 0 -2px 0 var(--signal); }
+.scenario-card strong { font-size: var(--fs-lg); }
+.scenario-card span { font-size: 0.9375rem; line-height: 1.45; }
+.scenario-card small { display: flex; align-items: center; gap: 7px; margin-top: var(--s1); font-family: var(--mono); font-size: var(--fs-xs); }
+.scenario-card small .icon { width: 15px; height: 15px; }
+#scenario-notice:not(:empty) { margin-top: var(--s4); }
 
-.attack-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; margin-top: var(--s6); }
+/* Sơ đồ bên trái, chọn dữ liệu và bật phòng thủ ngay bên cạnh để thấy sơ đồ đổi theo */
+.attack-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; margin-top: var(--s5); }
 .attack-workspace, .attack-sidebar { min-width: 0; }
-.attack-workspace > #simulation { min-width: 0; }
-.save-run { margin-top: var(--s4); border-radius: var(--sim-radius-control); }
 .attack-sidebar { display: grid; gap: var(--s5); }
-.input-panel, .run-panel { padding: var(--s5); border-radius: var(--sim-radius-card); background: var(--sim-surface); border-color: var(--sim-border); box-shadow: var(--sim-shadow); }
-.input-panel h2, .run-panel h2 { margin-bottom: var(--s4); color: var(--sim-text); }
-.input-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: var(--s3); }
-.choice { min-width: 0; height: 100%; border-radius: var(--sim-radius-inner); background: var(--sim-node-bg); border-color: var(--sim-border); }
-.choice:hover { border-color: var(--sim-text-muted); }
-.choice:has(input:checked) { background: var(--sim-attack-bg); border-color: var(--sim-attack); }
-.choice span { min-width: 0; }
-.choice strong { color: var(--sim-text); }
-.choice code { display: block; margin-top: var(--s1); overflow-wrap: anywhere; color: var(--sim-text); }
-.choice small { display: block; margin-top: var(--s2); color: var(--sim-readable-muted); }
-.control-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-top: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); background: var(--sim-surface-muted); }
-.control-option .switch { min-width: 0; }
-.control-option .switch-track { order: 2; margin-left: auto; border-radius: var(--sim-radius-pill); }
-.control-option .switch-track::after { border-radius: var(--sim-radius-pill); }
-.control-option .hint { margin: 0; color: var(--sim-text-muted); }
-.run-list { display: grid; }
-.run-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--sim-border); }
-.run-list li:first-child { border-top: 0; padding-top: 0; }
-.run-list li > div { min-width: 0; }
+.attack-sidebar .card { padding: var(--s5); }
+.save-run { margin-top: var(--s4); }
+
+.input-panel:empty { display: none; }
+.input-choices { display: grid; gap: var(--s3); }
+.input-choices .choice span { min-width: 0; }
+.input-choices code { display: block; margin-top: var(--s1); overflow-wrap: anywhere; }
+.input-choices small { display: block; margin-top: var(--s2); color: var(--muted); }
+.control-option { display: grid; gap: var(--s2); margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); }
+
+.run-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.run-list li:first-child { padding-top: 0; border-top: 0; }
 .run-list strong, .run-list small { display: block; }
-.run-list strong { overflow-wrap: anywhere; color: var(--sim-text); }
-.run-list small { margin-top: var(--s1); color: var(--sim-text-muted); }
-.run-list .badge { flex: none; border-radius: var(--sim-radius-pill); }
+.run-list strong { overflow-wrap: anywhere; }
+.run-list small { color: var(--muted); }
+
+/* Dưới 1240px sơ đồ cần cả bề ngang, nên phần chọn dữ liệu xuống dưới, ba lựa chọn đứng một hàng */
+@media (max-width: 1240px) {
+  .attack-layout { grid-template-columns: minmax(0, 1fr); }
+  .input-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 @media (max-width: 768px) {
   .scenario-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scenario-card:nth-child(2) { border-right: 0; }
-  .scenario-card:nth-child(-n + 2) { border-bottom-color: var(--sim-border); }
-  .scenario-card[aria-selected="true"] { border-bottom-color: var(--sim-attack); }
-  .attack-layout { margin-top: var(--s5); }
-  .input-choices { grid-template-columns: 1fr; }
-  .control-option { align-items: flex-start; flex-wrap: wrap; }
-  .control-option .hint { flex-basis: 100%; }
-}
-
-@media (max-width: 480px) {
-  .scenario-card { min-height: 124px; padding: var(--s4); }
-  .scenario-card strong { font-size: var(--fs-md); }
-  .scenario-card span { line-height: 1.4; }
-  .input-panel, .run-panel { padding: var(--s4); }
-  .run-list li { display: grid; }
-  .run-list .badge { justify-self: start; }
+  .scenario-card { padding: var(--s4); }
+  .scenario-card:nth-child(odd) { border-left: 0; }
+  .scenario-card:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .input-choices { grid-template-columns: minmax(0, 1fr); }
 }

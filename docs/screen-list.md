@@ -2,6 +2,8 @@
 
 24 màn hình cho 4 vai trò: 16 màn bắt buộc ở mục 8 của đề và 8 màn dùng chung ở mục 7. Cột Màn hình dẫn tới mockup. Người phụ trách của 9 màn có sẵn trong bảng mục 7 giữ đúng như đề, các màn còn lại chia theo mục 15.
 
+Mockup chốt bố cục và chữ từ 23/12/2026. Ngày 31/12 nhóm đổi màu, cỡ chữ, đầu trang và phần mở đầu theo trang mẫu của Đinh Hải Anh, nên trang thật khác mockup ở những chỗ đó. Ảnh trang thật nằm trong [docs/screens](screens).
+
 - [Sơ đồ trang](#sơ-đồ-trang)
 - [Bảng kiểm kê](#bảng-kiểm-kê)
 - [Bao phủ trạng thái](#bao-phủ-trạng-thái)
