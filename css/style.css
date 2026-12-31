@@ -339,7 +339,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .tone-off { --tone: var(--muted); color: var(--muted); background: transparent; border-style: dashed; }
 
 /* Nhãn trạng thái: icon và chữ mono, không đóng khung để bảng đỡ rối. Đứng sau tone-* nên bỏ được nền và viền của chúng */
-.badge { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.5; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.5; white-space: nowrap; vertical-align: middle; }
 .badge .icon { width: 15px; height: 15px; }
 
 /* Khối kết luận: icon + <div><strong>câu chính</strong><p>giải thích</p></div>. Luôn kèm một lớp tone-* */
@@ -378,7 +378,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .table tbody tr { transition: background-color 0.17s; }
 .table tbody tr:hover { background: var(--raised); }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.table .actions { display: flex; gap: var(--s2); }
+.table .actions { display: flex; gap: var(--s2); } /* đặt trên <div> trong ô, đặt thẳng lên <td> thì vạch kẻ bị lệch */
 
 /* 10. TIẾN ĐỘ, BIỂU ĐỒ, TAB, BƯỚC ========================================= */
 .progress { height: 5px; background: var(--line); overflow: hidden; }
