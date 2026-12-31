@@ -68,6 +68,7 @@
 
   /* Trang một biểu mẫu: hình lùi ra sau tiêu đề rồi tan vào nền. Chế độ sáng thì bỏ hình cho dễ đọc */
   .auth > * { max-width: none; }
+  .auth .page-head p:last-child { max-width: 27ch; } /* dừng trước bức tường trắng trong hình */
   .auth::before { inset: 0 0 auto; width: auto; height: 460px; background: linear-gradient(180deg, rgb(8 8 8 / 0.55), var(--bg) 92%), url("../assets/images/luong-du-lieu.webp") 50% top / cover; }
   :root[data-theme="light"] .auth::before { display: none; }
 
