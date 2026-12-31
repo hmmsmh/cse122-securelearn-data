@@ -180,7 +180,7 @@ function renderTopbar() {
         isPublic
           ? `<div class="hide-phone">${enterButton}</div>`
           : `<a class="btn btn-ghost btn-icon" href="${url('notifications.html')}" aria-label="Thông báo" data-bell>${icon('bell')}</a>
-             <a class="identity" href="${url('profile.html')}" aria-label="Hồ sơ của ${escapeHtml(user.name)}"><span class="hide-phone">${escapeHtml(user.name)}</span><b aria-hidden="true">${escapeHtml(initialOf(user.name))}</b></a>`
+             <a class="identity" href="${url('profile.html')}" aria-label="Hồ sơ của ${escapeHtml(user.name)}"><span class="hide-phone">${escapeHtml(user.name)}</span><b data-initial="${escapeHtml(initialOf(user.name))}" aria-hidden="true"></b></a>`
       }
     </div>`;
 }
