@@ -34,6 +34,8 @@ test('đăng nhập tài khoản mới báo đang chờ duyệt', async ({ open 
   await page.getByLabel('Tôi chỉ dùng kiến thức trong khóa để phòng thủ.').check();
   await page.getByRole('button', { name: 'Gửi đăng ký' }).click();
   await page.getByRole('link', { name: 'Về đăng nhập' }).click();
+  // Chờ mô-đun đăng nhập gắn xử lý submit trước khi điền và gửi biểu mẫu.
+  await page.waitForURL('**/login.html', { waitUntil: 'domcontentloaded' });
   await page.getByLabel('Email').fill(email);
   await page.locator('#password').fill('SecureLearn@2026!');
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
