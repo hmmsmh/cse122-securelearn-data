@@ -128,6 +128,7 @@ const readFilters = () => ({
   search: $('#search').value.trim(),
   chapterId: $('#filter-chapter').value,
   answer: $('#filter-answer').value,
+  channel: $('#filter-channel').value,
   status: $('#filter-status').value,
 });
 
@@ -674,6 +675,7 @@ async function load() {
   const openChapters = chapters.filter((chapter) => chapter.status !== 'archived');
   $('#filter-chapter').innerHTML = optionsHtml([['', 'Tất cả'], ...openChapters.map((chapter) => [chapter.id, chapterName(chapter)])]);
   $('#filter-answer').innerHTML = optionsHtml([['', 'Tất cả'], ...CHOICES.map(({ value }) => [value, value])]);
+  $('#filter-channel').innerHTML = optionsHtml([['', 'Tất cả'], ...Object.entries(CHANNELS)]);
   loadLessons();
   await loadQuestions();
   openLinkedQuestion();
