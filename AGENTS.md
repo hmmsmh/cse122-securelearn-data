@@ -154,12 +154,14 @@ Thử bằng địa chỉ: `?state=loading`, `?state=empty`, `?state=error`. Đ�
 
 ## Giao diện
 
-- Mở ảnh trong `design/mockups/desktop` và `design/mockups/mobile` của trang trước khi viết HTML. Khớp bố cục và chữ; được lệch vài pixel.
+- Mở ảnh trong `design/mockups/desktop` và `design/mockups/mobile` của trang trước khi viết HTML: ảnh đó quyết định bố cục và chữ.
+- Kiểu dáng (màu, cỡ chữ, nút, thẻ, đầu trang) theo `css/style.css` và ảnh trang thật trong `docs/screens`. Ngày 31/12 nhóm đổi kiểu theo trang mẫu của Hải Anh, nên mockup còn kiểu cũ.
 - Chỉ dùng biến trong `css/style.css` cho màu, chữ, khoảng cách. Không tự đặt mã màu.
-- Dùng lại lớp có sẵn trước khi viết lớp mới: `.page-head` `.section` `.section-head` `.stack` `.cluster` `.grid .grid-2/3/4` `.split` `.split.is-left` `.narrow` `.card` `.list` `.stat` `.btn .btn-primary/-safe/-danger/-ghost/-sm/-icon` `.field` `.form-2` `.choice` `.switch` `.badge` `.chips .chip` `.callout` `.lanes .lane` `.code` `.toolbar` `.table-wrap .table` `.progress` `.meter` `.tabs .tab` `.steps .step-dot` `.dialog`.
+- Dùng lại lớp có sẵn trước khi viết lớp mới: `.page-head` `.section` `.section-head` `.stack` `.cluster` `.grid .grid-2/3/4` `.split` `.split.is-left` `.auth` `.eyebrow` `.banner` `.card` `.list` `.metrics` `.stat` `.bars` `.btn .btn-primary/-go/-safe/-danger/-ghost/-sm/-icon` `.field` `.form-2` `.choice` `.switch` `.badge` `.chips .chip` `.callout` `.lanes .lane` `.code` `.toolbar` `.table-wrap .table` `.progress` `.meter` `.tabs .tab` `.steps .step-dot` `.dialog`.
 - Đỏ là tấn công hoặc nguy hiểm, xanh lá là phòng thủ hoặc an toàn, vàng là chờ hoặc nghi ngờ. Luôn kèm chữ hay icon.
-- Chữ mono dành cho thứ máy nhìn thấy: URL, truy vấn, mã. Lời giải thích cho người dùng chữ thường.
-- Góc vuông, không đổ bóng, không gradient, không emoji. Icon lấy từ `assets/icons/sprite.svg` qua `icon('tên')`.
+- Vùng luôn tối thêm `.is-dark`, vùng luôn sáng thêm `.is-light`: mọi biến màu bên trong tự đổi theo, không viết màu riêng.
+- Chữ mono dành cho thứ máy nhìn thấy (URL, truy vấn, mã), số liệu lớn, nhãn trạng thái, dòng dẫn `.eyebrow` và menu của khách. Lời giải thích cho người dùng chữ thường.
+- Góc vuông, không đổ bóng, không emoji. Dải mờ chỉ dùng để chữ đọc được trên hình nền luồng dữ liệu. Icon lấy từ `assets/icons/sprite.svg` qua `icon('tên')`.
 - Mỗi vùng chỉ một nút `.btn-primary`.
 - Ô bảng có nhiều phần thì bọc trong một `<div>`, và có `data-label` để dưới 768px bảng đổi thành thẻ.
 - Chữ trên giao diện: tiếng Việt, gọi người đọc là "bạn", ngắn. Nút ghi đúng việc sẽ xảy ra ("Nộp bài", không phải "OK").

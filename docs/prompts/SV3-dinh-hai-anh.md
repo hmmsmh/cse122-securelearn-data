@@ -74,7 +74,7 @@ Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr
 
 **Giao diện**
 
-1. Khối giữa trang theo ảnh 23: hình một mũi tên đỏ bị vạch trắng chặn lại (vẽ bằng CSS, cùng ý với logo), h1, một câu nói rõ trang dành cho ai và bạn đang là ai, hai nút.
+1. Khung `.auth`, bên phải là hình vạch đỏ bị bức tường trắng chặn lại. Bên trái: số 403 lớn, h1, một câu nói rõ trang dành cho ai và bạn đang là ai, hai nút.
 2. Nút chính “Về bảng điều khiển của tôi”, nút phụ “Đổi tài khoản”. Chưa đăng nhập thì nút chính là “Đăng nhập”.
 
 **Dữ liệu**
@@ -118,7 +118,7 @@ Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr
 
 **Giao diện**
 
-1. Cùng bố cục với 403 theo ảnh 24: hình mũi tên đi lệch khỏi đường, h1, câu có kèm địa chỉ vừa gõ bằng chữ mono, nút chính “Về trang chủ”, nút phụ “Quay lại trang trước”.
+1. Cùng bố cục với 403: số 404 lớn, h1, câu có kèm địa chỉ vừa gõ bằng chữ mono, nút chính “Về trang chủ”, nút phụ “Quay lại trang trước”.
 
 **Dữ liệu**
 
