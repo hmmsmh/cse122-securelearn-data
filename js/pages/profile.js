@@ -32,6 +32,9 @@ function updateButtons() {
 
 /** Khóa nút trong lúc chờ. Lỗi thì báo và giữ nguyên chữ đã gõ. */
 async function submitSafely(form, work) {
+  const button = form.querySelector('[type="submit"]');
+  const originalText = button.textContent;
+  button.textContent = 'Đang lưu…';
   saving = true;
   updateButtons();
   try {
@@ -39,6 +42,7 @@ async function submitSafely(form, work) {
   } catch (error) {
     toast(error.message, 'attack');
   }
+  button.textContent = originalText;
   saving = false;
   updateButtons();
   keepFocus(form);

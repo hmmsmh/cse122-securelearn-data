@@ -55,3 +55,34 @@ test('đổi mật khẩu: sai ô nào báo ô đó, xong thì vào được b�
   expect(await signIn(page, 'sv@securelearn.test', OLD)).toBe('Sai email hoặc mật khẩu.');
   expect(await signIn(page, 'sv@securelearn.test', NEW)).toBe('Nguyễn An');
 });
+
+test('nút đổi thành “Đang lưu…” trong lúc chờ, lưu xong hay lỗi đều về đúng chữ cũ', async ({ open }) => {
+  const page = await open(PAGE, 'student');
+  // Ghi lại mọi lần chữ trên nút thay đổi, vì lưu vào LocalStorage quá nhanh để nhìn kịp
+  await page.evaluate(() => {
+    window.labels = [];
+    document.querySelectorAll('form [type=submit]').forEach((button) => {
+      new MutationObserver(() => window.labels.push(button.textContent)).observe(button, { childList: true });
+    });
+  });
+  const labels = () => page.evaluate(() => window.labels);
+  const forget = () => page.evaluate(() => { window.labels = []; });
+
+  await page.locator('#name').fill('Nguyễn An Bình');
+  await page.locator('#info-form [type=submit]').click();
+  await expect.poll(labels).toEqual(['Đang lưu…', 'Lưu thông tin']);
+  await forget();
+
+  await page.locator('#current').fill(OLD);
+  await page.locator('#password').fill(NEW);
+  await page.locator('#confirm').fill(NEW);
+  await page.locator('#password-form [type=submit]').click();
+  await expect.poll(labels).toEqual(['Đang lưu…', 'Đổi mật khẩu']);
+
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('hết chỗ'); }; });
+  await page.locator('#name').fill('Tên khác');
+  await page.locator('#info-form [type=submit]').click();
+  await expect(page.locator('.toast.tone-attack')).toBeVisible();
+  await expect(page.locator('#info-form [type=submit]')).toHaveText('Lưu thông tin');
+  await expect(page.locator('#info-form [type=submit]')).toBeEnabled();
+});
