@@ -16,8 +16,9 @@ import { escapeHtml, icon, renderState, toast, url } from './modules/ui.js';
 const NAV = {
   visitor: [
     ['index.html', 'Trang chủ'],
-    ['pages/visitor/visitor-attack-preview.html', 'Mô phỏng mẫu'],
-    ['pages/visitor/visitor-topic-feedback.html', 'Góp ý chủ đề'],
+    ['index.html#hoc-phan', 'Học phần'],
+    ['pages/visitor/visitor-attack-preview.html', 'Mô phỏng'],
+    ['pages/visitor/visitor-topic-feedback.html', 'Góp ý'],
   ],
   student: [
     ['pages/student/student-dashboard.html', 'Bảng điều khiển', 'layout-dashboard'],
@@ -160,23 +161,26 @@ const link = ([path, label, iconName]) => {
   return `<a href="${url(path)}"${isHere ? ' aria-current="page"' : ''}>${iconName ? icon(iconName) : ''}${label}</a>`;
 };
 
+/** Chữ cái đại diện lấy từ tên gọi, tức chữ cuối của họ tên: Nguyễn An ra A. */
+const initialOf = (name) => (name.trim().split(/\s+/).at(-1) || '?')[0];
+
 function renderTopbar() {
   const bar = document.querySelector('.topbar');
   if (!bar) return;
   const isPublic = need === 'public';
+  const enter = user ? ['Vào học', url(HOME[user.role])] : ['Đăng nhập', url('login.html')];
+  const enterButton = `<a class="btn btn-primary btn-go" href="${enter[1]}">${enter[0]}</a>`;
   bar.innerHTML = `
-    <button class="btn btn-ghost btn-icon menu-toggle" type="button" aria-expanded="false" aria-label="Mở menu">${icon('menu')}</button>
-    <a class="logo" href="${url('index.html')}"><img src="${url('assets/icons/logo.svg')}" alt="" width="28" height="28">SecureLearn</a>
-    ${isPublic ? `<nav class="topnav" aria-label="Điều hướng chính">${NAV.visitor.map(link).join('')}</nav>` : ''}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Mở menu"><span></span><span></span><span></span></button>
+    <a class="logo" href="${url('index.html')}">${icon('logo')}SecureLearn</a>
+    ${isPublic ? `<nav class="topnav" aria-label="Điều hướng chính"><p class="eyebrow">Menu</p>${NAV.visitor.map(link).join('')}${enterButton}</nav>` : ''}
     <div class="topbar-end">
       <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle aria-label="Đổi chế độ tối hoặc sáng"></button>
       ${
-        user
-          ? isPublic
-            ? `<a class="btn btn-sm" href="${url(HOME[user.role])}">Vào học</a>`
-            : `<a class="btn btn-ghost btn-icon" href="${url('notifications.html')}" aria-label="Thông báo" data-bell>${icon('bell')}</a>
-               <a class="btn btn-sm hide-phone" href="${url('profile.html')}">${escapeHtml(user.name)}<span class="muted">${ROLE_LABEL[user.role]}</span></a>`
-          : `<a class="btn btn-primary btn-sm" href="${url('login.html')}">Đăng nhập</a>`
+        isPublic
+          ? `<div class="hide-phone">${enterButton}</div>`
+          : `<a class="btn btn-ghost btn-icon" href="${url('notifications.html')}" aria-label="Thông báo" data-bell>${icon('bell')}</a>
+             <a class="identity" href="${url('profile.html')}" aria-label="Hồ sơ của ${escapeHtml(user.name)}"><span class="hide-phone">${escapeHtml(user.name)}</span><b aria-hidden="true">${escapeHtml(initialOf(user.name))}</b></a>`
       }
     </div>`;
 }
@@ -194,18 +198,22 @@ function renderSidebar() {
 /* ---------- 3. Menu trên điện thoại ---------- */
 function setupMenu() {
   const button = document.querySelector('.menu-toggle');
-  if (!button) return;
+  const menu = document.querySelector('.topnav, .sidebar');
+  if (!button || !menu) return;
+  const isOpen = () => document.body.dataset.menu === 'open';
   const setOpen = (open) => {
     document.body.dataset.menu = open ? 'open' : '';
-    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-expanded', String(open)); // CSS dựa vào đây để vẽ ba vạch hay dấu nhân
     button.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
-    button.innerHTML = icon(open ? 'x' : 'menu');
+    if (main) main.inert = open; // menu đang che trang thì phím Tab không đi lạc ra phía sau
   };
   document.body.insertAdjacentHTML('beforeend', '<div class="menu-backdrop"></div>');
   document.querySelector('.menu-backdrop').addEventListener('click', () => setOpen(false));
-  button.addEventListener('click', () => setOpen(document.body.dataset.menu !== 'open'));
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  menu.addEventListener('click', (event) => event.target.closest('a') && isOpen() && setOpen(false)); // “Học phần” chỉ cuộn trong trang nên phải tự đóng
+  window.addEventListener('resize', () => isOpen() && !button.offsetParent && setOpen(false)); // xoay ngang máy thì nút ba vạch biến mất, menu phải đóng theo
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || document.body.dataset.menu !== 'open') return;
+    if (event.key !== 'Escape' || !isOpen()) return;
     setOpen(false);
     button.focus();
   });
