@@ -77,6 +77,12 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | Sửa CI của PR #18 | OpenCode | Sửa 7 lượt kiểm tra đỏ và kiểm tra lại trên GitHub | Chỉnh bố cục đáp án màn 06 và thứ tự Tab ở trang 404, bổ sung kiểm tra lỗi quyền vào bài thử của PR #19, chờ trạng thái khóa học trước khi đọc dữ liệu |  | Bài thử đếm cả lỗi đã ẩn; WebKit giữ chiều rộng cũ của tiêu đề nhóm và bỏ qua liên kết đầu trang khi nhấn Tab; sự kiện đóng hộp thoại có thể tới sau lúc bài thử đọc kho | Đọc báo cáo Playwright của cả 7 lượt; chạy `npm run check`, `npm test` (303 đạt, 18 bỏ qua); chạy riêng 9 ca trên WebKit và 4 ca trên Firefox, kiểm tra ảnh máy tính và điện thoại |  |
 | Hỏi đáp SecureLearn | ChatGPT / Codex | Thêm hộp hỗ trợ trên trang với ô nhập khóa NVIDIA NIM của từng người | Giao diện, hướng dẫn 24 màn, kết nối qua máy chủ trung chuyển và bài thử | | Trình duyệt chặn kết nối trực tiếp từ trang demo tới NVIDIA | Kiểm tra giao diện rộng 360 và 1280 px, chạy Playwright với phản hồi giả lập và hỏi thử qua máy chủ bằng câu hỏi về nút xem mô phỏng | |
 
+### Đóng gói Docker cho repo nhóm (31/12/2026)
+
+| Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| GitHub Container Registry | OpenCode | Thêm một gói Docker vào repo nhóm | Dockerfile, cấu hình Nginx, danh sách tệp đóng gói, bài thử HTTP, GitHub Actions và hướng dẫn |  | Máy không có Docker. Khi thử trên Windows, PowerShell làm mất dấu nháy trong thẻ base của trang 404; chạy lệnh bằng Bash như lúc build thì giữ đúng dấu nháy. Một bài đăng ký cần thử lại. | `npm run check` đạt; `npm test` ở chế độ CI đạt 373 bài ngay và 1 bài khi thử lại. `actionlint` và `bash -n` đạt. Nginx cục bộ phục vụ đủ 24 trang, trả đúng dữ liệu mẫu và trang 404. Bước kiểm tra image Linux chạy trên GitHub Actions. |  |
+
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
 - Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
