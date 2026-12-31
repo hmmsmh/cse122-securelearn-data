@@ -162,7 +162,7 @@ main:focus { outline: 0; }
 .skip-link:focus { top: var(--s2); }
 
 /* Dòng dẫn nhỏ đứng trên tiêu đề: vạch đỏ rồi "AN TOÀN THÔNG TIN / SINH VIÊN" */
-.eyebrow { display: flex; align-items: center; gap: var(--s3); color: var(--muted); font-family: var(--mono); font-size: 0.75rem; line-height: 1.55; letter-spacing: 0.11em; text-transform: uppercase; }
+.eyebrow { display: flex; align-items: center; gap: var(--s3); color: var(--muted); font-family: var(--mono); font-size: 0.75rem; font-weight: 400; line-height: 1.55; letter-spacing: 0.11em; text-transform: uppercase; }
 .eyebrow::before { content: ""; flex: none; width: 26px; height: 2px; background: var(--brand); }
 
 /* 4. BỐ CỤC =============================================================== */
@@ -350,15 +350,15 @@ textarea.input { min-height: 112px; resize: vertical; }
 .chip:hover { color: var(--text); border-color: var(--muted); }
 .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-/* Hai làn song song: kẻ tấn công làm gì – ta phòng thủ thế nào.
+/* Hai làn song song, mỗi làn một vạch dọc: kẻ tấn công làm gì – ta phòng thủ thế nào.
    Đây là dấu hiệu nhận biết của SecureLearn, dùng ở mọi trang nói về tấn công. */
-.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
-.lane { padding: var(--s4) 18px; border: 1px solid; }
-.lane-title { display: flex; align-items: center; gap: var(--s2); font-weight: 580; margin-bottom: var(--s2); }
-.lane p { color: var(--text); }
-.lane-attack { background: var(--attack-soft); border-color: var(--attack-line); }
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.lane { padding-left: 20px; border-left: 2px solid; }
+.lane-title { display: flex; align-items: center; gap: 10px; margin-bottom: var(--s2); font-family: var(--mono); font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; }
+.lane p { color: var(--text); font-size: 1.0625rem; }
+.lane-attack { border-color: var(--signal); }
 .lane-attack .lane-title { color: var(--attack); }
-.lane-defense { background: var(--defense-soft); border-color: var(--defense-line); }
+.lane-defense { border-color: var(--defense); }
 .lane-defense .lane-title { color: var(--defense); }
 
 .code { display: block; padding: var(--s3) var(--s4); background: var(--field); border: 1px solid var(--line); color: var(--body); font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -418,7 +418,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .todo dt { color: var(--muted); }
 
 /* 12. HỘP THOẠI VÀ THÔNG BÁO NỔI ========================================== */
-.dialog { width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: clamp(20px, 3vw, 36px); background: var(--panel); border: 1px solid var(--line-button); color: var(--body); overscroll-behavior: contain; }
+.dialog { --dialog-pad: clamp(20px, 3vw, 36px); width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: var(--dialog-pad); background: var(--panel); border: 1px solid var(--line-button); color: var(--body); overscroll-behavior: contain; }
 .dialog[open] { animation: appear 0.24s ease-out; }
 .dialog::backdrop { background: rgb(0 0 0 / 0.73); }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); margin-top: var(--s5); }
@@ -444,7 +444,10 @@ textarea.input { min-height: 112px; resize: vertical; }
 .error-code { color: var(--signal); font-family: var(--mono); font-size: clamp(5.5rem, 13vw, 11.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.08em; }
 .error-actions { margin-top: var(--s4); }
 
+/* Giảm chuyển động: máy đã đặt sẵn, hoặc người dùng bật ở trang Cài đặt (js/theme.js ghi data-motion lên <html>) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+[data-motion="reduce"] { scroll-behavior: auto; }
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

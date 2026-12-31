@@ -99,12 +99,12 @@
             <label for="preview-input" id="preview-label">Dữ liệu đầu vào</label>
             <select class="input" id="preview-input"></select>
           </div>
-          <div id="preview-stage"></div>
-          <p id="preview-result" aria-live="polite"></p>
-          <div class="cluster">
-            <button class="btn" type="button" id="preview-prev"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-left"></use></svg>Bước trước</button>
-            <button class="btn btn-primary" type="button" id="preview-next"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-right"></use></svg>Bước tiếp</button>
-          </div>
+          <div class="sim" id="preview-stage"></div>
+        </div>
+        <p class="visually-hidden" id="preview-result" aria-live="polite"></p>
+        <div class="preview-foot">
+          <button class="btn" type="button" id="preview-prev"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#arrow-left"></use></svg>Bước trước</button>
+          <button class="btn btn-primary btn-go" type="button" id="preview-next">Bước tiếp</button>
         </div>
       </dialog>
       <dialog class="dialog" id="new-dialog" aria-labelledby="new-title">
