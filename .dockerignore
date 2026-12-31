@@ -1,0 +1,10 @@
+**
+!/*.html
+!/db.json
+!/assets/**
+!/css/**
+!/js/**
+!/pages/**
+!/docker/default.conf
+**/.env*
+**/db.local.json

@@ -40,6 +40,25 @@ Cách khác: mở thư mục bằng VS Code, bấm **Go Live** của tiện ích
 
 Muốn thử trên điện thoại thì dùng trang demo. Đăng nhập cần `crypto.subtle`, trình duyệt chỉ cho dùng trên `https` hoặc `localhost`.
 
+### Chạy bản demo bằng Docker
+
+Sau khi workflow **SecureLearn Container** xuất bản thành công, dùng Docker trên máy x86-64 để lấy bản `dev`. Nếu gói riêng tư, cần có quyền đọc gói và đăng nhập `docker login ghcr.io` trước.
+
+```bash
+docker run --rm --pull=always -p 127.0.0.1:8080:8080 ghcr.io/hmmsmh/cse122-securelearn-data:dev
+```
+
+Mở <http://localhost:8080>. Nginx phục vụ trang tĩnh. Trình duyệt lấy dữ liệu mẫu từ `db.json`, lưu thay đổi vào LocalStorage; đăng nhập và phân quyền đều là mô phỏng. Dừng bằng Ctrl+C.
+
+Để tự đóng gói từ thư mục gốc của repo:
+
+```bash
+docker build -t securelearn:local .
+docker run --rm -p 127.0.0.1:8080:8080 securelearn:local
+```
+
+Mở terminal thứ hai ở cùng thư mục và chạy `node scripts/check-container.mjs` để kiểm tra. Mỗi PR vào `dev` đều build và thử image. Chỉ khi có thay đổi trên `dev` của repo nhóm và image vượt qua bài thử, workflow mới đẩy tag `dev` lên GitHub Container Registry.
+
 ## Tài khoản mẫu
 
 Mật khẩu chung: `SecureLearn@2026`

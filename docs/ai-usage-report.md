@@ -78,6 +78,13 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | Hỏi đáp SecureLearn | ChatGPT / Codex | Thêm hộp hỗ trợ trên trang với ô nhập khóa NVIDIA NIM của từng người | Giao diện, hướng dẫn 24 màn, kết nối qua máy chủ trung chuyển và bài thử | | Trình duyệt chặn kết nối trực tiếp từ trang demo tới NVIDIA | Kiểm tra giao diện rộng 360 và 1280 px, chạy Playwright với phản hồi giả lập và hỏi thử qua máy chủ bằng câu hỏi về nút xem mô phỏng | |
 | Sửa lỗi màn 08 | OpenCode | Rà soát SecureLearn, đối chiếu với Figma và sửa lỗi tái hiện được, giữ nguyên dữ liệu | Sửa JavaScript của checklist, thẻ ghi nhớ và đố nhanh; CSS phản hồi đáp án; thêm bài thử và chụp lại màn 08 |  | Vẽ lại nút làm mất vị trí bàn phím; bộ đếm lấy số thẻ còn lại làm tổng; thiếu nút “Tất cả”; khi trả lời sai trang chuyển câu ngay, khi hết câu lại báo hết giờ | Đối chiếu khung 08 và 08b; thử bằng bàn phím trên Edge tới “Hoàn thành” với 14 điểm và chọn sai ở giây cuối; 385 bài thử toàn dự án đạt trên Edge, 15 bài màn 08 đạt cả trên Firefox và WebKit |  |
 
+### Đóng gói Docker cho repo nhóm (31/12/2026)
+
+| Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| GitHub Container Registry | OpenCode | Thêm một gói Docker vào repo nhóm | Dockerfile, cấu hình Nginx, danh sách tệp đóng gói, bài thử HTTP, GitHub Actions và hướng dẫn |  | Máy không có Docker. Khi thử trên Windows, PowerShell làm mất dấu nháy trong thẻ base của trang 404; chạy lệnh bằng Bash như lúc build thì giữ đúng dấu nháy. Một bài đăng ký cần thử lại. | `npm run check` đạt; `npm test` ở chế độ CI đạt 373 bài ngay và 1 bài khi thử lại. `actionlint` và `bash -n` đạt. Nginx cục bộ phục vụ đủ 24 trang, trả đúng dữ liệu mẫu và trang 404. Bước kiểm tra image Linux chạy trên GitHub Actions. |  |
+| Kiểm thử khi nộp gói Docker | OpenCode | Kiểm tra bản đóng gói sau khi đồng bộ `dev` | Thêm bước chờ trang đăng nhập tải xong trong `tests/register.spec.mjs` |  | 375/376 bài đạt; bài đăng nhập tài khoản chờ duyệt bị trống thông báo cả hai lần | Sau sửa, chạy riêng bài đó 12 lần với 4 tiến trình, không thử lại, 12/12 đạt. Giữ nguyên yêu cầu về thông báo. |  |
+
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
 - Công cụ và yêu cầu: Codex, tìm nguyên nhân và sửa các kiểm tra đỏ của PR #18.
