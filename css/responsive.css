@@ -5,32 +5,72 @@
    Co giãn riêng của từng trang viết ở cuối css/pages/<tên-trang>.css.
 
    Ba mốc: 1024px (máy tính bảng ngang) · 768px (máy tính bảng dọc) · 480px (điện thoại)
+   Riêng menu của khách thu vào nút ba vạch từ 900px, vì bốn mục và nút Đăng nhập cần chỗ hơn thanh bên.
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  :root { --sidebar: 231px; }
+  .sidebar { padding-inline: 10px; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split, .split.is-left { grid-template-columns: minmax(0, 1fr); }
+  .table th, .table td { padding: 13px 14px; }
+}
+
+@media (max-width: 900px) {
+  /* js/main.js bật/tắt thuộc tính data-menu="open" trên <body> */
+  body[data-menu="open"] { overflow: hidden; }
+
+  /* Menu của khách phủ kín màn hình, mỗi mục một dòng chữ lớn, nút Đăng nhập nằm dưới cùng */
+  .topbar:has(.topnav) .menu-toggle { display: block; order: 2; margin: 0 -10px 0 0; }
+  .topbar:has(.topnav) { gap: var(--s4); }
+  .topnav {
+    position: fixed; inset: var(--topbar) 0 0; z-index: 50;
+    flex-direction: column; gap: 0; margin: 0; padding: var(--s6) var(--gutter) var(--s5); overflow-y: auto;
+    background: var(--bg); font-family: var(--font);
+    visibility: hidden; opacity: 0; transition: opacity 0.24s, visibility 0.24s;
+  }
+  .topnav a:not(.btn) { padding: 13px 0; border-top: 1px solid var(--line); color: var(--text); font-size: clamp(1.75rem, 8vw, 2.25rem); font-weight: 620; letter-spacing: -0.04em; line-height: 1.25; }
+  .topnav a:nth-last-of-type(2) { border-bottom: 1px solid var(--line); }
+  .topnav a[aria-current="page"] { color: var(--signal); box-shadow: none; }
+  .topnav .eyebrow { display: flex; margin-bottom: var(--s4); }
+  .topnav .btn { display: flex; min-height: 52px; margin-top: auto; }
+  body[data-menu="open"] .topnav { visibility: visible; opacity: 1; }
 }
 
 @media (max-width: 768px) {
-  main { padding: var(--s5) var(--s4) var(--s7); }
-  .footer { padding: var(--s5) var(--s4); }
+  :root { --topbar: 64px; }
+  main { padding-block: 30px var(--s7); }
+  .footer { padding-block: var(--s5); }
   .grid-3, .grid-2, .form-2 { grid-template-columns: minmax(0, 1fr); }
-  .topbar { padding: 0 var(--s4); gap: var(--s3); }
+  .topbar { gap: var(--s3); }
+  .topbar-end { gap: var(--s2); }
+  .logo { font-size: 1.25rem; gap: var(--s2); }
+  .logo .icon { width: 29px; height: 29px; }
+  .menu-toggle { display: block; }
 
-  /* Menu trượt: js/main.js bật/tắt thuộc tính data-menu="open" trên <body> */
+  /* Thanh bên thành ngăn kéo trượt từ mép trái */
   .app { grid-template-columns: minmax(0, 1fr); }
-  .sidebar, .topnav {
+  .sidebar {
     position: fixed; inset: var(--topbar) auto 0 0; z-index: 50; align-self: stretch;
-    width: min(300px, 86vw); height: auto; padding: var(--s4);
-    background: var(--bg); border-right: 1px solid var(--line);
-    transform: translateX(-100%); visibility: hidden; transition: transform 0.2s, visibility 0.2s;
+    width: min(330px, 89vw); height: auto; padding: var(--s5) var(--s4);
+    transform: translateX(-101%); visibility: hidden; transition: transform 0.24s, visibility 0.24s;
   }
-  .topnav { flex-direction: column; gap: 0; }
-  .topnav a { padding: var(--s3); border-bottom: 1px solid var(--line); }
-  body[data-menu="open"] :is(.sidebar, .topnav) { transform: none; visibility: visible; }
+  body[data-menu="open"] .sidebar { transform: none; visibility: visible; }
   body[data-menu="open"] .menu-backdrop { display: block; }
-  body[data-menu="open"] { overflow: hidden; }
+
+  /* Hàng số liệu xếp thành hai cột */
+  .metrics { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) 0; }
+  .metrics > * { padding: 0 var(--s4); }
+  .metrics > :nth-child(odd) { padding-left: 0; border-left: 0; }
+
+  /* Chữ của dải nổi bật nằm đè lên hình nên hình phải tối hơn */
+  .banner { --shade: linear-gradient(90deg, #000 20%, rgb(0 0 0 / 0.66)); }
+
+  /* Trang một biểu mẫu: hình lùi ra sau tiêu đề rồi tan vào nền. Chế độ sáng thì bỏ hình cho dễ đọc */
+  .auth > * { max-width: none; }
+  .auth .page-head p:last-child { max-width: 27ch; } /* dừng trước bức tường trắng trong hình */
+  .auth::before { inset: 0 0 auto; width: auto; height: 460px; background: linear-gradient(180deg, rgb(8 8 8 / 0.55), var(--bg) 92%), url("../assets/images/luong-du-lieu.webp") 50% top / cover; }
+  :root[data-theme="light"] .auth::before { display: none; }
 
   /* Bảng thành thẻ: mỗi ô tự ghi tên cột lấy từ thuộc tính data-label */
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -38,21 +78,17 @@
   .table tr { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
   .table tbody tr:first-child { border-top: 0; }
   .table td, .table tbody th { display: flex; justify-content: space-between; gap: var(--s4); padding: 6px 0; border: 0; text-align: right; }
-  .table td::before, .table tbody th::before { content: attr(data-label); color: var(--muted); font-weight: 400; text-align: left; }
+  .table td::before, .table tbody th::before { content: attr(data-label); color: var(--muted); font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; line-height: 1.85; text-align: left; }
   .table .actions { flex-wrap: wrap; justify-content: flex-end; }
-}
-
-@media (min-width: 769px) {
-  .menu-toggle { display: none; }
 }
 
 @media (max-width: 480px) {
   .grid-4, .lanes { grid-template-columns: minmax(0, 1fr); }
-  .card { padding: var(--s4); }
   .page-head .btn, .dialog-actions .btn { flex: 1 1 100%; }
   .toolbar .field, .toolbar .field.grow { flex: 1 1 100%; }
+  .eyebrow { font-size: 0.6875rem; letter-spacing: 0.08em; }
   .topbar, .topbar-end { gap: var(--s1); }
   .topbar .btn-icon { width: 40px; }
-  .logo { gap: var(--s2); font-size: var(--fs-md); }
+  .identity b { width: 32px; height: 32px; }
   .hide-phone { display: none; }
 }

@@ -1,29 +1,11 @@
 /* Xem thử một cuộc tấn công · TASK-02 */
-.preview-simulation {
-  min-height: 180px;
-  padding: var(--s5);
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
 
-.preview-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s5);
-  padding: var(--s5);
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
+#completion-callout:not(:empty) { margin-top: var(--s5); }
 
-.preview-cta p { margin-top: var(--s1); }
-
-@media (max-width: 768px) {
-  .preview-cta { align-items: flex-start; flex-direction: column; }
-}
+/* Lời mời đăng ký: chữ bên trái, nút bên phải, hẹp quá thì nút tự xuống dòng */
+.preview-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
+.preview-cta p { margin-top: var(--s2); }
 
 @media (max-width: 480px) {
-  .preview-simulation { padding: var(--s4); }
-  .preview-cta { padding: var(--s4); }
   .preview-cta .btn { width: 100%; }
 }

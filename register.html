@@ -16,14 +16,15 @@
 <body data-role="public">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="auth" tabindex="-1">
     <div class="page-head">
       <div>
+        <p class="eyebrow">An toàn thông tin / Tài khoản</p>
         <h1>Đăng ký tài khoản</h1>
         <p>Dành cho sinh viên. Quản trị viên duyệt trước lần đăng nhập đầu tiên.</p>
       </div>
     </div>
-    <div class="narrow register-card">
+    <div class="register-card">
       <div id="register-state" aria-live="polite"></div>
       <form class="stack register-form" id="register-form" novalidate>
         <div class="field">
@@ -62,7 +63,7 @@
         </div>
         <label class="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-error"><span>Tôi chỉ dùng kiến thức trong khóa để phòng thủ.</span></label>
         <p class="field-error" id="consent-error"></p>
-        <button class="btn btn-primary" id="register-submit" type="submit">Gửi đăng ký</button>
+        <button class="btn btn-primary btn-go" id="register-submit" type="submit">Gửi đăng ký</button>
       </form>
       <p class="register-login">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
     </div>

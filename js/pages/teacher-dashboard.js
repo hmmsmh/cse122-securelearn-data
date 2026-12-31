@@ -123,11 +123,11 @@ const submittedCount = (chapterId) => new Set(classSubmissions().filter((row) =>
 
 function statCard({ label, value, note, href }) {
   const inner = `
-    <span class="stat-label">${escapeHtml(label)}</span>
     <span class="stat-value">${escapeHtml(value)}</span>
+    <span class="stat-label">${escapeHtml(label)}</span>
     <span class="stat-note">${escapeHtml(note)}</span>`;
   // Ô có trang chi tiết thì là liên kết; ô không có thì để nguyên khối chữ.
-  return href ? `<a class="stat card" href="${href}">${inner}</a>` : `<div class="stat card">${inner}</div>`;
+  return href ? `<a class="stat" href="${href}">${inner}</a>` : `<div class="stat">${inner}</div>`;
 }
 
 function renderStats() {

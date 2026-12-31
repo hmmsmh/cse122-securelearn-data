@@ -103,6 +103,23 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 - Bổ sung lưu nháp theo người dùng/chương, kiểm tra ô cảm nhận, tạo bài nộp và thông báo giảng viên, hủy bài chưa chấm, hiển thị trạng thái/điểm. Giữ nguyên cơ chế tiến độ từng câu. Bổ sung kiểm thử hồi quy nộp, khôi phục nháp và hủy/nộp lại; sửa tràn địa chỉ người gửi ở 360px.
 - Dùng lại ba tệp kiểm thử đầu-cuối và hàm hỗ trợ đã có trên nhánh TASK-07 của Huy để kiểm tra bản sửa; không thay đổi nhánh của Huy. Sau sửa, Chromium 158.0.8127.0 đạt 362/362 (4 worker, 3,4 phút), cả ba luồng đầu-cuối đều đạt. Chưa điền thay phần tự khai, OBS hay kết quả đa trình duyệt chưa có.
 
+### Đổi giao diện theo trang mẫu của Hải Anh (31/12/2026)
+
+- Công cụ: Claude Code. Yêu cầu của Huy: “Bạn hãy tìm lại repo bài tập lớn mẫu của banhmimohanh rồi sửa lại phần giao diện cho giống (hoặc có thể đẹp hơn).”
+- Lấy từ [trang mẫu](https://banhmimohanh.github.io/Baitaplon_demo/): bảng màu đen, đỏ, trắng; dấu hiệu bốn mũi tên; phần mở đầu cao hết màn hình; menu, thanh bên, dòng dẫn nhỏ trên tiêu đề; hàng số liệu ngăn bằng vạch đứng; dải tiến độ.
+- Không lấy video nền của trang mẫu vì chưa rõ nguồn và quyền sử dụng. Thay bằng hình tự vẽ bằng canvas trong `js/modules/data-stream.js`: vạch đỏ là cuộc tấn công, bức tường trắng là phòng thủ. Có nút dừng, và đứng yên khi bật giảm chuyển động.
+- AI sinh ra: toàn bộ CSS và HTML của lần đổi này; `data-stream.js`; phần vẽ đường nối trong `attack-sim.js`; phần xem lại từng câu trước khi nộp ở màn 06; phần trăm học phần ở màn 04; `tests/giao-dien.spec.mjs`. Hải Anh và Bách chưa đọc lại phần đổi trong tệp của mình.
+
+| Lỗi gặp phải | Nguyên nhân | Đã sửa |
+| --- | --- | --- |
+| Mô phỏng: bước đi ngược không có mũi tên, bước đi xa thì mũi tên chạy xuyên qua ô ở giữa | Mã cũ ẩn bước đi ngược nếu nó nằm chung đoạn với một bước đi xuôi, và luôn nối thẳng bước đi xuôi | Hai loại bước này đi đường vòng bên ngoài các ô, chỉ hiện khi đang xem tới. Có bài thử cho đủ bốn mô phỏng |
+| Cả bộ icon biến mất | Chú thích trong `sprite.svg` có hai dấu gạch liền nhau, tệp XML hỏng mà Console không báo | Sửa chú thích, thêm bài thử đọc tệp icon |
+| Màn 06: chọn đáp án bằng phím mũi tên thì mất chỗ đang đứng | Mỗi lần chọn lại vẽ lại cả khối đáp án | Chỉ mở khóa nút “Chốt đáp án”, không vẽ lại |
+| Vạch kẻ của bảng ở màn 15, 16 lệch 1px | `display: flex` đặt thẳng lên ô bảng | Bọc nhóm nút trong một `<div>` |
+| Nền trang chủ làm máy bận trên màn hình độ phân giải cao | Vẽ đủ gấp đôi số điểm ảnh | Giảm còn 1,5 lần, nhẹ đi khoảng 40% |
+
+Kiểm chứng: 369 bài thử trên máy và trên [năm môi trường của GitHub Actions](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52911791523), 1.821 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi; xem ảnh cả 24 màn ở máy tính và điện thoại, nền tối và sáng. Chưa thử điện thoại thật và trình đọc màn hình.
+
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
 Đối chiếu ngày 28/12/2026 cho phần của Huy, 27/12/2026 cho hai người còn lại. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.

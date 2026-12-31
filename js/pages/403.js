@@ -61,7 +61,7 @@ function renderActions(user) {
   actionBox.replaceChildren();
 
   const main = document.createElement('a');
-  main.className = 'btn btn-primary';
+  main.className = 'btn btn-primary btn-go';
   main.href = user ? url(HOME[user.role]) : url('login.html');
   main.textContent = user ? 'Về bảng điều khiển của tôi' : 'Đăng nhập';
   actionBox.append(main);

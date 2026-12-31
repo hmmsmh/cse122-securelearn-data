@@ -251,8 +251,8 @@ Ba màn người chưa đăng nhập nhìn thấy đầu tiên. Dựng HTML ng�
 
 **Giao diện**
 
-1. Khối mở đầu hai cột. Trái: h1, câu dẫn, nút chính “Xem thử mô phỏng” (visitor-attack-preview) và nút phụ “Đăng ký học” (register). Đã đăng nhập thì nút phụ thành “Vào học”, trỏ tới HOME[role].
-2. Phải: khối demo “Ô đăng nhập của một trang web” có công tắc Phòng thủ, ô Tên đăng nhập gõ được thật, khung “Máy đang thấy” và một .callout kết luận.
+1. Khối mở đầu cao hết màn hình, nền là luồng dữ liệu vẽ bằng `js/modules/data-stream.js`: h1, câu dẫn, nút chính “Xem thử mô phỏng” (visitor-attack-preview) và nút phụ “Đăng ký học” (register). Đã đăng nhập thì nút phụ thành “Vào học”, trỏ tới HOME[role]. Đáy khối có ba con số đếm từ dữ liệu và nút “Dừng nền”.
+2. Khối “Thử ngay”: trái là lời dẫn, phải là demo “Ô đăng nhập của một trang web” có công tắc Phòng thủ, ô Tên đăng nhập gõ được thật, khung “Máy đang thấy” và một .callout kết luận.
 3. “Ba phần thực hành”: ba cột ngăn bằng đường kẻ, mỗi cột có icon, tên, một câu mô tả, số lượng đếm từ dữ liệu.
 4. “Khóa An toàn thông tin”: mỗi chương một dòng gồm số thứ tự, tên, tóm tắt, liên kết tới phần thực hành hợp với chapters.module.
 5. Khối cuối mời góp ý chủ đề, rồi `<footer class="footer">`.
@@ -421,7 +421,7 @@ Hai màn vào hệ thống và màn ôn tập phòng thủ của sinh viên.
 
 **Giao diện**
 
-1. Cột hẹp .narrow ở giữa trang: tiêu đề, ô Email, ô Mật khẩu có nút con mắt để hiện hoặc ẩn, nút chính “Đăng nhập”, liên kết “Quên mật khẩu?” cùng hàng.
+1. Khung `.auth`: form ở bên trái, hình luồng dữ liệu ở bên phải. Từ trên xuống: tiêu đề, ô Email, ô Mật khẩu có nút con mắt để hiện hoặc ẩn, nút chính “Đăng nhập”, liên kết “Quên mật khẩu?” cùng hàng.
 2. Khối “Vào nhanh để xem thử” giữ lại ba nút data-demo đang có, đặt dưới form.
 3. Dòng cuối “Chưa có tài khoản? Đăng ký”.
 4. Trạng thái tạm khóa xem ảnh 17b: .callout đỏ đếm ngược, nút Đăng nhập bị khóa.
@@ -473,7 +473,7 @@ Hai màn vào hệ thống và màn ôn tập phòng thủ của sinh viên.
 
 **Giao diện**
 
-1. Cột hẹp .narrow: Họ và tên, Email, Lớp (select), Mật khẩu có nút hiện ẩn, thước đo độ mạnh kèm danh sách tiêu chí, Nhập lại mật khẩu, ô đồng ý “Tôi chỉ dùng kiến thức trong khóa để phòng thủ.”, nút “Gửi đăng ký”.
+1. Khung `.auth` như màn 17: Họ và tên, Email, Lớp (select), Mật khẩu có nút hiện ẩn, thước đo độ mạnh kèm danh sách tiêu chí, Nhập lại mật khẩu, ô đồng ý “Tôi chỉ dùng kiến thức trong khóa để phòng thủ.”, nút “Gửi đăng ký”.
 2. Dòng cuối “Đã có tài khoản? Đăng nhập”.
 3. Gửi xong: thay cả form bằng .callout vàng báo tài khoản đang chờ duyệt và nút về trang đăng nhập.
 

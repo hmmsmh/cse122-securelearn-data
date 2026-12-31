@@ -153,7 +153,7 @@ Bảng điều khiển của sinh viên và sáu bài thực hành mã hóa, xá
 
 **Giao diện**
 
-1. Trên cùng: “Việc nên làm tiếp”, một dòng gồm tên việc, câu giải thích và nút chính.
+1. Trên cùng: dải `.banner` có phần trăm hoàn thành học phần, thanh tiến độ và “Việc nên làm tiếp” gồm tên việc, câu giải thích, nút chính.
 2. Cột trái, khối “Bài đã nộp”: chip Tất cả, Đang chờ, Đã chấm; bảng có cột Bài nhận thức, Nộp lúc, Điểm, Trạng thái, Nhận xét.
 3. Cột trái, khối “Bài giảng”: chip Tất cả, Chưa học, Đã học; danh sách nhóm theo chương, mỗi bài có số phút, “đã học” và nút Đọc hoặc Đọc lại.
 4. Cột phải: “Tiến độ của bạn” với bốn thanh .progress: Bài giảng, Mô phỏng tấn công, Bài nhận thức đạt, Phòng thí nghiệm.
@@ -468,7 +468,7 @@ Màn chấm bài của giảng viên và hai màn dùng chung về tài khoản.
 
 **Giao diện**
 
-1. Cột hẹp .narrow, thanh ba bước ở trên: Email, Mã xác nhận, Mật khẩu mới.
+1. Khung `.auth` như màn 17, thanh ba bước ở trên: Email, Mã xác nhận, Mật khẩu mới.
 2. Bước 2 (ảnh 19): ô mã 6 số, dòng “Mã hết hạn sau 01:42”, .callout “Bản demo: mã của bạn là …” nói rõ hệ thống thật chỉ gửi qua email, nút “Gửi lại mã”.
 3. Bước 3: mật khẩu mới có thước đo, nhập lại. Xong thì hiện .callout xanh và nút “Đăng nhập”.
 
