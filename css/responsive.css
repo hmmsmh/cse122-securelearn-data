@@ -63,14 +63,14 @@
   .metrics > * { padding: 0 var(--s4); }
   .metrics > :nth-child(odd) { padding-left: 0; border-left: 0; }
 
-  /* Chữ của dải nổi bật nằm đè lên hình nên hình phải tối hơn */
-  .banner { --shade: linear-gradient(90deg, #000 20%, rgb(0 0 0 / 0.66)); }
+  /* Chữ của dải nổi bật nằm đè lên hình nên lớp phủ phải dày hơn */
+  .banner { --shade: linear-gradient(90deg, var(--art-bg) 20%, color-mix(in srgb, var(--art-bg) 66%, transparent)); }
 
-  /* Trang một biểu mẫu: hình lùi ra sau tiêu đề rồi tan vào nền. Chế độ sáng thì bỏ hình cho dễ đọc */
+  /* Trang một biểu mẫu: hình lùi ra sau tiêu đề rồi tan vào nền */
   .auth > * { max-width: none; }
   .auth .page-head p:last-child { max-width: 27ch; } /* dừng trước bức tường trắng trong hình */
-  .auth::before { inset: 0 0 auto; width: auto; height: 460px; background: linear-gradient(180deg, rgb(8 8 8 / 0.55), var(--bg) 92%), url("../assets/images/luong-du-lieu.webp") 50% top / cover; }
-  :root[data-theme="light"] .auth::before { display: none; }
+  .auth::before { --veil: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), var(--bg) 92%); inset: 0 0 auto; width: auto; height: 460px; background: var(--veil), url("../assets/images/luong-du-lieu.webp") 50% top / cover; }
+  :root[data-theme="light"] .auth::before { background-image: var(--veil), url("../assets/images/luong-du-lieu-sang.webp"); }
 
   /* Bảng thành thẻ: mỗi ô tự ghi tên cột lấy từ thuộc tính data-label */
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
