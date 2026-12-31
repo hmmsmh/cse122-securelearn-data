@@ -93,7 +93,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root[data-theme="light"] {
+/* .is-light: vùng luôn sáng dù trang đang ở chế độ tối, ví dụ khung thư giả lập ở màn 06 */
+:root[data-theme="light"], .is-light {
   color-scheme: light;
   --bg: #f5f5f3;
   --panel: #ffffff;
@@ -118,6 +119,7 @@
 }
 /* Đặt lại màu chữ tại chỗ, vì chữ thừa hưởng màu đã tính xong của trang chứ không thừa hưởng biến */
 .is-dark { background: var(--bg); color: var(--body); }
+.is-light { background: var(--panel); color: var(--text); }
 
 /* 3. NỀN TẢNG ============================================================= */
 *, *::before, *::after { box-sizing: border-box; }
