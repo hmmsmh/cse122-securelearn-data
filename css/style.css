@@ -9,6 +9,7 @@
      3. Nền tảng         7. Thẻ, số liệu      11. Trạng thái tải / rỗng / lỗi
      4. Bố cục           8. Nhãn, làn đỏ–xanh 12. Hộp thoại, thông báo nổi
                                               13. Trang một biểu mẫu, trang báo lỗi
+                                              14. Đổi tối / sáng
 
    Ba quy ước cần nhớ
      - Đỏ = tấn công / nguy hiểm, xanh lá = phòng thủ / an toàn, vàng = chờ / nghi ngờ.
@@ -27,12 +28,12 @@
 
 /* 2. TOKEN ================================================================ */
 
-/* .is-dark: vùng luôn tối dù trang đang ở chế độ sáng, ví dụ phần mở đầu trang chủ */
-:root, .is-dark {
+:root {
   color-scheme: dark;
 
   /* Nền và chữ */
   --bg: #080808;
+  --art-bg: #000000; /* nền của hình luồng dữ liệu, js/modules/data-stream.js cũng đọc biến này */
   --panel: #101010;
   --raised: #171717;
   --field: #090909;
@@ -97,6 +98,7 @@
 :root[data-theme="light"], .is-light {
   color-scheme: light;
   --bg: #f5f5f3;
+  --art-bg: #f5f5f3;
   --panel: #ffffff;
   --raised: #eeeeec;
   --field: #ffffff;
@@ -118,7 +120,6 @@
   --wait-line: #dcc083;
 }
 /* Đặt lại màu chữ tại chỗ, vì chữ thừa hưởng màu đã tính xong của trang chứ không thừa hưởng biến */
-.is-dark { background: var(--bg); color: var(--body); }
 .is-light { background: var(--panel); color: var(--text); }
 
 /* 3. NỀN TẢNG ============================================================= */
@@ -324,13 +325,14 @@ textarea.input { min-height: 112px; resize: vertical; }
 .metrics > * { padding: 0 var(--s5); border-left: 1px solid var(--line); }
 .metrics > :first-child { padding-left: 0; border-left: 0; }
 
-/* Dải nổi bật có hình luồng dữ liệu bên phải. Luôn tối, kể cả ở chế độ sáng */
+/* Dải nổi bật có hình luồng dữ liệu bên phải. Hình có hai bản, tối và sáng */
 .banner {
-  --shade: linear-gradient(90deg, #000 34%, transparent 88%); /* lớp tối phủ lên hình để đọc được chữ */
+  --shade: linear-gradient(90deg, var(--art-bg) 34%, transparent 88%); /* lớp phủ lên hình để đọc được chữ */
   padding: clamp(22px, 2.6vw, 38px);
-  background: var(--shade), #000 url("../assets/images/luong-du-lieu.webp") right 24% / cover;
+  background: var(--shade), var(--art-bg) url("../assets/images/luong-du-lieu.webp") right 24% / cover;
   border: 1px solid var(--line);
 }
+:root[data-theme="light"] .banner { background-image: var(--shade), url("../assets/images/luong-du-lieu-sang.webp"); }
 
 /* 8. NHÃN VÀ LÀN ĐỎ–XANH ================================================== */
 .tone-attack { --tone: var(--attack); color: var(--attack); background: var(--attack-soft); border-color: var(--attack-line); }
@@ -454,7 +456,7 @@ textarea.input { min-height: 112px; resize: vertical; }
   content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1; width: min(56%, 100% - var(--edge) - 580px);
   background: linear-gradient(90deg, var(--bg), transparent 34%), url("../assets/images/luong-du-lieu.webp") right top / cover;
 }
-:root[data-theme="light"] .auth::before { background: url("../assets/images/luong-du-lieu.webp") right top / cover; }
+:root[data-theme="light"] .auth::before { background-image: linear-gradient(90deg, var(--bg), transparent 34%), url("../assets/images/luong-du-lieu-sang.webp"); }
 
 .error-page { display: grid; gap: var(--s4); }
 .error-page h1 { font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.625rem); }
@@ -468,3 +470,10 @@ textarea.input { min-height: 112px; resize: vertical; }
 }
 [data-motion="reduce"] { scroll-behavior: auto; }
 [data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+
+/* 14. ĐỔI TỐI / SÁNG ======================================================
+   Trình duyệt chụp trang cũ (old) và trang mới (new) rồi chồng lên nhau. js/main.js mở dần
+   một vòng tròn trên lớp new, tâm nằm ở nút đổi màu. Ở đây chỉ tắt kiểu mờ dần có sẵn. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition { pointer-events: none; } /* đang loang vẫn bấm được trang */
+[data-theme-switching] *, [data-theme-switching] *::before, [data-theme-switching] *::after { transition: none !important; } /* nút và viền đổi màu ngay, không thì trong vòng tròn còn sót màu cũ */

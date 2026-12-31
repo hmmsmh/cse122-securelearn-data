@@ -36,6 +36,57 @@ test('trang chủ: nền chuyển động dừng được, giảm chuyển độ
   expect(await picture(), 'Đã chọn giảm chuyển động').toBe(still);
 });
 
+/** Độ sáng 0 đến 255 của góc trên bên trái hình nền trang chủ, chỗ không có nét vẽ nào. */
+const artBrightness = (page) => page.locator('#hero-art').evaluate((canvas) => canvas.getContext('2d').getImageData(2, 2, 1, 1).data[0]);
+
+test('trang chủ: bấm nút đổi màu thì cả phần mở đầu sáng theo, bấm lại thì tối, bấm thật nhanh vẫn đúng', async ({ open }) => {
+  const page = await open('index.html');
+  const button = page.locator('[data-theme-toggle]');
+  const title = page.locator('#home-title');
+  expect(await artBrightness(page)).toBe(0);
+
+  await button.click();
+  await expect.poll(() => artBrightness(page), 'Hình nền phải vẽ lại bằng màu sáng').toBeGreaterThan(230);
+  await expect(title).toHaveCSS('color', 'rgb(18, 18, 18)');
+
+  await button.click();
+  await expect.poll(() => artBrightness(page)).toBe(0);
+  await expect(title).toHaveCSS('color', 'rgb(247, 247, 247)');
+
+  await button.evaluate((element) => { for (let i = 0; i < 3; i += 1) element.click(); });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme-switching');
+  expect(await page.evaluate(() => localStorage.getItem('securelearn.theme'))).toBe('light');
+});
+
+test('đổi màu: loang từ giữa nút ra, đã chọn giảm chuyển động thì đổi ngay', async ({ open }) => {
+  const page = await open('settings.html', 'student');
+  const button = page.locator('[data-theme-toggle]');
+  await page.evaluate(() => {
+    window.spreads = []; // ghi lại mọi lần trang mở vòng tròn
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function animate(frames, options) {
+      if (options.pseudoElement) window.spreads.push(frames.clipPath[0]);
+      return original.call(this, frames, options);
+    };
+  });
+  const box = await button.boundingBox();
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  if (await page.evaluate(() => 'startViewTransition' in document)) {
+    await expect.poll(() => page.evaluate(() => window.spreads.length)).toBe(1);
+    const [x, y] = (await page.evaluate(() => window.spreads[0])).match(/at (.+)px (.+)px/).slice(1).map(Number);
+    expect(Math.abs(x - (box.x + box.width / 2))).toBeLessThan(1);
+    expect(Math.abs(y - (box.y + box.height / 2))).toBeLessThan(1);
+  }
+
+  await page.evaluate(() => { document.documentElement.dataset.motion = 'reduce'; window.spreads = []; });
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => window.spreads)).toEqual([]);
+});
+
 test('trang của khách trên điện thoại: menu mở đủ liên kết, Esc thì đóng và trả con trỏ về nút', async ({ open }) => {
   const page = await open('index.html', undefined, { width: 390 });
   await page.getByRole('button', { name: 'Mở menu' }).press('Enter');
