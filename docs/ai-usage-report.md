@@ -126,7 +126,7 @@ Sửa tiếp trong ngày: Huy gửi ảnh chụp trang chủ và báo “trang h
 - AI đã sửa: bỏ `is-dark`; hình luồng dữ liệu lấy màu từ biến `--art-bg`, `--text`, `--signal` và vẽ lại khi đổi chế độ; thêm ảnh tĩnh bản sáng `luong-du-lieu-sang.webp`, xuất từ chính canvas đó.
 - AI đã thêm: hàm `spreadTheme()` trong `js/main.js` mở vòng tròn màu mới từ giữa nút bằng View Transitions có sẵn của trình duyệt. Trình duyệt chưa hỗ trợ hoặc người dùng chọn giảm chuyển động thì đổi màu ngay.
 - Lỗi của bản đầu: bấm nút ba lần liền làm trang sập trên Chrome và Edge của GitHub Actions, máy của agent không gặp. Đã sửa: lượt loang trước chưa xong thì đổi màu ngay, không mở lượt mới.
-- Hai bài thử mới trong `tests/giao-dien.spec.mjs`. Hải Anh và Bách chưa đọc lại phần đổi trong tệp của mình.
+- Hai bài thử mới trong `tests/giao-dien.spec.mjs`. Chạy lại trên [năm môi trường](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52963585883): 1.841 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi. Hải Anh và Bách chưa đọc lại phần đổi trong tệp của mình.
 
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
