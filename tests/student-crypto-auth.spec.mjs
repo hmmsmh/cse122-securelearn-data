@@ -108,3 +108,31 @@ test('chuyển tab bằng phím mũi tên, ?lab=7 đã đóng thì báo rồi m�
   await expect(closed.locator('#lab-notice .tone-wait')).toBeVisible();
   await expect(closed.locator('#panel-caesar')).toBeVisible();
 });
+
+test('chép bản mã Caesar: luôn chép bản mã, không chép bản rõ hay câu nhắc', async ({ open }) => {
+  const page = await open('pages/student/student-crypto-auth.html?lab=caesar', 'student');
+  // Mỗi trình duyệt xin quyền clipboard một kiểu, nên thay bằng bản giả để xem trang chép chữ gì
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.copied = text; } } }));
+  const copy = page.getByRole('button', { name: 'Chép bản mã' });
+  const copied = () => page.evaluate(() => window.copied);
+  await page.locator('#caesar-text').fill('ABC XYZ');
+  await copy.click();
+  await expect.poll(copied).toBe('DEF ABC');
+
+  await page.evaluate(() => (window.copied = null));
+  await page.locator('#caesar-decrypt').click();
+  await expect(page.locator('#caesar-output')).toHaveText('ABC XYZ');
+  await copy.click();
+  await expect.poll(copied).toBe('DEF ABC');
+
+  await page.evaluate(() => (window.copied = null));
+  await page.locator('#caesar-text').fill('');
+  await copy.click();
+  await expect(page.locator('.toast').last()).toHaveText('Chưa có bản mã để chép.');
+  expect(await copied()).toBeNull();
+
+  await page.locator('#caesar-text').fill('ABC');
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })); // như khi mở bằng http
+  await copy.click();
+  await expect(page.locator('.toast').last()).toContainText('Không chép được bản mã');
+});

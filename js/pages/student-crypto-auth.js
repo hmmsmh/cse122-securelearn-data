@@ -74,6 +74,16 @@ $('#caesar-decrypt').addEventListener('click', () => {
   isDecrypted = !isDecrypted;
   drawCaesar();
 });
+$('#caesar-copy').addEventListener('click', async () => {
+  const cipher = shiftText(toPlainText($('#caesar-text').value), Number($('#caesar-shift').value));
+  if (!cipher.trim()) return toast('Chưa có bản mã để chép.', 'wait');
+  try {
+    await navigator.clipboard.writeText(cipher);
+    toast('Đã chép bản mã.');
+  } catch {
+    toast('Không chép được bản mã. Hãy kiểm tra quyền clipboard hoặc HTTPS/localhost.', 'attack');
+  }
+});
 $('#caesar-more').addEventListener('click', () => {
   showAllKeys = !showAllKeys;
   drawCaesar();

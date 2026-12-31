@@ -43,3 +43,8 @@ label.chip:has([aria-invalid="true"]) { border-color: var(--attack); }
   .block-head { flex-wrap: wrap; justify-content: flex-end; } /* ba nút xuống hàng dưới, nhường chỗ cho ô chọn loại khối */
   .block-head .input { flex-basis: calc(100% - 40px); margin-right: 0; }
 }
+
+/* Năm ô lọc nằm vừa một hàng trên máy tính, để mặc định 200px thì ô cuối rớt xuống dòng */
+@media (min-width: 1200px) {
+  #filters .field:not(.grow) { flex-basis: 160px; }
+}
