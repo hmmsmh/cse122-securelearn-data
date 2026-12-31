@@ -11,5 +11,7 @@
 .noti-dot.is-unread { border-color: var(--brand); background: var(--brand); }
 
 @media (max-width: 480px) {
-  .noti { column-gap: var(--s3); } /* nhường chỗ cho chữ */
+  /* Nút xuống dưới chữ để tiêu đề không bị ép thành nhiều dòng */
+  .noti { gap: var(--s3); }
+  .noti .cluster { grid-column: 2; }
 }

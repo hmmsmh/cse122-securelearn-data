@@ -8,7 +8,7 @@ Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuâ
 
 ![Ảnh chụp giao diện thật của màn Attack Simulation](docs/screens/05-student-attack-sim.jpg)
 
-*Ảnh chụp màn Attack Simulation trên máy tính. Xem thêm [ảnh điện thoại](docs/screens/05-student-attack-sim-mobile.jpg) và [chuỗi nghiệm thu](docs/screen-list.md#chuỗi-nghiệm-thu).*
+*Ảnh chụp màn Attack Simulation trên máy tính. Kiểu giao diện và dấu hiệu bốn mũi tên phát triển từ [trang mẫu](https://banhmimohanh.github.io/Baitaplon_demo/) của Đinh Hải Anh. Xem thêm [ảnh điện thoại](docs/screens/05-student-attack-sim-mobile.jpg) và [chuỗi nghiệm thu](docs/screen-list.md#chuỗi-nghiệm-thu).*
 
 ## Chạy trên máy
 
@@ -79,7 +79,7 @@ Thêm tham số vào địa chỉ của các màn có trạng thái tương ứn
 │   ├── modules/                  attack-sim, awareness, auth, validate, ui, …
 │   └── pages/                    mỗi trang một tệp
 ├── db.json                       14 thực thể dữ liệu mẫu
-├── assets/                       icons, fonts, data
+├── assets/                       icons, fonts, images, data
 ├── design/                       figma-link.txt, mockups
 ├── tests/                        bài thử tự động: mở từng trang bằng trình duyệt thật
 ├── scripts/                      kiểm tra, nộp việc, tiến độ, phát hành, đồng bộ Trello

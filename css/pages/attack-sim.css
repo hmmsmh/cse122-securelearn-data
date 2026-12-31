@@ -1,155 +1,73 @@
-/* Khung mô phỏng tấn công. Token riêng giúp hai chế độ sáng/tối cùng một bố cục. */
+/* Khung mô phỏng tấn công do js/modules/attack-sim.js vẽ, dùng ở màn 02, màn 05 và hộp xem thử của màn 10.
+   Màu lấy thẳng từ css/style.css, nên cả ba nơi và hai chế độ sáng, tối luôn giống nhau. */
 
-body[data-feature="attack-sim"] {
-  --sim-surface: #141417;
-  --sim-surface-muted: #0d0d10;
-  --sim-node-bg: #18181b;
-  --sim-border: #27272a;
-  --sim-text: #f4f4f5;
-  --sim-text-muted: #a1a1aa;
-  --sim-readable-muted: #a1a1aa;
-  --sim-attack: #f87171;
-  --sim-readable-attack: #f87171;
-  --sim-attack-bg: rgb(239 68 68 / 14%);
-  --sim-attack-border: rgb(248 113 113 / 55%);
-  --sim-defense: #4ade80;
-  --sim-readable-defense: #4ade80;
-  --sim-defense-bg: rgb(34 197 94 / 14%);
-  --sim-defense-border: rgb(74 222 128 / 55%);
-  --sim-shadow: 0 4px 18px rgb(0 0 0 / 45%);
-  --sim-radius-card: 0;
-  --sim-radius-inner: 0;
-  --sim-radius-control: 0;
-  --sim-radius-pill: 999px;
-}
+/* Khung có lưới chấm mờ dần xuống dưới, như giấy vẽ sơ đồ */
+.sim { position: relative; isolation: isolate; min-width: 0; padding: var(--pad); background: var(--panel); border: 1px solid var(--line); }
+.sim::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.14; background: radial-gradient(var(--muted) 0.8px, transparent 1px) 0 0 / 18px 18px; mask-image: linear-gradient(#000, transparent 70%); }
+.sim:empty { display: none; }
 
-:root[data-theme="light"] body[data-feature="attack-sim"] {
-  --sim-surface: #fff;
-  --sim-surface-muted: #f8fafc;
-  --sim-node-bg: #fff;
-  --sim-border: #e2e8f0;
-  --sim-text: #0f172a;
-  --sim-text-muted: #64748b;
-  --sim-readable-muted: #475569;
-  --sim-attack: #dc2626;
-  --sim-readable-attack: #991b1b;
-  --sim-attack-bg: #fef2f2;
-  --sim-attack-border: #fca5a5;
-  --sim-defense: #16a34a;
-  --sim-readable-defense: #166534;
-  --sim-defense-bg: #f0fdf4;
-  --sim-defense-border: #86efac;
-  --sim-shadow: 0 2px 10px rgb(15 23 42 / 6%);
-}
+.sim-head .eyebrow { margin-bottom: var(--s2); }
 
-.sim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); margin-bottom: var(--s3); }
-.sim-head h2 { min-width: 0; color: var(--sim-text); font-size: var(--fs-xl); }
-.sim-head .icon { width: 20px; height: 20px; }
-.sim-stepper { display: grid; grid-template-columns: repeat(var(--step-count, 5), minmax(0, 1fr)); gap: var(--s2); width: min(240px, 100%); }
-.sim-stepper span { height: 6px; border-radius: var(--sim-radius-pill); background: var(--sim-border); transition: background-color 0.25s ease; }
-.sim-stepper span.is-done, .sim-stepper span.is-current { background: var(--sim-attack); }
+/* Dãy bước vừa là thanh tiến độ, vừa bấm được: vạch đỏ là đoạn đã đi */
+.sim-controls { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.sim-controls .steps { flex: 1 1 100%; gap: 0; }
+.sim-controls .step-dot { flex: 1; height: 38px; padding: 0; background: none; border: 0; border-top: 3px solid var(--line); text-align: left; transition: border-color 0.25s, color 0.17s; }
+.sim-controls .step-dot:hover:not(:disabled) { color: var(--text); }
+.sim-controls .step-dot.is-done { border-color: var(--signal); }
+.sim-controls .step-dot[aria-current="step"] { border-color: var(--signal); color: var(--text); font-weight: 600; }
+.sim-controls .step-dot:disabled { cursor: not-allowed; }
+.sim-controls [data-sim-play] { margin-left: auto; }
 
-.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
-.sim-controls .btn, .sim-controls .step-dot { border-radius: var(--sim-radius-control); }
-.sim-controls .steps { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: center; gap: var(--s2); min-width: 180px; }
-.sim-controls .step-dot { flex: none; }
+/* Sơ đồ: ô nào, đường nào đang có dữ liệu đi qua thì đỏ; bị chặn thì xanh */
+.sim-diagram { position: relative; padding: 62px 0 var(--s6); } /* chừa phía trên cho đường vòng */
+.sim-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sim-nodes { position: relative; display: grid; grid-template-columns: repeat(var(--node-count, 4), minmax(0, min(72% / var(--node-count, 4), 176px))); justify-content: space-between; }
+.sim-node { display: grid; justify-items: center; align-content: center; gap: var(--s3); min-height: 118px; padding: var(--s4) var(--s2); background: var(--raised); border: 1px solid var(--line); color: var(--body); font-size: 0.9375rem; line-height: 1.35; text-align: center; transition: border-color 0.25s, background-color 0.25s; }
+.sim-node .icon { width: 30px; height: 30px; color: var(--muted); transition: color 0.25s; }
+.sim-node span { max-width: 100%; overflow-wrap: anywhere; }
+.sim-node.is-past .icon, .sim-node.is-active .icon { color: var(--signal); }
+.sim-node.is-active { border-color: var(--signal); background: var(--attack-soft); color: var(--text); }
+.sim-node.is-active.is-blocked { border-color: var(--defense); background: var(--defense-soft); }
+.sim-node.is-active.is-blocked .icon { color: var(--defense); }
 
-.sim-diagram { position: relative; min-height: 300px; padding: var(--s6); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-card); background: var(--sim-surface-muted); box-shadow: var(--sim-shadow); overflow: hidden; }
-.sim-connections { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.sim-connector.is-future { color: var(--sim-text-muted); }
-.sim-connector.is-passed { color: var(--sim-attack-border); }
-.sim-connector.is-current { color: var(--sim-attack); }
-.sim-connector.is-current.is-blocked { color: var(--sim-defense); }
+.sim-connection { fill: none; stroke: currentColor; stroke-width: 2; }
 .sim-arrow { fill: currentColor; }
-.sim-connection { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
-.sim-connector.is-future .sim-connection { stroke-dasharray: 8 7; }
-.sim-connector.is-current .sim-connection { stroke-width: 4; }
-.sim-packet { fill: var(--sim-attack); stroke: var(--sim-surface); stroke-width: 2; }
-.sim-packet.is-blocked { fill: var(--sim-defense); }
-.sim-barrier-clearance { stroke: var(--sim-surface-muted); stroke-width: 12; }
-.sim-barrier { stroke: var(--sim-defense); stroke-linecap: round; stroke-width: 4; }
-.sim-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--node-count, 4), minmax(0, 1fr)); align-items: center; gap: var(--s6); min-height: 240px; }
-.sim-node { display: grid; justify-items: center; align-content: center; gap: var(--s3); min-width: 0; min-height: 126px; padding: var(--s5) var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); background: var(--sim-node-bg); color: var(--sim-text-muted); text-align: center; transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
-.sim-node.is-past { border-color: var(--sim-attack-border); color: var(--sim-text); }
-.sim-node.is-active { border-color: var(--sim-attack); background: var(--sim-attack-bg); color: var(--sim-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sim-attack) 18%, transparent); }
-.sim-node.is-active.is-blocked { border-color: var(--sim-defense); background: var(--sim-defense-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sim-defense) 18%, transparent); }
-.sim-node .icon { width: 36px; height: 36px; color: currentColor; }
-.sim-node span { overflow-wrap: anywhere; }
-.sim-shield { position: absolute; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--sim-defense-border); border-radius: var(--sim-radius-pill); background: var(--sim-defense-bg); color: var(--sim-defense); opacity: 0; transform: scale(0.7); pointer-events: none; }
-.sim-shield.is-visible { opacity: 1; transform: scale(1); transition: opacity 0.2s ease, transform 0.2s ease; }
+.sim-connector.is-future { color: var(--line-strong); }
+.sim-connector.is-future .sim-connection { stroke-dasharray: 4 6; }
+.sim-connector.is-passed, .sim-connector.is-current { color: var(--signal); }
+.sim-connector.is-current .sim-connection { stroke-width: 4; stroke-dasharray: 12 5; animation: sim-flow 0.9s linear infinite; }
+.sim-connector.is-current.is-blocked { color: var(--defense); }
+.sim-connector.is-current.is-blocked .sim-connection { animation: none; }
+.sim-packet { fill: var(--signal); stroke: var(--panel); stroke-width: 2; }
+.sim-packet.is-blocked { fill: var(--defense); }
+.sim-barrier { stroke: var(--defense); stroke-width: 4; }
+.sim-shield { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; background: var(--defense-soft); border: 1px solid var(--defense); color: var(--defense); pointer-events: none; }
 .sim-shield .icon { width: 18px; height: 18px; }
 
-.sim-machine { display: grid; gap: var(--s2); margin-top: var(--s4); }
-.sim-machine .label { color: var(--sim-readable-muted); }
-.sim-machine .code, .lanes .lane { border-radius: var(--sim-radius-inner); box-shadow: var(--sim-shadow); }
-.sim-terminal { position: relative; overflow: hidden; background: var(--sim-surface); border-color: var(--sim-border); color: var(--sim-text); border-radius: var(--sim-radius-control) !important; }
-.sim-terminal::after { content: '|'; display: inline-block; margin-left: var(--s1); color: var(--sim-attack); animation: none; }
-.sim-terminal-badge { display: inline-block; margin-left: var(--s2); padding: 2px 6px; border: 1px solid var(--sim-defense-border); border-radius: var(--sim-radius-pill); color: var(--sim-defense); background: var(--sim-defense-bg); font-family: var(--mono); font-size: var(--fs-sm); }
-.sim-result { display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); padding: var(--s4); border: 1px solid var(--sim-border); border-radius: var(--sim-radius-inner); color: var(--sim-text); background: var(--sim-surface); }
-.sim-result .icon { width: 28px; height: 28px; flex: none; }
-.sim-result strong { display: block; color: var(--sim-text); }
-.sim-result p { margin-top: var(--s1); color: var(--sim-text-muted); }
-.sim-result.tone-attack { border-color: var(--sim-attack-border); background: var(--sim-attack-bg); }
-.sim-result.tone-defense { border-color: var(--sim-defense-border); background: var(--sim-defense-bg); }
-.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s4); }
-.lanes .lane { min-width: 0; border: 1px solid; }
-.lanes .lane-attack { border-color: var(--sim-attack-border); background: var(--sim-attack-bg); color: var(--sim-text); }
-.lanes .lane-defense { border-color: var(--sim-defense-border); background: var(--sim-defense-bg); color: var(--sim-text); }
-.lanes .lane-title { color: var(--sim-text); }
-.lanes .lane-attack .lane-title { color: var(--sim-readable-attack); }
-.lanes .lane-defense .lane-title { color: var(--sim-readable-defense); }
-.lanes .lane p { color: var(--sim-text); }
-[data-sim-diagram] ~ .lanes .lane-attack mark { padding-inline: var(--s1); background: var(--sim-surface); color: var(--sim-attack); border-bottom: 1px solid var(--sim-attack-border); overflow-wrap: anywhere; }
+.sim-machine { display: grid; gap: var(--s2); }
+.sim-terminal { overflow: hidden; color: var(--text); }
+.sim-terminal::after { content: ""; display: inline-block; width: 8px; height: 1.1em; margin-left: 3px; background: var(--signal); vertical-align: text-bottom; animation: sim-blink 0.9s steps(1) infinite; } /* con trỏ nhấp nháy */
+.sim-terminal.is-typing { animation: sim-typing 0.45s steps(12, end); }
+.sim-terminal.is-hit { border-color: var(--attack-line); }
+.sim-terminal.is-blocked { border-color: var(--defense-line); }
+.sim-terminal.is-blocked::after { background: var(--defense); }
+.sim-terminal-badge { margin-left: var(--s2); color: var(--defense); }
 
-html[data-motion="reduce"] .sim-connection { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .sim-connection, .sim-node, .sim-stepper span, .sim-shield { transition: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes sim-marching-ants { to { stroke-dashoffset: -24; } }
-  @keyframes sim-node-pulse {
-    0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sim-attack) 8%, transparent); }
-    50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--sim-attack) 22%, transparent); }
-  }
-  @keyframes sim-node-pulse-defense {
-    0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sim-defense) 8%, transparent); }
-    50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--sim-defense) 22%, transparent); }
-  }
-  @keyframes sim-terminal-typing { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes sim-cursor-blink { 50% { opacity: 0; } }
-  @keyframes sim-flash-hit { 0%, 100% { background-color: var(--sim-surface); } 35% { background-color: var(--sim-attack-bg); } }
-  @keyframes sim-badge-in { from { opacity: 0; transform: translateX(-8px) scale(0.9); } to { opacity: 1; transform: translateX(0) scale(1); } }
-  @keyframes sim-packet-blocked { 0% { opacity: 1; transform: scale(1); } 65% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0.35; transform: scale(0.85); } }
-  .sim-connector.is-future .sim-connection { animation: sim-marching-ants 1.15s linear infinite; }
-  .sim-node.is-active { animation: sim-node-pulse 1.8s ease-in-out infinite; }
-  .sim-node.is-active.is-blocked { animation-name: sim-node-pulse-defense; }
-  .sim-terminal.is-typing { animation: sim-terminal-typing 0.45s steps(12, end); }
-  .sim-terminal::after { animation: sim-cursor-blink 0.9s steps(1) infinite; }
-  .sim-terminal.is-hit { animation: sim-flash-hit 0.65s ease-out; }
-  .sim-terminal-badge { animation: sim-badge-in 0.25s ease-out; }
-  .sim-shield.is-visible { transition: opacity 0.2s ease, transform 0.2s ease; }
-  .sim-packet.is-blocked { animation: sim-packet-blocked 0.7s ease-out forwards; }
-}
+.sim-result { margin-top: var(--s4); }
+.sim .lanes { margin-top: var(--s5); }
+.sim .lane mark { padding-inline: var(--s1); background: var(--attack-soft); color: var(--attack); overflow-wrap: anywhere; }
 
+@keyframes sim-flow { from { stroke-dashoffset: 17; } }
+@keyframes sim-blink { 50% { opacity: 0; } }
+@keyframes sim-typing { from { clip-path: inset(0 100% 0 0); } }
+
+/* Từ 768px trở xuống sơ đồ xếp dọc: js/modules/attack-sim.js vẽ đường nối từ trên xuống ở cùng mốc này */
 @media (max-width: 768px) {
-  .sim-head { align-items: flex-start; }
-  .sim-head h2 { max-width: 24ch; }
-  .sim-stepper { width: 100%; }
   .sim-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sim-controls .steps { grid-column: 1 / -1; grid-row: 1; min-width: 0; justify-content: space-between; }
-  .sim-controls .step-dot { flex: 1 1 36px; }
-  .sim-controls > .btn { min-width: 0; }
-  .sim-controls > [data-sim-prev] { grid-column: 1; grid-row: 2; }
-  .sim-controls > [data-sim-next] { grid-column: 2; grid-row: 2; }
-  .sim-controls > [data-sim-play] { grid-column: 1; grid-row: 3; }
-  .sim-controls > [data-sim-reset] { grid-column: 2; grid-row: 3; }
-  .sim-diagram { min-height: 560px; padding: var(--s5) var(--s4); }
-  .sim-nodes { grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-height: 528px; }
-  .sim-node { min-height: 104px; grid-template-columns: 36px minmax(0, 1fr); justify-items: start; text-align: left; }
-}
-@media (max-width: 480px) {
-  .sim-head h2 { max-width: 18ch; }
-  .sim-diagram { min-height: 540px; padding: var(--s4) var(--s3); }
-  .sim-nodes { gap: var(--s4); min-height: 508px; }
-  .sim-controls .btn { padding-inline: var(--s2); }
+  .sim-controls .steps { grid-column: 1 / -1; }
+  .sim-controls [data-sim-play] { margin: 0; }
+  .sim-diagram { padding: var(--s6) 34px; } /* chừa bên phải cho đường vòng, bên trái cho cân */
+  .sim-nodes { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+  .sim-node { grid-template-columns: 26px minmax(0, 1fr); align-items: center; justify-items: start; min-height: 58px; padding: var(--s3) var(--s4); text-align: left; }
+  .sim-node .icon { width: 26px; height: 26px; }
 }

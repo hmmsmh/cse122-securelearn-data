@@ -29,3 +29,7 @@
 /* Hộp xem thử: rộng hơn hộp thoại thường để đủ chỗ cho sơ đồ */
 .preview-dialog { width: min(960px, calc(100vw - 32px)); }
 .preview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+.preview-dialog .sim { padding: var(--s5) 0 0; border-width: 1px 0 0; } /* hộp thoại đã có khung, không đóng thêm khung nữa */
+/* Hai nút đổi bước ghim ở chân hộp thoại, cuộn tới đâu cũng bấm được. Cặp nút giống hệt trong khung mô phỏng thì ẩn đi. */
+.preview-foot { position: sticky; bottom: calc(var(--dialog-pad) * -1); display: flex; gap: var(--s2); margin: var(--s5) calc(var(--dialog-pad) * -1) calc(var(--dialog-pad) * -1); padding: var(--s4) var(--dialog-pad); background: var(--panel); border-top: 1px solid var(--line); }
+.preview-dialog :is([data-sim-prev], [data-sim-next]) { display: none; }

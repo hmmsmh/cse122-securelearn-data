@@ -2,10 +2,12 @@
    Người phụ trách: SV2 – Vũ Gia Huy (TASK-10).
    Chỉ viết phần riêng của trang này. Nút, thẻ, bảng, biểu mẫu đã có trong css/style.css. */
 
-/* Việc nên làm tiếp: chữ bên trái, nút bên phải. Hẹp quá thì nút tự xuống dòng. */
-.next-step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
-.next-step > div { flex: 1 1 280px; }
+/* Dải đầu trang: phần trăm chung của học phần, rồi tới việc nên làm tiếp */
+.next-step > * { max-width: 460px; }
+.next-step .stat-value { margin: var(--s2) 0 var(--s4); font-size: clamp(2.75rem, 2.2rem + 2vw, 4rem); }
+.next-step .progress { max-width: 380px; margin-bottom: var(--s5); }
 .next-step h2 { margin: var(--s1) 0; }
+.next-step .btn { margin-top: var(--s5); }
 
 .dashboard-main { gap: var(--s7); }
 

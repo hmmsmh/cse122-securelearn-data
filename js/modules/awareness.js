@@ -2,7 +2,6 @@
    SecureLearn · Bài nhận thức bảo mật: "An toàn, Nghi ngờ hay Nguy hiểm?"
    Người phụ trách: SV1 – Trần Xuân Bách (TASK-04).
 
-   BẢN TẠM: renderMessage mới in chữ, chưa giống hộp thư. TASK-04 viết lại phần thân.
    Giữ nguyên tên hàm, tham số và kết quả trả về, vì ba màn 06, 11 và 12 đều gọi tới.
 
    CHOICES                                      ba lựa chọn, đúng thứ tự hiển thị
@@ -21,39 +20,50 @@ export const CHOICES = [
   { value: 'Nguy hiểm', tone: 'attack', icon: 'shield-alert' },
 ];
 
+/** Kênh gửi tình huống: chữ và icon hiện trên thanh đầu của khung thư. */
+export const CHANNELS = { email: 'Email', message: 'Tin nhắn', qr: 'Mã QR', app: 'Ứng dụng', web: 'Trang web', phone: 'Cuộc gọi', usb: 'USB' };
+const CHANNEL_ICONS = { email: 'mail', message: 'message-square', qr: 'qr-code', app: 'smartphone', web: 'globe', phone: 'phone', usb: 'usb' };
+
 export function renderMessage(container, question, { reveal = false } = {}) {
-  const marker = (at) => reveal ? question.signals
-    .map((signal, index) => signal.at === at ? `<span class="awareness-marker" aria-label="Dấu hiệu ${index + 1}">${index + 1}</span>` : '')
-    .join('') : '';
-  const bodyMarkers = marker('body');
-  const body = `${question.body.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}${bodyMarkers ? `<span class="awareness-markers">${bodyMarkers}</span>` : ''}`;
-  const link = question.linkText ? `<button class="awareness-link" type="button" data-awareness-link>${escapeHtml(question.linkText)}</button>` : '';
-  const linkBar = question.linkText ? `<div class="awareness-linkbar">${icon('link')}<span data-awareness-url>Rê chuột hoặc nhấn giữ liên kết để xem địa chỉ thật</span></div>` : '';
+  /** Số thứ tự của các dấu hiệu nằm ở một chỗ trong thư. Chưa trả lời thì không ghim gì. */
+  const marker = (at) => (reveal ? question.signals
+    .map((signal, index) => (signal.at === at ? `<span class="awareness-marker" aria-label="Dấu hiệu ${index + 1}">${index + 1}</span>` : ''))
+    .join('') : '');
+
+  const bodyMarkers = marker('body') && ` <span class="awareness-markers">${marker('body')}</span>`;
+  const lastLine = question.body.length - 1;
+  const body = question.body.map((line, index) => `<p>${escapeHtml(line)}${index === lastLine ? bodyMarkers : ''}</p>`).join('');
+  const subject = question.subject ? `<h2>${escapeHtml(question.subject)}${marker('subject')}</h2>` : '';
   const attachment = question.attachment ? `<p class="awareness-attachment"><strong>Tệp đính kèm</strong> ${escapeHtml(question.attachment)}${marker('attachment')}</p>` : '';
-  const header = `<div class="awareness-sender"><span class="awareness-avatar" aria-hidden="true">${escapeHtml((question.sender || '?').charAt(0).toUpperCase())}</span><div><strong>${escapeHtml(question.sender)}</strong><p class="awareness-address">${escapeHtml(question.senderAddress)}${marker('sender')}</p></div></div>`;
-  let message = '';
-  if (question.channel === 'email') {
-    message = `<article class="awareness-message awareness-email">${header}<div class="awareness-content"><h2>${escapeHtml(question.subject)}${marker('subject')}</h2>${body}${attachment}${link ? `<div class="awareness-message-link">${link}${marker('link')}</div>` : ''}</div>${linkBar}</article>`;
-  } else if (['message', 'app', 'phone'].includes(question.channel)) {
-    message = `<article class="awareness-message awareness-notification">${header}<div class="awareness-content">${question.subject ? `<h2>${escapeHtml(question.subject)}${marker('subject')}</h2>` : ''}${body}${attachment}${link ? `<div class="awareness-message-link">${link}${marker('link')}</div>` : ''}</div>${linkBar}</article>`;
-  } else {
-    message = `<article class="awareness-message awareness-description">${header}<div class="awareness-content">${question.subject ? `<h2>${escapeHtml(question.subject)}${marker('subject')}</h2>` : ''}${body}${attachment}${link ? `<div class="awareness-message-link">${link}${marker('link')}</div>` : ''}</div>${linkBar}</article>`;
-  }
-  container.innerHTML = message;
+  const link = question.linkText ? `<div class="awareness-message-link"><button class="awareness-link" type="button" data-awareness-link>${escapeHtml(question.linkText)}</button>${marker('link')}</div>` : '';
+  const linkBar = question.linkText ? `<div class="awareness-linkbar">${icon('link')}<span data-awareness-url></span></div>` : '';
+
+  container.innerHTML = `
+    <article class="awareness-message is-light">
+      <p class="awareness-channel">${icon(CHANNEL_ICONS[question.channel] ?? 'mail')}${escapeHtml(CHANNELS[question.channel] ?? 'Tình huống')}</p>
+      <div class="awareness-sender">
+        <span class="awareness-avatar" aria-hidden="true">${escapeHtml((question.sender || '?').charAt(0).toUpperCase())}</span>
+        <div><strong>${escapeHtml(question.sender)}</strong><p class="awareness-address">${escapeHtml(question.senderAddress)}${marker('sender')}</p></div>
+      </div>
+      <div class="awareness-content">${subject}${body}${attachment}${link}</div>
+      ${linkBar}
+    </article>`;
+  if (question.linkText) bindLink(container, question.linkUrl, reveal);
+}
+
+/** Địa chỉ thật của liên kết hiện ở thanh dưới khi rê chuột, nhấn giữ hoặc đưa con trỏ bàn phím tới. Trả lời xong thì hiện luôn. */
+function bindLink(container, url, reveal) {
   const urlBar = container.querySelector('[data-awareness-url]');
-  const linkButton = container.querySelector('[data-awareness-link]');
-  if (linkButton && urlBar) {
-    const showUrl = () => { urlBar.textContent = question.linkUrl; };
-    const resetUrl = () => { urlBar.textContent = 'Rê chuột hoặc nhấn giữ liên kết để xem địa chỉ thật'; };
-    linkButton.addEventListener('mouseenter', showUrl);
-    linkButton.addEventListener('mouseleave', resetUrl);
-    linkButton.addEventListener('focus', showUrl);
-    linkButton.addEventListener('blur', resetUrl);
-    linkButton.addEventListener('mousedown', showUrl);
-    linkButton.addEventListener('mouseup', resetUrl);
-    linkButton.addEventListener('touchstart', showUrl, { passive: true });
-    linkButton.addEventListener('touchend', resetUrl, { passive: true });
+  const link = container.querySelector('[data-awareness-link]');
+  const showUrl = () => { urlBar.innerHTML = `Địa chỉ thật: <span class="awareness-url">${escapeHtml(url)}</span>`; };
+  const hideUrl = () => { urlBar.textContent = 'Rê chuột hoặc nhấn giữ liên kết để xem địa chỉ thật'; };
+  if (reveal) {
+    showUrl();
+    return;
   }
+  hideUrl();
+  ['mouseenter', 'focus', 'mousedown', 'touchstart'].forEach((name) => link.addEventListener(name, showUrl, { passive: true }));
+  ['mouseleave', 'blur', 'mouseup', 'touchend'].forEach((name) => link.addEventListener(name, hideUrl, { passive: true }));
 }
 
 export function gradeAnswers(questions, answers) {

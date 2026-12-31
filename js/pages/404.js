@@ -53,7 +53,6 @@ const suggestBox = document.querySelector('#error-suggest');
 
 SUGGESTIONS.forEach(([path, label]) => {
   const link = document.createElement('a');
-  link.className = 'btn';
   link.href = url(path);
   link.textContent = label;
   suggestBox.append(link);

@@ -16,21 +16,16 @@
 <body data-role="public">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="auth" tabindex="-1">
+    <!-- Hình bên phải là vạch đỏ bị bức tường trắng chặn lại: đúng việc trang này vừa làm -->
     <div class="error-page">
-      <!-- Hình mũi tên tấn công bị bức tường chặn lại, cùng ý với logo -->
-      <div class="error-mark" aria-hidden="true">
-        <span class="mark-arrow"></span>
-        <span class="mark-wall"></span>
-      </div>
-
-      <div class="error-body">
-        <h1>Bạn không có quyền vào trang này</h1>
-        <p id="error-text">Trang này dành cho vai trò khác.</p>
-        <!-- Chữ tĩnh, không do JS vẽ, để chưa đăng nhập vẫn đọc được ngay từ khung hình đầu -->
-        <p class="hint" id="error-help">Cần cấp quyền? Hãy liên hệ quản trị viên phụ trách lớp học của bạn.</p>
-        <div class="cluster error-actions" id="error-actions" hidden></div>
-      </div>
+      <p class="eyebrow">Lỗi phân quyền</p>
+      <p class="error-code">403</p>
+      <h1>Bạn không có quyền vào trang này</h1>
+      <p id="error-text">Trang này dành cho vai trò khác.</p>
+      <!-- Chữ tĩnh, không do JS vẽ, để chưa đăng nhập vẫn đọc được ngay từ khung hình đầu -->
+      <p class="hint" id="error-help">Cần cấp quyền? Hãy liên hệ quản trị viên phụ trách lớp học của bạn.</p>
+      <div class="cluster error-actions" id="error-actions" hidden></div>
     </div>
   </main>
 </body>
