@@ -10,6 +10,8 @@ const answerBox = document.querySelector('#awareness-answer');
 const feedbackBox = document.querySelector('#awareness-feedback');
 const signalsBox = document.querySelector('#awareness-signals');
 const actionBox = document.querySelector('#awareness-action');
+const summaryBox = document.querySelector('#awareness-summary');
+const layoutBox = document.querySelector('.awareness-layout');
 const user = currentUser();
 const chapterSelect = document.querySelector('#awareness-chapter');
 const submissionBox = document.querySelector('#awareness-submission');
@@ -53,20 +55,22 @@ function restoreDraft() {
 }
 
 function clearQuestion() {
-  [progressBox, messageBox, answerBox, feedbackBox, signalsBox, actionBox].forEach((box) => { box.innerHTML = ''; });
+  [progressBox, messageBox, answerBox, feedbackBox, signalsBox, actionBox, summaryBox].forEach((box) => { box.innerHTML = ''; });
 }
 
 function renderSubmission() {
   submissionBox.innerHTML = '';
+  layoutBox.hidden = latest?.status === 'pending'; // đã nộp thì chỉ còn thẻ Bài đã nộp
   if (!latest) return;
   if (latest.status === 'pending') {
     clearQuestion();
-    submissionBox.innerHTML = `<div class="card stack"><h2>Bài đã nộp</h2>${badge(latest.status)}<p>Điểm tự động: ${formatNumber(latest.autoScore)}/10</p><p class="muted">Đang chờ giảng viên chấm bài.</p><button class="btn btn-danger" type="button" id="awareness-cancel">Hủy bài nộp</button></div>`;
+    submissionBox.innerHTML = `<section class="card awareness-last"><div class="grow"><h2>Bài đã nộp</h2><p>Điểm tự động: ${formatNumber(latest.autoScore)}/10. Đang chờ giảng viên chấm bài.</p></div>${badge(latest.status)}<button class="btn btn-danger" type="button" id="awareness-cancel">Hủy bài nộp</button></section>`;
     submissionBox.querySelector('button').addEventListener('click', cancelSubmission);
   } else if (['passed', 'failed'].includes(latest.status)) {
-    submissionBox.innerHTML = `<div class="card stack"><h2>Kết quả lần trước</h2>${badge(latest.status)}<p>Điểm: ${formatNumber(latest.score)}/10</p><p>${escapeHtml(latest.feedback ?? '')}</p><button class="btn btn-ghost" type="button" id="awareness-retry">Làm lại</button></div>`;
+    submissionBox.innerHTML = `<section class="card awareness-last"><div class="grow"><h2>Kết quả lần trước: ${formatNumber(latest.score)}/10</h2><p>${escapeHtml(latest.feedback ?? '')}</p></div>${badge(latest.status)}<button class="btn" type="button" id="awareness-retry">${icon('rotate-ccw')}Làm lại</button></section>`;
     submissionBox.querySelector('button').addEventListener('click', () => {
       clearDraft(); restoreDraft(); renderQuestion();
+      progressBox.focus(); // nút ở cuối trang, đưa người học về đầu tình huống 1
     });
   } else if (latest.status === 'cancelled') {
     submissionBox.innerHTML = `<p class="muted">Bài trước ${badge('cancelled')}. Bạn có thể nộp lại.</p>`;
@@ -141,9 +145,16 @@ function currentQuestion() {
   return questions[index];
 }
 
+/** Mỗi câu một vạch: xanh là đúng, đỏ là sai, trắng là câu đang làm. */
 function renderProgress() {
-  const question = currentQuestion();
-  progressBox.innerHTML = `<div class="awareness-progress-head"><strong>Tình huống ${index + 1} trong ${questions.length}</strong><span class="awareness-progress-dots" role="img" aria-label="Tiến độ ${index + 1} trên ${questions.length}">${questions.map((_, questionIndex) => `<span class="${questionIndex < index ? 'is-done' : questionIndex === index ? 'is-current' : ''}"></span>`).join('')}</span></div><p class="muted">${escapeHtml(question.scenario)}</p>`;
+  const graded = gradeAnswers(questions, answers).answers;
+  const dots = questions.map((question, questionIndex) => {
+    if (questionIndex > index) return '<span></span>';
+    if (questionIndex === index && !submitted) return '<span class="is-current"></span>';
+    const correct = graded.find((answer) => answer.questionId === question.id)?.correct;
+    return `<span class="${correct ? 'is-correct' : 'is-wrong'}"></span>`;
+  });
+  progressBox.innerHTML = `<div class="awareness-progress-head"><strong>Tình huống ${index + 1} trong ${questions.length}</strong><span class="awareness-progress-dots" aria-hidden="true">${dots.join('')}</span></div><p class="muted">${escapeHtml(currentQuestion().scenario)}</p>`;
 }
 
 function renderAnswers() {
@@ -154,7 +165,7 @@ function renderAnswers() {
     answers = answers.filter((answer) => answer.questionId !== question.id);
     answers.push({ questionId: question.id, choice: radio.value });
     saveDraft();
-    renderAnswers();
+    answerBox.querySelector('.awareness-submit').disabled = false; // không vẽ lại cả khối, kẻo con trỏ bàn phím rơi khỏi ô vừa chọn
   }));
   answerBox.querySelector('.awareness-submit')?.addEventListener('click', submitAnswer);
 }
@@ -163,45 +174,51 @@ function renderResult() {
   const question = currentQuestion();
   const answer = gradeAnswers([question], answers.filter((item) => item.questionId === question.id)).answers[0];
   const correct = answer?.correct;
-  feedbackBox.innerHTML = `<div class="callout tone-${correct ? 'defense' : 'attack'}">${icon(correct ? 'circle-check' : 'circle-x')}<div><strong>${correct ? 'Đúng rồi' : 'Chưa đúng'}. Đáp án: ${escapeHtml(question.answer)}</strong><p>${escapeHtml(question.explanation)}</p></div></div>`;
+  const yourChoice = correct ? '' : `<p>Bạn chọn: ${escapeHtml(answer?.choice ?? '')}</p>`;
+  feedbackBox.innerHTML = `<div class="callout tone-${correct ? 'defense' : 'attack'}">${icon(correct ? 'circle-check' : 'circle-x')}<div><strong>${correct ? 'Đúng rồi' : 'Chưa đúng'}. Đáp án: ${escapeHtml(question.answer)}</strong>${yourChoice}<p>${escapeHtml(question.explanation)}</p></div></div>`;
   signalsBox.innerHTML = `<h2>Dấu hiệu trong tình huống</h2><ol class="awareness-signals-list">${question.signals.map((signal, signalIndex) => `<li><span class="awareness-marker">${signalIndex + 1}</span><span>${escapeHtml(signal.text)}</span></li>`).join('')}</ol>`;
+  const next = index < questions.length - 1 ? '<button class="btn btn-primary btn-go" type="button">Tình huống tiếp theo</button>' : '';
+  actionBox.innerHTML = `<div class="callout tone-defense">${icon('shield-check')}<div><strong>Nên làm</strong><p>${escapeHtml(question.action)}</p></div></div>${next}`;
+  actionBox.querySelector('button')?.addEventListener('click', nextQuestion);
+  if (index === questions.length - 1 && answers.length === questions.length) renderSummary();
+}
+
+/** Trả lời hết bộ câu hỏi: xem lại từng câu, viết cảm nhận rồi nộp. */
+function renderSummary() {
   const result = gradeAnswers(questions, answers);
-  const score = index === questions.length - 1 ? `<div class="callout tone-defense awareness-score">${icon('circle-check')}<div><strong>Điểm của bạn: ${formatNumber(result.score)}/10</strong><p>Đúng ${result.correctCount}/${result.total} tình huống.</p></div></div>` : '';
-  const next = index < questions.length - 1 ? '<button class="btn btn-primary awareness-next" type="button">Tình huống tiếp theo</button>' : '';
-  actionBox.innerHTML = `<div class="callout tone-defense">${icon('shield-check')}<div><strong>Nên làm</strong><p>${escapeHtml(question.action)}</p></div></div>${score}${next}`;
-  actionBox.querySelector('.awareness-next')?.addEventListener('click', nextQuestion);
-  if (index === questions.length - 1 && answers.length === questions.length) {
-    actionBox.insertAdjacentHTML('beforeend', `<form id="awareness-submit-form" class="card stack" novalidate>
-      <h2>Tổng kết bài nhận thức</h2>
-      <ul class="list">${result.answers.map((a) => `<li>${escapeHtml(questions.find((q) => q.id === a.questionId)?.scenario ?? '')}: ${a.correct ? 'Đúng' : 'Sai'}</li>`).join('')}</ul>
-      <div class="field"><label for="reflection">Gặp ngoài đời, bạn sẽ làm gì?</label>
-        <textarea class="input" name="reflection" id="reflection" required minlength="20" aria-describedby="reflection-error"></textarea>
-        <p id="reflection-error" class="field-error" role="alert"></p></div>
-      <button class="btn btn-primary" type="submit">Nộp bài</button>
-    </form>`);
-    const form = actionBox.querySelector('form');
-    form.elements.reflection.value = reflection;
-    form.elements.reflection.addEventListener('input', () => {
-      reflection = form.elements.reflection.value;
-      form.elements.reflection.removeAttribute('aria-invalid');
-      form.querySelector('#reflection-error').textContent = '';
-      saveDraft();
-    });
-    form.addEventListener('submit', submitExercise);
-  }
+  const rows = result.answers.map((answer) => {
+    const question = questions.find((item) => item.id === answer.questionId);
+    const note = answer.correct ? '' : `, đáp án là ${question.answer}`;
+    return `<li class="${answer.correct ? 'is-correct' : 'is-wrong'}">${icon(answer.correct ? 'circle-check' : 'circle-x')}<div><strong>${escapeHtml(question.scenario)}</strong><p class="muted">Bạn chọn ${escapeHtml(answer.choice + note)}</p></div></li>`;
+  });
+  summaryBox.innerHTML = `<h2>Kết quả bài nhận thức</h2>
+    <div class="split">
+      <ul class="list">${rows.join('')}</ul>
+      <form class="card stack" id="awareness-submit-form" novalidate>
+        <div class="stat"><p class="label">Điểm tự động</p><p class="stat-value">${formatNumber(result.score)}</p><p class="muted">Đúng ${result.correctCount} trong ${result.total} tình huống</p></div>
+        <div class="field"><label for="reflection">Gặp ngoài đời, bạn sẽ làm gì?</label>
+          <textarea class="input" name="reflection" id="reflection" required minlength="20" aria-describedby="reflection-error"></textarea>
+          <p id="reflection-error" class="field-error" role="alert"></p></div>
+        <button class="btn btn-primary btn-go" type="submit">Nộp bài</button>
+      </form>
+    </div>`;
+  const form = summaryBox.querySelector('form');
+  form.elements.reflection.value = reflection;
+  form.elements.reflection.addEventListener('input', () => {
+    reflection = form.elements.reflection.value;
+    form.elements.reflection.removeAttribute('aria-invalid');
+    form.querySelector('#reflection-error').textContent = '';
+    saveDraft();
+  });
+  form.addEventListener('submit', submitExercise);
 }
 
 function renderQuestion() {
-  const question = currentQuestion();
+  clearQuestion();
   renderProgress();
-  renderMessage(messageBox, question, { reveal: submitted });
-  renderAnswers();
-  if (submitted) renderResult();
-  else {
-    feedbackBox.innerHTML = '';
-    signalsBox.innerHTML = '';
-    actionBox.innerHTML = '';
-  }
+  renderMessage(messageBox, currentQuestion(), { reveal: submitted });
+  if (submitted) renderResult(); // trả lời rồi thì phần giải thích thế chỗ câu hỏi
+  else renderAnswers();
 }
 
 async function saveProgress(result) {
@@ -222,10 +239,10 @@ async function submitAnswer() {
   submitted = true;
   saveDraft();
   renderQuestion();
+  actionBox.querySelector('button')?.focus({ preventScroll: true }); // nút Chốt đáp án đã biến mất, đưa con trỏ sang nút kế tiếp
   const result = gradeAnswers([question], [answer]).answers[0];
   try {
     await saveProgress(result);
-    toast('Đã lưu tiến độ');
   } catch (error) {
     toast(error.message, 'attack');
   }
@@ -237,6 +254,7 @@ function nextQuestion() {
   submitted = false;
   saveDraft();
   renderQuestion();
+  progressBox.focus(); // cuộn về đầu tình huống mới
 }
 
 async function loadQuestions() {

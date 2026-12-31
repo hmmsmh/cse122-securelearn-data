@@ -26,26 +26,26 @@
           <h1>Nhận thức bảo mật</h1>
           <p>Đọc tình huống như khi nhận thật, chọn An toàn, Nghi ngờ hoặc Nguy hiểm, rồi xem vì sao.</p>
         </div>
-      </div>
-      <section class="awareness-layout" aria-label="Bài nhận thức bảo mật">
-        <div class="awareness-main">
-          <div id="awareness-state" aria-live="polite"></div>
-          <div id="awareness-progress"></div>
-          <article id="awareness-message" aria-live="polite"></article>
-          <div id="awareness-answer"></div>
+        <div class="field awareness-chapter">
+          <label for="awareness-chapter">Bộ câu hỏi theo chương</label>
+          <select class="input" id="awareness-chapter" disabled></select>
         </div>
-        <aside class="awareness-aside" aria-labelledby="question-bank-title">
-          <h2 id="question-bank-title">Bộ câu hỏi</h2>
-          <div class="field awareness-chapter">
-            <label for="awareness-chapter">Bộ câu hỏi theo chương</label>
-            <select class="input" id="awareness-chapter" disabled></select>
-          </div>
-          <div id="awareness-submission" aria-live="polite"></div>
+      </div>
+      <div id="awareness-state" aria-live="polite"></div>
+      <section class="awareness-layout" aria-label="Bài nhận thức bảo mật">
+        <div>
+          <div id="awareness-progress" tabindex="-1"></div>
+          <article id="awareness-message" aria-live="polite"></article>
+        </div>
+        <div>
+          <div id="awareness-answer"></div>
           <div id="awareness-feedback" aria-live="polite"></div>
           <div id="awareness-signals"></div>
           <div id="awareness-action"></div>
-        </aside>
+        </div>
       </section>
+      <section id="awareness-summary" aria-label="Kết quả bài nhận thức"></section>
+      <div id="awareness-submission" aria-live="polite"></div>
     </main>
   </div>
 </body>
