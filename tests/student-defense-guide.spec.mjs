@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { checkPage, expect, test } from './helpers.mjs';
 
 const PAGE = 'pages/student/student-defense-guide.html';
+/** Phím sang mục kế tiếp. Safari mặc định chỉ Tab qua ô nhập chữ, muốn tới nút và ô tích thì bấm Option + Tab. */
+const nextKey = (browserName) => (browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
 const flashcards = JSON.parse(readFileSync(new URL('../assets/data/flashcards.json', import.meta.url), 'utf8'));
 
 test('lưu checklist theo nhóm và hiện đủ 6 bước sự cố', async ({ open }) => {
@@ -18,7 +20,7 @@ test('lưu checklist theo nhóm và hiện đủ 6 bước sự cố', async ({ 
   await expect(page.locator('#checklist-count')).toHaveText('3/5 việc');
 });
 
-test('giữ vị trí bàn phím khi tích nhiều việc liên tiếp', async ({ open }) => {
+test('giữ vị trí bàn phím khi tích nhiều việc liên tiếp', async ({ open, browserName }) => {
   const page = await open(PAGE, 'student');
   const group = page.getByRole('button', { name: 'Phishing' });
   await group.press('Enter');
@@ -27,7 +29,7 @@ test('giữ vị trí bàn phím khi tích nhiều việc liên tiếp', async (
   await items.first().press('Space');
   await expect(items.first()).toBeChecked();
   await expect(items.first()).toBeFocused();
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextKey(browserName));
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.locator('#checklist-count')).toHaveText('2/5 việc');
@@ -122,11 +124,11 @@ test('mở đố nhanh từ thẻ ghi nhớ bằng bàn phím rồi nhấn Enter
   await expect(page.locator('.quiz-definition')).toBeFocused();
 });
 
-test('dùng bàn phím từ lúc bắt đầu đố nhanh đến câu tiếp theo', async ({ open }) => {
+test('dùng bàn phím từ lúc bắt đầu đố nhanh đến câu tiếp theo', async ({ open, browserName }) => {
   const page = await open(`${PAGE}?tab=quiz`, 'student');
   await page.getByRole('button', { name: 'Chơi đố nhanh' }).press('Enter');
   await expect(page.locator('.quiz-definition')).toBeFocused();
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextKey(browserName));
   await expect(page.locator('[data-quiz-answer]').first()).toBeFocused();
   const card = await currentCard(page);
   await page.getByRole('button', { name: card.term, exact: true }).press('Enter');
