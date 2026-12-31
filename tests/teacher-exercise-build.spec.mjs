@@ -22,6 +22,32 @@ test('lọc theo chương, tìm không dấu, xóa bộ lọc', async ({ open })
   await expect(list).toHaveCount((await rows(page, 'awarenessQuestions')).length);
 });
 
+test('lọc theo kênh: đúng kênh đã chọn, ghép được với chương, “Tất cả” thì hiện lại đủ', async ({ open }) => {
+  const page = await open(PAGE, 'teacher');
+  const list = page.locator('#question-list tbody tr');
+  const channel = page.getByLabel('Kênh', { exact: true }).and(page.locator('#filter-channel'));
+  const all = await rows(page, 'awarenessQuestions');
+  await expect(channel.locator('option')).toHaveText(['Tất cả', 'Email', 'Tin nhắn', 'Mã QR', 'Ứng dụng', 'Trang web', 'Cuộc gọi', 'USB']);
+
+  await channel.selectOption('qr');
+  await expect(list).toHaveCount(all.filter((row) => row.channel === 'qr').length);
+  await expect(list.locator('[data-label="Kênh"]')).toHaveText(['Mã QR', 'Mã QR']);
+
+  await channel.selectOption('email');
+  await page.locator('#filter-chapter').selectOption('4');
+  await expect(list).toHaveCount(all.filter((row) => row.channel === 'email' && row.chapterId === 4).length);
+
+  await page.locator('#filter-chapter').selectOption('');
+  await channel.selectOption('');
+  await expect(list).toHaveCount(all.length);
+
+  await channel.selectOption('usb');
+  await page.locator('#filter-chapter').selectOption('1');
+  await page.locator('[data-action=clear-filters]').click();
+  await expect(channel).toHaveValue('');
+  await expect(list).toHaveCount(all.length);
+});
+
 test('sửa câu hỏi: giải thích 19 ký tự thì không lưu, con trỏ nhảy vào ô đó', async ({ open }) => {
   const page = await open(PAGE, 'teacher');
   const before = await question(page, 2);
