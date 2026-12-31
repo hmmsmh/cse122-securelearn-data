@@ -187,3 +187,25 @@ export async function loadData(name) {
   const data = await response.json();
   return demoState === 'empty' && Array.isArray(data) ? [] : data;
 }
+
+// Chỉ gọi sau khi người dùng bật NIM và gửi câu hỏi. Không đi qua kho dữ liệu mô phỏng.
+export async function askSupport({ key, screen, role, turns, signal }) {
+  const response = await fetch('https://securelearn-nim-datan.petiteislet8192.chatgpt.site/api/chat', {
+    method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({ screen, role, turns }), signal,
+  });
+  if (!response.ok) {
+    const messages = {
+      400: 'Kiểm tra độ dài câu hỏi và bỏ thông tin nhạy cảm.',
+      401: 'Khóa không hợp lệ hoặc đã hết hạn. Hãy nhập lại khóa NVIDIA.',
+      403: 'Tên miền này chưa được phép kết nối trợ lý.',
+      429: 'Đã chạm giới hạn yêu cầu. Hãy thử lại sau một phút.',
+      504: 'NVIDIA phản hồi quá lâu. Hãy thử lại sau.',
+    };
+    throw new ApiError(messages[response.status] || 'NVIDIA đang bận. Hãy thử lại sau.');
+  }
+  const { answer } = await response.json();
+  if (typeof answer !== 'string' || !answer.trim()) throw new ApiError('Chưa có câu trả lời. Hãy thử lại.');
+  return answer;
+}
