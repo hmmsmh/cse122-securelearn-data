@@ -10,6 +10,7 @@
    (bất đồng bộ, tra bảng rolePermissions); trang không có data-feature giữ luật data-role như trước.
    ========================================================================== */
 import { api } from './api.js';
+import { mountSupport } from './modules/support-chat.js';
 import { currentUser, signOut, HOME, ROLE_LABEL } from './modules/auth.js';
 import { escapeHtml, icon, renderState, toast, url } from './modules/ui.js';
 
@@ -295,5 +296,6 @@ if (ok) {
   renderSidebar();
   setupMenu();
   setupTheme();
+  mountSupport(user?.role ?? 'visitor');
   showUnread();
 }

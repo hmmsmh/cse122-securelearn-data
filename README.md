@@ -52,6 +52,14 @@ Mật khẩu chung: `SecureLearn@2026`
 
 Khách không cần đăng nhập. Trang đăng nhập có nút vào nhanh cho cả ba vai trò. Đây là tài khoản và dữ liệu mẫu, không dùng mật khẩu thật hoặc thông tin cá nhân.
 
+## Hỏi đáp SecureLearn
+
+Chọn **Hỏi đáp** ở đầu trang, cạnh nút đổi giao diện. Trên điện thoại, chạm biểu tượng bong bóng hội thoại. Thử hỏi “Làm thế nào để nộp bài?” hoặc “Trang này”. Hướng dẫn của 24 màn hoạt động ngay cả khi chưa có khóa.
+
+Để hỏi AI, chọn **Nhập API key**, dán khóa NVIDIA NIM cá nhân rồi chọn **Dùng khóa**. Khóa được kiểm tra khi gửi câu hỏi. Nhấn Enter để gửi, Shift + Enter để xuống dòng. Chọn **Quản lý khóa → Xóa khóa** để ngắt kết nối hoặc bấm nút **Cuộc trò chuyện mới** để xóa nội dung. Khi tải lại hoặc chuyển trang, bạn cần nhập lại khóa.
+
+Khóa chỉ nằm trong bộ nhớ của trang. Khi hỏi AI, [máy chủ trung chuyển của SecureLearn](https://securelearn-nim-datan.petiteislet8192.chatgpt.site/) chuyển khóa để xác thực với NVIDIA cùng câu hỏi, tối đa ba lượt trao đổi gần nhất, vai trò và số màn. Ứng dụng không ghi khóa hoặc tin nhắn vào kho dữ liệu. Hạn mức và chính sách xử lý dữ liệu của NVIDIA áp dụng cho mỗi yêu cầu. Tránh gửi thông tin cá nhân, mật khẩu hoặc mã OTP. Kiểm tra lại câu trả lời của AI trước khi sử dụng.
+
 ## Phạm vi mô phỏng
 
 SecureLearn là sản phẩm học tập frontend, không phải hệ thống bảo mật dùng trong thực tế. Đăng nhập, phân quyền và dữ liệu được mô phỏng bằng JavaScript và JSON Server hoặc LocalStorage; không có máy chủ xác thực hay cơ sở dữ liệu sản xuất. Các tình huống tấn công chỉ minh họa, không tấn công hệ thống thật. Các phép SHA-256 và ECDSA dùng Web Crypto; Caesar và RSA số nhỏ dùng để học. Xem [khai báo sử dụng AI và giới hạn](docs/ai-usage-report.md#3-mô-phỏng-và-thật).
