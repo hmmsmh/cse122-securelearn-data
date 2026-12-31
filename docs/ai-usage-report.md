@@ -127,6 +127,14 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 
 Kiểm chứng: 369 bài thử trên máy và trên [năm môi trường của GitHub Actions](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52911791523), 1.821 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi; xem ảnh cả 24 màn ở máy tính và điện thoại, nền tối và sáng. Chưa thử điện thoại thật và trình đọc màn hình.
 
+Sửa tiếp trong ngày: Huy gửi ảnh chụp trang chủ và báo “trang home đang có lỗi không chuyển nền trắng”, nhờ sửa và “làm thêm hiệu ứng chuyển màu nền kiểu như tràn ra khỏi nút chuyển màu”.
+
+- Nguyên nhân: ở lần đổi giao diện, AI gắn cứng lớp `is-dark` cho đầu trang, phần mở đầu và ba dải nổi bật, nên bấm sáng chỉ đổi phần còn lại.
+- AI đã sửa: bỏ `is-dark`; hình luồng dữ liệu lấy màu từ biến `--art-bg`, `--text`, `--signal` và vẽ lại khi đổi chế độ; thêm ảnh tĩnh bản sáng `luong-du-lieu-sang.webp`, xuất từ chính canvas đó.
+- AI đã thêm: hàm `spreadTheme()` trong `js/main.js` mở vòng tròn màu mới từ giữa nút bằng View Transitions có sẵn của trình duyệt. Trình duyệt chưa hỗ trợ hoặc người dùng chọn giảm chuyển động thì đổi màu ngay.
+- Lỗi của bản đầu: bấm nút ba lần liền làm trang sập trên Chrome và Edge của GitHub Actions, máy của agent không gặp. Đã sửa: lượt loang trước chưa xong thì đổi màu ngay, không mở lượt mới.
+- Hai bài thử mới trong `tests/giao-dien.spec.mjs`. Chạy lại trên [năm môi trường](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52963585883): 1.841 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi. Hải Anh và Bách chưa đọc lại phần đổi trong tệp của mình.
+
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
 Đối chiếu ngày 28/12/2026 cho phần của Huy, 27/12/2026 cho hai người còn lại. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.

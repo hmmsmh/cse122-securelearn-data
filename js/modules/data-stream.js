@@ -2,7 +2,8 @@
    SecureLearn · Nền luồng dữ liệu ở trang chủ
    Vẽ hoàn toàn bằng canvas: không video, không thư viện, không gọi ra ngoài.
 
-   Ý của hình: vạch đỏ là cuộc tấn công lao từ phải sang và luôn bị bức tường trắng chặn lại.
+   Ý của hình: vạch đỏ là cuộc tấn công lao từ phải sang và luôn bị bức tường chặn lại.
+   Màu lấy từ biến trong css/style.css nên hình có cả bản tối và bản sáng, đổi chế độ thì vẽ lại.
    Các cột chữ là dữ liệu máy nhìn thấy: câu truy vấn, mã băm, mã OTP mẫu.
 
    Mọi tọa độ tính trên khung 1600 × 1000 rồi phóng cho phủ kín thẻ canvas, giống object-fit: cover.
@@ -122,7 +123,7 @@ function drawBase(ctx, random, colors) {
     [124, 1236, 1330, 0, 0.35, 1], [360, 1310, 1380, 0, 0.35, 1], [408, 1040, 1100, 0, 0.2, 1], [634, 1420, W, 1, 0.6, 1.5],
   ]) line(ctx, isRed ? red : ink, alpha, width, [left, y], [right, y]);
 
-  // Nét đứt màu trắng và các đoạn đỏ đậm
+  // Nét đứt và các đoạn đỏ đậm
   ctx.setLineDash([7, 5]);
   line(ctx, ink, 0.55, 1.6, [946, 88], [1112, 88]);
   ctx.setLineDash([]);
@@ -174,7 +175,7 @@ function planColumns(random, { red, ink }) {
   for (const [x, top, bottom, size] of [[1201, 60, 620, 10], [1222, 0, 300, 9], [1262, 250, 560, 10], [1192, 690, 930, 9], [1424, 470, 700, 10], [1545, 640, 980, 9]]) {
     columns.push({ x, top, bottom, size, color: red, alpha: 1, isBold: true, speed: random(8, 18) });
   }
-  // Cột chữ trắng to, điểm nhấn của hình
+  // Cột chữ to cùng màu chữ của trang, điểm nhấn của hình
   columns.push({ x: 1512, top: 0, bottom: 436, size: 17, color: ink, alpha: 1, isBold: true, speed: 22, isSolid: true });
   return columns;
 }
@@ -296,7 +297,7 @@ function buildScene(canvas) {
   base.width = canvas.width;
   base.height = canvas.height;
   const paper = base.getContext('2d');
-  paper.fillStyle = '#000';
+  paper.fillStyle = style.getPropertyValue('--art-bg');
   paper.fillRect(0, 0, base.width, base.height);
   place(paper);
   const random = randomFrom(SEED);
@@ -358,13 +359,15 @@ export async function startDataStream(canvas, { playing = true, at = 1.15 } = {}
     update();
   }).observe(canvas);
 
+  const rebuild = () => {
+    draw = buildScene(canvas);
+    draw(seconds);
+  };
+  document.addEventListener('theme:change', rebuild); // vẽ lại ngay, để hiệu ứng đổi màu chụp được hình mới
   let wait = 0;
   new ResizeObserver(() => {
     clearTimeout(wait);
-    wait = setTimeout(() => {
-      draw = buildScene(canvas);
-      draw(seconds);
-    }, 120);
+    wait = setTimeout(rebuild, 120);
   }).observe(canvas);
 
   return function setPlaying(next) {

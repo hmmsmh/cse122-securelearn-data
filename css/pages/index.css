@@ -14,10 +14,11 @@ body:not([data-menu="open"]) .topbar:not(.is-solid) { background: none; border-c
   display: flex; flex-direction: column; justify-content: space-between; gap: var(--s7);
   min-height: 100vh; min-height: 100svh; margin-top: calc(-1 * var(--topbar));
   padding: calc(var(--topbar) + var(--s5)) var(--edge) clamp(28px, 6vh, 56px);
-  background: #000 url("../../assets/images/luong-du-lieu.webp") right top / cover; /* thấy trước khi canvas vẽ xong, hoặc khi máy không chạy được canvas */
+  background: var(--art-bg) url("../../assets/images/luong-du-lieu.webp") right top / cover; /* thấy trước khi canvas vẽ xong, hoặc khi máy không chạy được canvas */
 }
+:root[data-theme="light"] .hero { background-image: url("../../assets/images/luong-du-lieu-sang.webp"); }
 .hero-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-position: 100% 0; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000 32%, transparent 58%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--art-bg) 32%, transparent 58%); }
 
 .hero-copy { margin-block: auto; }
 .hero h1 { display: grid; font-size: clamp(2.125rem, 1.25rem + 3.3vw, 5.125rem); line-height: 1.12; letter-spacing: -0.05em; }
@@ -36,7 +37,7 @@ body:not([data-menu="open"]) .topbar:not(.is-solid) { background: none; border-c
 .hero-stats > :first-child { padding-left: 0; border: 0; }
 .hero-stats dd { color: var(--text); font-family: var(--mono); font-size: clamp(1.4375rem, 1.1rem + 1vw, 2.0625rem); line-height: 1.3; }
 .hero-stats dt { color: var(--muted); white-space: nowrap; font-size: clamp(0.9375rem, 0.8rem + 0.45vw, 1.25rem); letter-spacing: -0.02em; }
-#hero-pause { background: #000; border-color: var(--line); color: var(--muted); }
+#hero-pause { background: var(--art-bg); border-color: var(--line); color: var(--muted); }
 #hero-pause:hover { border-color: var(--line-strong); color: var(--text); }
 
 .hero-sub, .hero-actions, .hero-foot { animation: appear 0.7s 0.28s var(--ease) both; }
@@ -76,9 +77,9 @@ body:not([data-menu="open"]) .topbar:not(.is-solid) { background: none; border-c
 .home-section.banner { padding-block: clamp(32px, 4.4vw, 60px); }
 .banner p { margin: var(--s3) 0 var(--s5); }
 
-/* Máy tính bảng nằm ngang: hình lấn sang phần chữ, nên phủ tối rộng hơn */
+/* Máy tính bảng nằm ngang: hình lấn sang phần chữ, nên lớp phủ rộng hơn */
 @media (max-width: 1100px) {
-  .hero::before { background: linear-gradient(90deg, #000 48%, transparent 78%); }
+  .hero::before { background: linear-gradient(90deg, var(--art-bg) 48%, transparent 78%); }
 }
 
 @media (max-width: 900px) {
@@ -86,10 +87,10 @@ body:not([data-menu="open"]) .topbar:not(.is-solid) { background: none; border-c
 }
 
 @media (max-width: 768px) {
-  /* Màn đứng: hình nằm phía trên, chữ nằm dưới trên nền đen */
+  /* Màn đứng: hình nằm phía trên, chữ nằm dưới trên nền trơn */
   .hero { padding-top: max(var(--topbar) + 17svh, 236px); background-position: 78% top; } /* 236px: tiêu đề luôn nằm dưới vạch đỏ, kể cả trên máy ngắn */
   .hero-art { object-position: 78% 0; }
-  .hero::before { background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.3) 26%, rgb(0 0 0 / 0.82) 42%, #000 64%); }
+  .hero::before { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--art-bg) 30%, transparent) 26%, color-mix(in srgb, var(--art-bg) 82%, transparent) 42%, var(--art-bg) 64%); }
 
   .module-grid { grid-template-columns: minmax(0, 1fr); }
   .module, .module:first-child { grid-template-columns: 30px minmax(0, 1fr); column-gap: var(--s4); padding: var(--s5) 0; border-left: 0; }
