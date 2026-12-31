@@ -118,6 +118,8 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | Vạch kẻ của bảng ở màn 15, 16 lệch 1px | `display: flex` đặt thẳng lên ô bảng | Bọc nhóm nút trong một `<div>` |
 | Nền trang chủ làm máy bận trên màn hình độ phân giải cao | Vẽ đủ gấp đôi số điểm ảnh | Giảm còn 1,5 lần, nhẹ đi khoảng 40% |
 
+Kiểm chứng: 369 bài thử trên máy và trên [năm môi trường của GitHub Actions](https://github.com/hmmsmh/cse122-securelearn-data/actions/runs/52911791523), 1.821 lượt đạt, 24 lượt bỏ qua trên WebKit, 0 lỗi; xem ảnh cả 24 màn ở máy tính và điện thoại, nền tối và sáng. Chưa thử điện thoại thật và trình đọc màn hình.
+
 ## 2a. Các khai báo còn thiếu trước nghiệm thu
 
 Đối chiếu ngày 28/12/2026 cho phần của Huy, 27/12/2026 cho hai người còn lại. Các ô tự khai vẫn do người phụ trách trả lời trong buổi Hỏi tôi TASK-xx; không tự điền thay.
