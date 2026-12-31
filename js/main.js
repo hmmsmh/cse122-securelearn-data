@@ -231,28 +231,24 @@ function resolveTheme(saved) {
   return saved === 'light' ? 'light' : 'dark';
 }
 
-/**
- * Đổi lựa chọn giao diện khi bấm nút đầu trang, rồi phát 'theme:change' để mọi phần trên trang
- * cùng cập nhật, nhờ vậy nút này và màn Cài đặt không bao giờ lệch nhau.
- * Ném lỗi nếu trình duyệt không cho ghi localStorage.
- */
-function setTheme(saved, button) {
-  localStorage.setItem(THEME_KEY, saved);
-  spreadFrom(button, () => {
-    document.documentElement.dataset.theme = resolveTheme(saved);
-    document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: saved } }));
-  });
+/** Tô trang theo lựa chọn đang lưu, rồi phát 'theme:change' để nút đầu trang, màn Cài đặt và hình nền cùng cập nhật. */
+function showTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  document.documentElement.dataset.theme = resolveTheme(saved);
+  document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: saved } }));
 }
 
 /**
- * Chạy change() để đổi màu, rồi cho màu mới loang thành vòng tròn từ giữa nút ra hết màn hình.
- * Trình duyệt chưa có View Transitions, hoặc người dùng đã chọn giảm chuyển động, thì đổi màu ngay.
+ * Tô lại trang, cho màu mới loang thành vòng tròn từ giữa nút ra hết màn hình.
+ * Đổi màu ngay, không loang, khi: trình duyệt chưa có View Transitions, người dùng chọn giảm chuyển động,
+ * hoặc lượt loang trước chưa xong. Mở hai lượt chồng nhau từng làm Chrome sập trang.
  */
-function spreadFrom(button, change) {
+function spreadTheme(button) {
   const root = document.documentElement;
   const wantsLess = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'reduce';
-  if (!document.startViewTransition || wantsLess) {
-    change();
+  const isSpreading = 'themeSwitching' in root.dataset;
+  if (!document.startViewTransition || wantsLess || isSpreading) {
+    showTheme();
     return;
   }
 
@@ -262,29 +258,22 @@ function spreadFrom(button, change) {
   // Bán kính tới góc màn hình xa nút nhất thì vòng tròn mới phủ kín
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-  const transition = document.startViewTransition(() => {
-    root.dataset.themeSwitching = '';
-    change();
-  });
+  root.dataset.themeSwitching = '';
+  const transition = document.startViewTransition(showTheme);
   transition.ready
     .then(() => root.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
       { duration: 700, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
     ))
-    .catch(() => {}); // bấm liên tiếp thì lượt trước bị bỏ giữa chừng, màu vẫn đổi đúng
+    .catch(() => {}); // trình duyệt bỏ hiệu ứng, ví dụ khi tab bị ẩn: màu vẫn đổi đúng
   transition.finished.finally(() => delete root.dataset.themeSwitching);
 }
 
 function applySystemTheme() {
-  let saved;
   try {
-    saved = localStorage.getItem(THEME_KEY);
+    if (localStorage.getItem(THEME_KEY) === 'system') showTheme();
   } catch {
-    return;
-  }
-  if (saved === 'system') {
-    document.documentElement.dataset.theme = resolveTheme('system');
-    document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: 'system' } }));
+    // Không đọc được lựa chọn thì giữ nguyên màu đang có
   }
 }
 
@@ -301,7 +290,9 @@ function setupTheme() {
     try {
       // Nút chỉ gạt giữa hai chế độ có hình. Muốn "Theo máy" thì vào màn Cài đặt.
       // Đọc lựa chọn đã lưu chứ không đọc màu đang hiện: bấm hai lần thật nhanh thì màu hiện chưa kịp đổi.
-      setTheme(resolveTheme(localStorage.getItem(THEME_KEY)) === 'light' ? 'dark' : 'light', button);
+      const isLight = resolveTheme(localStorage.getItem(THEME_KEY)) === 'light';
+      localStorage.setItem(THEME_KEY, isLight ? 'dark' : 'light');
+      spreadTheme(button);
     } catch {
       toast('Trình duyệt không cho lưu lựa chọn giao diện.', 'attack');
     }

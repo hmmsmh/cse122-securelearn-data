@@ -53,10 +53,14 @@ test('trang chủ: bấm nút đổi màu thì cả phần mở đầu sáng the
   await expect.poll(() => artBrightness(page)).toBe(0);
   await expect(title).toHaveCSS('color', 'rgb(247, 247, 247)');
 
-  await button.evaluate((element) => { for (let i = 0; i < 3; i += 1) element.click(); });
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme-switching');
-  expect(await page.evaluate(() => localStorage.getItem('securelearn.theme'))).toBe('light');
+  // Lần đầu bấm dồn khi vòng tròn trước còn đang loang, lần sau bấm dồn khi trang đã đứng yên
+  for (const theme of ['light', 'dark']) {
+    await button.evaluate((element) => { for (let i = 0; i < 3; i += 1) element.click(); });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme-switching');
+    expect(await page.evaluate(() => localStorage.getItem('securelearn.theme'))).toBe(theme);
+    await expect.poll(() => artBrightness(page).then((value) => (value > 128 ? 'light' : 'dark'))).toBe(theme);
+  }
 });
 
 test('đổi màu: loang từ giữa nút ra, đã chọn giảm chuyển động thì đổi ngay', async ({ open }) => {
