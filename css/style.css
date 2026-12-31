@@ -5,7 +5,7 @@
 
    Mục lục
      1. Phông chữ        5. Nút bấm            9. Bảng, thanh công cụ
-     2. Token            6. Biểu mẫu          10. Tiến độ, tab, bước
+     2. Token            6. Biểu mẫu          10. Tiến độ, biểu đồ, bước
      3. Nền tảng         7. Thẻ, số liệu      11. Trạng thái tải / rỗng / lỗi
      4. Bố cục           8. Nhãn, làn đỏ–xanh 12. Hộp thoại, thông báo nổi
                                               13. Trang một biểu mẫu, trang báo lỗi
@@ -326,8 +326,9 @@ textarea.input { min-height: 112px; resize: vertical; }
 
 /* Dải nổi bật có hình luồng dữ liệu bên phải. Luôn tối, kể cả ở chế độ sáng */
 .banner {
+  --shade: linear-gradient(90deg, #000 34%, transparent 88%); /* lớp tối phủ lên hình để đọc được chữ */
   padding: clamp(22px, 2.6vw, 38px);
-  background: linear-gradient(90deg, #000 34%, transparent 88%), #000 url("../assets/images/luong-du-lieu.webp") right 24% / cover;
+  background: var(--shade), #000 url("../assets/images/luong-du-lieu.webp") right 24% / cover;
   border: 1px solid var(--line);
 }
 
@@ -379,11 +380,24 @@ textarea.input { min-height: 112px; resize: vertical; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .table .actions { display: flex; gap: var(--s2); }
 
-/* 10. TIẾN ĐỘ, TAB, BƯỚC ================================================== */
+/* 10. TIẾN ĐỘ, BIỂU ĐỒ, TAB, BƯỚC ========================================= */
 .progress { height: 5px; background: var(--line); overflow: hidden; }
 .progress > span { display: block; height: 100%; width: var(--value, 0%); background: var(--signal); transition: width 0.4s var(--ease); }
 .progress.is-defense > span { background: var(--defense); }
 .progress.is-attack > span { background: var(--attack); }
+
+/* Biểu đồ thanh ngang ở màn 09, 13, 14, vẽ bằng renderBars() trong js/modules/charts.js: nhãn và số một hàng, thanh ở dưới */
+.bars, .bars-list { display: grid; gap: var(--s4); }
+.bars-title { color: var(--muted); font-size: var(--fs-sm); }
+.bar-row { display: grid; grid-template: "label value" "track track" / minmax(0, 1fr) auto; gap: var(--s2) var(--s4); }
+.bar-label { grid-area: label; overflow-wrap: anywhere; }
+.bar-note { display: block; color: var(--muted); font-size: var(--fs-sm); }
+.bar-value { grid-area: value; color: var(--text); font-variant-numeric: tabular-nums; }
+.bar-track { grid-area: track; height: 5px; background: var(--line); }
+.bar-fill { display: block; width: var(--value, 0%); height: 100%; background: var(--text); }
+.bar-row[data-tone="attack"] .bar-fill { background: var(--attack); }
+.bar-row[data-tone="defense"] .bar-fill { background: var(--defense); }
+.bar-row[data-tone="wait"] .bar-fill { background: var(--wait); }
 
 /* Thước đo mật khẩu 4 nấc, vẽ bằng renderStrength() trong js/modules/password-strength.js */
 .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s1); }

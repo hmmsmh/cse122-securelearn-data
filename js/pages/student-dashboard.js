@@ -40,14 +40,30 @@ function progressRow([label, done, total]) {
     </div>`;
 }
 
-function renderProgress() {
+/** Bốn loại việc của học phần, mỗi loại là [tên, số đã xong, tổng số]. */
+function progressParts() {
   const { chapters, lessons, scenarios, labs } = data;
-  $('#progress-list').innerHTML = [
+  return [
     ['Bài giảng', countDone(lessons, 'lesson'), lessons.length],
     ['Mô phỏng tấn công', countDone(scenarios, 'attackSim'), scenarios.length],
     ['Bài nhận thức đạt', countPassedChapters(), chapters.length],
     ['Phòng thí nghiệm', countDone(labs, 'cryptoLab'), labs.length],
-  ].map(progressRow).join('');
+  ];
+}
+
+/** Phần trăm chung: gộp cả bốn loại, mỗi bài tính là một việc như nhau. */
+function totalPercent() {
+  let allDone = 0;
+  let all = 0;
+  for (const [, done, total] of progressParts()) {
+    allDone += done;
+    all += total;
+  }
+  return all ? Math.round((allDone / all) * 100) : 0;
+}
+
+function renderProgress() {
+  $('#progress-list').innerHTML = progressParts().map(progressRow).join('');
 }
 
 /* ---------- 2. Việc nên làm tiếp ---------- */
@@ -109,12 +125,14 @@ function renderNextStep() {
   box.hidden = data.chapters.length === 0;
   const { title, text, action } = nextStep();
   const [iconName, label, href] = action;
+  const percent = totalPercent();
   box.innerHTML = `
-    <div>
-      <p class="small muted">Việc nên làm tiếp</p>
-      <h2 id="next-title">${escapeHtml(title)}</h2>
-      <p>${escapeHtml(text)}</p>
-    </div>
+    <p class="eyebrow">Tiến độ học phần</p>
+    <p class="stat-value">${percent}%</p>
+    <div class="progress" role="progressbar" aria-label="Tiến độ học phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="--value: ${percent}%"></span></div>
+    <p class="small muted">Việc nên làm tiếp</p>
+    <h2 id="next-title">${escapeHtml(title)}</h2>
+    <p>${escapeHtml(text)}</p>
     <a class="btn btn-primary" href="${href}">${icon(iconName)}${label}</a>`;
 }
 

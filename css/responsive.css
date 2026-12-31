@@ -63,6 +63,9 @@
   .metrics > * { padding: 0 var(--s4); }
   .metrics > :nth-child(odd) { padding-left: 0; border-left: 0; }
 
+  /* Chữ của dải nổi bật nằm đè lên hình nên hình phải tối hơn */
+  .banner { --shade: linear-gradient(90deg, #000 20%, rgb(0 0 0 / 0.66)); }
+
   /* Trang một biểu mẫu: hình lùi ra sau tiêu đề rồi tan vào nền. Chế độ sáng thì bỏ hình cho dễ đọc */
   .auth > * { max-width: none; }
   .auth::before { inset: 0 0 auto; width: auto; height: 460px; background: linear-gradient(180deg, rgb(8 8 8 / 0.55), var(--bg) 92%), url("../assets/images/luong-du-lieu.webp") 50% top / cover; }
