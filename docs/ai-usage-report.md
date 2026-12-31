@@ -82,6 +82,7 @@ Mỗi việc một dòng. Agent ghi công cụ, prompt, phần AI sinh, lỗi g�
 | Công việc | Công cụ | Prompt chính | AI sinh phần nào | Tự sửa phần nào | Lỗi gặp phải | Cách kiểm chứng | Điều học được |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | GitHub Container Registry | OpenCode | Thêm một gói Docker vào repo nhóm | Dockerfile, cấu hình Nginx, danh sách tệp đóng gói, bài thử HTTP, GitHub Actions và hướng dẫn |  | Máy không có Docker. Khi thử trên Windows, PowerShell làm mất dấu nháy trong thẻ base của trang 404; chạy lệnh bằng Bash như lúc build thì giữ đúng dấu nháy. Một bài đăng ký cần thử lại. | `npm run check` đạt; `npm test` ở chế độ CI đạt 373 bài ngay và 1 bài khi thử lại. `actionlint` và `bash -n` đạt. Nginx cục bộ phục vụ đủ 24 trang, trả đúng dữ liệu mẫu và trang 404. Bước kiểm tra image Linux chạy trên GitHub Actions. |  |
+| Kiểm thử khi nộp gói Docker | OpenCode | Kiểm tra bản đóng gói sau khi đồng bộ `dev` | Thêm bước chờ trang đăng nhập tải xong trong `tests/register.spec.mjs` |  | 375/376 bài đạt; bài đăng nhập tài khoản chờ duyệt bị trống thông báo cả hai lần | Sau sửa, chạy riêng bài đó 12 lần với 4 tiến trình, không thử lại, 12/12 đạt. Giữ nguyên yêu cầu về thông báo. |  |
 
 ### Sửa kiểm thử PR #18 (27/12/2026)
 
