@@ -21,7 +21,7 @@ for (const page of pages) {
     const target = posix.join(posix.dirname(page), link.split(/[?#]/)[0]);
     if (!files.has(target)) problems.push(`${page}: không có tệp ${link}`);
   }
-  const mustHave = { 'data-role="': 'thuộc tính data-role trên body', 'id="main"': '<main id="main">', 'class="topbar"': '<header class="topbar">', 'js/main.js': 'js/main.js', 'js/theme.js': 'js/theme.js' };
+  const mustHave = { 'data-role="': 'thuộc tính data-role trên body', 'id="main"': '<main id="main">', '<header class="topbar': '<header class="topbar">', 'js/main.js': 'js/main.js', 'js/theme.js': 'js/theme.js' };
   for (const [text, name] of Object.entries(mustHave)) {
     if (!html.includes(text)) problems.push(`${page}: thiếu ${name}`);
   }
