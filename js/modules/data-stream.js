@@ -283,7 +283,7 @@ function buildScene(canvas) {
     font: (size, weight = 500) => `${weight} ${size}px ${mono}`,
   };
   const box = canvas.getBoundingClientRect();
-  const pixels = Math.min(devicePixelRatio || 1, 2);
+  const pixels = Math.min(devicePixelRatio || 1, 1.5); // màn hình nét gấp đôi mà vẽ đủ nét thì nặng gần gấp đôi, nhìn không khác
   const cover = Math.max(box.width / W, box.height / H);
   const scale = cover * pixels;
   canvas.width = Math.round(box.width * pixels);
