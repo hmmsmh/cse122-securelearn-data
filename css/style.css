@@ -437,6 +437,7 @@ textarea.input { min-height: 112px; resize: vertical; }
 .dialog { --dialog-pad: clamp(20px, 3vw, 36px); width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: var(--dialog-pad); background: var(--panel); border: 1px solid var(--line-button); color: var(--body); overscroll-behavior: contain; }
 .dialog[open] { animation: appear 0.24s ease-out; }
 .dialog::backdrop { background: rgb(0 0 0 / 0.73); }
+.dialog p + .field { margin-top: var(--s4); }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); margin-top: var(--s5); }
 .toasts { position: fixed; right: var(--s5); bottom: var(--s5); z-index: 60; display: grid; gap: var(--s2); width: min(380px, calc(100vw - 32px)); }
 /* Lớp tone-* đi kèm chỉ còn quyết định màu của vạch trái và icon */

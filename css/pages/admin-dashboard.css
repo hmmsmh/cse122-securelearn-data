@@ -17,7 +17,6 @@
 #new-users .table td .badge { margin-left: auto; }
 
 /* Hộp thoại từ chối: ô lý do cao vừa đủ đọc lại câu vừa viết */
-#reject-dialog .field { margin-top: var(--s4); }
 #reject-dialog .field-error { margin-top: var(--s1); }
 
 /* ---------- Co giãn: đặt ở cuối tệp ---------- */

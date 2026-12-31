@@ -21,6 +21,7 @@
 .row-note { margin-top: var(--s1); color: var(--wait); font-size: var(--fs-sm); }
 
 /* ---------- Tab 2: chương trình học ---------- */
+.course-card { margin-bottom: var(--s6); }
 .course-card .section-head { margin-bottom: var(--s3); }
 .course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
 
@@ -50,6 +51,7 @@
 #access-dirty[data-dirty="true"] { color: var(--wait); }
 
 /* ---------- Tab 4: góp ý của khách ---------- */
+#feedback-filters { margin-bottom: var(--s5); }
 .feedback-list { display: grid; gap: var(--s4); }
 .feedback-item { padding: var(--s4); background: var(--panel); border: 1px solid var(--line); }
 .feedback-head { align-items: flex-start; }
