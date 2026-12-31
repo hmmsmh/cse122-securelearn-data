@@ -25,6 +25,9 @@
 .quiz-definition { margin: var(--s6) 0; font-size: var(--fs-xl); color: var(--text); }
 .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
 .quiz-options .btn { min-height: 56px; }
+.quiz-options .btn.is-correct { opacity: 1; border-color: var(--defense-line); background: var(--defense-soft); color: var(--defense); }
+.quiz-options .btn.is-wrong { opacity: 1; border-color: var(--attack-line); background: var(--attack-soft); color: var(--attack); }
+.quiz-feedback { margin-top: var(--s3); color: var(--body); }
 
 @media (max-width: 1024px) { .guide-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s5); } }
 @media (max-width: 768px) { .guide-grid { grid-template-columns: 1fr; } .incident { margin-top: var(--s5); } }
