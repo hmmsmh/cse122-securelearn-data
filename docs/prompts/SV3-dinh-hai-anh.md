@@ -295,7 +295,7 @@ Duyệt tài khoản, bảng điều khiển quản trị, cấu hình và phân
 
 **Tương tác**
 
-- renderBars(container, rows, { caption, unit, max }) trong js/modules/charts.js: mỗi hàng gồm nhãn, thanh ngang dày 12px, số ghi ở cuối. Độ dài thanh là phần trăm của max, đặt qua biến --value. Màu theo tone, không có tone thì màu trung tính. row.note hiện cạnh nhãn.
+- renderBars(container, rows, { caption, unit, max }) trong js/modules/charts.js: mỗi hàng gồm nhãn, số ở cuối hàng và một thanh ngang mảnh bên dưới (kiểu dáng ở mục 10 của css/style.css). Độ dài thanh là phần trăm của max, đặt qua biến --value. Màu theo tone, không có tone thì màu trung tính. row.note hiện cạnh nhãn.
 - Biểu đồ là `<figure>` có `<figcaption>`; dữ liệu nằm trong một danh sách hoặc bảng thật để trình đọc màn hình đọc được. Giá trị 0 vẫn hiện số 0.
 - Duyệt xong thì dòng đó biến mất, số việc và biểu đồ vẽ lại.
 - “Xem góp ý” dẫn tới admin-scenario-config.html?tab=feedback.

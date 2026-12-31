@@ -9,18 +9,6 @@
 .analysis-charts > .card { min-width: 0; padding: var(--s5); }
 .analysis-charts h2 { margin-bottom: var(--s4); }
 #chart-average, #chart-signals { min-width: 0; }
-.bars { display: grid; gap: var(--s4); }
-.bars-title { color: var(--muted); font-size: var(--fs-sm); }
-.bars-list { display: grid; gap: var(--s3); }
-.bar-row { display: grid; grid-template-columns: minmax(95px, 40%) minmax(0, 1fr) auto; align-items: center; gap: var(--s2); }
-.bar-label { color: var(--body); overflow-wrap: anywhere; }
-.bar-note { display: block; color: var(--muted); font-size: var(--fs-sm); }
-.bar-value { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bar-track { display: block; min-width: 0; height: 12px; background: var(--raised); border: 1px solid var(--line); }
-.bar-fill { display: block; width: var(--value, 0%); height: 100%; background: var(--text); }
-.bar-row[data-tone="attack"] .bar-fill { background: var(--attack); }
-.bar-row[data-tone="defense"] .bar-fill { background: var(--defense); }
-.bar-row[data-tone="wait"] .bar-fill { background: var(--wait); }
 #hard-list, #score-grid { min-width: 0; }
 #hard-list .table-wrap, #score-grid .table-wrap { max-width: 100%; }
 #hard-list table { min-width: 650px; }
@@ -38,10 +26,6 @@
 }
 @media (max-width: 640px) {
   .analysis-filters { grid-template-columns: minmax(0, 1fr); }
-  .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track"; }
-  .bar-label { grid-area: label; }
-  .bar-value { grid-area: value; }
-  .bar-track { grid-area: track; }
   #hard-list table, #score-grid table { min-width: 0; width: 100%; }
   #hard-list thead, #score-grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #hard-list tbody, #score-grid tbody { display: block; }
