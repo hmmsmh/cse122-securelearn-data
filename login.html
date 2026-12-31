@@ -16,14 +16,24 @@
 <body data-role="public">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="topbar"></header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="auth" tabindex="-1">
     <div class="page-head">
       <div>
+        <p class="eyebrow">An toàn thông tin / Tài khoản</p>
         <h1>Đăng nhập</h1>
-        <p>Dùng email và mật khẩu của bạn để vào học.</p>
+        <p>Chọn một vai trò để xem thử, hoặc dùng tài khoản của bạn.</p>
       </div>
     </div>
-    <div class="narrow login-card">
+    <div class="login-card">
+      <section class="demo-login" aria-labelledby="demo-title">
+        <h2 id="demo-title">Vào nhanh để xem thử</h2>
+        <div class="demo-roles">
+          <button class="btn" type="button" data-demo="student">Sinh viên <span>Nguyễn An</span></button>
+          <button class="btn" type="button" data-demo="teacher">Giảng viên <span>Nguyễn Thu Hà</span></button>
+          <button class="btn" type="button" data-demo="admin">Quản trị viên <span>Lê Minh Quân</span></button>
+        </div>
+      </section>
+
       <div id="login-state" aria-live="polite"></div>
       <form class="stack login-form" id="login-form" novalidate>
         <div class="field">
@@ -40,20 +50,10 @@
           <p class="field-error" id="password-error"></p>
         </div>
         <div class="login-actions">
-          <button class="btn btn-primary" type="submit" id="login-submit">Đăng nhập</button>
+          <button class="btn btn-primary btn-go" type="submit" id="login-submit">Đăng nhập</button>
           <a href="forgot-password.html">Quên mật khẩu?</a>
         </div>
       </form>
-
-      <section class="demo-login" aria-labelledby="demo-title">
-        <h2 id="demo-title">Vào nhanh để xem thử</h2>
-        <p>Tài khoản mẫu, không cần nhập mật khẩu.</p>
-        <div class="stack">
-          <button class="btn" type="button" data-demo="student">Sinh viên Nguyễn An</button>
-          <button class="btn" type="button" data-demo="teacher">Giảng viên Nguyễn Thu Hà</button>
-          <button class="btn" type="button" data-demo="admin">Quản trị viên Lê Minh Quân</button>
-        </div>
-      </section>
 
       <p class="login-register">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
     </div>
