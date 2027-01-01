@@ -15,7 +15,7 @@ Khung này do AI dựng theo yêu cầu của Vũ Gia Huy, trước khi cả nh�
 | Nhóm quyết định | Lớp vỏ đen đỏ, phân vai Bách SV1, Huy SV2, Hải Anh SV3, hạn nộp, mỗi người 3 đến 5 việc |
 | Nhóm tự sửa trong khung | Chưa có. Ai sửa thì ghi vào bảng của mình ở mục 2 |
 
-**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chuyển vào [Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr) bằng công cụ nhập HTML của Figma, rồi sắp xếp và đặt tên khung bằng script. Chữ và khung trong Figma chỉnh sửa được. Ảnh trong `design/mockups` chụp từ cùng bản HTML đó, wireframe cũng rút ra từ đó. Ai sửa khung nào trong Figma thì ghi ở dòng việc của mình.
+**Mockup làm thế nào.** AI viết từng màn bằng HTML và CSS, chuyển vào [Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan) bằng công cụ nhập HTML của Figma, rồi sắp xếp và đặt tên khung bằng script. Chữ và khung trong Figma chỉnh sửa được. Ảnh trong `design/mockups` chụp từ cùng bản HTML đó, wireframe cũng rút ra từ đó. Ai sửa khung nào trong Figma thì ghi ở dòng việc của mình.
 
 **Lỗi đã gặp và cách sửa**
 
