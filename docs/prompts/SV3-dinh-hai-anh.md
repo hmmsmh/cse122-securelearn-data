@@ -44,7 +44,7 @@ Chốt file Figma cho cả nhóm, rồi dựng ba trang nhỏ: không có quyề
 
 ### Chốt mockup
 
-Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan) đã đủ những thứ đề đòi trước khi viết mã: sơ đồ, luồng, wireframe, mockup máy tính và điện thoại, thành phần, trạng thái.
+Ba trang của [tệp Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan?node-id=76-11) đã đủ những thứ đề đòi trước khi viết mã: sơ đồ, luồng, wireframe, mockup máy tính và điện thoại, thành phần, trạng thái.
 
 - **Tệp:** `design/mockups/`desktop
 
