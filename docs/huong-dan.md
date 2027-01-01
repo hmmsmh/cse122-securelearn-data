@@ -127,7 +127,7 @@ Việc nào không ghi giờ thì hạn là 22:00. Ba việc của ngày 28 nố
    | Ô trên LMS | Link |
    | --- | --- |
    | Kho mã nguồn GitHub | <https://github.com/hmmsmh/cse122-securelearn-data> |
-   | Thiết kế Figma | <https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan> |
+   | Thiết kế Figma | <https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan?node-id=76-11> |
    | Trang demo | <https://hmmsmh.github.io/cse122-securelearn-data/> |
 
 3. **Mỗi người tự làm** phần đánh giá chéo trên LMS, viết bằng lời của mình.

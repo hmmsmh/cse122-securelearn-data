@@ -4,7 +4,7 @@ Web hỗ trợ dạy và học An toàn thông tin: xem tấn công diễn ra t�
 
 Bài tập lớn CSE122, đề BTL-24, lớp 67ANM01, nhóm ĐáTan: Trần Xuân Bách, Vũ Gia Huy, Đinh Hải Anh.
 
-**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan) · [Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan) · [Wiki](https://github.com/hmmsmh/cse122-securelearn-data/wiki) · [Hướng dẫn cho nhóm](docs/huong-dan.md) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
+**Liên kết:** [Trang demo](https://hmmsmh.github.io/cse122-securelearn-data/) · [Thiết kế Figma](https://www.figma.com/design/cEZXPaDH2ApogVpqTBx5gr/SecureLearn-%C2%B7-CSE122-%C2%B7-Nh%C3%B3m-%C4%90%C3%A1Tan?node-id=76-11) · [Bảng Trello](https://trello.com/b/sjRz7l1w/securelearn-btl-24-nhom-datan) · [Wiki](https://github.com/hmmsmh/cse122-securelearn-data/wiki) · [Hướng dẫn cho nhóm](docs/huong-dan.md) · [Phân công](docs/team-assignment.md) · [24 màn hình](docs/screen-list.md) · [Đề cương](docs/project-proposal.md)
 
 ![Ảnh chụp giao diện thật của màn Attack Simulation](docs/screens/05-student-attack-sim.jpg)
 
